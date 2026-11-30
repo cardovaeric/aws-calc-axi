@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   reservedRate,
@@ -20,8 +21,10 @@ import {
   resolveLicenseState,
   resolveWorkflow,
   sqlLicenseCores,
+  savedDedicatedHostWorkflow,
   storageMath,
   sumDedicatedHostCosts,
+  windowsConfigSummary,
   type StorageLimits,
   type StoragePriceSet,
   type WindowsMachine,
@@ -1014,6 +1017,13 @@ function prefetch(resolved: WindowsMachine): WindowsPrefetch {
 }
 
 function evaluate(resolved: WindowsMachine, extra: { dynamicCards?: string[] | undefined } = {}) {
+  return evaluatePrefetch(prefetch(resolved), extra);
+}
+
+function evaluatePrefetch(
+  windows: WindowsPrefetch,
+  extra: { dynamicCards?: string[] | undefined } = {}
+) {
   const definition = {
     serviceCode: "windowsWorkloads",
     version: "1.0.35",
@@ -1022,16 +1032,26 @@ function evaluate(resolved: WindowsMachine, extra: { dynamicCards?: string[] | u
   } as unknown as ServiceDefinition;
   return evaluateTemplate({
     definition,
-    template: windowsTemplate(),
+    template: windows.template,
     regionCode: "us-east-2",
     regionName: "US East (Ohio)",
     prices: resolverFor({ ebs: EBS_FILE }),
     overrides: {},
     ...regionMaps(),
     columnForms: new Map(),
-    windows: prefetch(resolved),
+    windows,
     ...(extra.dynamicCards ? { dynamicCards: extra.dynamicCards } : {}),
   });
+}
+
+function livePayload(name: "shared" | "dedicated"): {
+  calculationComponents: Record<string, Record<string, unknown>>;
+  configSummary: string;
+  serviceCost: Record<string, number>;
+} {
+  return JSON.parse(
+    readFileSync(`tests/fixtures/windows-workloads-live-${name}.json`, "utf8")
+  ).service;
 }
 
 test("the pricing strategy is saved in live's words, not in its ids", () => {
@@ -1066,6 +1086,153 @@ test("the expanded dynamic card list is saved under the template id", () => {
   assert.deepEqual(dedicated.calculationComponents.sharedTenancy, { value: [] });
 });
 
+test("live's config summary is reproduced from live's own saved payloads", () => {
+  // The calculator builds this sentence from the saved components instead of
+  // joining per-component summaries (bundle 404871). Feeding live's own payload
+  // back through the engine's generator is the exact check: the strings must be
+  // identical for both surfaces.
+  for (const name of ["shared", "dedicated"] as const) {
+    const live = livePayload(name);
+    assert.equal(
+      windowsConfigSummary(live.calculationComponents as never),
+      live.configSummary,
+      `${name} config summary`
+    );
+  }
+});
+
+test("both pricing strategies and the review workflow are saved whichever tenancy is in force", () => {
+  // Live's rehydration fails the hidden component when it is absent
+  // (`Could not parse parse saved value for a saved component`), so both
+  // strategies exist on both paths, and `dhRecommendationWorkflow` is saved on
+  // shared tenancy with the instruction card's subType and empty state.
+  const shared = evaluate(machine());
+  assert.deepEqual(shared.calculationComponents["pricingStrategy"], {
+    value: { model: "reserved", term: "1 Year", upfrontPayment: "None" },
+  });
+  assert.deepEqual(shared.calculationComponents["pricingStrategyDedicatedHosts"], {
+    value: { model: "reserved", term: "1 Year", upfrontPayment: "None" },
+  });
+  const sharedWorkflow = shared.calculationComponents[
+    "dhRecommendationWorkflow"
+  ] as unknown as Record<string, unknown>;
+  assert.equal(sharedWorkflow["subType"], "workflowInstruction");
+  assert.deepEqual(sharedWorkflow["value"], {
+    uploadedFile: null,
+    recommendationResult: [],
+    hostToServersMapping: {},
+    hostToLicensesMapping: {},
+    machineSpecs: {},
+    recommendationInProgress: false,
+  });
+  // Live stores `workflow`, not the definition's own `tenancyWorkflow` id.
+  assert.equal(shared.calculationComponents["tenancyWorkflow"], undefined);
+
+  // Dedicated: the machine card is hidden, but live still saves the maths
+  // entries (empty) and the upload workflow with the CSV text.
+  const dedicated = evaluatePrefetch({
+    ...prefetch(machine()),
+    workflow: "dedicated",
+    machines: new Map(),
+    template: {
+      id: "sharedTenancy",
+      cards: [{ title: "Licensing", inputSection: { components: [] } }],
+    },
+    strategies: {
+      pricingStrategy: { ...RESERVED, model: "reserved" },
+      pricingStrategyDedicatedHosts: { ...RESERVED, model: "reserved" },
+    },
+    license: {
+      checkedStates: { bringWindowsLicense: true },
+      bringWindowsLicense: true,
+      bringSQLLicense: false,
+      haveSoftwareAssurance: false,
+      windowsLicensePurchaseDate: "before",
+      sqlLicensePurchaseDate: null,
+    },
+    dedicated: {
+      workflow: {
+        recommendationResult: [
+          { id: 0, hostFamily: "m6a", description: "Host 1", instances: 1 } as never,
+          { id: 1, hostFamily: "c5d", description: "Host 2", instances: 1 } as never,
+        ],
+        recommendationInProgress: false,
+        hostToServersMapping: { "0": ["server-1"], "1": ["server-0"] },
+        hostToLicensesMapping: {},
+        machineSpecs: {
+          "server-0": {
+            id: 0,
+            machineSpecification: "web tier",
+            operatingSystem: "Windows Server Standard 2019",
+            sqlEdition: "SQL Server Standard 2019",
+            vCPU: 2,
+            memoryGiB: 4,
+            quantity: 1,
+            instanceType: "c5d.large",
+          },
+        },
+      },
+      costTableItems: [],
+      pricingMap: {},
+      plan: { model: "reserved", term: "1yr", payment: "NoUpfront" },
+      includeInstanceFee: false,
+      allText:
+        "Machine Specification,OS Edition,SQL Edition,VCPU,Memory (GB),Quantity\n" +
+        "web tier,Windows Server Standard 2019,SQL Server Standard 2019,2,4,1",
+    },
+  });
+  assert.deepEqual(dedicated.calculationComponents["workloadInstanceMath"], {
+    subType: "workloadInstanceMath",
+    value: {},
+  });
+  assert.deepEqual(dedicated.calculationComponents["workloadStorageMath"], {
+    subType: "workloadStorageMath",
+    value: {},
+  });
+  const workflow = dedicated.calculationComponents[
+    "dhRecommendationWorkflow"
+  ] as unknown as Record<string, unknown>;
+  assert.equal(workflow["subType"], "uploadTable");
+  const value = workflow["value"] as Record<string, unknown>;
+  assert.deepEqual(value["uploadedFile"], {});
+  assert.equal(
+    value["allText"],
+    "Machine Specification,OS Edition,SQL Edition,VCPU,Memory (GB),Quantity\n" +
+      "web tier,Windows Server Standard 2019,SQL Server Standard 2019,2,4,1"
+  );
+  assert.deepEqual(
+    (value["machineSpecs"] as Record<string, Record<string, unknown>>)["server-0"]![
+      "vCPU"
+    ],
+    "2"
+  );
+  assert.deepEqual(dedicated.calculationComponents["pricingStrategy"], {
+    value: { model: "reserved", term: "1 Year", upfrontPayment: "None" },
+  });
+});
+
+test("the dedicated-host tables are saved under live's names and shapes", () => {
+  const workflow = {
+    recommendationResult: [
+      { id: 0, hostFamily: "m6a", description: "Host 1", instances: 1 } as never,
+    ],
+    recommendationInProgress: false as const,
+    hostToServersMapping: {},
+    hostToLicensesMapping: {},
+    machineSpecs: {},
+  };
+  const saved = savedDedicatedHostWorkflow(workflow, { workflow: "dedicated" });
+  assert.equal(saved["subType"], "uploadTable");
+  assert.deepEqual(saved["value"], {
+    uploadedFile: null,
+    recommendationResult: workflow.recommendationResult,
+    hostToServersMapping: {},
+    hostToLicensesMapping: {},
+    machineSpecs: {},
+    recommendationInProgress: false,
+  });
+});
+
 test("shared tenancy template prices the instance and storage subtotals", () => {
   const evaluated = evaluate(machine());
   // m5.large reserved 1yr NoUpfront: 0.1404 * 730 = 102.492; + gp3 1000 GB 80
@@ -1073,18 +1240,22 @@ test("shared tenancy template prices the instance and storage subtotals", () => 
   assert.equal(evaluated.values.get("totalStorageCost"), 80);
   assert.equal(evaluated.values.get("totalInstanceUpfrontPrice"), 0);
   assert.equal(evaluated.serviceCost.monthly, 182.49);
+  // Live's save builder stores the quantity and vCPU count as the strings its
+  // inputs hold and keeps the `subType` key (bundle 8965450).
   assert.deepEqual(evaluated.calculationComponents["workloadInstanceMath"], {
+    subType: "workloadInstanceMath",
     value: {
       m1: {
         instanceType: "m5.large",
-        quantity: 1,
+        quantity: "1",
         sqlServer: "std-byol",
-        vcpus: 4,
+        vcpus: "4",
         windowsServer: "windows-li",
       },
     },
   });
   assert.deepEqual(evaluated.calculationComponents["workloadStorageMath"], {
+    subType: "workloadStorageMath",
     value: {
       m1: {
         "General Purpose (gp3)": [
@@ -1132,15 +1303,21 @@ test("quantity, io2 tiers and BYOL cores price together", () => {
   assert.equal(evaluated.values.get("totalMonthlyStandardReservedPrice"), 292);
   assert.equal(evaluated.values.get("totalStorageCost"), 4938);
   assert.equal(evaluated.serviceCost.monthly, 5230);
-  assert.deepEqual(evaluated.calculationComponents["sqlLicenseSummary"], {
-    value: { sqlServerStandard: 8, sqlServerEnterprise: 0, sqlServerWeb: 0 },
+  // The licence summary is rendered, not saved (`sqlLicenseSummary` is absent
+  // from both live reference payloads).
+  assert.equal(evaluated.calculationComponents["sqlLicenseSummary"], undefined);
+  assert.deepEqual(evaluated.values.get("sqlLicenseSummary"), {
+    sqlServerStandard: 8,
+    sqlServerEnterprise: 0,
+    sqlServerWeb: 0,
   });
   const stored = evaluated.calculationComponents["workloadStorageMath"] as {
     value: Record<string, Record<string, Array<Record<string, number>>>>;
   };
+  // io2 has no throughput control, so the saved row omits it (live's save
+  // builder writes `iops`/`throughput` straight from the cost row).
   assert.deepEqual(stored.value.m1!["Provisioned IOPS (io2)"]![0], {
     iops: 40000,
-    throughput: undefined,
     volumeCount: 2,
     volumeSize: 200,
   });
@@ -1422,19 +1599,22 @@ test("windowsWorkloadStorage saves the repeater entries and summarises them", ()
       ],
     }))
   );
+  // `Fi.convertToSaveFormat` (bundle 678754) saves the text fields as strings
+  // and JSON drops the ones the editor does not show, giving the empty object
+  // live's reference payload carries for io2's volumeThroughput.
   assert.deepEqual(result.saved, {
     value: {
       v1: {
         volumeType: { value: "General Purpose (gp3)" },
-        provisionedIops: { value: 4000 },
-        volumeSize: { value: 500 },
-        volumeThroughput: { value: 250 },
+        provisionedIops: { value: "4000" },
+        volumeSize: { value: "500" },
+        volumeThroughput: { value: "250" },
       },
       v2: {
         volumeType: { value: "Provisioned IOPS (io2)" },
-        provisionedIops: { value: 40000 },
-        volumeSize: { value: 200 },
-        volumeThroughput: { value: 0 },
+        provisionedIops: { value: "40000" },
+        volumeSize: { value: "200" },
+        volumeThroughput: {},
       },
     },
   });
@@ -1472,7 +1652,7 @@ test("sqlPassiveNode writes the count but only summarises a non-zero one", () =>
   assert.equal(two.configSummary, "Number of passive instances (2)");
 });
 
-test("workloadsInstanceSearch saves the selected instance type", () => {
+test("workloadsInstanceSearch saves nothing (live rebuilds it from the maths)", () => {
   const result = evaluateInput(
     {
       type: "input",
@@ -1482,7 +1662,9 @@ test("workloadsInstanceSearch saves the selected instance type", () => {
     },
     inputContext({}, machine({ selectionChoice: "advancedView" }))
   );
-  assert.deepEqual(result.saved, { instanceType: "m5.large" });
+  // The instance type lives in `workloadInstanceMath.value[cardId]`; live's
+  // payload has no `instanceTypeSearch` component (probe notSaved list).
+  assert.equal(result.saved, undefined);
   assert.equal(result.configSummary, "Advance Amazon EC2 instance (m5.large)");
 
   // Quick view is the recommendation's job, so the search writes no summary.

@@ -1697,3 +1697,96 @@ are `ingestionservicesnowball` (216 + 132 + 46 rows); no other service has a com
 this shape. Five composed-path tests in `tests/column-price.test.ts` fail on `e4e620e` and pass
 on the follow-up branch. Details, offsets and the scan table are in
 `analysis/W27_COLUMN_PRICES.md`.
+
+## 25. A stale `isActive=false` catalog entry has no live page (2026-11-30)
+
+The catalog's `isActive` field is exactly the calculator's own Add-service gate:
+`src/data/catalog.ts` mirrors it in `visibleServices()` (`entry.isActive !== "true"`
+is dropped). Six entries are `"false"`, and they fall into three classes:
+
+| Code | Class | Why it is inactive |
+| --- | --- | --- |
+| `amazonS3`, `amazonElasticIP`, `codeGuruReviewer` | stale definition | live replaced the service or emptied its price file |
+| `amazonChime` | deprecated selector | the calculator page says the Chime calculator "has been deprecated" |
+| `eC2Next`, `amazonEc2DedicatedHosts` | `calculatorNotification: "ec2Down"` | `#/addService` redirects to the EC2 enhancement form |
+
+Verified live on 2026-11-30 with `agent-browser`, read-only:
+
+- `#/addService/<code>` answers **"Sorry, something went wrong. Return to the AWS Pricing
+  Calculator."** for all six codes - no configuration page at all.
+- The controls render normally: `#/addService/amazonS3Standard` (active) shows the S3 Standard
+  form, and `#/addService/amazonDevOpsGuru` and `#/addService/awsOutposts` (advisory-only pages)
+  show their Info card. So the error is the route refusing the code, not a broken page or a
+  cold cache.
+- Advisory-only pages are therefore *provable*: they have no chargeable surface, live computes
+  0.00, and a zero receipt with an editor recompute is real evidence that we do not invent a
+  charge. They are not in this class.
+
+### The flag is a configuration wall, not a render wall
+
+A saved estimate for an inactive code still renders. `receipts/prep-c-13-amazon-chime-selector.json`
+published `#/estimate?id=4c887802634799a753673c93b42846a8eb259d76` for `amazonChime` (inactive),
+passed the read-only render and the recompute, and the page is live today with the deprecation
+banner. The share page rehydrates `calculationComponents` and never consults the Add-service
+list, so an API publish can still create verifiable evidence for a code no user can configure.
+
+What that leaves per row, and why the tracker still stops them:
+
+- `amazonElasticIP` cannot be priced at all. Its price file
+  (`pricing/2.0/meteredUnitMaps/ec2/USD/current/elasticip.json`) is an empty shell -
+  `{"manifest":{...},"sets":{},"regions":{}}` - so the engine fails closed in every region on
+  "Additional Elastic IP address attached to a running instance". There is no native number to
+  publish.
+- `amazonS3` and `codeGuruReviewer` only ever price 0.00 through a hidden card: the duplicate S3
+  definition's tier meters ("General Purpose Standard 0/51200/512000") are not in the `s3` map
+  (live publishes "Standard Storage First 50 TB per GB Mo" and siblings), and the definition
+  literally named "Amazon CodeGuru Reviewer Test" asks for "CodeGuru per 100LinesOfCode", which
+  the `codeguru` map does not carry. An API publish would prove the zero of a definition live
+  replaced (`amazonSimpleStorageServiceGroup`, `amazonCodeGuru`) on a page nobody can reach from
+  Add service. That is not receipts work, so those rows stay out of the queue.
+
+### The tracker rule
+
+`scripts/coverage.ts` names the reason from `STALE_ENTRY_REASONS` and writes:
+
+```
+Keep the native fixture; no live page (isActive=false: <reason>); a research probe is the ceiling;
+the addService route answers "Sorry, something went wrong", so the calculator cannot configure it
+```
+
+`scripts/receipt-queue.ts` keeps every row whose `next_action` says "no live page" out of the
+queue (`noLivePage()`), which covers these three rows and the two `ec2Down` rows that already
+carried the phrase. `tests/receipt-queue.test.ts` asserts that each of the three names its reason
+and is absent from the queue. The per-row evidence is D-PREP-E-1..E-2 in
+`analysis/PREPARED_E.json`.
+
+## 26. The MDC rack reports a one-year price as a monthly line (2026-11-30)
+
+`amazonTechnic` ("AWS MDC Rack", definition version 0.0.9) declares `costType: ["Monthly"]`, but
+its own maths does not: every branch multiplies `numberOfRacks` by a one-year meter and labels
+the result "[currency] 1 year upfront cost for T1 Region" (`priceYearly_T1`, meter
+`Compute 1 Year T1`) or "[currency] 1 year upfront cost for renewal T1 Region"
+(`priceYearly_T1Renewal`, meter `Compute 1 Year T1ContUse`). The engine reports that product as a
+monthly figure, so the estimate reads
+
+| Config | Native monthly | Native 12-month total |
+| --- | ---: | ---: |
+| 1 rack, 1-year commit, Tier 1, additional year yes | 97,676.00 | 1,172,112.00 |
+| 10 racks, same answers | 976,760.00 | 11,721,120.00 |
+
+The number is live's own product - same definition, same price map, same `costType` - so the page
+computes the same 97,676.00 (measured, not yet rendered: `analysis/W22_PRICE_DATA.md` records
+that figure for this one-rack configuration), and the period is carried only in a label, never in
+the value. That is the
+same shape of trap as the duration-unit defect fixed on main `2f0bdbd` (a unit that lives in a
+label or a dropdown rather than in the shape of the saved value): a reader who takes "Total
+Monthly cost: 97,676.00" as a monthly rack fee is off by 12x. Recorded as D-PREP-E-4 in
+`analysis/PREPARED_E.json`; not changed here, because the defect is in live's definition data,
+not the engine, and inventing a different period would diverge from the page.
+
+The price data explains why the row is easy to mis-read. In the commercial `mdc` buckets only
+the renewal meter is named: `US East (N. Virginia)` holds four keys - three opaque ids and
+`Compute 1 Year T1ContUse` - while `Compute 1 Year T1`, `T2`, `US`, `T2ContUse` and `USContUse`
+exist only under the two AWS GovCloud buckets. So the additional-year answer must be yes to
+reach a priced line at all; answering no bills 0.00 through five absent meters, and pricing the
+same configuration in `us-gov-west-1` reaches the full set (1,562,830.00 for 10 racks).

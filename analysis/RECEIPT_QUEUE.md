@@ -9,20 +9,24 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 
 ## What is queued
 
-- **20** clean rows have no proof at all. They are the queue below.
+- **15** clean rows have no proof at all. They are the queue below.
 - **0** clean rows have a stored simulation as their only proof.
   They are listed separately under "Phase 1 - promote simulation": the fix is a
   per-service editor recompute, not another stored render of the same batch.
+- Rows whose `next_action` says **no live page** are not queued: the calculator's
+  `#/addService` route no longer renders them (a stale `isActive=false` catalog
+  entry, or a service that redirects to another form), so the research probe is
+  their ceiling. See `analysis/FINDINGS.md` section 25.
 - Everything else is either not statically clean (an engine or tracker task, not
   a receipts task) or already proven by a ledger receipt.
 
 | Priority | Queued |
 | --- | ---: |
-| P0 | 2 |
+| P0 | 0 |
 | P1 | 0 |
 | P2 | 11 |
-| P3 | 7 |
-| all | 20 |
+| P3 | 4 |
+| all | 15 |
 
 ## Ordering
 
@@ -37,26 +41,21 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 
 | # | Priority | Service | Kind | Components | Selector proved | Next action |
 | ---: | --- | --- | --- | ---: | --- | --- |
-| 1 | P0 | amazonEc2DedicatedHosts | service | 30 | - | Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form); a research probe is the only possible evidence |
-| 2 | P0 | eC2Next | service | 106 | - | Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form); the native figures are evidenced by receipts/ec2-next-render-probe.json |
-| 3 | P2 | amazonLookoutForEquipment | service | 17 | - | Add fixtures and a rendered receipt |
-| 4 | P2 | awsIoTThingsGraph | service | 18 | - | Add fixtures and a rendered receipt |
-| 5 | P2 | awsWickr | service | 26 | - | Add fixtures and a rendered receipt |
-| 6 | P2 | awsDataPipeline | service | 27 | - | Add fixtures and a rendered receipt |
-| 7 | P2 | awsIoTDeviceManagement | service | 30 | - | Add fixtures and a rendered receipt |
-| 8 | P2 | amazonFraudDetector | service | 31 | - | Add fixtures and a rendered receipt |
-| 9 | P2 | awsIoTAnalytics | service | 32 | - | Add fixtures and a rendered receipt |
-| 10 | P2 | amazonPinpoint | service | 33 | - | Add fixtures and a rendered receipt |
-| 11 | P2 | amazonHealthImaging | service | 34 | - | Add fixtures and a rendered receipt |
-| 12 | P2 | awsIoTDeviceDefender | service | 34 | - | Add fixtures and a rendered receipt |
-| 13 | P2 | amazonSimpleEmailService | service | 365 | - | Add fixtures and a rendered receipt |
-| 14 | P3 | amazonDevOpsGuru | service | 1 | - | Add fixtures and a rendered receipt |
-| 15 | P3 | awsOutposts | service | 1 | - | Add fixtures and a rendered receipt |
-| 16 | P3 | awsSnowmobile | service | 1 | - | Add fixtures and a rendered receipt |
-| 17 | P3 | modularDataCenter | service | 1 | - | Add fixtures and a rendered receipt |
-| 18 | P3 | amazonS3 | service | 7 | - | Add fixtures and a rendered receipt |
-| 19 | P3 | codeGuruReviewer | service | 15 | - | Add fixtures and a rendered receipt |
-| 20 | P3 | amazonElasticIP | service | 20 | - | Add fixtures and a rendered receipt |
+| 1 | P2 | amazonLookoutForEquipment | service | 17 | - | Add fixtures and a rendered receipt |
+| 2 | P2 | awsIoTThingsGraph | service | 18 | - | Add fixtures and a rendered receipt |
+| 3 | P2 | awsWickr | service | 26 | - | Add fixtures and a rendered receipt |
+| 4 | P2 | awsDataPipeline | service | 27 | - | Add fixtures and a rendered receipt |
+| 5 | P2 | awsIoTDeviceManagement | service | 30 | - | Add fixtures and a rendered receipt |
+| 6 | P2 | amazonFraudDetector | service | 31 | - | Add fixtures and a rendered receipt |
+| 7 | P2 | awsIoTAnalytics | service | 32 | - | Add fixtures and a rendered receipt |
+| 8 | P2 | amazonPinpoint | service | 33 | - | Add fixtures and a rendered receipt |
+| 9 | P2 | amazonHealthImaging | service | 34 | - | Add fixtures and a rendered receipt |
+| 10 | P2 | awsIoTDeviceDefender | service | 34 | - | Add fixtures and a rendered receipt |
+| 11 | P2 | amazonSimpleEmailService | service | 365 | - | Add fixtures and a rendered receipt |
+| 12 | P3 | amazonDevOpsGuru | service | 1 | - | Add fixtures and a rendered receipt |
+| 13 | P3 | awsOutposts | service | 1 | - | Add fixtures and a rendered receipt |
+| 14 | P3 | awsSnowmobile | service | 1 | - | Add fixtures and a rendered receipt |
+| 15 | P3 | modularDataCenter | service | 1 | - | Add fixtures and a rendered receipt |
 
 ## Phase 1 - promote simulation
 

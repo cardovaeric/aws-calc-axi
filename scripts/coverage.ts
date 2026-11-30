@@ -19,6 +19,7 @@ import {
   loadCatalog,
   loadRegionMap,
   visibleServices,
+  type CatalogEntry,
 } from "../src/data/catalog.ts";
 import { loadDefinition, type Card, type Component, type ServiceDefinition } from "../src/data/definitions.ts";
 import { evaluateService } from "../src/engine/service.ts";
@@ -597,6 +598,43 @@ const NAMED_LIMITS: Record<string, string> = {
 };
 
 /**
+ * A catalog entry live no longer sells.
+ *
+ * `isActive: "false"` is the catalog's own record that the calculator's
+ * `#/addService/<code>` route no longer renders a configuration page. Verified
+ * live on 2026-11-30 for all six inactive entries (`amazonS3`, `amazonChime`,
+ * `amazonElasticIP`, `codeGuruReviewer`, `eC2Next`, `amazonEc2DedicatedHosts`):
+ * every one answers "Sorry, something went wrong" instead of the service form,
+ * while the advisory-only pages (`amazonDevOpsGuru`, `awsOutposts`) do render.
+ * A saved estimate for such a code can still render - the `amazonChime` selector
+ * holds a passing receipt, and its page is live with a deprecation banner - so
+ * the flag is not a wall for the share page, only for configuring one. Nothing
+ * can be configured, so a fixture is not the evidence to chase: a stale
+ * duplicate only ever shows the zero of a hidden card and a dead price file
+ * refuses outright. The per-row reason lives in `STALE_ENTRY_REASONS` and the
+ * evidence in `analysis/FINDINGS.md` section 25.
+ */
+function staleEntry(entry: CatalogEntry | undefined): boolean {
+  // The catalog spells the flag as the string "true"/"false"; compare loosely
+  // so a boolean in a future payload still classifies the row.
+  return entry !== undefined && String(entry.isActive) === "false";
+}
+
+/**
+ * Why live stopped selling the code, for the inactive rows that still own a
+ * definition worth a research probe.
+ */
+const STALE_ENTRY_REASONS: Record<string, string> = {
+  amazonS3:
+    "live sells S3 through amazonSimpleStorageServiceGroup and this duplicate's " +
+    "tier meters are no longer in the s3 map",
+  codeGuruReviewer:
+    "the definition is an Amazon CodeGuru Reviewer Test page and live sells amazonCodeGuru",
+  amazonElasticIP:
+    "the ec2/elasticip price file is an empty shell, so the engine fails closed in every region",
+};
+
+/**
  * Fold the evidence and fail-closed notes into the row's action so a reader can
  * tell what a `blocked` or `clean` class does and does not claim.
  */
@@ -605,7 +643,8 @@ function withEvidenceNotes(
   definition: ServiceDefinition,
   base: string,
   ledger: boolean,
-  probeFiles: ReceiptFile[]
+  probeFiles: ReceiptFile[],
+  entry: CatalogEntry | undefined
 ): string {
   const notes: string[] = [];
   let action = base;
@@ -616,6 +655,12 @@ function withEvidenceNotes(
       probe
         ? `the native figures are evidenced by ${probe}`
         : "a research probe is the only possible evidence"
+    );
+  } else if (staleEntry(entry) && !ledger) {
+    const reason = STALE_ENTRY_REASONS[code];
+    action = `Keep the native fixture; no live page (isActive=false${reason ? `: ${reason}` : ""}); a research probe is the ceiling`;
+    notes.push(
+      "the addService route answers \"Sorry, something went wrong\", so the calculator cannot configure it"
     );
   }
   const limit = NAMED_LIMITS[code];
@@ -737,7 +782,8 @@ for (const [code, definition] of definitions) {
         definition,
         nextAction(staticClass, missing, hard, gaps, ledger, sim, conform, isSelector),
         ledger,
-        receiptEvidence.files
+        receiptEvidence.files,
+        catalog.awsServices.find((entry) => entry.serviceCode === code)
       );
   const row: Row = {
     priority: priorityFor(code, visible, staticClass, verified),

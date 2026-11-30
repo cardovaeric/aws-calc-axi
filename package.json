@@ -2,6 +2,7 @@
   "name": "aws-calc-axi",
   "version": "0.1.0",
   "description": "Agent eXperience Interface for the AWS Pricing Calculator",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "aws-calc-axi": "./bin/aws-calc-axi.js"

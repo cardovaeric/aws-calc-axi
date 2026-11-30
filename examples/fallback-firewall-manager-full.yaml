@@ -1,0 +1,28 @@
+# Fallback-slice bundle 5: AWS Firewall Manager, the full W20 form.
+# Every Shield data-transfer tier meter that exists prices normally and the
+# absent ones price 0 through the tier fallback, giving 19,556.85, live's
+# figure. One absent singlePricePoint meter remains: the Shield Advanced
+# subscription, which exists only under a "<id> V1" key live itself ignores.
+# On main that line still fails closed until a receipt proves live bills 0;
+# once it exists this fixture prices 19,556.85 unchanged.
+name: axi-e2e fallback Firewall Manager full form
+currency: USD
+locale: en_US
+services:
+  - code: awsFirewallManager
+    region: us-east-2
+    set:
+      numberOfProtectionPolicy: 2
+      numberOfAccount: 5
+      numberOfConfigrationItemsRecorded: 1000
+      numberOfAWSConfigRuleEvaluations: 1000
+      networkfirewallendpoints: 1
+      usage: { value: 730, unit: hr }
+      dataProcessed: { value: 100, unit: gb|NA }
+      numberOfWebAcls: { value: 2, unit: perMonth }
+      numberOfRulesPerWebAcl: { value: 5, unit: perMonth }
+      numberOfDNSFirewallDomains: 2
+      numberOfFirewallDNSQueries: { value: 10, unit: perMonth }
+      LoadBalancingUsage: { value: 200, unit: tb|month }
+      elasticIpUsage: { value: 200, unit: tb|month }
+      numberOfSG: 5

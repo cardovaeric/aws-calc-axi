@@ -1,0 +1,18 @@
+# Fallback-slice bundle 2: Amazon Cognito Lite tier, 200,000 MAU with advanced
+# security features. The four GovCloud-only limited-use tier meters resolve to
+# 0 through the tier fallback, exactly as live does, giving 7,205.00. W20
+# measured live at 7,205.01; the cent is the pre-existing SAML/OIDC federation
+# subtotal divergence, not the fallback. Token requests and app clients are set
+# explicitly to 0 because this repo refuses the empty live defaults.
+name: axi-e2e fallback Cognito Lite 200000 MAU
+currency: USD
+locale: en_US
+services:
+  - code: amazonCognito
+    region: us-east-2
+    template: Cognito
+    set:
+      cognito_NumberOfMAUs: 200000
+      cognito_advSecurityFeatures: "1"
+      cognito_NumberOfTokenRequests: 0
+      cognito_NumberOfAppClients: 0

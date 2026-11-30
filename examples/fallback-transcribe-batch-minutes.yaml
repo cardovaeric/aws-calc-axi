@@ -1,0 +1,17 @@
+# Fallback-slice bundle 3: Amazon Transcribe batch, 100 standard, 100
+# redaction and 100 CLM minutes. The absent tier meters price 0 through the
+# tier fallback and the standard batch line bills 0.60, matching live.
+# Four absent singlePricePoint meters also sit in this template (batch CLM,
+# batch redaction, streaming CLM, streaming redaction). On main they still
+# fail closed because no receipt proves live bills 0 for them; once a receipt
+# exists this fixture prices 0.60 unchanged. See analysis/PREPARED_FALLBACK.json.
+name: axi-e2e fallback Transcribe 100 batch minutes
+currency: USD
+locale: en_US
+services:
+  - code: amazonTranscribe
+    region: us-east-2
+    set:
+      numberOfStandardMinutes: { value: 100, unit: perMonth }
+      numberOfRedactionMinutes: { value: 100, unit: perMonth }
+      numberOfClmMinutes: { value: 100, unit: perMonth }

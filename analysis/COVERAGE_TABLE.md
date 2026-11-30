@@ -60,11 +60,19 @@ component is only partly implemented (the subtype stays listed in
 `missing_subtypes` and `next_action` says which part). Runtime
 `needs-input` is not a failure; it means the service needs a fixture with
 explicit required values. Runtime `not-cached` is a property of this offline
-run, not of the service. Runtime `substituted:N` means the service priced the
-way live does while N meters fell back to 0 - an absent `tieredPricing` tier
-(live offset 2823503), a receipt-backed live zero, a mapping-variant line, or a
-name composed from an operand hidden on this tier. It is priced, but it is not
-clean-and-proven: `cost --full` lists each substitution with its meter.
+run, not of the service. Runtime `missing-price` is a refusal: a meter is
+absent and no receipt proves live bills that zero, so the row needs a meter, a
+loader or a receipt before it can price.
+
+Runtime `substituted:N` is a **priced** row that matches live's figure, priced
+with N meters resolved through a fallback rather than the regional map: an
+absent `tieredPricing` tier (live offset 2823503), a receipt-backed live zero,
+a mapping-variant line, or a name composed from an operand hidden on this tier.
+It is not a warning about the number and not a coverage gap - it is the record
+of which zeros live itself bills. `cost --full` lists each substitution with
+its reason, meter, component, region and, for a receipt-backed zero, the
+receipt. Without the label those rows would read `ok` and look proved by the
+map.
 
 The `SUPPORTED_*` allowlists name component subtypes the engine implements. A
 component whose declared option surface is only partly implemented is not

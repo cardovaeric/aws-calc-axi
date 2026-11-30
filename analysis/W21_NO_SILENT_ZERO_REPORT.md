@@ -1,7 +1,11 @@
 # W21: no silent zero
 
-Branch `cardovaeric/w21-no-silent-zero`, off `7b026d4` (two commits: `c30cd72` the strict
-first pass, `63fcb2d` the live-matching correction this report describes). Not pushed.
+Branches `cardovaeric/w21-no-silent-zero` (three commits off `7b026d4`: `c30cd72` the strict first
+pass, `63fcb2d` the live-matching correction this report describes, `97df32a` this report) and
+`cardovaeric/w21-substituted-label` for the reading guide below. Merged to `main` as `bfe4d79`
+(322/322 tests). The merge renumbered `docs/DECISIONS.md` D-036 to **D-038** and
+`analysis/FINDINGS.md` section 21 to **section 22**; D-036/21 are the windowsWorkloads wall and D-037
+is the default-resolution entry.
 
 ## The rule
 
@@ -155,14 +159,62 @@ Substituted families: Bedrock model lines (14 rows, `variant-mapping`), the tier
 hidden-operand composites (MediaConvert, outputConfiguration1/2, Snowball + its EC2 variant),
 exempt-live-zero (WorkSpaces Personal/Core parents, Lightsail CDN).
 
+## How to read `substituted:N`
+
+`substituted:N` is a *priced* row: the service total is the number live renders, and N meters
+resolved through a fallback instead of the regional map. It is not a warning about the figure and not
+a coverage gap - it is the record of which zeros live itself bills. Read it as "matches live, with N
+zero-substituted meters": 1 means one dangling tier or line (ACM's API-call tiers, MediaTailor's
+ad-insertion bands), 3 or more usually means a family - a Bedrock model line priced from the
+Marketplace map while the first-party map has no entry, or WorkSpaces' licence, bundle and BYOL lines
+that no us-east-2 map carries. `cost --full` lists each one with its reason, meter, component, region
+and, for a receipt-backed live zero, the receipt that proves it, so nobody has to read the engine to
+find out which meter was substituted.
+
+The other runtime labels in the same column mean something different, and the distinction is the
+point:
+
+- `ok` - every meter resolved from the loaded map; nothing was substituted.
+- `missing-price` - the engine refused, because a meter is absent and no receipt proves live bills
+  that zero. This is the row to fix at the meter or the loader.
+- `not-cached` - this offline run has no price file for the service; it says nothing about the row.
+- `needs-input` - the definition needs an explicit required value before it can price.
+
+On merged `main` the tracker reads **28 rows `substituted:N`, 47 `missing-price`, 38 `not-cached`,
+199 `ok`** across 441 rows (a row counts once: any substituted region wins, then any missing-price,
+then any ok, and `not-cached` only when both regions are uncached). So 28 rows that would otherwise
+have read clean `ok` are called out as priced through at least one fallback; without the label they
+would look proved by the regional map. The other 129 rows are `needs-input` (123) or an unknown
+region in one of the two (6).
+
 ## Verification
 
 ```
 npm run typecheck      # clean
-npm test               # 301/301
+npm test               # 322/322 on merged main; 301/301 on this branch
 npm run lint           # clean
 npm run coverage -- --evaluate --offline
 ```
 
-Docs: `analysis/FINDINGS.md` section 21, `docs/DECISIONS.md` D-036, with inline corrections on D-030
-and D-032 (both previously stated the "live charges or refuses" premise).
+Docs: `analysis/FINDINGS.md` section 22, `docs/DECISIONS.md` D-038, with inline corrections on D-030
+and D-032 (both previously stated the "live charges or refuses" premise). The tracker legend in
+`scripts/coverage.ts` carries the same reading guide next to the table.
+
+Merge note for future waves: the conflicts here were documentation and test numbering, not code. My
+`D-036` and section `21` collided with the windowsWorkloads wall, and the merged
+`tests/engine-edge.test.ts` kept an orphan `test(...)` opening above the replacement. Check doc
+numbering and adjacent `test(` openings first when rebasing this branch over other work.
+
+## Pending
+
+Two `singlePricePoint` meters are live-zero but unproven by a stored receipt, and the publish counter
+was 25/25 until 00:00 UTC, so they stay `missing-price` for now:
+
+| Service | Component | Meter | Live (W20) |
+| --- | --- | --- | --- |
+| `amazonTranscribe` | `clmRate_singlePricePoint` | `XC42fGFbdS2iKyuZuxRZ-FtqrCej3FW21HFWnKO5OoA` | 0.60 |
+| `awsFirewallManager` | `globalMonthlyShieldAdvanced` | `1US4UFGAZu80jiSAQZ4GlAqvMRPp_PUzac9A01CbjNI` | 19,556.85 |
+
+Both configurations are queued for the next publish pass. When the receipts exist they become two
+entries in `src/engine/live-zero-meters.ts` with those receipt paths, each with its own test; if
+either publish proves live does *not* bill zero, the entry is not added and the row stays loud.

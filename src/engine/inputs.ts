@@ -79,6 +79,22 @@ interface Option {
   label: string;
 }
 
+/**
+ * The `pricingStrategy` save format's term and upfront words.
+ *
+ * Live's `convertToSaveFormat` (bundle 548600) stores the term as its label and
+ * the payment as one of `None`/`Partial`/`Full`; rehydration turns those back
+ * into indices with its own tables (bundle 2998853). Anything else is a payload
+ * live cannot rehydrate.
+ */
+const SAVED_TERM: Record<string, string> = { "1yr": "1 Year", "3yr": "3 Year" };
+const SAVED_PAYMENT: Record<string, string> = {
+  NoUpfront: "None",
+  PartialUpfront: "Partial",
+  AllUpfront: "Full",
+  FullUpfront: "Full",
+};
+
 function optionId(option: Record<string, unknown>): string {
   const id = option["id"] ?? option["value"];
   return typeof id === "string" || typeof id === "number" ? String(id) : "";
@@ -1227,7 +1243,22 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
       return {
         value,
         present: true,
-        saved: { value: { model, term, upfrontPayment: payment } },
+        // Live `convertToSaveFormat` (bundle 548600) does not store the ids it
+        // prices from: the model keeps its id, the term is stored as its label
+        // (`1yr` -> `1 Year`) and the payment as live's three-word form
+        // (`NoUpfront` -> `None`). Rehydration indexes its own tables with the
+        // stored strings (`ce.g.term[i]`, `ce.g.payment[o]`, bundle 2998853), so
+        // an id in either slot throws and the page shows
+        // "Sorry, something went wrong" (dedicated host) or a zeroed
+        // `Required input` row (shared tenancy). Measured 2026-11-30 on
+        // receipts/w42-windows-*.json.
+        saved: {
+          value: {
+            model,
+            term: SAVED_TERM[term] ?? term,
+            upfrontPayment: SAVED_PAYMENT[payment] ?? payment,
+          },
+        },
         ...(displayInSummary
           ? { configSummary: `${label} (${String(modelLabel ?? model)})` }
           : {}),

@@ -1,0 +1,140 @@
+{
+  "kind": "research-probe",
+  "subject": "Why a windowsWorkloads receipt cannot pass yet: live's save format for both surfaces, the upload shape it accepts, and what a re-read of a dedicated-host estimate does",
+  "serviceCode": "windowsWorkloads",
+  "recordedAt": "2026-11-30",
+  "region": "us-east-2 (US East (Ohio))",
+  "branch": "cardovaeric/w42-windows-receipts",
+  "baseCommit": "73a34c4",
+  "machineChecked": "tests/receipts.test.ts parses every receipts/**/*.json file; classifyReceipts treats `kind: research-probe` as non-evidence, so nothing here marks a tracker row proved. scripts/coverage.ts reads receipts/probes/ recursively and prefers a probe there when naming one.",
+  "measurements": "Every string and figure below was read from the live calculator on 2026-11-30 with agent-browser, plus the stored payloads fetched from the retrieve endpoint. Bundle offsets are byte offsets into https://calculator.aws/42c3e45d-da28-4f7f-9043-598b787291c1/static/js/bundle.js, sha256 adbd5f41de571332731f4900784216ad1e26b0473d17449e21e271d61f0ada9c (the build analysis/FINDINGS.md section 21 and analysis/W18_DEDICATED_HOSTS_PROBE.md already cite). The live page served that same bundle during this session.",
+  "verdict": "No verdict is available for either surface today. The engine's arithmetic is right on both (12,668.42 reproduces the recorded browser case, 6,153.90 reproduces live's own UI), but our posted calculationComponents do not match live's save format, so live cannot rehydrate the service. The shared row is marked `Read-only Info` and the editor echoes the posted cost; the dedicated page errors out before rendering a total. A receipt written from either would prove nothing, so none was recorded.",
+  "uploadShape": {
+    "liveUi": "The bulk upload input is `input[type=file][accept='.xlsx, .csv']`. A CSV is accepted, with exactly six comma-separated columns and these headers in this order: `Machine Specification,OS Edition,SQL Edition,VCPU,Memory (GB),Quantity`. Two machine rows are enough.",
+    "liveUiTrap": "The CSV must not end with a newline. Live's parser splits on '\\n' and validates every field with a `toUpperCase()` call (bundle 748190), so a trailing blank line makes the page die with `TypeError: Cannot read properties of undefined (reading 'toUpperCase')` and `Sorry, something went wrong`. The same CSV without the trailing newline is accepted (both rows `Accepted`).",
+    "engine": "The engine accepts both: the CSV text as the `bulkUploadTable` value, or a structured row list (`machineSpecification`, `operatingSystem`, `sqlEdition`, `vCPU`, `memoryGiB`, `quantity`). Both build to the same estimate: 12,668.42 monthly for the SQL-BYOL shape below, 6,153.90 for the Windows-BYOL shape.",
+    "fixture": "examples/windows-workloads-dedicated.yaml (CSV text) and the same rows as a structured list."
+  },
+  "jobBehaviour": {
+    "path": "The engine runs the five WSPCDedicatedHost operations (create, batch, start, describe, list) with the primary and failover endpoints, whole-sequence failover, and the app's dummy SigV4 credentials.",
+    "answered": true,
+    "observed": "The job answered from this machine on every run of this session: `cost` on the dedicated fixture takes ~3.7 s wall clock end to end (including the data plane), and the layout it returns is `m6a` (Host 1, 192 of 192 vCPU used, 288 licences) plus `c5d` (Host 2, 2 of 78 vCPU used, 38 licences) - the same two families and licence counts the recorded probe holds for the 2vCPU/4GB + 192vCPU/768GB upload.",
+    "liveUiAgrees": "The live UI, given the same CSV, showed `m6a` and `c5d` in `Review Dedicated Hosts`, `Total Monthly cost: 6,153.90 USD` for the Windows-BYOL licence answers, and the same 6,153.90 is what the engine prices for the same licence answers. That is an independent live confirmation of the engine's cost arithmetic for this surface.",
+    "duringPublish": "The dedicated publish ran the job inside the build (fast), then spent the rest of its 38.7 s waiting for the published page, which never produced `[data-monthly-cost]` (25 s timeout). The job is not the slow or failing part of a dedicated publish; the page is."
+  },
+  "engineFigures": {
+    "sqlByol": {
+      "spec": "examples/windows-workloads-dedicated.yaml: bringSQLLicense true, haveSoftwareAssurance false, sqlLicensePurchaseDate before; 2vCPU/4GB + 192vCPU/768GB, Windows Server Standard 2019 + SQL Server Standard 2019",
+      "monthly": 12668.42,
+      "upfront": 0,
+      "matches": "receipts/w18-dedicated-hosts-probe.json browserCases[4] (`2vCPU/4GB + 192vCPU/768GB`, Standard 1yr No Upfront) ended on the same two hosts and totalled 12,668.42"
+    },
+    "windowsByol": {
+      "spec": "same upload rows, bringWindowsLicense true, bringSQLLicense false",
+      "monthly": 6153.9,
+      "upfront": 0,
+      "matches": "the live page itself, same CSV, same licence answers: `Total Monthly cost: 6,153.90 USD`"
+    }
+  },
+  "liveSaveFormat": {
+    "why": "This is the reference a receipt needs. Live rehydrates a saved service from `calculationComponents`, marks the row `Read-only Info` when any component fails, and then *echoes* the stored serviceCost instead of recomputing it. Our payloads fail that rehydration.",
+    "sharedReference": {
+      "link": "https://calculator.aws/#/estimate?id=7512ec0c00cc03c45cf43189580b9ef61332cba6",
+      "built": "created in the live UI from the service page defaults (Windows Server LI, SQL Server Standard BYOL, 4 vCPU, 16 GiB, one gp3 1000 GB volume, quantity 1, Standard 1yr No Upfront), then saved",
+      "readOnlyPage": "300.08 USD monthly / 3,600.96 USD annual",
+      "editorRecompute": "300.08 USD, row status `-`, state total 300.08, config summary `EC2 Windows LI with SQL Server Standard BYOL (m7i-flex.xlarge x 1), EBS gp3 (1 volume, 1000 GiB)`",
+      "components": [
+        "sharedTenancy: {\"value\":[\"<cardId>\"]}",
+        "pricingStrategy: {\"value\":{\"model\":\"reserved\",\"term\":\"1 Year\",\"upfrontPayment\":\"None\"}}",
+        "pricingStrategyDedicatedHosts: {\"value\":{\"model\":\"reserved\",\"term\":\"1 Year\",\"upfrontPayment\":\"None\"}} (saved even though the tenancy is shared)",
+        "dhRecommendationWorkflow: {\"value\":{\"uploadedFile\":null,\"recommendationResult\":[],\"hostToServersMapping\":{},\"hostToLicensesMapping\":{},\"machineSpecs\":{},\"recommendationInProgress\":false},\"subType\":\"workflowInstruction\",...} (saved even though the tenancy is shared)",
+        "workloadInstanceMath: {\"subType\":\"workloadInstanceMath\",\"value\":{\"<cardId>\":{\"instanceType\":\"m7i-flex.xlarge\",\"quantity\":\"1\",\"sqlServer\":\"std-byol\",\"vcpus\":\"4\",\"windowsServer\":\"windows-li\"}}} (numbers are strings, and the `subType` key is part of the entry)",
+        "workloadStorageMath: {\"subType\":\"workloadStorageMath\",\"value\":{\"<cardId>\":{\"General Purpose (gp3)\":[{\"iops\":0,\"throughput\":0,\"volumeCount\":1,\"volumeSize\":1000}]}}}",
+        "machineSpecificationOperatingSystem_<cardId>: {\"value\":\"windows-li\"} (plain id string)",
+        "machineSpecificationSQLServerVersion_<cardId>: {\"value\":\"std-byol\"} (plain id string)",
+        "machineSpecificationQuantity_<cardId>: {\"value\":\"1\"} (string)",
+        "cpuInput_<cardId>: {\"value\":\"4\"}, memoryInput_<cardId>: {\"value\":\"16\"} (strings)",
+        "optimizeCpus_<cardId>: {\"value\":\"4\"} (plain string)",
+        "machineSpecificationStorage_<cardId>: {\"value\":{\"<volumeId>\":{\"volumeType\":{\"value\":\"General Purpose (gp3)\"},\"provisionedIops\":{},\"volumeSize\":{\"value\":\"1000\"},\"volumeThroughput\":{}}} (volumeSize is a string; empty iops/throughput are empty objects)",
+        "machineSpecificationSqlPassiveNode_<cardId>: {\"value\":\"0\"}",
+        "instanceSelectionChoice_<cardId>: {\"value\":\"quickView\"}",
+        "windowsLicenseCheckboxes / bringWindowsLicense / sqlLicenseCheckboxes / bringSQLLicense / haveSoftwareAssurance / workflow"
+      ],
+      "notSaved": "workloadPriceSetFetcher, workflowInstruction, bulkUploadTable, dedicatedHostsReviewTable, DedicatedHostsCostTable, sqlSummary, windowsSummary, windowsLicensePurchaseDate, sqlLicensePurchaseDate, tenancyWorkflow, instanceTypeSearch, instanceRecommendation, the two alert components, and the two condition components"
+    },
+    "dedicatedReference": {
+      "link": "https://calculator.aws/#/estimate?id=8681331fa28ab086bd735f9b6c83cb786344a8fa",
+      "built": "created in the live UI: Windows Server BYOL checkbox on, SQL Server BYOL checkbox off, the CSV above uploaded (no trailing newline), job ran, `Save and view summary` (twice, so the estimate holds two identical services)",
+      "readOnlyPage": "12,307.80 USD monthly (2 x 6,153.90), each row `EC2 Windows BYOL with SQL Server Standard LI, M6A Dedicated Host (1), C5D Dedicated Host (1)`",
+      "editorRecompute": "12,307.80 USD, both rows status `-`, state total 12,307.80 - the stored host layout is enough; live does not re-run the job to rebuild the review table",
+      "components": [
+        "sharedTenancy: {\"value\":[]}",
+        "pricingStrategy: {\"value\":{\"model\":\"reserved\",\"term\":\"1 Year\",\"upfrontPayment\":\"None\"}} (saved even though the tenancy is dedicated)",
+        "pricingStrategyDedicatedHosts: {\"value\":{\"model\":\"reserved\",\"term\":\"1 Year\",\"upfrontPayment\":\"None\"}}",
+        "dhRecommendationWorkflow: {\"value\":{\"uploadedFile\":{},\"recommendationResult\":[{\"id\":0,\"hostFamily\":\"m6a\",...},{\"id\":1,\"hostFamily\":\"c5d\",...}],\"hostToServersMapping\":{\"0\":[\"server-1\"],\"1\":[\"server-0\"]},\"hostToLicensesMapping\":{...},\"machineSpecs\":{...},\"recommendationInProgress\":false,\"allText\":\"Machine Specification,OS Edition,...\"},\"subType\":\"uploadTable\",...}",
+        "dhPricingMap: the family rates the cost table used",
+        "dhCostTableAllItems: the priced host rows",
+        "workflow: {\"value\":\"dedicated\"}",
+        "windowsLicensePurchaseDate, and the machine-card components for the uploaded rows (live keeps them even though the card is hidden)"
+      ],
+      "configSummary": "EC2 Windows BYOL with SQL Server Standard LI, M6A Dedicated Host (1), C5D Dedicated Host (1)",
+      "notSaved": "same exclusions as shared, except `dhRecommendationWorkflow` here is the upload table"
+    }
+  },
+  "ourPayloadGaps": [
+    "We save only the visible pricing strategy; live saves both (pricingStrategy and pricingStrategyDedicatedHosts) whichever tenancy is in force. Live needs the hidden one present: on the dedicated path its rehydration fails with `ValidationError: Could not parse saved value for a saved component` for component `pricingStrategy`.",
+    "We save dhRecommendationWorkflow only on the dedicated path, and without `uploadedFile`/`allText`/`subType`. Live saves it on both paths with `uploadedFile` and `allText`.",
+    "We save workloadInstanceMath/workloadStorageMath as `{\"value\":...}`; live also carries `subType` in the entry.",
+    "We save numeric values where live saves strings (quantity, cpuInput, memoryInput, workloadInstanceMath.quantity/vcpus, storage volumeSize).",
+    "We save machineSpecificationOperatingSystem/SQLServerVersion as `{selectedId,selectedLabel,attributeId}` objects and optimizeCpus as a dropdown-state object; live saves plain id strings for all three (its rehydration accepts `value.selectedId || value`, which is why the object did not break the dropdown itself).",
+    "We save the cost table under our own component names (`DedicatedHostsCostTable`, `sqlSummary`, `windowsSummary`, `dhPricingMap`); live's saved dedicated payload uses `dhCostTableAllItems` and `dhPricingMap` and does not save the summary components.",
+    "The config summary text differs on both surfaces: ours is a per-component dump on shared (`Machine description (web tier), Operating system (Windows Server), ...`) and `Pricing strategy (Standard Reserved Instances)` on dedicated; live writes `EC2 Windows LI with SQL Server Standard BYOL (m7i-flex.xlarge x 1), EBS gp3 (1 volume, 1000 GiB)` and `EC2 Windows BYOL with SQL Server Standard LI, M6A Dedicated Host (1), C5D Dedicated Host (1)`. `diffRendered` compares this field, so it must match too."
+  ],
+  "engineFixesMadeInThisSession": [
+    "src/engine/inputs.ts: the `pricingStrategy` save format now stores what live's own `convertToSaveFormat` stores (bundle 548773) - the term as its label (`1yr` -> `1 Year`) and the payment as live's three-word form (`NoUpfront` -> `None`), with the model left as its id. Before this, live threw `Failed to rehydrate pricingStrategy component ...` on load and the dedicated page printed `Sorry, something went wrong`.",
+    "src/engine/template.ts + src/engine/service.ts: the expanded dynamic card list is now saved under the template id (`sharedTenancy: {\"value\":[\"m1\"]}`), which is what live's card renderer stores and what its windows price generator walks (`e.sharedTenancy.value`, bundle 9285000). Before this, that generator threw and live answered with no price sets - the zeroed `Required input` row."
+  ],
+  "editorEcho": {
+    "experiment": "The shared fixture was built with the fixed save shapes, published, and the stored serviceCost deliberately replaced with 1.00 before posting.",
+    "link": "https://calculator.aws/#/estimate?id=865399661ab14203d80953d451712696a6d97707",
+    "readOnlyPage": "1.00 USD",
+    "afterUpdateEstimate": "1.00 USD, row status `Read-only Info`, state total 1",
+    "conclusion": "The editor does not recompute this service: it echoes the posted cost. Even when both checks agree, the oracle is worthless. Posting a wrong cost is the check that distinguishes a recompute from an echo (the D-040 method)."
+  },
+  "reRead": {
+    "question": "Does a re-read of a dedicated-host estimate reproduce the host layout, given the job's state lives on one host?",
+    "answer": "Yes, for a payload live itself wrote. The layout is saved in `dhRecommendationWorkflow` (recommendationResult, hostToServersMapping, hostToLicensesMapping, machineSpecs, and `allText`), so a later read rebuilds the review table and the cost rows from the payload and never needs the job again.",
+    "evidence": "https://calculator.aws/#/estimate?id=8681331fa28ab086bd735f9b6c83cb786344a8fa was created in the UI, saved, and then read in a fresh browser session: the read-only page showed 12,307.80 USD with both rows `EC2 Windows BYOL with SQL Server Standard LI, M6A Dedicated Host (1), C5D Dedicated Host (1)`, and after `Update estimate` the same 12,307.80 with row status `-` (recomputed) and state total 12,307.80.",
+    "caveat": "A re-read of *our* payload does not reproduce anything, because live cannot rehydrate it at all: the dedicated link shows `Sorry, something went wrong` and no total. Until the save format matches, the reverify column has nothing to verify for this service."
+  },
+  "failedReceipts": {
+    "shared": {
+      "link": "https://calculator.aws/#/estimate?id=57d6ef176902eff119b062ed7c04a19388ef460e",
+      "render": "pass, 980.32 USD (the read-only page shows whatever cost the payload stores)",
+      "oracle": "fail: the editor reads 0.00 with row status `Read-only Info`; live's console names the failing component (`Failed to rehydrate workloadInstanceMath component for service windowsWorkloads ... Cannot read properties of undefined (reading 'split')`)",
+      "verdict": "not a receipt"
+    },
+    "dedicated": {
+      "link": "https://calculator.aws/#/estimate?id=e90395f22dfae153de39305c7d069a3d808d3943",
+      "render": "fail: the page never renders `[data-monthly-cost]`; it prints `Sorry, something went wrong. Return to the AWS Pricing Calculator.`",
+      "console": "`ValidationError: Could not parse saved value for a saved component` for component `pricingStrategy`, then `TypeError: Cannot read properties of undefined (reading 'value')` while rehydrating the conditional input component `pricingStrategyDedicatedHosts`",
+      "verdict": "not a receipt"
+    }
+  },
+  "proves": [
+    "The engine's dedicated-host arithmetic and the job call are right for both licence shapes: 12,668.42 reproduces the recorded browser total for the same upload, and 6,153.90 reproduces what the live UI itself totals for the same CSV and licence answers.",
+    "The upload shape is a six-column CSV with exact headers and no trailing newline (or the engine's equivalent structured row list), and both shapes build the same estimate.",
+    "A dedicated-host layout is reproducible on a re-read when the payload carries live's `dhRecommendationWorkflow`; the job does not have to answer again.",
+    "The editor oracle is a live echo for windowsWorkloads as long as our payload cannot be rehydrated, and the `Read-only Info` status plus a knowingly-wrong posted cost are what expose it."
+  ],
+  "doesNotProve": [
+    "That windowsWorkloads renders or recomputes from this engine's payload. Neither surface does today.",
+    "That the tracker's `48 of 48` surface claim is verified. It remains a component-implementation claim, not a live one.",
+    "That the config summary text the engine writes matches live's; it does not, on either surface."
+  ],
+  "whatWouldChangeThis": [
+    "Save calculationComponents in live's shape, using the two reference payloads above as the target: both pricing strategies always, dhRecommendationWorkflow on both paths with `uploadedFile`/`allText`, maths entries with `subType`, string values, plain-string dropdowns, and live's config summary strings.",
+    "Then publish each surface with `--oracle-editor` and require, in the receipt, row status `-` (not `Read-only Info`) and a banner that matches its own rows - the checks this session used to tell a recompute from an echo.",
+    "A one-minute sanity check after the fix: post the estimate with a knowingly wrong serviceCost (as the echo probe above did) and confirm the editor corrects it."
+  ]
+}

@@ -876,6 +876,22 @@ export const LEDGER: LedgerEntry[] = [
       "Prep C 16 fixture: 126 components, too large to bundle, so it gets its own estimate and one geo cross-region config",
   },
   {
+    id: "prep-a-02-use2-use1",
+    service:
+      "awsCloudHsm + awsPaymentCryptography + awsCostExplorer + awsApplicationMigrationSvc + awsTelcoNetworkBuilder + awsAppFabric + awsCodePipeline + awsSecretsManager + aWSDataSync + awsIoTFleetWise",
+    template: "awsCloudhsm, template_0, template, awscodepipeline, awssecretsmanager, dataSync",
+    region: "us-east-2 (Cost Explorer, Telco Network Builder, AppFabric, IoT FleetWise in us-east-1)",
+    fixture:
+      "prep-a-02: 20 hsm1.medium + 20 hsm2m.medium HSMs, 100,000 Payment Cryptography requests and 10 keys, 20 Cost Explorer requests and 20 UsageRecords, 20 MGN servers x 20 hours, 1 Telco network function and 1 API request, 100 AppFabric users and 5 applications, 20 V1 pipelines and 20 V2 minutes, 1 secret over 30 days and 1 API call, 10 GB DataSync, 1 vehicle at 10,000 messages per day",
+    specPath: "examples/prep-a-02.yaml",
+    receiptPath: "receipts/prep-a-02.json",
+    expectedMonthlyCents: 4271641,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "prep-a-02: the MGN row now charges nothing because 20 hours per server never reaches the 2,160 free hours, so the free-tier subtraction our engine was missing is proved; the pre-fix failing receipt is kept at receipts/prep-a-02-mgn-defect.json (16.80 against the editor's 0.00)",
+  },
+  {
     id: "prep-b-04-use2-use1",
     service:
       "awsGlueCrawlers + awsGlueDataCatalogOptimization + awsGlueDataCatalogStatistics + awsGlueDataCatalogStorageRequests + awsGlueDataBrewInteractiveSessions + awsGlueEtlForRayJobsAndInteractiveSessions + awsGlueEtlJobsMemoryOptimizedWorkers + awsEtlJobsFlexExecutionOption + awsSystemsManagerOpsCenter + awsSystemsManagerDistributor",

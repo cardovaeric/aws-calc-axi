@@ -212,8 +212,8 @@ function iotAnalyticsBundle(bannerMonthly: number): RenderedEstimate {
 
 test("a two-cent banner difference is a defect, not rounding", () => {
   const recomputed = iotAnalyticsBundle(923.1);
-  const rounding = oracleBannerEvidence(recomputed, 923.11);
-  assert.equal(rounding.bannerExplainedByRounding, false);
+  const rounding = oracleBannerEvidence(recomputed);
+  assert.equal(rounding.bannerMatchesServiceRows, false);
 
   const receipt = finalizePublicationReceipt(
     draft({

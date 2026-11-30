@@ -738,6 +738,22 @@ export const LEDGER: LedgerEntry[] = [
       "w23 selector child proof: both served children of amazonSimpleNotificationService are their own rows; fixture is examples/w23-amazonSimpleNotificationService-children.yaml",
   },
   {
+    id: "publish2-prep-a-05-use2",
+    service:
+      "amazonForecast + amazonNetworkFirewall + awsIamAccessAnalyzer + awsIoTGreengrass + awsShield + amazonLookoutForVision + amazonLex + awsAmplify + amazonWorkdocs + awsSecurityHub",
+    template:
+      "template_0, AWSnetworkfirewall, iamaccessanalyzer, template, amazonLookoutVision, lex, awsAmplify, workDocs, template_securityhub",
+    region: "us-east-2",
+    fixture: "10 single-row services in one estimate, Forecast at 0.33 up to Lookout for Vision at 7,803.20",
+    specPath: "examples/prep-a-05.yaml",
+    receiptPath: "receipts/prep-a-05.json",
+    expectedMonthlyCents: 1123407,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "Lex and WorkDocs price in us-east-1 only, so those two rows carry that region; fixture is examples/prep-a-05.yaml",
+  },
+  {
     id: "prep-a-01-slice-a-use1-use2",
     service:
       "amazonCodeWhisperer + amazonTranscribeMedical + amazonDetective + amazonFileCache + amazonWorkmail + awsResilienceHub + awsServiceCatalog + awsCodeDeploy + amazonIVSChat + amazonLookoutForMetrics",

@@ -47,6 +47,11 @@ import type { Ec2Term } from "../data/ec2-pricing.ts";
 import type { Ec2Prefetch } from "./ec2-loader.ts";
 import type { WindowsPrefetch } from "./windows-loader.ts";
 import {
+  dedicatedHostSqlSummary,
+  dedicatedHostWindowsSummary,
+} from "./dedicated-hosts.ts";
+import type { DedicatedHostPrefetch } from "./dedicated-host-loader.ts";
+import {
   conditionalOptionValue,
   matchConditionalOption,
   resolveCheckboxValues,
@@ -1139,19 +1144,52 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
       };
     }
 
-    case "dedicatedHostsReviewTable":
+    case "dedicatedHostsReviewTable": {
+      const dedicated = requireDedicated(context, component);
+      return {
+        value: dedicated.workflow.recommendationResult as unknown as EngineValue,
+        present: true,
+        // Live's review table injects the job result into the virtual
+        // `dhRecommendationWorkflow` component (`onChange`, bundle 766113).
+        extraValues: { dhRecommendationWorkflow: dedicated.workflow as unknown as EngineValue },
+        extraSaved: { dhRecommendationWorkflow: { value: dedicated.workflow } },
+      };
+    }
+
     case "dedicatedHostsCostTable": {
-      // Both read `dhRecommendationWorkflow`, which live fills from the
-      // WSPCDedicatedHost recommendation job (`Sa`, bundle 740000). The job's
-      // grouping algorithm is not in the bundle, so the dedicated-host path
-      // fails closed instead of inventing a host layout.
-      throw new EngineError(
-        `"${component.subType}" needs the dedicated-host recommendation job ` +
-          `(WSPCDedicatedHost, analysis/bundle.js 740000/748190); its grouping ` +
-          `algorithm is server-side and cannot be reproduced from the bundle`,
-        "UNSUPPORTED_COMPONENT",
-        { componentId: component.id, subType: component.subType }
-      );
+      const dedicated = requireDedicated(context, component);
+      return {
+        value: dedicated.costTableItems as unknown as EngineValue,
+        present: true,
+        extraValues: {
+          dhCostTableAllItems: dedicated.costTableItems,
+          dhPricingMap: dedicated.pricingMap,
+        },
+        extraSaved: {
+          dhCostTableAllItems: { value: dedicated.costTableItems },
+          dhPricingMap: { value: dedicated.pricingMap },
+        },
+      };
+    }
+
+    case "sqlSummary": {
+      const dedicated = requireDedicated(context, component);
+      return {
+        value: dedicatedHostSqlSummary(
+          dedicated.workflow.hostToLicensesMapping
+        ) as unknown as EngineValue,
+        present: true,
+      };
+    }
+
+    case "windowsSummary": {
+      const dedicated = requireDedicated(context, component);
+      return {
+        value: dedicatedHostWindowsSummary(
+          dedicated.workflow.hostToLicensesMapping
+        ) as unknown as EngineValue,
+        present: true,
+      };
     }
 
     case "workloadPriceSetFetcher": {
@@ -1656,6 +1694,25 @@ function requireWindows(context: InputContext): WindowsPrefetch {
     );
   }
   return context.windows;
+}
+
+/**
+ * The prefetched dedicated-host job output. A dedicated-host card without it
+ * must refuse: pricing an absent layout would report a host line at zero.
+ */
+function requireDedicated(context: InputContext, component: Component): DedicatedHostPrefetch {
+  requireWindows(context);
+  const dedicated = context.windows?.dedicated;
+  if (!dedicated) {
+    throw new EngineError(
+      `"${component.subType}" needs the WSPCDedicatedHost recommendation job ` +
+        `(analysis/bundle.js 740000/748190); without its layout the engine ` +
+        `refuses to price the dedicated-host rows at zero`,
+      "UNSUPPORTED_COMPONENT",
+      { componentId: component.id, subType: component.subType }
+    );
+  }
+  return dedicated;
 }
 
 /** The machine card a suffixed component belongs to (`<base>_<cardId>`). */

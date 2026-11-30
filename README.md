@@ -37,11 +37,26 @@ installed under `node_modules`).
 npx skills add cardovaeric/aws-calc-axi --skill aws-calc-axi
 ```
 
-This installs `.agents/skills/aws-calc-axi/SKILL.md`, the agent-facing guide with the output
-contract, estimate format, publish and oracle rules, and the fail-closed behavior. It does not
-install the CLI; use the clone and `npm link` step above so the skill's commands resolve. The
-skill is also readable without installing:
-`npx skills use cardovaeric/aws-calc-axi@aws-calc-axi`.
+That installs this repo's own skill, tracked here at `.agents/skills/aws-calc-axi/SKILL.md`. What
+it gives an agent:
+
+- The output contract: TOON on stdout, progress on stderr, exit 0/1/2, no prompts, no interactive
+  questions.
+- The estimate file format, including nested groups, support plans, repeatable table inputs, and
+  column-form rows.
+- The discover, compute, publish, and verify command shapes, so an agent can go from a service
+  code to a priced YAML spec without guessing input ids.
+- The publish rule: a link is not a receipt until the public page is opened and its rendered
+  totals match the native estimate to the cent, with `--oracle` and `--oracle-editor` for the
+  recomputation checks.
+- The failure semantics: an unknown subtype, unresolved meter, missing region price, or unset
+  data transfer destination raises a structured error naming the component; the engine never
+  emits a guessed zero.
+
+It does not install the CLI. Link a checkout as shown above first, because the CLI must run its
+TypeScript sources from disk. The vendored `axi` skill under `.agents/skills/` comes from
+`kunchenguid/axi`; it is installed state and is not tracked here. The skill is also readable
+without installing: `npx skills use cardovaeric/aws-calc-axi@aws-calc-axi`.
 
 ## Check the repo
 

@@ -9,6 +9,17 @@
   "engines": {
     "node": ">=24"
   },
+  "files": [
+    "bin",
+    "src",
+    ".agents/skills/aws-calc-axi",
+    "examples",
+    "docs",
+    "README.md",
+    "PLAN.md",
+    "STATUS.md",
+    "COVERAGE.md"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

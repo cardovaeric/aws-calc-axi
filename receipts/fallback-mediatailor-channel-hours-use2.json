@@ -1,10 +1,11 @@
 {
-  "estimate": "axi-e2e fallback MediaTailor channel hours",
-  "specHash": "b158406f6ee0a8f8",
-  "payloadHash": "c18abc9f3d30447c",
-  "url": "https://calculator.aws/#/estimate?id=fa89be6821cc9239046a168b53d7a4f753fa20be",
-  "savedKey": "fa89be6821cc9239046a168b53d7a4f753fa20be",
-  "publishedAt": "2026-11-30T07:39:47.984Z",
+  "estimate": "axi-e2e fallback MediaTailor 730 channel hours",
+  "specHash": "03cd286793dda607",
+  "payloadHash": "d951b97298e748a7",
+  "url": "https://calculator.aws/#/estimate?id=b5ae2536048aed680e29c8b0bf3ed91fe086ab14",
+  "savedKey": "b5ae2536048aed680e29c8b0bf3ed91fe086ab14",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:18:22.939Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 328.5,
@@ -18,7 +19,7 @@
         "region": "us-east-2",
         "monthly": 328.5,
         "upfront": 0,
-        "summary": "Average number of viewers (100), Number of ads (28 per hour), Basic tier channel hours per month (730), Standard tier channel hours per month (730)"
+        "summary": "Basic tier channel hours per month (730), Standard tier channel hours per month (730)"
       }
     ]
   },
@@ -36,8 +37,8 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=fa89be6821cc9239046a168b53d7a4f753fa20be",
-    "title": "axi-e2e fallback MediaTailor channel hours",
+    "url": "https://calculator.aws/#/estimate?id=b5ae2536048aed680e29c8b0bf3ed91fe086ab14",
+    "title": "axi-e2e fallback MediaTailor 730 channel hours",
     "monthly": "328.50 USD",
     "upfront": "0.00 USD",
     "annual": "3,942.00 USD",
@@ -48,6 +49,7 @@
     "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
     "stateTotalMonthly": null,
+    "loadedEstimateId": "b5ae2536048aed680e29c8b0bf3ed91fe086ab14",
     "services": [
       {
         "name": "AWS Elemental Media Tailor",
@@ -55,21 +57,21 @@
         "monthly": "328.50 USD",
         "description": "-",
         "region": "US East (Ohio)",
-        "configSummary": "Average number of viewers (100), Number of ads (28 per hour), Basic tier channel hours per month (730), Standard tier channel hours per month (730)",
+        "configSummary": "Basic tier channel hours per month (730), Standard tier channel hours per month (730)",
         "status": null
       }
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T07:39:51.781Z"
+    "capturedAt": "2026-11-30T08:18:25.046Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=fa89be6821cc9239046a168b53d7a4f753fa20be",
-    "savedKey": "fa89be6821cc9239046a168b53d7a4f753fa20be",
+    "url": "https://calculator.aws/#/estimate?id=b5ae2536048aed680e29c8b0bf3ed91fe086ab14",
+    "savedKey": "b5ae2536048aed680e29c8b0bf3ed91fe086ab14",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=fa89be6821cc9239046a168b53d7a4f753fa20be",
-      "title": "axi-e2e fallback MediaTailor channel hours",
+      "url": "https://calculator.aws/#/estimate?id=b5ae2536048aed680e29c8b0bf3ed91fe086ab14",
+      "title": "axi-e2e fallback MediaTailor 730 channel hours",
       "monthly": "328.50 USD",
       "upfront": "0.00 USD",
       "annual": "3,942.00 USD",
@@ -80,6 +82,7 @@
       "banner": null,
       "readOnlyNotice": false,
       "stateTotalMonthly": 328.5,
+      "loadedEstimateId": "b5ae2536048aed680e29c8b0bf3ed91fe086ab14",
       "services": [
         {
           "name": "AWS Elemental Media Tailor",
@@ -87,13 +90,13 @@
           "monthly": "328.50 USD",
           "description": "-",
           "region": "US East (Ohio)",
-          "configSummary": "Average number of viewers (100), Number of ads (28 per hour), Basic tier channel hours per month (730), Standard tier channel hours per month (730)",
+          "configSummary": "Basic tier channel hours per month (730), Standard tier channel hours per month (730)",
           "status": "-"
         }
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T07:40:17.865Z"
+      "capturedAt": "2026-11-30T08:18:26.175Z"
     },
     "mismatches": [],
     "verdict": "pass",
@@ -105,7 +108,7 @@
     }
   },
   "expectation": {
-    "title": "axi-e2e fallback MediaTailor channel hours",
+    "title": "axi-e2e fallback MediaTailor 730 channel hours",
     "monthly": 328.5,
     "upfront": 0,
     "annual": 3942,
@@ -114,7 +117,7 @@
         "name": "AWS Elemental Media Tailor",
         "monthly": 328.5,
         "region": "US East (Ohio)",
-        "configSummary": "Average number of viewers (100), Number of ads (28 per hour), Basic tier channel hours per month (730), Standard tier channel hours per month (730)"
+        "configSummary": "Basic tier channel hours per month (730), Standard tier channel hours per month (730)"
       }
     ],
     "groups": [],

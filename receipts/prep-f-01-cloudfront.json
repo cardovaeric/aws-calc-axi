@@ -1,0 +1,165 @@
+{
+  "estimate": "axi-e2e Prep F 01 CloudFront",
+  "specHash": "b8b923fdbe77ad06",
+  "payloadHash": "5cf3477e0910c7af",
+  "url": "https://calculator.aws/#/estimate?id=25e3968e68cce4dbae93eb45e8e33b9f91f294bf",
+  "savedKey": "25e3968e68cce4dbae93eb45e8e33b9f91f294bf",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:51:51.446Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 26890.02,
+    "upfront": 0,
+    "total12m": 322680.24,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonCloudFront",
+        "template": "productPackd1",
+        "region": "us-east-2",
+        "monthly": 25630,
+        "upfront": 0,
+        "summary": "Free Plan (1), Pro Plan (2), Business Plan (2), Premium Plan (2), Premium (750M / 75TB) Plan (1), Premium (1.25B / 125TB) Plan (1), Premium (2B / 200TB) Plan (1), Premium (3.5B / 350TB) Plan (1), Premium (6B / 600TB) Plan (1)"
+      },
+      {
+        "code": "amazonCloudFront",
+        "template": "CDN",
+        "region": "us-east-2",
+        "monthly": 1260.02,
+        "upfront": 0,
+        "summary": "Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonCloudFront",
+        "monthly": 25630,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonCloudFront",
+        "monthly": 1260.02,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 26890.02,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=25e3968e68cce4dbae93eb45e8e33b9f91f294bf",
+    "title": "axi-e2e Prep F 01 CloudFront",
+    "monthly": "26,890.02 USD",
+    "upfront": "0.00 USD",
+    "annual": "322,680.24 USD",
+    "monthlyValue": 26890.02,
+    "upfrontValue": 0,
+    "annualValue": 322680.24,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "25e3968e68cce4dbae93eb45e8e33b9f91f294bf",
+    "services": [
+      {
+        "name": "Amazon CloudFront",
+        "upfront": "0.00 USD",
+        "monthly": "25,630.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Free Plan (1), Pro Plan (2), Business Plan (2), Premium Plan (2), Premium (750M / 75TB) Plan (1), Premium (1.25B / 125TB) Plan (1), Premium (2B / 200TB) Plan (1), Premium (3.5B / 350TB) Plan (1), Premium (6B / 600TB) Plan (1)",
+        "status": null
+      },
+      {
+        "name": "Amazon CloudFront",
+        "upfront": "0.00 USD",
+        "monthly": "1,260.02 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:51:53.556Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=25e3968e68cce4dbae93eb45e8e33b9f91f294bf",
+    "savedKey": "25e3968e68cce4dbae93eb45e8e33b9f91f294bf",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=25e3968e68cce4dbae93eb45e8e33b9f91f294bf",
+      "title": "axi-e2e Prep F 01 CloudFront",
+      "monthly": "26,890.02 USD",
+      "upfront": "0.00 USD",
+      "annual": "322,680.24 USD",
+      "monthlyValue": 26890.02,
+      "upfrontValue": 0,
+      "annualValue": 322680.24,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 26890.02,
+      "loadedEstimateId": "25e3968e68cce4dbae93eb45e8e33b9f91f294bf",
+      "services": [
+        {
+          "name": "Amazon CloudFront",
+          "upfront": "0.00 USD",
+          "monthly": "25,630.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Free Plan (1), Pro Plan (2), Business Plan (2), Premium Plan (2), Premium (750M / 75TB) Plan (1), Premium (1.25B / 125TB) Plan (1), Premium (2B / 200TB) Plan (1), Premium (3.5B / 350TB) Plan (1), Premium (6B / 600TB) Plan (1)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon CloudFront",
+          "upfront": "0.00 USD",
+          "monthly": "1,260.02 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:51:54.388Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 26890.02,
+      "serviceRowsMonthly": 26890.02,
+      "stateTotalMonthly": 26890.02,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep F 01 CloudFront",
+    "monthly": 26890.02,
+    "upfront": 0,
+    "annual": 322680.24,
+    "services": [
+      {
+        "name": "Amazon CloudFront",
+        "monthly": 25630,
+        "region": "US East (Ohio)",
+        "configSummary": "Free Plan (1), Pro Plan (2), Business Plan (2), Premium Plan (2), Premium (750M / 75TB) Plan (1), Premium (1.25B / 125TB) Plan (1), Premium (2B / 200TB) Plan (1), Premium (3.5B / 350TB) Plan (1), Premium (6B / 600TB) Plan (1)"
+      },
+      {
+        "name": "Amazon CloudFront",
+        "monthly": 1260.02,
+        "region": "US East (Ohio)",
+        "configSummary": "Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

@@ -1748,6 +1748,21 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "slice E bundle 04: the four FSx backup rows render 0.00 on the read-only page and after Update estimate, with no substitution entry of their own, so the zero is live's own figure and the editor oracle is what proves it. The five absent-meter substitutions the bundle records belong to amazonTechnic's five rack price meters, not to the FSx rows",
   },
+  {
+    id: "prep-f-01-cloudfront-use2",
+    service: "amazonCloudFront (Flat Rate plan cards) + amazonCloudFront (CDN usage)",
+    template: "productPackd1 + CDN",
+    region: "us-east-2",
+    fixture:
+      "prep F 01: nine Flat Rate plan cards at 25,630.00 plus the ten-geo CDN usage card at 1,260.02, 26,890.02 monthly",
+    specPath: "examples/prep-f-01-cloudfront.yaml",
+    receiptPath: "receipts/prep-f-01-cloudfront.json",
+    expectedMonthlyCents: 2689002,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 01: the preparer ranked this the most likely failure, because the live Flat Rate template prices its nine plan cards from maths constants and the ten CDN geo cards share identical labels. Both rows render and the editor recompute agrees on 25,630.00 and 1,260.02, so the shared labels do not hide a region fallback here",
+  },
 ];
 
 /**

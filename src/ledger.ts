@@ -1837,6 +1837,55 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "slice F bundle 06: the preparer expected this one not to move, and it does not",
   },
+  {
+    id: "prep-f-08-s3-part-1-storage-classes-use2",
+    service:
+      "amazonS3Standard + amazonS3IntelligentTiering + amazonS3StandardInfrequentAccess + s3OneZoneInfrequentAccess + amazonS3Glacier + amazonS3GlacierDeepArhive + s3GlacierInstantRetrieval + s3ExpressOneZone",
+    template:
+      "s3Standard, s3IntelligentTiering, s3StandardInfrequentAccess, s3OneZoneInfrequentAccess, S3Glacier, s3GlacierDeepArhive, s3GlacierInstantRetrieval, s3expressonezone",
+    region: "us-east-2",
+    fixture:
+      "prep F 08: the eight S3 storage-class children, one nonzero storage size each, 120.54 monthly plus 0.82 upfront",
+    specPath: "examples/prep-f-08-s3-part-1-storage-classes.yaml",
+    receiptPath: "receipts/prep-f-08-s3-part-1-storage-classes.json",
+    expectedMonthlyCents: 12054,
+    expectedUpfrontCents: 82,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 08: three rows (S3 Intelligent Tiering, Standard-IA, One Zone-IA) carry an absent-meter substitution for the shared lifecycle-transition meter, exactly as the preparer predicted, and both the render and the editor recompute accept the zero those subs produce",
+  },
+  {
+    id: "prep-f-09-s3-part-2-features-use2",
+    service:
+      "amazonS3StorageManagement + s3Annotations + s3Vector + s3ObjectLambda + awsS3DataTransfer + s3AccessGrants + s3Files + s3Tables",
+    template:
+      "s3StorageManagementFeatures, template_0 (Annotations, Vector, Object Lambda, Access Grants), awsS3DataTransfer, s3files, s3Tables",
+    region: "us-east-2",
+    fixture: "prep F 09: the eight S3 feature children, 125.43 monthly plus 1.38 upfront from s3Vector",
+    specPath: "examples/prep-f-09-s3-part-2-features.yaml",
+    receiptPath: "receipts/prep-f-09-s3-part-2-features.json",
+    expectedMonthlyCents: 12543,
+    expectedUpfrontCents: 138,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 09: the S3 feature surface split from the storage classes so a feature-meter mismatch cannot hide under a storage row; s3Vector carries the 1.38 upfront charge",
+  },
+  {
+    id: "prep-f-10-textract-use2",
+    service: "amazonTextract",
+    template: "amazonTextract",
+    region: "us-east-2",
+    fixture: "prep F 10: one Textract row over document API volumes, 181.50 monthly",
+    specPath: "examples/prep-f-10-textract.yaml",
+    receiptPath: "receipts/prep-f-10-textract.json",
+    expectedMonthlyCents: 18150,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 10: the Textract document APIs in one row, 181.50 on the page and after Update estimate",
+  },
 ];
 
 /**

@@ -1,0 +1,151 @@
+{
+  "estimate": "axi-e2e prep C amazon chime selector",
+  "specHash": "e58aac89f02308bc",
+  "payloadHash": "b3d9aaf8dffabb17",
+  "url": "https://calculator.aws/#/estimate?id=a8aa8094d1b6057214818cfefa192fab025aeb02",
+  "savedKey": "a8aa8094d1b6057214818cfefa192fab025aeb02",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:05:32.920Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 916.15,
+    "upfront": 0,
+    "total12m": 10993.8,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonChime",
+        "template": "amazonChimeClassesGroup",
+        "region": "us-east-1",
+        "monthly": 916.15,
+        "upfront": 0,
+        "summary": "Number of users (100), Select country (Toll-free) (United States of America), Number of toll-free audio conferencing minutes per month (1000), Select country (Toll) (United States of America), Number of toll inbound audio conferencing minutes per month (1000) Number of phone numbers required (for Business Calling) (10), Number of inbound audio minutes (for Business Calling) (1000), Select country For outbound Calling (United States of America), Number of outbound audio minutes (for Business Calling) (1000), Select country for sending text (United States of America), Number of US text messages sent (for Business Calling) (1000)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonChime",
+        "monthly": 916.15,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "chimeCostAnalysis",
+        "monthly": 884.13,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "chimeBusinessCallingAnalysis",
+        "monthly": 32.02,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 916.15,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=a8aa8094d1b6057214818cfefa192fab025aeb02",
+    "title": "axi-e2e prep C amazon chime selector",
+    "monthly": "916.15 USD",
+    "upfront": "0.00 USD",
+    "annual": "10,993.80 USD",
+    "monthlyValue": 916.15,
+    "upfrontValue": 0,
+    "annualValue": 10993.8,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "a8aa8094d1b6057214818cfefa192fab025aeb02",
+    "services": [
+      {
+        "name": "amazonChimeClassesGroup",
+        "upfront": "0.00 USD",
+        "monthly": "916.15 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of users (100), Select country (Toll-free) (United States of America), Number of toll-free audio conferencing minutes per month (1000), Select country (Toll) (United States of America), Number of toll inbound audio conferencing minutes per month (1000) Number of phone numbers required (for Business Calling) (10), Number of inbound audio minutes (for Business Calling) (1000), Select country For outbound Calling (United States of America), Number of outbound audio minutes (for Business Calling) (1000), Select country for sending text (United States of America), Number of US text messages sent (for Business Calling) (1000)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:05:37.956Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=a8aa8094d1b6057214818cfefa192fab025aeb02",
+    "savedKey": "a8aa8094d1b6057214818cfefa192fab025aeb02",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=a8aa8094d1b6057214818cfefa192fab025aeb02",
+      "title": "axi-e2e prep C amazon chime selector",
+      "monthly": "916.15 USD",
+      "upfront": "0.00 USD",
+      "annual": "10,993.80 USD",
+      "monthlyValue": 916.15,
+      "upfrontValue": 0,
+      "annualValue": 10993.8,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 916.15,
+      "loadedEstimateId": "a8aa8094d1b6057214818cfefa192fab025aeb02",
+      "services": [
+        {
+          "name": "amazonChimeClassesGroup",
+          "upfront": "0.00 USD",
+          "monthly": "916.15 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of users (100), Select country (Toll-free) (United States of America), Number of toll-free audio conferencing minutes per month (1000), Select country (Toll) (United States of America), Number of toll inbound audio conferencing minutes per month (1000) Number of phone numbers required (for Business Calling) (10), Number of inbound audio minutes (for Business Calling) (1000), Select country For outbound Calling (United States of America), Number of outbound audio minutes (for Business Calling) (1000), Select country for sending text (United States of America), Number of US text messages sent (for Business Calling) (1000)",
+          "status": "Read-only Info"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:05:38.923Z"
+    },
+    "mismatches": [
+      {
+        "field": "service:Amazon Chime",
+        "expected": "present",
+        "actual": "missing"
+      }
+    ],
+    "verdict": "fail",
+    "banner": {
+      "bannerMonthly": 916.15,
+      "serviceRowsMonthly": 916.15,
+      "stateTotalMonthly": 916.15,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep C amazon chime selector",
+    "monthly": 916.15,
+    "upfront": 0,
+    "annual": 10993.8,
+    "services": [
+      {
+        "name": "Amazon Chime",
+        "monthly": 916.15,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of users (100), Select country (Toll-free) (United States of America), Number of toll-free audio conferencing minutes per month (1000), Select country (Toll) (United States of America), Number of toll inbound audio conferencing minutes per month (1000) Number of phone numbers required (for Business Calling) (10), Number of inbound audio minutes (for Business Calling) (1000), Select country For outbound Calling (United States of America), Number of outbound audio minutes (for Business Calling) (1000), Select country for sending text (United States of America), Number of US text messages sent (for Business Calling) (1000)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [
+    {
+      "field": "service:Amazon Chime",
+      "expected": "present",
+      "actual": "missing"
+    }
+  ],
+  "verdict": "fail",
+  "verdictReason": "render: service:Amazon Chime; oracle: service:Amazon Chime"
+}

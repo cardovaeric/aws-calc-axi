@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e prep C anthropic",
+  "specHash": "2e10409f34539a91",
+  "payloadHash": "45d835362ec6f48a",
+  "url": "https://calculator.aws/#/estimate?id=1695fabc93d449f5893bcd2f008902d2804794df",
+  "savedKey": "1695fabc93d449f5893bcd2f008902d2804794df",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:06:08.690Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 504,
+    "upfront": 0,
+    "total12m": 6048,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "anthropic",
+        "template": "anthropic",
+        "region": "us-east-2",
+        "monthly": 504,
+        "upfront": 0,
+        "summary": "Select the inference route (Global), Select the inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "anthropic",
+        "monthly": 504,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 504,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=1695fabc93d449f5893bcd2f008902d2804794df",
+    "title": "axi-e2e prep C anthropic",
+    "monthly": "504.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "6,048.00 USD",
+    "monthlyValue": 504,
+    "upfrontValue": 0,
+    "annualValue": 6048,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "1695fabc93d449f5893bcd2f008902d2804794df",
+    "services": [
+      {
+        "name": "Anthropic",
+        "upfront": "0.00 USD",
+        "monthly": "504.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select the inference route (Global), Select the inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:06:10.533Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=1695fabc93d449f5893bcd2f008902d2804794df",
+    "savedKey": "1695fabc93d449f5893bcd2f008902d2804794df",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=1695fabc93d449f5893bcd2f008902d2804794df",
+      "title": "axi-e2e prep C anthropic",
+      "monthly": "504.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "6,048.00 USD",
+      "monthlyValue": 504,
+      "upfrontValue": 0,
+      "annualValue": 6048,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 504,
+      "loadedEstimateId": "1695fabc93d449f5893bcd2f008902d2804794df",
+      "services": [
+        {
+          "name": "Anthropic",
+          "upfront": "0.00 USD",
+          "monthly": "504.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select the inference route (Global), Select the inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:06:11.749Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 504,
+      "serviceRowsMonthly": 504,
+      "stateTotalMonthly": 504,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep C anthropic",
+    "monthly": 504,
+    "upfront": 0,
+    "annual": 6048,
+    "services": [
+      {
+        "name": "Anthropic",
+        "monthly": 504,
+        "region": "US East (Ohio)",
+        "configSummary": "Select the inference route (Global), Select the inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

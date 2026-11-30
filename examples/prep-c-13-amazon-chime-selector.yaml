@@ -1,0 +1,35 @@
+# Slice C selector fixture: Amazon Chime.
+# A selector row is proved through every declared child, so this estimate
+# carries both Chime analysis children with nonzero usage.
+name: axi-e2e prep C amazon chime selector
+currency: USD
+locale: en_US
+services:
+  - code: amazonChime
+    region: us-east-1
+    subServices:
+      - code: chimeCostAnalysis
+        set:
+          numberOfUsers: 100
+          percentUsers5PlusDaysPerMonth: 20
+          percentUsers4DaysPerMonth: 20
+          percentUsers3DaysPerMonth: 20
+          percentUsers2DaysPerMonth: 20
+          percentUsers1DaysPerMonth: 10
+          percentUsers0DayPerMonth: 10
+          numberOfUSTollFreeAudioConfMins: 1000
+          numberOfUSTollAudioConfMins: 1000
+          columnFormIPM_inbound_TollFree:
+            Country: United States of America
+          columnFormIPM_inbound:
+            Country: United States of America
+      - code: chimeBusinessCallingAnalysis
+        set:
+          numberOfPhoneNumbersForBusinessCalling: 10
+          numberOfInboundUSAudioMinsForBusinessCalling: 1000
+          numberOfOutboundUSAudioMinsForBusinessCalling: 1000
+          NumberOfUSTextMessagesSent: 1000
+          columnFormIPM_Outbound:
+            ToCountry: United States of America
+          columnFormIPM_send_text:
+            ToCountry: United States of America

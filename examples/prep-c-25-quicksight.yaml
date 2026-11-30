@@ -1,0 +1,11 @@
+# Slice C solo estimate: QuickSight readers/authors/SPICE (179 components).
+name: axi-e2e prep C quicksight
+currency: USD
+locale: en_US
+services:
+  - code: amazonQuickSightReadersAuthorsSpice
+    region: us-east-2
+    set:
+      numberOfReaders: 10
+      numberOfAuthors: 2
+      spiceGBs: 100

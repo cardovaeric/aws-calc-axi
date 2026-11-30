@@ -1,0 +1,11 @@
+# Slice C solo estimate: OpenAI model page (339 components).
+name: axi-e2e prep C openai
+currency: USD
+locale: en_US
+services:
+  - code: openAi
+    region: us-east-2
+    set:
+      avgRequestsPerMinGlobalstan: 10
+      avgInputTokensPerRequestGlobalstan: 1000
+      avgOutputTokensPerRequestGlobalstan: 500

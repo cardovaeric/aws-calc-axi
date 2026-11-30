@@ -1,0 +1,11 @@
+# Slice C solo estimate: Workload 1 (162 components).
+name: axi-e2e prep C workload one
+currency: USD
+locale: en_US
+services:
+  - code: workload1
+    region: us-east-2
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500

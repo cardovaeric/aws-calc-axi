@@ -1,0 +1,29 @@
+# Slice C bundle 10: Snowball Edge devices.
+# Live defaults plus one device for 10-15 days with 100 TB of data.
+name: axi-e2e prep C snowball
+currency: USD
+locale: en_US
+services:
+  - code: snowballEdgeStorageOptimizedWithEc2ComputeInstances
+    region: us-east-1
+    set:
+      numberOfDevices_onDemand: 1
+      numberOfDays: 10
+      storageAmount: { value: 100, unit: tb|NA }
+  - code: snowballEdgeStorageOptimized210TbDataTransferOnly
+    region: us-east-1
+    set:
+      numberOfDays: 15
+      numberOfDevices_onDemand: 1
+      numberOfDevicesmorethan100TB_onDemand: 1
+      storageAmount: { value: 100, unit: tb|NA }
+  - code: snowballEdgeComputeOptimizedGpuWithEc2ComputeInstances
+    region: us-east-1
+    set:
+      numberOfDays: 10
+      storageAmount: { value: 100, unit: tb|NA }
+  - code: snowballEdgeComputeOptimizedWithEc2ComputeInstances
+    region: us-east-1
+    set:
+      numberOfDevices_monthly: 1
+      storageAmount: { value: 100, unit: tb|NA }

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  noLivePage,
   orderQueue,
   renderReceiptQueue,
   rowsFromCsv,
@@ -50,6 +51,30 @@ test("the queue is clean rows with no proof at all", () => {
   );
 });
 
+test("a row the calculator cannot configure is not receipts work", () => {
+  const rows = [
+    row({
+      service_code: "stale",
+      next_action:
+        "Keep the native fixture; no live page (isActive=false: live sells S3 through amazonSimpleStorageServiceGroup); a research probe is the ceiling",
+    }),
+    row({
+      service_code: "down",
+      next_action:
+        "Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form)",
+    }),
+    row({ service_code: "queued" }),
+  ];
+  assert.deepEqual(
+    rows.map((entry) => noLivePage(entry)),
+    [true, true, false]
+  );
+  assert.deepEqual(
+    unprovedRows(rows).map((entry) => entry.service_code),
+    ["queued"]
+  );
+});
+
 test("the queue orders by priority, then services, then fewest components, then code", () => {
   const rows = [
     row({ service_code: "p3", priority: "P3" }),
@@ -79,6 +104,22 @@ test("the checked-in queue is exactly what the checked-in matrix renders", async
   );
 });
 
+test("a stale isActive=false catalog entry is named and kept out of the queue", async () => {
+  const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
+  const matrix = new Map(rows.map((entry) => [entry.service_code, entry]));
+  for (const code of ["amazonS3", "amazonElasticIP", "codeGuruReviewer"]) {
+    const entry = matrix.get(code);
+    assert.ok(entry, `${code} is in the matrix`);
+    assert.match(
+      entry.next_action,
+      /no live page \(isActive=false: .+\); a research probe is the ceiling/,
+      `${code} names why live no longer sells it`
+    );
+    assert.ok(noLivePage(entry), `${code} is a no-live-page row`);
+    assert.ok(!unprovedRows(rows).includes(entry), `${code} is not in the receipt queue`);
+  }
+});
+
 test("the queue lists only clean rows with no proof, and flags simulation-only rows apart", async () => {
   const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
   const queue = unprovedRows(rows);
@@ -89,6 +130,7 @@ test("the queue lists only clean rows with no proof, and flags simulation-only r
     assert.equal(entry.ledger_receipt, "no", `${entry.service_code} has no ledger receipt`);
     assert.equal(entry.conformance_receipt, "no", `${entry.service_code} has no conformance receipt`);
     assert.equal(entry.simulation_receipt, "no", `${entry.service_code} has no simulation`);
+    assert.ok(!noLivePage(entry), `${entry.service_code} has a live page to configure`);
   }
   // Every clean simulation-only row has now been promoted to a ledger receipt,
   // so there is no stored-data batch left to flag. The first test covers the

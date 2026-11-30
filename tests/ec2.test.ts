@@ -519,6 +519,93 @@ test("a template prices ec2PriceDisplay rows from the strategy maths", () => {
   assert.deepEqual(evaluated.serviceCost.upfront, 0);
 });
 
+test("a hidden ec2InstanceSearch does not require prefetched EC2 data", () => {
+  // Live hydrates the input section of every visible card (`De` in the bundle),
+  // but the EC2 data comes from the card's visible `ec2PriceFetcher`, not from
+  // the search itself. Our prefetch is template-level and the precompute pass
+  // checks displayIf first, so a search hidden behind a false branch is skipped
+  // instead of demanding an EC2 index it will not use.
+  const definition = {
+    serviceCode: "ec2Enhancement",
+    version: "0.0.68",
+    mappingDefinitions: [],
+    templates: [],
+  } as unknown as ServiceDefinition;
+  const template: Template = {
+    id: "template",
+    cards: [
+      {
+        title: "EC2 instance specifications",
+        inputSection: {
+          components: [
+            {
+              type: "input",
+              subType: "dropdown",
+              id: "searchMode",
+              defaultDropDownItem: "off",
+              options: [
+                { label: "Off", id: "off" },
+                { label: "On", id: "on" },
+              ],
+            },
+            {
+              type: "input",
+              subType: "ec2InstanceSearch",
+              id: "instanceType",
+              displayIf: { "==": [{ type: "component", id: "searchMode" }, "on"] },
+            },
+          ],
+        },
+        mathsSection: [{ components: [] }],
+      },
+    ],
+  };
+  const evaluated = evaluateTemplate({
+    definition,
+    template,
+    regionCode: "us-east-2",
+    regionName: "US East (Ohio)",
+    prices: resolverFor({}),
+    overrides: {},
+    ...regionMaps(),
+    columnForms: new Map(),
+  });
+  assert.equal(evaluated.values.get("instanceType"), undefined);
+  assert.equal(evaluated.serviceCost.monthly, 0);
+
+  // A visible search is still fail-closed when the fetcher did not run.
+  const visible: Template = {
+    ...template,
+    cards: [
+      {
+        ...template.cards![0]!,
+        inputSection: {
+          components: template.cards![0]!.inputSection!.components!.filter(
+            (component) => component.id !== "searchMode"
+          ).map((component) => {
+            const { displayIf: _displayIf, ...visibleComponent } = component;
+            return visibleComponent;
+          }),
+        },
+      },
+    ],
+  };
+  assert.throws(
+    () =>
+      evaluateTemplate({
+        definition,
+        template: visible,
+        regionCode: "us-east-2",
+        regionName: "US East (Ohio)",
+        prices: resolverFor({}),
+        overrides: {},
+        ...regionMaps(),
+        columnForms: new Map(),
+      }),
+    /needs the template's ec2PriceFetcher data/
+  );
+});
+
 test("strategyUtilization converts the utilisation entry to hours", () => {
   assert.deepEqual(strategyUtilization(undefined), {
     value: 100,

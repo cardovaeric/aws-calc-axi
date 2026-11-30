@@ -956,3 +956,40 @@ recorded on the receipt as `oracle.allowance`. `tests/removed-models.test.ts` sc
 `editorBannerRounding` and `MAX_ROUNDING_RESIDUE_CENTS` and fails if a merge brings either back,
 because the landing that removed this model left its function and its cap behind and only a
 later pass noticed.
+
+## D-042: A reintroduction guard bans a name only when its return would be wrong, and a shape is guarded where the shape lives (2026-11-30)
+
+Two candidates for the removed-name table in `tests/removed-models.test.ts` were considered
+after that guard landed, and both were deliberately left out. The refusals matter more than the
+additions, because a guard file that also bans things whose return is merely awkward stops being
+read.
+
+- **`expectedUpfrontCents` stays out.** It is live code: declared and documented in
+  `src/ledger.ts` with the reason an upfront-only estimate (Snowball devices) would otherwise
+  report nothing, and set on six rows. What happened on the day two workers reported it was two
+  branches adding the same property, which the interface reports as a duplicate property and
+  `tsc` catches before a merge can hide it. So the accident is already guarded by the compiler and
+  the identifier's presence is correct. The test for an entry is whether a reappearance would be
+  wrong, not whether it once caused a bad merge.
+- **The duplicated ledger row is guarded in the ledger suite, not the table.** A duplicated or
+  concatenated row is a shape, not a name: nothing greps for it, and the population that has to
+  stay whole is the ledger itself. `tests/ledger-receipts.test.ts` therefore asserts that every
+  row id is unique and that no two rows claim one `receiptPath`, and it names the colliding ids
+  when it fails. The failure it prevents is the one the verdict gate cannot see: each row was
+  individually well-formed and individually true, and the pair was not - two rows claiming
+  `receipts/fallback-firewall-manager-full.json`, one of them asserting a template and a region
+  (`template_0`, us-east-1) that the receipt never held beside the row that had them right
+  (`template_firewallmanager`, us-east-2). Removing the wrong row left the tracker byte-identical,
+  which is the measure of how redundant it was.
+
+Two standards came out of this, and they apply to the next guard rather than to a one-off:
+
+- **The population is what a checkout contains.** The removed-name guard reads `git ls-files`
+  rather than walking the filesystem, because Orca nests every worker's worktree inside this one
+  and a stale branch would otherwise fail a test about `main`. It also asserts a floor on the
+  number of files it scanned, so a broken listing cannot pass as a clean tree.
+- **A guard is only a guard once it has been seen to fail.** Every entry and every invariant above
+  was mutation-checked by reintroducing the name or the shape and watching the matching test fail
+  before restoring it. One of them, `MAX_ROUNDING_RESIDUE_CENTS`, was exactly the identifier that
+  had already outlived its removal by a merge.
+

@@ -9,7 +9,7 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 
 ## What is queued
 
-- **10** clean rows have no proof at all. They are the queue below.
+- **0** clean rows have no proof at all. They are the queue below.
 - **0** clean rows have a stored simulation as their only proof.
   They are listed separately under "Phase 1 - promote simulation": the fix is a
   per-service editor recompute, not another stored render of the same batch.
@@ -24,9 +24,9 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 | --- | ---: |
 | P0 | 0 |
 | P1 | 0 |
-| P2 | 10 |
+| P2 | 0 |
 | P3 | 0 |
-| all | 10 |
+| all | 0 |
 
 ## Ordering
 
@@ -41,16 +41,6 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 
 | # | Priority | Service | Kind | Components | Selector proved | Next action |
 | ---: | --- | --- | --- | ---: | --- | --- |
-| 1 | P2 | amazonLookoutForEquipment | service | 17 | - | Add fixtures and a rendered receipt |
-| 2 | P2 | awsIoTThingsGraph | service | 18 | - | Add fixtures and a rendered receipt |
-| 3 | P2 | awsWickr | service | 26 | - | Add fixtures and a rendered receipt |
-| 4 | P2 | awsDataPipeline | service | 27 | - | Add fixtures and a rendered receipt |
-| 5 | P2 | awsIoTDeviceManagement | service | 30 | - | Add fixtures and a rendered receipt |
-| 6 | P2 | amazonFraudDetector | service | 31 | - | Add fixtures and a rendered receipt |
-| 7 | P2 | awsIoTAnalytics | service | 32 | - | Add fixtures and a rendered receipt |
-| 8 | P2 | amazonPinpoint | service | 33 | - | Add fixtures and a rendered receipt |
-| 9 | P2 | amazonHealthImaging | service | 34 | - | Add fixtures and a rendered receipt |
-| 10 | P2 | awsIoTDeviceDefender | service | 34 | - | Add fixtures and a rendered receipt |
 
 ## Phase 1 - promote simulation
 

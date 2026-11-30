@@ -1,0 +1,87 @@
+# Slice D prepared fixture: axi-e2e prep D 05 heaviest forms and the data transfer table.
+# Every service runs the live definition defaults plus one or more nonzero
+# inputs; nothing here is published yet. Region notes are on the services
+# that do not price in us-east-2.
+name: axi-e2e prep D 05 heaviest forms and the data transfer table
+currency: USD
+locale: en_US
+services:
+  - code: awsCloudTrail
+    region: us-east-2
+    set:
+      numberOfWriteEvents:
+        value: 10
+        unit: "perMonth"
+      numberOfWriteTrails: 2
+  - code: awsLakeFormation
+    region: us-east-2
+    set:
+      Request: 10
+  - code: amazonManagedServiceForPrometheus
+    region: us-east-2
+    set:
+      numberof_collectors: 10
+  - code: amazonKinesisFirehose
+    region: us-east-2
+    set:
+      recordMultDI: "1"
+      numberOfRecordsIngested:
+        value: 10
+        unit: "perSecond"
+      dataPerRecord:
+        value: 5
+        unit: "kb|NA"
+  - code: amazonGuardDuty
+    region: us-east-2
+    set:
+      vpcFlowLogs_EC2:
+        value: 100
+        unit: "gb|month"
+  - code: migrationHubRefactorSpaces
+    region: us-east-2
+    set:
+      numberOfEnvironments: 1
+      numberOfHours: 730
+      numberOfAPIRequests:
+        value: 1000000
+        unit: "perMonth"
+      dataProcessedPerTransitGatewayAttachment:
+        value: 100
+        unit: "gb|month"
+  - code: amazonKinesisVideoStreams
+    region: us-east-2
+    set:
+      numberOfDevices: 10
+      bitRate:
+        value: 2
+        unit: "mbps"
+      streamDurationStorage:
+        value: 24
+        unit: "hr"
+      playbackDuration:
+        value: 1
+        unit: "hr"
+      otherDuration:
+        value: 1
+        unit: "hr"
+      retentionLength:
+        value: 1
+        unit: "day"
+  - code: amazonBraket
+    region: us-west-2
+    set:
+      SV1Usage:
+        value: 10
+        unit: "perDay"
+      simulationDurationSV1:
+        value: 60
+        unit: "min"
+  - code: aWSDataTransfer
+    region: us-east-2
+    set:
+      dataTransfer:
+        value:
+          - entryType: "OUTBOUND"
+            value: 1
+            unit: "tb_month"
+            toRegion: "External"

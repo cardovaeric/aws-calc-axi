@@ -1,0 +1,68 @@
+# Slice D prepared fixture: axi-e2e prep D 03 mid-size flat forms.
+# Every service runs the live definition defaults plus one or more nonzero
+# inputs; nothing here is published yet. Region notes are on the services
+# that do not price in us-east-2.
+name: axi-e2e prep D 03 mid-size flat forms
+currency: USD
+locale: en_US
+services:
+  - code: amazonElasticTranscoder
+    region: us-east-1
+    set:
+      videoAssetsTranscodingFrequency:
+        value: 100
+        unit: "perMonth"
+      averageDurationOfVideoAssets:
+        value: 5
+        unit: "min"
+      countOFSDOutputs: 1
+  - code: awsCertificateManager
+    region: us-east-2
+    set:
+      privateCertCount: 10
+      issuedCertCount: 100
+  - code: amazonKinesisDataAnalytics
+    region: us-east-2
+    set:
+      numberOfFlinkApps: 1
+      numberOfFlinkKPU:
+        value: 1
+        unit: "perHour"
+  - code: awsDeepRacer
+    region: us-east-1
+    set:
+      userType: "user1"
+  - code: amazonMacie
+    region: us-east-2
+    set:
+      NumberofS3bucketsEvaluated: 100
+      totalByteScannedAutomated:
+        value: 100
+        unit: "gb|NA"
+  - code: amazonSageMakerGroundTruth
+    region: us-east-2
+    set:
+      numberLabeledObjects:
+        value: 100
+        unit: "perMonth"
+  - code: amazonInspector
+    region: us-east-2
+    set:
+      NumberOfEC2Instance: 10
+  - code: awsEntityResolution
+    region: us-east-2
+  - code: amazonHealthlake
+    region: us-east-2
+    set:
+      dataStoreSize: 100
+  - code: awsElementalMediaPackage
+    region: us-east-2
+    set:
+      empLive_numberOfInputsPerChannel: 1
+      empLive_durationPerMonth:
+        value: 730
+        unit: "hr"
+      empLive_ingestBitrate: 5
+      empLive_numberOfViewers: 100
+      empLive_bitratePerViewer: 5
+      empLive_cacheHitRatio: 90

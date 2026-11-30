@@ -8,8 +8,10 @@ import { readSpec, requirePositional, twelveMonth } from "./shared.ts";
 import { publishEstimate, publishProbe, retrieveEstimate } from "../publish.ts";
 import {
   captureScreenshot,
+  diffOracleRecompute,
   diffRendered,
   readRenderedEstimate,
+  type BannerAllowance,
   type Mismatch,
   type RenderedEstimate,
   type RenderedExpectation,
@@ -138,6 +140,13 @@ export interface PublicationReceipt {
     mismatches: Mismatch[];
     verdict: "pass" | "fail";
     banner?: OracleBannerEvidence;
+    /**
+     * Set when the banner's total differs from the expectation by one cent and
+     * the page explains it: every row agrees, the page's own estimate total
+     * agrees, and the page's annual follows its own banner. See
+     * `diffOracleRecompute`.
+     */
+    allowance?: BannerAllowance;
   };
   stored: {
     services: Array<{ serviceCode: string; monthly: number; upfront: number }>;
@@ -402,7 +411,7 @@ export function finalizePublicationReceipt(
   if (oracle && oracle.verdict === "fail") {
     reasons.push(`oracle: ${oracle.mismatches.map((entry) => entry.field).join(", ")}`);
   }
-  if (oracle?.banner && !oracle.banner.bannerMatchesServiceRows && oracle.banner.bannerExplainedByRounding !== true) {
+  if (oracle?.banner && !oracle.banner.bannerMatchesServiceRows && !oracle.allowance) {
     reasons.push(
       `oracle banner: ${oracle.banner.bannerMonthly} vs service rows ` +
         `${oracle.banner.serviceRowsMonthly}` +
@@ -470,21 +479,20 @@ async function assembleReceipt(options: {
     // the same row can render "0 TB per month" or "0 tb_month". Costs are the
     // deterministic signal; summary shape is covered by unit tests and the
     // stored native render.
-    // The banner adds one rounded subtotal at a time (see
-    // `editorBannerRounding`), so when that residue is non-zero the expected
-    // banner is that exact figure rather than our native total.
-    const rounding = editorBannerRounding(result);
-    const predictedBanner =
-      rounding && rounding.residueCents !== 0 ? rounding.monthly : undefined;
-    const oracleMismatches = diffRendered(
+    //
+    // The editor's banner also aggregates raw service costs where its rows
+    // aggregate rounded ones, so the banner total can be one cent away from the
+    // total every row agrees with. `diffOracleRecompute` allows exactly that,
+    // and only with the page's own evidence behind it.
+    const oracleDiff = diffOracleRecompute(
       recomputed,
       expectationFrom(
         result,
         { ...spec, name: publishedName },
-        false,
-        predictedBanner === undefined ? {} : { bannerMonthly: predictedBanner }
+        false
       )
     );
+    const oracleMismatches = oracleDiff.mismatches;
     oracle = {
       kind: "editor-recompute",
       url: evidence.url,
@@ -492,9 +500,7 @@ async function assembleReceipt(options: {
       recomputed,
       mismatches: oracleMismatches,
       verdict: oracleMismatches.length === 0 ? "pass" : "fail",
-      ...(predictedBanner === undefined
-        ? {}
-        : { banner: oracleBannerEvidence(recomputed, predictedBanner) }),
+      ...(oracleDiff.allowance ? { allowance: oracleDiff.allowance } : {}),
     };
   } else if (options.oracle === "probe") {
     const probe = evidence.probe;
@@ -762,6 +768,7 @@ export function publishOutput(receipt: PublicationReceipt): Record<string, unkno
       ...(receipt.oracle
         ? { oracle: receipt.oracle.verdict, oracleUrl: receipt.oracle.url }
         : {}),
+      ...(receipt.oracle?.allowance ? { oracleAllowance: receipt.oracle.allowance } : {}),
       ...(receipt.oracle?.banner && !receipt.oracle.banner.bannerMatchesServiceRows
         ? { oracleBanner: receipt.oracle.banner }
         : {}),

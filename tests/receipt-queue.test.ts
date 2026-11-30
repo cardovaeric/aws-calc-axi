@@ -175,17 +175,21 @@ test("the queue lists only clean rows with no proof, and flags simulation-only r
   const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
   const queue = unprovedRows(rows);
   const simulations = simulationOnlyRows(rows);
-  // The queue may legitimately be empty: on 2026-11-30 every clean row that a
-  // live page can prove had been proved, and the only unproved rows left were
-  // the recorded no-live-page ones, which the queue excludes by design. So
-  // assert the shape and the consistency of the list rather than its size -
-  // an emptiness check would fail exactly when the work is finished.
-  assert.equal(
-    queue.length,
-    rows.filter((row) => row.static_class === "clean" && row.ledger_receipt === "no"
-      && row.conformance_receipt === "no" && row.simulation_receipt === "no"
-      && !noLivePage(row)).length,
-    "the queue is exactly the clean unproved rows that have a live page"
+  // The tracker can legitimately drain this queue: measured 2026-11-30, after the
+  // prepared fixtures landed, no clean row with a live page was left unproved.
+  // The filter itself is covered by the fixture tests above, so this asserts the
+  // real matrix against an independent recomputation instead of demanding work.
+  const expected = rows.filter(
+    (entry) =>
+      entry.static_class === "clean" &&
+      entry.ledger_receipt === "no" &&
+      entry.conformance_receipt === "no" &&
+      entry.simulation_receipt === "no" &&
+      !noLivePage(entry)
+  );
+  assert.deepEqual(
+    queue.map((entry) => entry.service_code),
+    expected.map((entry) => entry.service_code)
   );
   for (const entry of queue) {
     assert.equal(entry.static_class, "clean", `${entry.service_code} is clean`);

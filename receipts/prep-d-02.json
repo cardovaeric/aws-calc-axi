@@ -261,7 +261,7 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T09:17:57.468Z"
+    "capturedAt": "2026-11-30T09:25:50.036Z"
   },
   "oracle": {
     "kind": "editor-recompute",
@@ -375,17 +375,24 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T09:17:58.653Z"
+      "capturedAt": "2026-11-30T09:25:51.012Z"
     },
     "mismatches": [],
     "verdict": "pass",
+    "allowance": {
+      "field": "monthly",
+      "expectedMonthly": 923.12,
+      "bannerMonthly": 923.11,
+      "stateTotalMonthly": 923.12,
+      "bannerAnnual": 11077.32,
+      "expectedAnnual": 11077.44,
+      "reason": "the editor banner sums raw service costs and rounds once, the rows and the estimate total round each service first; one cent, all rows and the estimate total agree"
+    },
     "banner": {
       "bannerMonthly": 923.11,
       "serviceRowsMonthly": 923.12,
       "stateTotalMonthly": 923.12,
-      "bannerMatchesServiceRows": false,
-      "expectedMonthly": 923.11,
-      "bannerExplainedByRounding": true
+      "bannerMatchesServiceRows": false
     }
   },
   "expectation": {

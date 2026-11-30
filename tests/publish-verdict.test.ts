@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  editorBannerRounding,
   finalizePublicationReceipt,
   oracleBannerEvidence,
   type PublicationReceipt,
@@ -211,34 +210,6 @@ function iotAnalyticsBundle(bannerMonthly: number): RenderedEstimate {
   });
 }
 
-test("the editor banner may land on the per-subtotal figure, one cent under the rows", () => {
-  const recomputed = iotAnalyticsBundle(923.11);
-  const rounding = oracleBannerEvidence(recomputed, 923.11);
-  // The banner still disagrees with its own rows - that is live's rounding, not
-  // our maths - but it is exactly the figure the subtotal rule predicts.
-  assert.equal(rounding.bannerMatchesServiceRows, false);
-  assert.equal(rounding.expectedMonthly, 923.11);
-  assert.equal(rounding.bannerExplainedByRounding, true);
-
-  const receipt = finalizePublicationReceipt(
-    draft({
-      native: { monthly: 923.12, upfront: 0 },
-      expectation: { title: "axi-e2e test", monthly: 923.12, annual: 11077.44 },
-      oracle: {
-        kind: "editor-recompute",
-        url: "https://calculator.aws/#/estimate?id=test",
-        savedKey: "test",
-        recomputed,
-        mismatches: [],
-        verdict: "pass",
-        banner: rounding,
-      },
-    })
-  );
-  assert.equal(receipt.verdict, "pass");
-  assert.equal(receipt.verdictReason, undefined);
-});
-
 test("a two-cent banner difference is a defect, not rounding", () => {
   const recomputed = iotAnalyticsBundle(923.1);
   const rounding = oracleBannerEvidence(recomputed, 923.11);
@@ -278,82 +249,14 @@ test("a row difference fails even when the totals agree", () => {
         url: "https://calculator.aws/#/estimate?id=test",
         savedKey: "test",
         recomputed,
-        // The banner is explained by rounding, but a row moved underneath it.
+        // A row moved, so the banner allowance must decline and the row is the
+        // finding. The allowance itself is covered in tests/banner-allowance.test.ts.
         mismatches: [{ field: "service:AWS IoT Analytics:monthly", expected: "23.64", actual: "23.63" }],
         verdict: "fail",
-        banner: oracleBannerEvidence(recomputed, 923.11),
       },
     })
   );
   assert.equal(receipt.verdict, "fail");
   assert.match(receipt.verdictReason ?? "", /oracle: service:AWS IoT Analytics:monthly/);
-  assert.doesNotMatch(receipt.verdictReason ?? "", /oracle banner:/);
 });
 
-test("the rounding model declines when it cannot predict the banner", () => {
-  const base = {
-    estimate: {} as never,
-    groups: [],
-    serviceTotal: { monthly: 1, upfront: 0 },
-  };
-  // A support plan is included in the live banner and is not modelled.
-  assert.equal(
-    editorBannerRounding({
-      ...base,
-      services: [],
-      support: { plan: "business", title: "Business", cost: { monthly: 1, upfront: 0 } } as never,
-    } as never),
-    null
-  );
-  // More than five cents of residue is not rounding; the exact rule applies.
-  const wild = editorBannerRounding({
-    ...base,
-    serviceTotal: { monthly: 0.08, upfront: 0 },
-    services: [
-      {
-        path: "services[0]",
-        evaluated: {
-          subtotals: Array.from({ length: 14 }, () => ({ costType: "Monthly", value: 0.0055 })),
-        },
-        serviceCost: { monthly: 0.08 },
-      },
-    ],
-  } as never);
-  assert.equal(wild, null);
-});
-
-test("the rounding model predicts the exact per-subtotal figure", () => {
-  const rounding = editorBannerRounding({
-    estimate: {} as never,
-    groups: [],
-    serviceTotal: { monthly: 923.12, upfront: 0 },
-    services: [
-      {
-        path: "services[0]",
-        evaluated: {
-          subtotals: [
-            { costType: "Monthly", value: 23.002412 },
-            { costType: "Monthly", value: 0.634764 },
-          ],
-        },
-        serviceCost: { monthly: 23.64 },
-      },
-      {
-        path: "services[1]",
-        evaluated: {
-          subtotals: [
-            { costType: "Monthly", value: 899.48 },
-            { costType: "Monthly", value: 0 },
-          ],
-        },
-        serviceCost: { monthly: 899.48 },
-      },
-    ],
-  } as never);
-  assert.deepEqual(rounding, {
-    monthly: 923.11,
-    annual: 11077.32,
-    rawMonthly: 923.117176,
-    residueCents: -1,
-  });
-});

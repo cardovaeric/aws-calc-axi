@@ -66,9 +66,6 @@ export function cardHiddenForMissingPrices(
 
   const units = meteredUnits(components, regionCode);
   const mappings = new Set([...units.values()].map((meter) => meter.mapping));
-  // A mapping that never loaded this region is a data gap, not a live absence:
-  // keep the card so the pricing path fails closed with a named meter instead
-  // of the card silently vanishing from a service live would render.
   for (const mapping of mappings) {
     if (prices.meters(mapping) === undefined) return false;
   }

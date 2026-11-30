@@ -175,10 +175,6 @@ async function evaluateSimpleService(
     columnForms,
     ...(ec2 ? { ec2 } : {}),
     ...(windows ? { windows } : {}),
-    // The machine specification cards are the only dynamic cards in the
-    // engine today. A dedicated-host estimate has none: live drops that card
-    // group for the host workflow, so its list is empty rather than stale
-    // shared-tenancy ids.
     ...(windows
       ? { dynamicCards: windows.workflow === "dedicated" ? [] : windows.machineIds }
       : {}),

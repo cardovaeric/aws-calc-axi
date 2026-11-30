@@ -715,9 +715,6 @@ export async function prepareWindows(
       component.subType === "pricingStrategy" &&
       component.id === "pricingStrategyDedicatedHosts"
   );
-  // A trimmed definition (some unit tests build one card) may not declare the
-  // hidden strategy; it then shares the visible one, which is still live's
-  // shape (both keys present).
   const dedicatedStrategy = dedicatedStrategyComponent
     ? strategyFromInput(dedicatedStrategyComponent, options.overrides)
     : strategy;

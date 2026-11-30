@@ -467,10 +467,6 @@ function assertSupported(component: ColumnFormComponent): void {
     );
   }
   for (const row of component.row) {
-    // A `utilization` row is native: with a selector id it is resolved through
-    // the same option tree as the other rows and its `selectedId` takes part in
-    // price matching; its `{unit, selectedId}` value supplies the hours the
-    // Hourly/Monthly models multiply by.
     if (!["textInput", "autoSuggest", "dropDown", "utilization"].includes(row.type)) {
       throw new EngineError(
         `columnFormIPM "${component.id}" has a "${row.type}" row, which is not implemented yet`,
@@ -481,9 +477,6 @@ function assertSupported(component: ColumnFormComponent): void {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Selector option tree (live `h`, `d`, and `p` in analysis/bundle.js)
-// ---------------------------------------------------------------------------
 
 /**
  * Options offered for one selector. Mirrors the live component tree: a nested
@@ -689,9 +682,6 @@ function descendOptions(node: SelectorOptions, path: string[]): string | undefin
   return deepestFirstKey(node);
 }
 
-// ---------------------------------------------------------------------------
-// Selector resolution (live `getValue` and `getInitialValue`)
-// ---------------------------------------------------------------------------
 
 export interface ResolvedColumnFormSelectors {
   /** Resolved selector values. Dropped selectors are absent. */
@@ -908,9 +898,6 @@ function primaryOptionTree(
   return root;
 }
 
-// ---------------------------------------------------------------------------
-// Price set matching (live `y`, `w`, `m`, and the `riPaymentOptions` block)
-// ---------------------------------------------------------------------------
 
 /** Live `m`: the `es`/`directconnect` comma tolerance. */
 function commaTolerantMatch(label: string, fragment: string, serviceId: string): boolean {

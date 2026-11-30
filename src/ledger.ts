@@ -2227,15 +2227,7 @@ export function classifyReceipts(
     // Research probes document a live behaviour; they are not render receipts
     // and must not mark services as verified.
     if (asRecord(file.parsed)?.["kind"] === "research-probe") continue;
-    // A superseded receipt is a record of what used to be true, kept for the
-    // history. It is not evidence about the current engine, whatever its old
-    // verdict says - a merged landing once let a superseded pass mark a service
-    // proved because the file was renamed rather than deleted. The folder is the
-    // rule, not the suffix, so a future naming choice cannot reopen it.
     if (path.startsWith("receipts/superseded/")) continue;
-    // A stored simulation asserts a number, not a rendered page, and carries no
-    // verdict to check. Everything else has to pass before it can prove
-    // anything; a failing receipt is evidence of a defect, never of coverage.
     if (!name.startsWith("sim-") && !receiptIsProof(file.parsed)) continue;
     if (declared.has(path)) receiptServiceCodes(file.parsed, sets.ledger);
     if (name.startsWith("conformance-")) receiptServiceCodes(file.parsed, sets.conformance);

@@ -253,9 +253,6 @@ export function resolveTiers(component: Component, context: PricingContext): Tie
     );
   }
   const mapping = mappingName(component);
-  // A region the map never loaded is a data gap, not live's zero: live has a
-  // price map for the region it is rendering. `singlePricePoint` draws the same
-  // line, and `analysis/W20_PRICE_DATA_GAPS.md` keeps it for tiers too.
   const regionLoaded = context.prices.meters(mapping) !== undefined;
   return selected.map((entry) => {
     const tier = entry as TierDefinition;

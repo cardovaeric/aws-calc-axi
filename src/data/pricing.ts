@@ -163,10 +163,6 @@ function regionBucket(
   file: PricingFile,
   regionName: string
 ): Record<string, PriceRecord> | undefined {
-  // `globalPrices` is set by `mergeNonRegionPrices` on a loaded file. A file
-  // built or handed in without that pre-merge (a fixture, a test, an older
-  // memo entry) still has to fall back the way live does, so resolve the
-  // region-less bucket directly rather than returning undefined.
   return file.regions[regionName] ?? file.globalPrices ?? regionPriceMap(file, regionName);
 }
 

@@ -544,15 +544,6 @@ export async function runPublish(options: PublishOptions): Promise<{
     options.receiptPath && !options.forcePublish
       ? await previousReceipt(options.receiptPath)
       : undefined;
-  // Two ways to reuse the link a receipt already records, and both are about the
-  // priced configuration rather than the fixture text:
-  //
-  // - both hashes still match: nothing to check, no read needed;
-  // - they do not (a rename moves `specHash`, and a receipt minted before
-  //   `payloadVersion` 2 cannot be compared at all): ask the link itself. The
-  //   same `assertSameConfiguration` that guards `--reuse` decides, so a fixture
-  //   rename re-reads its own link instead of spending a new one, and a changed
-  //   component or price still posts.
   const hashesMatch =
     previous !== undefined &&
     previous.specHash === specHash &&

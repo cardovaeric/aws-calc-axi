@@ -1714,6 +1714,23 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "slice E bundle 02: every S3 storage class child as its own row; the one upfront charge is s3Vector's 1.18, and the ledger records it because an upfront amount that no column shows is otherwise invisible in the monthly figure",
   },
+  {
+    id: "prep-e-03-ai-and-dev-tools-use2-use1",
+    service:
+      "brandRallyLite + brandRallyExpress + novaMicro + novaPro + multimodalEmbeddings + imageGenerator + sagemakerGeospatialCapabilities + awsCodeCommit + awsBudgets + awsDeviceFarm",
+    template:
+      "template_bedrock (six Bedrock model cards) + template_0 (Geospatial, CodeCommit, Budgets, DeviceFarm)",
+    region: "us-east-2 (Chime and Bedrock image models in us-east-1, Geospatial and DeviceFarm in us-west-2)",
+    fixture:
+      "prep E 03: six Bedrock model cards plus four dev tools, one nonzero configuration each, 2,209.05 monthly",
+    specPath: "examples/prep-e-03-ai-and-dev-tools.yaml",
+    receiptPath: "receipts/prep-e-03-ai-and-dev-tools.json",
+    expectedMonthlyCents: 220905,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice E bundle 03: four services have no us-east-2 meter, so those rows carry us-east-1 or us-west-2 exactly as the fixture sets them; the render and the editor recompute both agree on every row",
+  },
 ];
 
 /**

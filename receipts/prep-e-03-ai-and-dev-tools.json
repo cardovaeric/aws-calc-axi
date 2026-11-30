@@ -1,0 +1,461 @@
+{
+  "estimate": "axi-e2e prep E 03 ai and dev tools",
+  "specHash": "691f679ed71b3511",
+  "payloadHash": "8d9754554b8a41e3",
+  "url": "https://calculator.aws/#/estimate?id=98e06302b80ea857bb1ee913654d03b555795128",
+  "savedKey": "98e06302b80ea857bb1ee913654d03b555795128",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:50:47.273Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 2209.05,
+    "upfront": 0,
+    "total12m": 26508.6,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "lite",
+        "template": "template_bedrock",
+        "region": "us-east-1",
+        "monthly": 2.5,
+        "upfront": 0,
+        "summary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+      },
+      {
+        "code": "express",
+        "template": "template_bedrock",
+        "region": "us-east-1",
+        "monthly": 5,
+        "upfront": 0,
+        "summary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+      },
+      {
+        "code": "novaMicro",
+        "template": "template_bedrock",
+        "region": "us-east-2",
+        "monthly": 1.05,
+        "upfront": 0,
+        "summary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+      },
+      {
+        "code": "novaPro",
+        "template": "template_bedrock",
+        "region": "us-east-2",
+        "monthly": 24,
+        "upfront": 0,
+        "summary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+      },
+      {
+        "code": "multimodalEmbeddings",
+        "template": "template_bedrock",
+        "region": "us-east-1",
+        "monthly": 68,
+        "upfront": 0,
+        "summary": "Number of Input Images (1 million per month), Number of input tokens (10 million per month)"
+      },
+      {
+        "code": "imageGenerator",
+        "template": "template_bedrock",
+        "region": "us-east-1",
+        "monthly": 100,
+        "upfront": 0,
+        "summary": "Number of images edited/ generated in a month (10000), Number of images in your training data corpus (1000)"
+      },
+      {
+        "code": "sagemakerGeospatialCapabilities",
+        "template": "template_0",
+        "region": "us-west-2",
+        "monthly": 1797.5,
+        "upfront": 0,
+        "summary": "Number of users (10), Number of hours ml.geospatial.interactive is used (100), Number of hours ml.geospatial.jobs is run (100), Number of hours ml.geospatial.models is run (100), Storage Volume (100 GB), Number of reverse-geocoded positions (stored results) (1000), Number of Map Matching requests (1000)"
+      },
+      {
+        "code": "awsCodeCommit",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 5,
+        "upfront": 0,
+        "summary": "Number of active users (10)"
+      },
+      {
+        "code": "awsBudgets",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 31,
+        "upfront": 0,
+        "summary": "Number of action-enabled budgets (10), Number of budgets reports (100 Monthly)"
+      },
+      {
+        "code": "awsDeviceFarm",
+        "template": "template_0",
+        "region": "us-west-2",
+        "monthly": 175,
+        "upfront": 0,
+        "summary": "Device OS (Android), Usage type (Pay as you go), Number of devices minutes per month (1000), Browser type (Chrome), Number of browser instance minutes per month (Pay as you go) (1000)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "lite",
+        "monthly": 2.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "express",
+        "monthly": 5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "novaMicro",
+        "monthly": 1.05,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "novaPro",
+        "monthly": 24,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "multimodalEmbeddings",
+        "monthly": 68,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "imageGenerator",
+        "monthly": 100,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sagemakerGeospatialCapabilities",
+        "monthly": 1797.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsCodeCommit",
+        "monthly": 5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsBudgets",
+        "monthly": 31,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsDeviceFarm",
+        "monthly": 175,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 2209.05,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=98e06302b80ea857bb1ee913654d03b555795128",
+    "title": "axi-e2e prep E 03 ai and dev tools",
+    "monthly": "2,209.05 USD",
+    "upfront": "0.00 USD",
+    "annual": "26,508.60 USD",
+    "monthlyValue": 2209.05,
+    "upfrontValue": 0,
+    "annualValue": 26508.6,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "98e06302b80ea857bb1ee913654d03b555795128",
+    "services": [
+      {
+        "name": "Titan Lite",
+        "upfront": "0.00 USD",
+        "monthly": "2.50 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+        "status": null
+      },
+      {
+        "name": "Titan Express",
+        "upfront": "0.00 USD",
+        "monthly": "5.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+        "status": null
+      },
+      {
+        "name": "Nova Micro",
+        "upfront": "0.00 USD",
+        "monthly": "1.05 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+        "status": null
+      },
+      {
+        "name": "Nova Pro",
+        "upfront": "0.00 USD",
+        "monthly": "24.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+        "status": null
+      },
+      {
+        "name": "Titan Multimodal Embeddings",
+        "upfront": "0.00 USD",
+        "monthly": "68.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Input Images (1 million per month), Number of input tokens (10 million per month)",
+        "status": null
+      },
+      {
+        "name": "Titan Image Generator",
+        "upfront": "0.00 USD",
+        "monthly": "100.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of images edited/ generated in a month (10000), Number of images in your training data corpus (1000)",
+        "status": null
+      },
+      {
+        "name": "Sagemaker Geospatial ML",
+        "upfront": "0.00 USD",
+        "monthly": "1,797.50 USD",
+        "description": "-",
+        "region": "US West (Oregon)",
+        "configSummary": "Number of users (10), Number of hours ml.geospatial.interactive is used (100), Number of hours ml.geospatial.jobs is run (100), Number of hours ml.geospatial.models is run (100), Storage Volume (100 GB), Number of reverse-geocoded positions (stored results) (1000), Number of Map Matching requests (1000)",
+        "status": null
+      },
+      {
+        "name": "AWS CodeCommit",
+        "upfront": "0.00 USD",
+        "monthly": "5.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of active users (10)",
+        "status": null
+      },
+      {
+        "name": "AWS Budgets",
+        "upfront": "0.00 USD",
+        "monthly": "31.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of action-enabled budgets (10), Number of budgets reports (100 Monthly)",
+        "status": null
+      },
+      {
+        "name": "AWS Device Farm",
+        "upfront": "0.00 USD",
+        "monthly": "175.00 USD",
+        "description": "-",
+        "region": "US West (Oregon)",
+        "configSummary": "Device OS (Android), Usage type (Pay as you go), Number of devices minutes per month (1000), Browser type (Chrome), Number of browser instance minutes per month (Pay as you go) (1000)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:50:57.940Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=98e06302b80ea857bb1ee913654d03b555795128",
+    "savedKey": "98e06302b80ea857bb1ee913654d03b555795128",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=98e06302b80ea857bb1ee913654d03b555795128",
+      "title": "axi-e2e prep E 03 ai and dev tools",
+      "monthly": "2,209.05 USD",
+      "upfront": "0.00 USD",
+      "annual": "26,508.60 USD",
+      "monthlyValue": 2209.05,
+      "upfrontValue": 0,
+      "annualValue": 26508.6,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 2209.05,
+      "loadedEstimateId": "98e06302b80ea857bb1ee913654d03b555795128",
+      "services": [
+        {
+          "name": "Titan Lite",
+          "upfront": "0.00 USD",
+          "monthly": "2.50 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+          "status": "-"
+        },
+        {
+          "name": "Titan Express",
+          "upfront": "0.00 USD",
+          "monthly": "5.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+          "status": "-"
+        },
+        {
+          "name": "Nova Micro",
+          "upfront": "0.00 USD",
+          "monthly": "1.05 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+          "status": "-"
+        },
+        {
+          "name": "Nova Pro",
+          "upfront": "0.00 USD",
+          "monthly": "24.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+          "status": "-"
+        },
+        {
+          "name": "Titan Multimodal Embeddings",
+          "upfront": "0.00 USD",
+          "monthly": "68.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of Input Images (1 million per month), Number of input tokens (10 million per month)",
+          "status": "-"
+        },
+        {
+          "name": "Titan Image Generator",
+          "upfront": "0.00 USD",
+          "monthly": "100.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of images edited/ generated in a month (10000), Number of images in your training data corpus (1000)",
+          "status": "-"
+        },
+        {
+          "name": "Sagemaker Geospatial ML",
+          "upfront": "0.00 USD",
+          "monthly": "1,797.50 USD",
+          "description": "-",
+          "region": "US West (Oregon)",
+          "configSummary": "Number of users (10), Number of hours ml.geospatial.interactive is used (100), Number of hours ml.geospatial.jobs is run (100), Number of hours ml.geospatial.models is run (100), Storage Volume (100 GB), Number of reverse-geocoded positions (stored results) (1000), Number of Map Matching requests (1000)",
+          "status": "-"
+        },
+        {
+          "name": "AWS CodeCommit",
+          "upfront": "0.00 USD",
+          "monthly": "5.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of active users (10)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Budgets",
+          "upfront": "0.00 USD",
+          "monthly": "31.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of action-enabled budgets (10), Number of budgets reports (100 Monthly)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Device Farm",
+          "upfront": "0.00 USD",
+          "monthly": "175.00 USD",
+          "description": "-",
+          "region": "US West (Oregon)",
+          "configSummary": "Device OS (Android), Usage type (Pay as you go), Number of devices minutes per month (1000), Browser type (Chrome), Number of browser instance minutes per month (Pay as you go) (1000)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:50:59.038Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 2209.05,
+      "serviceRowsMonthly": 2209.05,
+      "stateTotalMonthly": 2209.05,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep E 03 ai and dev tools",
+    "monthly": 2209.05,
+    "upfront": 0,
+    "annual": 26508.6,
+    "services": [
+      {
+        "name": "Titan Lite",
+        "monthly": 2.5,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+      },
+      {
+        "name": "Titan Express",
+        "monthly": 5,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+      },
+      {
+        "name": "Nova Micro",
+        "monthly": 1.05,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+      },
+      {
+        "name": "Nova Pro",
+        "monthly": 24,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+      },
+      {
+        "name": "Titan Multimodal Embeddings",
+        "monthly": 68,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Input Images (1 million per month), Number of input tokens (10 million per month)"
+      },
+      {
+        "name": "Titan Image Generator",
+        "monthly": 100,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of images edited/ generated in a month (10000), Number of images in your training data corpus (1000)"
+      },
+      {
+        "name": "Sagemaker Geospatial ML",
+        "monthly": 1797.5,
+        "region": "US West (Oregon)",
+        "configSummary": "Number of users (10), Number of hours ml.geospatial.interactive is used (100), Number of hours ml.geospatial.jobs is run (100), Number of hours ml.geospatial.models is run (100), Storage Volume (100 GB), Number of reverse-geocoded positions (stored results) (1000), Number of Map Matching requests (1000)"
+      },
+      {
+        "name": "AWS CodeCommit",
+        "monthly": 5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of active users (10)"
+      },
+      {
+        "name": "AWS Budgets",
+        "monthly": 31,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of action-enabled budgets (10), Number of budgets reports (100 Monthly)"
+      },
+      {
+        "name": "AWS Device Farm",
+        "monthly": 175,
+        "region": "US West (Oregon)",
+        "configSummary": "Device OS (Android), Usage type (Pay as you go), Number of devices minutes per month (1000), Browser type (Chrome), Number of browser instance minutes per month (Pay as you go) (1000)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

@@ -76,6 +76,8 @@ const DYNAMIC_IDS = new Set([
 export type WindowsWorkflow = "shared" | "dedicated";
 
 export interface WindowsLicenseState {
+  /** Every checkbox answer as live stores it: null while the option is not offered. */
+  checkedStates: Record<string, WindowsCheckboxValue>;
   bringWindowsLicense: boolean;
   bringSQLLicense: boolean;
   haveSoftwareAssurance: boolean;
@@ -121,10 +123,10 @@ export interface WindowsMachine {
 
 /** Values the conditional components read, exactly as live keys them. */
 export function licenseValues(state: WindowsLicenseState): Record<string, unknown> {
+  // Live `Zi` (bundle 682880) keys the condition map on the stored component
+  // values, so a checkbox the licence answers hide stays `null` here.
   return {
-    bringWindowsLicense: state.bringWindowsLicense,
-    bringSQLLicense: state.bringSQLLicense,
-    haveSoftwareAssurance: state.haveSoftwareAssurance,
+    ...state.checkedStates,
     windowsLicensePurchaseDate: state.windowsLicensePurchaseDate,
     sqlLicensePurchaseDate: state.sqlLicensePurchaseDate,
   };
@@ -268,55 +270,108 @@ export function conditionalOptionValue(
 }
 
 /**
- * Checkbox defaults: `prechecked` only applies while the option is visible
- * (`Hn`, bundle 648241). `haveSoftwareAssurance` is only offered when SQL BYOL
- * is selected.
+ * Checkbox answers as live holds them: `true`/`false` once the option carries an
+ * answer, `null` while the licence answers do not offer the option (`Vn`,
+ * bundle 646167, dispatches `null` the moment the checkbox stops being visible).
  */
-export function checkboxDefaults(
-  component: Component,
-  values: Record<string, unknown>
-): Record<string, boolean> {
-  const options = Array.isArray(component["options"])
-    ? (component["options"] as Array<Record<string, unknown>>)
+export type WindowsCheckboxValue = boolean | null;
+
+/**
+ * Whether live renders one checkbox option (`Hn`/`Vn`, bundle 648241). The
+ * referer's stored value decides; an option that does not match its refer falls
+ * back to its own declared `visible`.
+ */
+function checkboxOptionVisible(
+  option: Record<string, unknown>,
+  values: Record<string, WindowsCheckboxValue>
+): boolean {
+  const refers = Array.isArray(option["refers"])
+    ? (option["refers"] as Array<Record<string, unknown>>)
     : [];
-  const defaults: Record<string, boolean> = {};
-  for (const option of options) {
-    const id = option["id"];
-    if (typeof id !== "string") continue;
-    const refers = Array.isArray(option["refers"])
-      ? (option["refers"] as Array<Record<string, unknown>>)
-      : [];
-    let visible = option["visible"] !== false;
-    if (refers.length > 0) {
-      const refer = refers[0];
-      const referId = refer?.["variableId"];
-      visible = typeof referId === "string" && values[referId] === refer?.["condition"];
-    }
-    const checked = visible && option["prechecked"] === true;
-    defaults[id] = checked;
-    values[id] = checked;
-  }
-  return defaults;
+  const refer = refers[0];
+  const referId = refer?.["variableId"];
+  if (typeof referId === "string" && values[referId] === refer?.["condition"]) return true;
+  return option["visible"] === true;
 }
 
 /**
- * The live licence state after the checkbox defaults. Used by the loader before
- * the template runs, so the tenancy (and therefore which cards exist) is known.
+ * Resolve every conditional checkbox answer the way the live container settles.
+ *
+ * Live renders one checkbox per option and recomputes its `visible` from the
+ * referer's current answer on every render (`Hn`, bundle 648241): an option that
+ * is not visible forces its own value to `null` (`onVisibilityChange(null)`),
+ * and a visible option with no answer takes `prechecked`. Options refer to each
+ * other and any of them can be overridden, so the settled state is the fixed
+ * point of that rule. That is why `haveSoftwareAssurance` holds `null`, not
+ * `false`, once `bringSQLLicense` is unchecked.
+ */
+export function resolveCheckboxValues(
+  checkboxes: Component[],
+  overrides: Record<string, unknown>
+): Record<string, WindowsCheckboxValue> {
+  const options: Array<Record<string, unknown>> = [];
+  for (const component of checkboxes) {
+    if (component.subType !== "conditionalCheckboxes") continue;
+    if (!Array.isArray(component["options"])) continue;
+    options.push(...(component["options"] as Array<Record<string, unknown>>));
+  }
+
+  let values: Record<string, WindowsCheckboxValue> = {};
+  for (let pass = 0; pass <= options.length + 1; pass += 1) {
+    const next: Record<string, WindowsCheckboxValue> = {};
+    for (const option of options) {
+      const id = option["id"];
+      if (typeof id !== "string") continue;
+      if (!checkboxOptionVisible(option, values)) {
+        next[id] = null;
+        continue;
+      }
+      const answer = overrideValue(overrides, id);
+      next[id] =
+        answer === undefined || answer === null
+          ? option["prechecked"] === true
+          : Boolean(answer);
+    }
+    const settled = options.every((option) => {
+      const id = option["id"];
+      return typeof id !== "string" || next[id] === values[id];
+    });
+    values = next;
+    if (settled) break;
+  }
+
+  // Live silently drops an answer for a checkbox it does not render. A checked
+  // answer there would change the tenancy the user asked for, so fail closed
+  // instead of pricing a configuration the live editor cannot hold.
+  for (const option of options) {
+    const id = option["id"];
+    if (typeof id !== "string" || values[id] !== null) continue;
+    const answer = overrideValue(overrides, id);
+    if (answer === true || answer === "true") {
+      throw new EngineError(
+        `"${id}" cannot be checked for these licence answers: live does not show ` +
+          `that option and stores it unchecked`,
+        "VALIDATION_ERROR",
+        { componentId: id, value: true }
+      );
+    }
+  }
+  return values;
+}
+
+/**
+ * The live licence state after the checkbox answers resolve. Used by the loader
+ * before the template runs, so the tenancy (and therefore which cards exist) is
+ * known.
  */
 export function defaultLicenseState(
   checkboxes: Component[],
   overrides: Record<string, unknown>
 ): WindowsLicenseState {
-  const values: Record<string, unknown> = {};
-  for (const component of checkboxes) {
-    const subType = component.subType;
-    if (subType !== "conditionalCheckboxes") continue;
-    const defaults = checkboxDefaults(component, values);
-    for (const [id, checked] of Object.entries(defaults)) {
-      values[id] = overrideValue(overrides, id) ?? checked;
-    }
-  }
+  const checkedStates = resolveCheckboxValues(checkboxes, overrides);
+  const values: Record<string, unknown> = { ...checkedStates };
   return {
+    checkedStates,
     bringWindowsLicense: values["bringWindowsLicense"] === true,
     bringSQLLicense: values["bringSQLLicense"] === true,
     haveSoftwareAssurance: values["haveSoftwareAssurance"] === true,

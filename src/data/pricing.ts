@@ -59,6 +59,41 @@ const memo = new Map<string, PricingFile>();
 const NON_REGION_KEYS = ["Any", "any", "", "all", "All", "All regions"];
 
 /**
+ * The price map live prices a region from.
+ *
+ * Live's per-service loader sets
+ *
+ *   pricingData: t.regions[d] || (o ? globalBucket(t.nonRegions) : null) || …
+ *
+ * (`analysis/bundle.js` offset 895664, cited in `analysis/W25_HASHED_METERS.md`),
+ * where `d` is the region display name and `globalBucket` is `Object(c.b)` at
+ * offset 1492123 - the **first present** bucket among `NON_REGION_KEYS` (a JS
+ * object is truthy even when empty, which is why this mirrors presence rather
+ * than size), not their union. So a file that keys no bucket for the region
+ * still has a price map there: the region-less one. Amazon IVS keys only `""`
+ * (its meters are keyed by IVS billing region, not by AWS region) and AWS
+ * Budgets keys only `"Any"`, yet both price in US East (Ohio) - see the
+ * report's live runs.
+ *
+ * `mergeNonRegionPrices()` cannot cover this case because it only folds the
+ * region-less keys into regions the file already keys. A file with neither the
+ * region nor a region-less bucket returns `undefined`, which the engine treats
+ * as a data gap and refuses to price (live has no map either, so it bills 0).
+ */
+export function regionPriceMap(
+  file: PricingFile,
+  regionName: string
+): Record<string, PriceRecord> | undefined {
+  const regional = file.regions[regionName];
+  if (regional !== undefined) return regional;
+  for (const key of NON_REGION_KEYS) {
+    const bucket = file.regions[key];
+    if (bucket !== undefined) return bucket;
+  }
+  return undefined;
+}
+
+/**
  * Merge region-less meters into every regional price map, exactly as the live
  * data loader does. Without this, meters like CloudWatch's tiered request price
  * look missing in a region that actually inherits them.
@@ -93,7 +128,11 @@ function regionBucket(
   file: PricingFile,
   regionName: string
 ): Record<string, PriceRecord> | undefined {
-  return file.regions[regionName] ?? file.globalPrices;
+  // `globalPrices` is set by `mergeNonRegionPrices` on a loaded file. A file
+  // built or handed in without that pre-merge (a fixture, a test, an older
+  // memo entry) still has to fall back the way live does, so resolve the
+  // region-less bucket directly rather than returning undefined.
+  return file.regions[regionName] ?? file.globalPrices ?? regionPriceMap(file, regionName);
 }
 
 export async function loadMapping(

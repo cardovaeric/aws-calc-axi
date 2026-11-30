@@ -1087,17 +1087,44 @@ export function strategyPathValue(refer: unknown, path: unknown): number {
   return Number.isFinite(numeric) ? numeric : 0;
 }
 
+/**
+ * The duration labels the calculator saves in `utilizationUnit`, mapped to the
+ * internal duration ids. Live stores the label the dropdown shows, so its own
+ * saved payloads read `"Hours/Week"` and `"% Utilization/Month"`; the internal
+ * ids (`hoursPerWeek`) are what `UTILIZATION_DURATIONS` is keyed by.
+ *
+ * Evidence: the Bulk import EC2 Dedicated Hosts payload in
+ * `receipts/probes/w46-amazon-ec2-dedicated-hosts-live-writes.json` saves
+ * `"utilizationUnit": "Hours/Week"`, and the live editor recomputes that row at
+ * 100 hours a week (`100 / 168 * 730 = 434.52` hours a month).
+ */
+const UTILIZATION_UNIT_LABELS: Record<string, string> = {
+  "% Utilization/Month": "percentagePerMonth",
+  "%Utilized/Month": "percentagePerMonth",
+  "Hours/Day": "hoursPerDay",
+  "Hours/Week": "hoursPerWeek",
+  "Hours/Month": "hoursPerMonth",
+  "Minutes/Day": "minutesPerDay",
+  "Minutes/Month": "minutesPerMonth",
+};
+
+/** The internal duration id for a saved utilization unit (id or live label). */
+export function utilizationDurationId(unit: string): string {
+  if (UTILIZATION_DURATIONS[unit]) return unit;
+  const labelled = UTILIZATION_UNIT_LABELS[unit];
+  return labelled && UTILIZATION_DURATIONS[labelled] ? labelled : "percentagePerMonth";
+}
+
 /** Utilization hours a strategy holds for a `consistent` workload. */
 export function strategyUtilization(value: unknown): { value: number; unit: string; hours: number } {
   const record = typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {};
   const unit = typeof record["utilizationUnit"] === "string" ? record["utilizationUnit"] : "percentagePerMonth";
   const entered = Number(record["utilizationValue"]);
   const amount = Number.isFinite(entered) ? entered : 100;
-  const durationId = UTILIZATION_DURATIONS[unit] ? unit : "percentagePerMonth";
   return {
     value: amount,
     unit,
-    hours: utilizationHours(amount, durationId, false),
+    hours: utilizationHours(amount, utilizationDurationId(unit), false),
   };
 }
 

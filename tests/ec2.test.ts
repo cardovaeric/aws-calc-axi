@@ -1033,3 +1033,20 @@ test("strategyUtilization converts the utilisation entry to hours", () => {
   });
   assert.equal(strategyUtilization({ utilizationValue: 50, utilizationUnit: "percentagePerMonth" }).hours, 365);
 });
+
+test("strategyUtilization reads the unit label live saves, not only the internal id", () => {
+  // Live saves the dropdown label: the Bulk import EC2 Dedicated Hosts payload
+  // carries `"utilizationUnit": "Hours/Week"` with no value, and the live editor
+  // prices 100 hours a week as 100 / 168 * 730 = 434.5238 hours a month.
+  assert.equal(strategyUtilization({ utilizationUnit: "Hours/Week" }).hours, 434.5239);
+  assert.equal(
+    strategyUtilization({ utilizationValue: 100, utilizationUnit: "Hours/Week" }).hours,
+    434.5239
+  );
+  assert.equal(strategyUtilization({ utilizationValue: 24, utilizationUnit: "Hours/Day" }).hours, 730);
+  assert.equal(strategyUtilization({ utilizationValue: 730, utilizationUnit: "Hours/Month" }).hours, 730);
+  assert.equal(
+    strategyUtilization({ utilizationValue: 100, utilizationUnit: "% Utilization/Month" }).hours,
+    730
+  );
+});

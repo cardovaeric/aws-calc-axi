@@ -28,7 +28,10 @@ function rendered(...codes: string[]): unknown {
 }
 
 async function realReceiptFiles(): Promise<ReceiptFile[]> {
-  const names = (await readdir(join(ROOT, "receipts")))
+  // Research probes live in receipts/probes/; read them too so this test classifies
+  // the same file set scripts/coverage.ts does.
+  const names = (await readdir(join(ROOT, "receipts"), { recursive: true }))
+    .map((name) => String(name).replace(/\\/g, "/"))
     .filter((name) => name.endsWith(".json"))
     .sort();
   const files: ReceiptFile[] = [];
@@ -144,8 +147,13 @@ test("a stored simulation is still simulation evidence without a verdict", () =>
 test("a research probe is never evidence", () => {
   const sets = classifyReceipts([
     file("receipts/probe.json", { kind: "research-probe", services: [{ serviceCode: "awsGlue" }] }),
+    file("receipts/probes/w29-probe.json", {
+      kind: "research-probe",
+      services: [{ serviceCode: "amazonEc2DedicatedHosts" }],
+    }),
   ]);
   assert.equal(sets.ledger.has("awsGlue"), false);
+  assert.equal(sets.ledger.has("amazonEc2DedicatedHosts"), false);
   assert.equal(sets.ledger.size, 0);
 });
 

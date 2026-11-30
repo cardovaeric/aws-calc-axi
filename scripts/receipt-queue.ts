@@ -84,7 +84,10 @@ export function isClean(row: QueueRow): boolean {
  * (`analysis/FINDINGS.md` section 25).
  */
 export function noLivePage(row: QueueRow): boolean {
-  return row.next_action.includes("no live page");
+  // Case-insensitive on purpose: two wordings exist ("Keep the native fixture; no live page
+  // (isActive=false: ...)" for a stale entry and "No live page; research probe is the ceiling: ..."
+  // for the ec2Down rows), and the marker must not depend on which one a row uses.
+  return row.next_action.toLowerCase().includes("no live page");
 }
 
 /** A row is proved when it holds any evidence: ledger, conformance, or simulation. */

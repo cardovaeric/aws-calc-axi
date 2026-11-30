@@ -1713,7 +1713,13 @@ is dropped). Six entries are `"false"`, and they fall into three classes:
 Verified live on 2026-11-30 with `agent-browser`, read-only:
 
 - `#/addService/<code>` answers **"Sorry, something went wrong. Return to the AWS Pricing
-  Calculator."** for all six codes - no configuration page at all.
+  Calculator."** for the four stale and deprecated codes - no configuration page at all.
+- The two `ec2Down` codes are the exception, and the correction matters: they do not show the
+  error page. `#/addService/eC2Next` and `#/addService/amazonEc2DedicatedHosts` are rewritten by a
+  literal alias table to `#/addService/ec2Enhancement` and then
+  `#/createCalculator/ec2-enhancement`, so the EC2 form loads and a saved row is produced with no
+  trace of the requested code. The chain, the bundle offsets and the editor echo are measured in
+  section 27.
 - The controls render normally: `#/addService/amazonS3Standard` (active) shows the S3 Standard
   form, and `#/addService/amazonDevOpsGuru` and `#/addService/awsOutposts` (advisory-only pages)
   show their Info card. So the error is the route refusing the code, not a broken page or a
@@ -1728,7 +1734,10 @@ A saved estimate for an inactive code still renders. `receipts/prep-c-13-amazon-
 published `#/estimate?id=4c887802634799a753673c93b42846a8eb259d76` for `amazonChime` (inactive),
 passed the read-only render and the recompute, and the page is live today with the deprecation
 banner. The share page rehydrates `calculationComponents` and never consults the Add-service
-list, so an API publish can still create verifiable evidence for a code no user can configure.
+list, so an API publish can still produce a page for a code no user can configure. What that page
+proves depends on the code: for the two `ec2Down` codes the recompute is vacuous (the row is
+read-only and keeps the posted cost, section 27), and the Chime receipt's own oracle holds one
+read-only row too, so the same doubt is worth applying before a receipt like it is called proof.
 
 ### The two zero publishes (2026-11-30)
 
@@ -1776,12 +1785,18 @@ the addService route answers "Sorry, something went wrong", so the calculator ca
 ```
 
 `scripts/receipt-queue.ts` keeps every row whose `next_action` says "no live page" out of the
+<<<<<<< HEAD
 queue (`noLivePage()`), which covers the two unproved stale rows and the two `ec2Down` rows that
 already carried the phrase. A stale row that *is* proved (`amazonS3`) no longer says "no live
 page": the tracker keeps the ledger action and appends the context note from
 `STALE_ENTRY_REASONS`, so `noLivePage()` does not match it and only `isProved()` keeps it out of
 the queue. `tests/receipt-queue.test.ts` asserts that the two unproved rows name their reason and
 are absent from the queue. The per-row evidence is D-PREP-E-1..E-2 in
+=======
+queue (`noLivePage()`), which covers these three rows and the two `ec2Down` rows (section 27).
+`tests/receipt-queue.test.ts` asserts that each of the three names its reason
+and is absent from the queue. The per-row evidence is D-PREP-E-1..E-2 in
+>>>>>>> a355cb5 (Record the two ec2Down rows as no-live-page with a research probe)
 `analysis/PREPARED_E.json`.
 
 ## 26. The MDC rack reports a one-year price as a monthly line (2026-11-30)
@@ -1814,3 +1829,131 @@ the renewal meter is named: `US East (N. Virginia)` holds four keys - three opaq
 exist only under the two AWS GovCloud buckets. So the additional-year answer must be yes to
 reach a priced line at all; answering no bills 0.00 through five absent meters, and pricing the
 same configuration in `us-gov-west-1` reaches the full set (1,562,830.00 for 10 racks).
+
+## 27. The two `ec2Down` rows: no page, a Read-only echo, and why a receipt would be vacuous (2026-11-30)
+
+`eC2Next` and `amazonEc2DedicatedHosts` are the only two P0 rows the tracker still calls unproved
+while everything around them is certified. Both are statically clean and both price natively, and
+until now the tracker said only that `#/addService/<code>` redirects to the EC2 form. This section
+records what the live calculator does with each code, measured on 2026-11-30, and why the row stays
+unproved: not because nobody has got to it, but because the calculator never computes these
+services any more, so a render receipt would only echo the payload back. Evidence:
+`receipts/probes/w29-amazon-ec2-dedicated-hosts.json` and `receipts/probes/w29-ec2-next.json`
+(kind `research-probe`, so the verdict gate in `src/ledger.ts` does not count them). Offsets are
+byte offsets into the same `42c3e45d-.../static/js/bundle.js` build section 21 cites
+(sha256 `adbd5f41...`).
+
+### 27.1 The redirect chain is an explicit alias table
+
+Both codes are rewritten in two steps, and both land on the same EC2 form:
+
+| requested | chain | final URL | final page |
+| --- | --- | --- | --- |
+| `#/addService/amazonEc2DedicatedHosts` | `#/addService/amazonEc2DedicatedHosts` -> `#/addService/ec2Enhancement` -> `#/createCalculator/ec2-enhancement` | `#/createCalculator/ec2-enhancement` | `Create estimate: Configure Amazon EC2` |
+| `#/addService/eC2Next` | `#/addService/eC2Next` -> `#/addService/ec2Enhancement` -> `#/createCalculator/ec2-enhancement` | `#/createCalculator/ec2-enhancement` | `Create estimate: Configure Amazon EC2` |
+
+The mechanism is a literal map in `renderAddServicesModal`, not a catalog lookup:
+
+```text
+9334215  {EC2:"ec2-enhancement",eC2Next:"ec2Enhancement",
+          EC2DedicatedHosts:"ec2-enhancement",amazonEc2DedicatedHosts:"ec2Enhancement"}
+9334517  if(Object(qv.f)()&&r in t)return a.a.createElement(Rb,
+           {to:"/addService/".concat(t[r]).concat(e.location.search)})
+9347827  const e=qv.f()?"ec2Enhancement":"amazonEc2DedicatedHosts"   // calculator route
+```
+
+`qv.f()` is a feature flag and it is on in this build. The rewrite is specific to these four
+aliases: `#/addService/zzzNotARealService` falls back to the service picker `#/addService`, and
+`#/addService/amazonChime` (inactive, not aliased) lands on `#/addService` with the live error page
+"Sorry, something went wrong. Return to the AWS Pricing Calculator.". The `createCalculator` route
+by slug or code fails for both rows too (`#/createCalculator/EC2`, `/EC2DedicatedHosts`,
+`/amazonEc2DedicatedHosts` all end on `#/addService`), so there is no URL that serves the old form.
+
+The Add service search agrees with the redirect: searching `Dedicated Hosts` returns exactly two
+cards, Amazon EC2 and Amazon Elastic Graphics. There is no Amazon EC2 Dedicated Hosts card. The
+`ec2Enhancement` catalog entry carries `searchKeywords: ["EC2 Dedicated Hosts", "Dedicated Hosts",
+"EC2"]`, so the retired product's search terms were moved onto the new service.
+
+### 27.2 What the form produces when the request came from the code
+
+Nothing that identifies the code. With the redirected form at its defaults, `Save and add service`
+produces the same row from both requests:
+
+```text
+Amazon EC2 | 0.00 USD upfront | 1.53 USD/month | US East (Ohio)
+Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1),
+Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr  No Upfront), ...
+```
+
+The two requests produce byte-identical rows (`receipts/screenshots/w29-row-from-ec2next.png` and
+`receipts/screenshots/w29-row-from-amazon-ec2-dedicated-hosts.png`), which is the cleanest proof
+that the requested code leaves no trace. The form's `Tenancy` dropdown does offer `Dedicated Hosts`,
+but that is the instance-on-host product: the default offered instance prices at 75.19 USD/month,
+while this service's unit is a host (m5 OnDemand, 3,700.37 USD/month).
+
+Bulk import is the one place the words "EC2 Dedicated Hosts" still name a configurable service:
+`#/bulk-import` offers EC2 Instances, EC2 Dedicated Hosts and Elastic Block Store (EBS). The
+template's metadata sheet maps its rows to `template` / `tenancy` / `Dedicated Hosts`, and the
+imported estimate confirms it: two sample rows produced `Amazon EC2`, 5,402.20 USD/month, config
+summary `Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 2), Advance EC2
+instance (c5), ...`. So the dedicated-host surface is alive, but it is the EC2 service
+(`ec2Enhancement`), and it never produces an `amazonEc2DedicatedHosts` row.
+
+### 27.3 A saved estimate under the code still renders, and the editor echoes it
+
+The save endpoint does accept the legacy codes, so the earlier shorthand "no saved estimate can
+exist under their own code" was wrong. What cannot exist is a user route that creates one. Two
+links show what the page does with a posted estimate:
+
+| row | link | posted code | rendered row | rendered figure |
+| --- | --- | --- | --- | --- |
+| `amazonEc2DedicatedHosts` | `#/estimate?id=d6c52348af253007b216e36b8eee7306b833a93d` | `amazonEc2DedicatedHosts` / `ec2dedicatedHost` | `ec2dedicatedHost` | 3,703.37 USD/month (native 3,700.37 host + 3.00 storage) |
+| `eC2Next` | `#/estimate?id=3c809fb2a95a9b0cbc3cda2f3660ba5b7a139621` | `eC2Next` / `quickEstimate` + `advanceEstimate` | `quickEstimate`, `advanceEstimate` | 4.90 + 10.89 = 15.79 USD/month |
+
+The row name is the template id because the catalog entry is `isActive: "false"` and live rebuilds
+an inactive service from a stub with no `serviceName` (offset 2975652, `serviceName:
+R.serviceName || O`, already recorded in section 20 and `tests/row-name.test.ts`). That part is
+understood and the engine now predicts it, which is exactly why the next point matters.
+
+Clicking `Update estimate` turns the page into the editor and shows the banner "One of more services
+in your estimate are not compatible with the latest calculator release(s) and are available as
+read-only.", and every row's status becomes `Read-only Info` (the bundle's `readOnly:"Read-only"`,
+offset 60671). The figures do not change, and the decisive experiment shows why:
+
+- The same configuration was posted with a knowingly wrong `serviceCost` of 1.00
+  (`#/estimate?id=f793bfa9c4a453084ff683ef514df7bb65872184`).
+- The read-only page showed 1.00 USD.
+- After `Update estimate` it still showed **1.00 USD**, not 3,703.37, with the same banner and the
+  same `Read-only Info` status.
+
+So the live editor does not recompute an inactive service. It keeps the posted cost (the rehydration
+write stores it as `oldServiceCost: I()(D || P)`, offset 2975652), which means an `--oracle-editor`
+run on these codes reports `pass` by echoing the payload. The W9 note that "the page carries the
+engine's figures" was true but weak: the page carries whatever was posted, and it would have carried
+a wrong figure just as happily.
+
+### 27.4 Why the tracker keeps these rows unproved
+
+A `verdict: "pass"` publication receipt is currently obtainable - measured for
+`amazonEc2DedicatedHosts` on 2026-11-30 (render pass, editor oracle pass), and reachable for
+`eC2Next` by the same route since its rows are also read-only and the engine now predicts the
+template-id name - and it must not be turned into a ledger row:
+
+- the render diff passes because the engine predicts the template-id row name;
+- the editor oracle passes because the editor echoes the saved `serviceCost`;
+- neither figure was computed by the live calculator.
+
+That is the same class of defect as a silent zero, one layer up: a plausible pass that proves
+nothing. The honest evidence is the probe under `receipts/probes/`, and the tracker's
+`next_action` says so: "No live page; research probe is the ceiling", with the alias chain and the
+Read-only echo as the checkable reason, and the probe path named.
+
+What would change this, and how to check it in a minute:
+
+1. Open `#/addService/amazonEc2DedicatedHosts` (or `eC2Next`). If it still lands on
+   `#/createCalculator/ec2-enhancement`, nothing has changed.
+2. Open a saved estimate under the code and click `Update estimate`. If the row still reads
+   `Read-only Info`, the editor still is not recomputing it, and a receipt is still an echo.
+3. If either check fails, the service is served again and a normal render plus editor oracle becomes
+   possible; the probe is then replaceable by a receipt. The same applies if Bulk import's
+   `EC2 Dedicated Hosts` template ever starts saving `amazonEc2DedicatedHosts` rows.

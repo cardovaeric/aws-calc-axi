@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e fallback IoT SiteWise retrieval",
+  "specHash": "cfb412d85cb67e5a",
+  "payloadHash": "f038839c094a666f",
+  "url": "https://calculator.aws/#/estimate?id=52e1aa7e9bd0bb9f1945e545d956dab582c70c1f",
+  "savedKey": "52e1aa7e9bd0bb9f1945e545d956dab582c70c1f",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:01:38.559Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 224.96,
+    "upfront": 0,
+    "total12m": 2699.52,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsIoTSiteWise",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 224.96,
+        "upfront": 0,
+        "summary": "Number of daily measurements (20), Number of tags or sensors (20), Cloud data availablity (20 seconds), Percentage of data that can be buffered at the edge (%) (1), Buffer period (20 minutes), Number of messages in response to egress API calls (20 per day), Number of messages in response to API calls measured in 20 KB increments (20 per day), Total computations of metrics and transforms (20 per day), Volume of data (GB) (20), Enable 6 hour data export to customer owned S3 bucket (Disabled), Optimize your bandwidth usage (Disabled), Count of monthly active users (20), Cost of Egress from IoT Sitewise Pricing Tool (20)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsIoTSiteWise",
+        "monthly": 224.96,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 224.96,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=52e1aa7e9bd0bb9f1945e545d956dab582c70c1f",
+    "title": "axi-e2e fallback IoT SiteWise retrieval",
+    "monthly": "224.96 USD",
+    "upfront": "0.00 USD",
+    "annual": "2,699.52 USD",
+    "monthlyValue": 224.96,
+    "upfrontValue": 0,
+    "annualValue": 2699.52,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "52e1aa7e9bd0bb9f1945e545d956dab582c70c1f",
+    "services": [
+      {
+        "name": "AWS IoT SiteWise",
+        "upfront": "0.00 USD",
+        "monthly": "224.96 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of daily measurements (20), Number of tags or sensors (20), Cloud data availablity (20 seconds), Percentage of data that can be buffered at the edge (%) (1), Buffer period (20 minutes), Number of messages in response to egress API calls (20 per day), Number of messages in response to API calls measured in 20 KB increments (20 per day), Total computations of metrics and transforms (20 per day), Volume of data (GB) (20), Enable 6 hour data export to customer owned S3 bucket (Disabled), Optimize your bandwidth usage (Disabled), Count of monthly active users (20), Cost of Egress from IoT Sitewise Pricing Tool (20)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:01:40.650Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=52e1aa7e9bd0bb9f1945e545d956dab582c70c1f",
+    "savedKey": "52e1aa7e9bd0bb9f1945e545d956dab582c70c1f",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=52e1aa7e9bd0bb9f1945e545d956dab582c70c1f",
+      "title": "axi-e2e fallback IoT SiteWise retrieval",
+      "monthly": "224.96 USD",
+      "upfront": "0.00 USD",
+      "annual": "2,699.52 USD",
+      "monthlyValue": 224.96,
+      "upfrontValue": 0,
+      "annualValue": 2699.52,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 224.96,
+      "loadedEstimateId": "52e1aa7e9bd0bb9f1945e545d956dab582c70c1f",
+      "services": [
+        {
+          "name": "AWS IoT SiteWise",
+          "upfront": "0.00 USD",
+          "monthly": "224.96 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of daily measurements (20), Number of tags or sensors (20), Cloud data availablity (20 seconds), Percentage of data that can be buffered at the edge (%) (1), Buffer period (20 minutes), Number of messages in response to egress API calls (20 per day), Total computations of metrics and transforms (20 per day), Number of messages in response to API calls measured in 20 KB increments (20 per day), Volume of data (GB) (20), Enable 6 hour data export to customer owned S3 bucket (Disabled), Optimize your bandwidth usage (Disabled), Count of monthly active users (20), Cost of Egress from IoT Sitewise Pricing Tool (20)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:01:41.883Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 224.96,
+      "serviceRowsMonthly": 224.96,
+      "stateTotalMonthly": 224.96,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e fallback IoT SiteWise retrieval",
+    "monthly": 224.96,
+    "upfront": 0,
+    "annual": 2699.52,
+    "services": [
+      {
+        "name": "AWS IoT SiteWise",
+        "monthly": 224.96,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of daily measurements (20), Number of tags or sensors (20), Cloud data availablity (20 seconds), Percentage of data that can be buffered at the edge (%) (1), Buffer period (20 minutes), Number of messages in response to egress API calls (20 per day), Number of messages in response to API calls measured in 20 KB increments (20 per day), Total computations of metrics and transforms (20 per day), Volume of data (GB) (20), Enable 6 hour data export to customer owned S3 bucket (Disabled), Optimize your bandwidth usage (Disabled), Count of monthly active users (20), Cost of Egress from IoT Sitewise Pricing Tool (20)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

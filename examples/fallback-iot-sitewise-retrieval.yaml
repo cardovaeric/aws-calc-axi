@@ -1,0 +1,26 @@
+# Fallback-slice bundle 6: AWS IoT SiteWise, the retrieval/warm-storage form live
+# renders in us-east-2. The "Retrieval Inputs" card hides its SQL-retrieval input
+# because `D1R2tngjtI8XTcSW_lOEhyE0vQe8-Mcg1RHAhU_EjKo` is published in 10 of the
+# file's 12 buckets and not in Ohio (analysis/W25_HASHED_METERS.md), so the
+# `price_for_datascanned` line bills 0 as a substitution, as live does. The
+# anomaly/assistant cards are hidden for the same reason and are not set here.
+# Live, in us-east-2, renders 224.96 for these inputs (4.96 ingestion/retrieval/
+# computations/warm-storage/volume + 200.00 monitor + 20.00 egress).
+name: axi-e2e fallback IoT SiteWise retrieval
+currency: USD
+locale: en_US
+services:
+  - code: awsIoTSiteWise
+    region: us-east-2
+    set:
+      number_of_daily_measurements: 20
+      Number_of_tags_sensors: 20
+      cloud_data_availability: { value: 20, unit: sec }
+      data_buffered_at_the_edge: 100
+      buffer_period: { value: 20, unit: min }
+      numberofmessages_egressapicalls: { value: 20, unit: perDay }
+      numberofmessages_apicalls_2: { value: 20, unit: perDay }
+      numberof_computations_1: { value: 20, unit: perDay }
+      volume_of_monthly_data: 20
+      count_of_monthly_activeusers: 20
+      number_of_egress: 20

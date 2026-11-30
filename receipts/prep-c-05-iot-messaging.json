@@ -1,0 +1,276 @@
+{
+  "estimate": "axi-e2e prep C iot and messaging",
+  "specHash": "8c721ada74d694fc",
+  "payloadHash": "348f0010d55233a4",
+  "url": "https://calculator.aws/#/estimate?id=d0100fe913e2cdfa1bcb44cccab4de2cc74fa354",
+  "savedKey": "d0100fe913e2cdfa1bcb44cccab4de2cc74fa354",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:05:25.661Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 252.22,
+    "upfront": 0,
+    "total12m": 3026.64,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsIoTCoreHttp",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 0.11,
+        "upfront": 0,
+        "summary": "Number of devices (HTTP) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+      },
+      {
+        "code": "awsIoTCoreMqtt",
+        "template": "iotAllPricing",
+        "region": "us-east-1",
+        "monthly": 0.46,
+        "upfront": 0,
+        "summary": "Number of devices (MQTT) (100), Average number of connection minutes for a device (0), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+      },
+      {
+        "code": "sftp",
+        "template": "awsTransferForSFTP",
+        "region": "us-east-2",
+        "monthly": 232.1,
+        "upfront": 0,
+        "summary": "Total number of server endpoints with SFTP enabled (1), Data uploaded per month over SFTP server endpoints (100 GB), Data downloaded per month over SFTP server endpoints (100 GB), Data uploaded per month over SFTP to be decrypted using PGP (10 GB), Number of connector calls (100), Data sent or retrieved per month using SFTP connectors (10 GB)"
+      },
+      {
+        "code": "appSyncEventApi",
+        "template": "appSyncEventAPI_calcs",
+        "region": "us-east-2",
+        "monthly": 9.44,
+        "upfront": 0,
+        "summary": "Number of connected clients (1000), Inbound messages published from backend (1000 per day), Inbound messages published per client (100 per day), Oubound messages received per client (100 per day), Connection requests per client (10 per day), Subscription requests per client (10 per day), Unsubscribe requests per client (10 per day), Event handler invocations (100 per day), Connection minutes per client (1000 per day)"
+      },
+      {
+        "code": "fifoTopics",
+        "template": "sns_t2",
+        "region": "us-east-2",
+        "monthly": 10.11,
+        "upfront": 0,
+        "summary": "Requests (10 million per month), Average message size (4 KB), Number of subscriptions (10), Retention Period (4 days), The amount of outbound payload data scanned per month (10 GB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsIoTCoreHttp",
+        "monthly": 0.11,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIoTCoreMqtt",
+        "monthly": 0.46,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sftp",
+        "monthly": 232.1,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "appSyncEventApi",
+        "monthly": 9.44,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "fifoTopics",
+        "monthly": 10.11,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 252.22,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=d0100fe913e2cdfa1bcb44cccab4de2cc74fa354",
+    "title": "axi-e2e prep C iot and messaging",
+    "monthly": "252.22 USD",
+    "upfront": "0.00 USD",
+    "annual": "3,026.64 USD",
+    "monthlyValue": 252.22,
+    "upfrontValue": 0,
+    "annualValue": 3026.64,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "d0100fe913e2cdfa1bcb44cccab4de2cc74fa354",
+    "services": [
+      {
+        "name": "HTTP",
+        "upfront": "0.00 USD",
+        "monthly": "0.11 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of devices (HTTP) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+        "status": null
+      },
+      {
+        "name": "MQTT",
+        "upfront": "0.00 USD",
+        "monthly": "0.46 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of devices (MQTT) (100), Average number of connection minutes for a device (0), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+        "status": null
+      },
+      {
+        "name": "SFTP",
+        "upfront": "0.00 USD",
+        "monthly": "232.10 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of server endpoints with SFTP enabled (1), Data uploaded per month over SFTP server endpoints (100 GB), Data downloaded per month over SFTP server endpoints (100 GB), Data uploaded per month over SFTP to be decrypted using PGP (10 GB), Number of connector calls (100), Data sent or retrieved per month using SFTP connectors (10 GB)",
+        "status": null
+      },
+      {
+        "name": "AppSync Events",
+        "upfront": "0.00 USD",
+        "monthly": "9.44 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of connected clients (1000), Inbound messages published from backend (1000 per day), Inbound messages published per client (100 per day), Oubound messages received per client (100 per day), Connection requests per client (10 per day), Subscription requests per client (10 per day), Unsubscribe requests per client (10 per day), Event handler invocations (100 per day), Connection minutes per client (1000 per day)",
+        "status": null
+      },
+      {
+        "name": "FIFO Topics",
+        "upfront": "0.00 USD",
+        "monthly": "10.11 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Requests (10 million per month), Average message size (4 KB), Number of subscriptions (10), Retention Period (4 days), The amount of outbound payload data scanned per month (10 GB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:05:27.632Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=d0100fe913e2cdfa1bcb44cccab4de2cc74fa354",
+    "savedKey": "d0100fe913e2cdfa1bcb44cccab4de2cc74fa354",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=d0100fe913e2cdfa1bcb44cccab4de2cc74fa354",
+      "title": "axi-e2e prep C iot and messaging",
+      "monthly": "252.22 USD",
+      "upfront": "0.00 USD",
+      "annual": "3,026.64 USD",
+      "monthlyValue": 252.22,
+      "upfrontValue": 0,
+      "annualValue": 3026.64,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 252.22,
+      "loadedEstimateId": "d0100fe913e2cdfa1bcb44cccab4de2cc74fa354",
+      "services": [
+        {
+          "name": "HTTP",
+          "upfront": "0.00 USD",
+          "monthly": "0.11 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of devices (HTTP) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+          "status": "-"
+        },
+        {
+          "name": "MQTT",
+          "upfront": "0.00 USD",
+          "monthly": "0.46 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of devices (MQTT) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+          "status": "-"
+        },
+        {
+          "name": "SFTP",
+          "upfront": "0.00 USD",
+          "monthly": "232.10 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of server endpoints with SFTP enabled (1), Data uploaded per month over SFTP server endpoints (100 GB), Data downloaded per month over SFTP server endpoints (100 GB), Data uploaded per month over SFTP to be decrypted using PGP (10 GB), Number of connector calls (100), Data sent or retrieved per month using SFTP connectors (10 GB)",
+          "status": "-"
+        },
+        {
+          "name": "AppSync Events",
+          "upfront": "0.00 USD",
+          "monthly": "9.44 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of connected clients (1000), Inbound messages published from backend (1000 per day), Inbound messages published per client (100 per day), Oubound messages received per client (100 per day), Connection requests per client (10 per day), Subscription requests per client (10 per day), Unsubscribe requests per client (10 per day), Event handler invocations (100 per day), Connection minutes per client (1000 per day)",
+          "status": "-"
+        },
+        {
+          "name": "FIFO Topics",
+          "upfront": "0.00 USD",
+          "monthly": "10.11 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Requests (10 million per month), Average message size (4 KB), Number of subscriptions (10), Retention Period (4 days), The amount of outbound payload data scanned per month (10 GB)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:05:28.598Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 252.22,
+      "serviceRowsMonthly": 252.22,
+      "stateTotalMonthly": 252.22,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep C iot and messaging",
+    "monthly": 252.22,
+    "upfront": 0,
+    "annual": 3026.64,
+    "services": [
+      {
+        "name": "HTTP",
+        "monthly": 0.11,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of devices (HTTP) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+      },
+      {
+        "name": "MQTT",
+        "monthly": 0.46,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of devices (MQTT) (100), Average number of connection minutes for a device (0), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+      },
+      {
+        "name": "SFTP",
+        "monthly": 232.1,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of server endpoints with SFTP enabled (1), Data uploaded per month over SFTP server endpoints (100 GB), Data downloaded per month over SFTP server endpoints (100 GB), Data uploaded per month over SFTP to be decrypted using PGP (10 GB), Number of connector calls (100), Data sent or retrieved per month using SFTP connectors (10 GB)"
+      },
+      {
+        "name": "AppSync Events",
+        "monthly": 9.44,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of connected clients (1000), Inbound messages published from backend (1000 per day), Inbound messages published per client (100 per day), Oubound messages received per client (100 per day), Connection requests per client (10 per day), Subscription requests per client (10 per day), Unsubscribe requests per client (10 per day), Event handler invocations (100 per day), Connection minutes per client (1000 per day)"
+      },
+      {
+        "name": "FIFO Topics",
+        "monthly": 10.11,
+        "region": "US East (Ohio)",
+        "configSummary": "Requests (10 million per month), Average message size (4 KB), Number of subscriptions (10), Retention Period (4 days), The amount of outbound payload data scanned per month (10 GB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

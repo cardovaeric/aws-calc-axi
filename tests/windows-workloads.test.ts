@@ -1626,7 +1626,7 @@ function csvFields(line: string): string[] {
   return fields;
 }
 
-test("the tracker row reports the implemented surface and names the real wall", async () => {
+test("the tracker row reports the implemented surface, including the dedicated-host cards", async () => {
   const root = join(import.meta.dirname, "..");
   const text = await readFile(join(root, "analysis/coverage-matrix.csv"), "utf8");
   const lines = text.split("\n").filter((line) => line !== "");
@@ -1637,24 +1637,15 @@ test("the tracker row reports the implemented surface and names the real wall", 
   assert.ok(row, "the tracker has a windowsWorkloads row");
   const value = (column: string): string => row![header.indexOf(column)] ?? "";
 
-  assert.equal(value("components_supported"), "43");
+  // 48 of 48 since the dedicated-host cards landed: the engine calls the public
+  // WSPCDedicatedHost job rather than reproducing its packing (analysis/W18
+  // probe, src/data/dedicated-host-job.ts), so the five cards that were once
+  // listed as the wall are now implemented and allowlisted.
+  assert.equal(value("components_supported"), "48");
   assert.equal(value("components_total"), "48");
-  assert.equal(value("surface_pct"), "89.6%");
-  assert.equal(value("static_class"), "blocked:subtype");
-  // Exactly the five dedicated-host instances, and nothing else.
-  assert.equal(
-    value("missing_subtypes"),
-    [
-      "input:dedicatedHostsReviewTable:1",
-      "input:dedicatedHostsCostTable:1",
-      "maths:dedicatedHostsMath:1",
-      "input:sqlSummary:1",
-      "input:windowsSummary:1",
-    ].join(";")
-  );
+  assert.equal(value("surface_pct"), "100.0%");
+  assert.equal(value("static_class"), "clean");
+  assert.equal(value("missing_subtypes"), "");
   assert.equal(value("runtime_use1"), "ok");
   assert.equal(value("runtime_use2"), "ok");
-  // The action names the wall, not just the subtypes to write code for.
-  assert.match(value("next_action"), /WSPCDedicatedHost recommendation job/);
-  assert.match(value("next_action"), /never fetches a Windows savings rate/);
 });

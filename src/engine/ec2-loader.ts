@@ -10,6 +10,10 @@
 import type { CacheOptions } from "../cache.ts";
 import { loadEc2PriceData, loadSpotDiscounts, type Ec2PriceData } from "../data/ec2-pricing.ts";
 import {
+  loadEc2HostPriceData,
+  type Ec2HostPriceLoader,
+} from "../data/dedicated-host-pricing.ts";
+import {
   templateComponents,
   type Component,
   type ServiceDefinition,
@@ -47,6 +51,8 @@ export interface PrepareEc2Options {
   regionName: string;
   currency?: string;
   cache?: CacheOptions;
+  /** Test seam for the dedicated-host price index (`tenancy=host`). */
+  hostPriceLoader?: Ec2HostPriceLoader;
 }
 
 function scalarOverride(value: unknown): unknown {
@@ -119,12 +125,7 @@ export async function prepareEc2Price(
   const os = ec2OperatingSystem(osId);
   const tenancy = ec2Tenancy(tenancyId);
   if (tenancy === "Host") {
-    throw new EngineError(
-      "EC2 dedicated hosts use the dedicatedhost-calc PLC_2.0 tree, which this " +
-        "engine does not price; choose shared or dedicated tenancy",
-      "UNSUPPORTED_INPUT",
-      { componentId: fetcher.id, tenancy }
-    );
+    return prepareHostTenancy({ inputs, fetcher, options, currency });
   }
 
   const strategy = await resolveStrategy(inputs, options, tenancy);
@@ -151,6 +152,90 @@ export async function prepareEc2Price(
       : {};
 
   return { fetcherId: fetcher.id, data, strategy, spot };
+}
+
+/**
+ * The host family the template's `ec2InstanceSearch` selects, or `""`.
+ *
+ * The search's saved value is the instance-type (here: host family) name, so a
+ * spec's override is the family itself or an object carrying it.
+ */
+function requestedHostFamily(inputs: Component[], overrides: Record<string, unknown>): string {
+  const search = inputs.find((component) => component.subType === "ec2InstanceSearch");
+  if (!search) return "";
+  const raw = scalarOverride(overrides[search.id]);
+  if (typeof raw === "string") return raw;
+  if (typeof raw === "object" && raw !== null) {
+    const record = raw as Record<string, unknown>;
+    const direct = record["instanceType"] ?? record["instanceName"];
+    if (typeof direct === "string") return direct;
+    const attributes = record["attributes"];
+    if (typeof attributes === "object" && attributes !== null) {
+      const name = (attributes as Record<string, unknown>)["aws:ec2:instanceType"];
+      if (typeof name === "string") return name;
+    }
+  }
+  return "";
+}
+
+/**
+ * `tenancy=host`: live prices the dedicated host from `dedicatedhost-calc` and
+ * adds the dedicated-host EBS card, exactly like the shared path adds EBS.
+ *
+ * The host model is the EC2 form's own strategy, so the host rate has to reach
+ * the same `ec2AdvPricingStrategyMath` state shape. `loadEc2HostPriceData`
+ * builds that index from the `dedicatedhost-calc` records, which carry On-Demand
+ * and Reserved rates only: a savings-plan or convertible selection has no host
+ * record and refuses with a named reason rather than borrowing an unrelated
+ * rate.
+ */
+async function prepareHostTenancy(args: {
+  inputs: Component[];
+  fetcher: Component;
+  options: PrepareEc2Options;
+  currency: string;
+}): Promise<Ec2Prefetch> {
+  const { inputs, fetcher, options, currency } = args;
+  const strategy = await resolveStrategy(inputs, options, "Host");
+  if (strategy.model === "spot") {
+    throw new EngineError(
+      "dedicatedhost-calc publishes no Spot rate for dedicated hosts; " +
+        "choose On-Demand or a Standard Reserved host",
+      "UNSUPPORTED_INPUT",
+      { componentId: fetcher.id, model: strategy.model }
+    );
+  }
+  if (strategy.model === "costOptimized") {
+    throw new EngineError(
+      "the cost-optimized strategy is not implemented for dedicated hosts: " +
+        "dedicatedhost-calc prices On-Demand and Standard Reserved hosts only",
+      "UNSUPPORTED_INPUT",
+      { componentId: fetcher.id, model: strategy.model }
+    );
+  }
+
+  const family = requestedHostFamily(inputs, options.overrides);
+  if (family === "") {
+    throw new EngineError(
+      "the EC2 dedicated-host tenancy needs a host family: set the " +
+        "ec2InstanceSearch value (for example \"m5\") so dedicatedhost-calc can " +
+        "price the host",
+      "UNSUPPORTED_INPUT",
+      { componentId: fetcher.id, tenancy: "Host" }
+    );
+  }
+
+  const plan = planOf(strategy);
+  const loader = options.hostPriceLoader ?? loadEc2HostPriceData;
+  const data = await loader({
+    regionName: options.regionName,
+    families: [family],
+    ...(plan ? { plan } : {}),
+    currency,
+    ...(options.cache ? { cache: options.cache } : {}),
+  });
+
+  return { fetcherId: fetcher.id, data, strategy, spot: {} };
 }
 
 /**

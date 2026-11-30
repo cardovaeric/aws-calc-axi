@@ -144,6 +144,7 @@
       "estimateDate": "Estimate date: November 30, 2026",
       "banner": null,
       "readOnlyNotice": false,
+      "stateTotalMonthly": 8.53,
       "services": [
         {
           "name": "Amazon EC2",
@@ -184,7 +185,7 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T04:48:38.106Z"
+      "capturedAt": "2026-11-30T04:58:13.832Z"
     },
     "mismatches": [
       {
@@ -198,7 +199,13 @@
         "actual": "102.12"
       }
     ],
-    "verdict": "fail"
+    "verdict": "fail",
+    "banner": {
+      "bannerMonthly": 8.51,
+      "serviceRowsMonthly": 8.53,
+      "stateTotalMonthly": 8.53,
+      "bannerMatchesServiceRows": false
+    }
   },
   "expectation": {
     "title": "axi-e2e EC2 workload graphs",
@@ -239,5 +246,6 @@
     "groupRows": []
   },
   "mismatches": [],
-  "verdict": "pass"
+  "verdict": "fail",
+  "verdictReason": "oracle: monthly, annual; oracle banner: 8.51 vs service rows 8.53 (state total 8.53)"
 }

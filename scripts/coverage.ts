@@ -47,12 +47,17 @@ const SUPPORTED_INPUT = new Set([
   "utilization",
   "columnFormIPM",
   "dataTransferV2",
-  // EC2 advanced pricing. `workload` is deliberately absent: its live editor
-  // offers four graphs and only `consistent` is implemented (see
-  // `closedOptions`), so listing it would repeat the original defect in
-  // reverse. Everything below has a handler, unit tests, and a live receipt.
+  // EC2 advanced pricing. `workload` covers all four live graphs (consistent,
+  // daily, weekly, monthly) and `ec2AdvPricingStrategy` all six legacy plans,
+  // including the cost-optimized Reserved/On-Demand mix. `tests/ec2.test.ts`
+  // proves each: the daily/weekly/monthly split maths and live rounding, the
+  // saved and runtime shapes and the summaries, the cost-optimized plan and its
+  // missing-rate fail-closed path. Everything below has a handler and a live
+  // receipt unless the service is `ec2Down`.
+  "workload",
   "radioTiles",
   "ec2InstanceSearch",
+  "ec2AdvPricingStrategy",
   "ec2AdvPricingStrategyV2",
   "ec2AdvPricingMetrics",
   "priceSelector",
@@ -499,47 +504,6 @@ async function receipts(): Promise<{ sets: ReceiptSets; files: ReceiptFile[] }> 
 }
 
 /**
- * Declared option surfaces the engine still refuses, named for `next_action`.
- *
- * These are features of a component, not missing subtypes, so they cannot be
- * expressed by the static class: the row keeps the subtype that is genuinely
- * unimplemented (`workload`, or `ec2AdvPricingStrategy` for eC2Next) and this
- * note says which part of it remains. Derived from the definition so the text
- * cannot drift from what the live form offers.
- */
-const UNIMPLEMENTED_WORKLOAD_PATTERNS = new Set(["daily", "weekly", "monthly"]);
-
-function closedOptions(definition: ServiceDefinition): string[] {
-  const notes = new Set<string>();
-  for (const template of definition.templates ?? []) {
-    if (typeof template === "string") continue;
-    for (const card of (template.cards ?? []) as Card[]) {
-      const components = card.inputSection?.components ?? [];
-      const hasWorkload = components.some((component) => text(component.subType) === "workload");
-      for (const component of components) {
-        if (hasWorkload && text(component.subType) === "radioTiles") {
-          const patterns = asArray(component["radioOptions"])
-            .map((option) => text(asRecord(option)?.["value"]))
-            .filter((value) => UNIMPLEMENTED_WORKLOAD_PATTERNS.has(value));
-          if (patterns.length > 0) {
-            notes.add(
-              `the ${patterns.join(", ")} workload patterns (only consistent is implemented)`
-            );
-          }
-        }
-        for (const key of ["options", "radioOptions"]) {
-          const values = asArray(component[key]).map((option) => text(asRecord(option)?.["value"]));
-          if (values.includes("cost-optimized")) {
-            notes.add("the cost-optimized pricing plan (a Reserved and On-Demand mix)");
-          }
-        }
-      }
-    }
-  }
-  return [...notes];
-}
-
-/**
  * A service the calculator has shut down.
  *
  * `calculatorNotification: "ec2Down"` is set on `eC2Next` and
@@ -587,8 +551,6 @@ function withEvidenceNotes(
         : "a research probe is the only possible evidence"
     );
   }
-  const closed = closedOptions(definition);
-  if (closed.length > 0) notes.push(`fails closed: ${closed.join("; ")}`);
   return notes.length > 0 ? `${action}; ${notes.join("; ")}` : action;
 }
 
@@ -998,17 +960,15 @@ component is only partly implemented (the subtype stays listed in
 explicit required values. Runtime \`not-cached\` is a property of this offline
 run, not of the service.
 
-The \`SUPPORTED_*\` allowlists name component subtypes the engine implements, and
-a component whose declared option surface is only partly implemented is not
+The \`SUPPORTED_*\` allowlists name component subtypes the engine implements. A
+component whose declared option surface is only partly implemented is not
 listed: its row keeps the subtype and \`next_action\` names the remaining
-surface. The EC2 advanced-pricing rows are the current example: every
-component has a handler except the \`workload\` pattern editor (only
-\`consistent\` runs; the daily, weekly and monthly graphs fail closed), so they
-stay \`blocked:subtype\` on that one subtype even though both price at runtime
-and the enhancement row holds a passing editor receipt. A service the
-calculator has shut down (\`calculatorNotification: "ec2Down"\`) has no page to
-render; its action says so and points at the research probe that carries the
-native figures.
+surface. The EC2 advanced-pricing rows cleared that bar once \`workload\` and
+\`ec2AdvPricingStrategy\` were implemented (all four graphs and all six legacy
+plans, proven in \`tests/ec2.test.ts\`), so they no longer hold a subtype back.
+A service the calculator has shut down (\`calculatorNotification: "ec2Down"\`)
+has no page to render; its action says so and points at the research probe that
+carries the native figures.
 
 Selector rules (\`subServiceSelector\` rows, \`kind: selector\`):
 

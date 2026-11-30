@@ -154,6 +154,46 @@ function meteredUnitFor(component: Component, context: PricingContext): string {
 }
 
 /**
+ * The record column live reads a `singlePricePoint` price from.
+ *
+ * Live resolves a column key once and uses it everywhere a price record is
+ * read (`analysis/bundle.js` offset 2991348, the maths path, and 498506, the
+ * editor recompute):
+ *
+ *   d = (key, variableKeyId) => {
+ *     let field = key || "price";
+ *     if (variableKeyId && !isMagicWord(variableKeyId)) {
+ *       field = calculationComponents[variableKeyId].value.selectedId
+ *             || calculationComponents[variableKeyId].value;
+ *     }
+ *     return field;
+ *   }
+ *
+ * `key` is a literal column name (`Job Fee`), `variableKeyId` is the id of a
+ * component whose selected value names the column, and neither means the
+ * ordinary `price` field. When `variableKeyId` is declared but has no value,
+ * live drops the literal `key` too (`field` becomes undefined) and falls back
+ * to `price`; this returns undefined for that case, which the resolver reads
+ * the same way.
+ */
+export function priceColumn(
+  component: Component,
+  get: (componentId: string) => unknown
+): string | undefined {
+  const variableKeyId = component["variableKeyId"];
+  if (
+    typeof variableKeyId === "string" &&
+    variableKeyId !== "" &&
+    magicPrice(variableKeyId) === undefined
+  ) {
+    const selected = get(variableKeyId);
+    return typeof selected === "string" && selected !== "" ? selected : undefined;
+  }
+  const key = component["key"];
+  return typeof key === "string" && key !== "" ? key : undefined;
+}
+
+/**
  * Resolve a `singlePricePoint` price the way live does.
  *
  * Live reads the meter out of the regional map and falls back to 0 when the
@@ -166,6 +206,10 @@ function meteredUnitFor(component: Component, context: PricingContext): string {
  * 2. the meter is absent from a loaded region bucket - live bills 0, and the
  *    zero is recorded as a substitution so the row says `substituted:N`;
  * 3. the component is hidden by `displayIf` - it is never evaluated.
+ *
+ * A present meter is read through `priceColumn`: a declared `key` (Snowball's
+ * `Job Fee`) is the amount, and `price` is only the fallback. Billing the
+ * placeholder `1.0000000000` in the `price` field was the W27 defect.
  *
  * A mapping or region bucket that never loaded is our data gap, not live's
  * zero, so that still fails closed.
@@ -181,7 +225,11 @@ export function singlePricePoint(component: Component, context: PricingContext):
   if (!context.prices.has(mapping, meter)) {
     return zeroSubstitution("absent-meter", meter, mapping, component, context);
   }
-  return context.prices.requirePrice(mapping, meter);
+  return context.prices.requirePrice(
+    mapping,
+    meter,
+    priceColumn(component, context.get)
+  );
 }
 
 /** Resolve a `tieredPricing` component into concrete tiers with regional prices. */

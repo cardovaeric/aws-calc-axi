@@ -1992,7 +1992,7 @@ export const LEDGER: LedgerEntry[] = [
     path: "native",
     oracle: "editor",
     notes:
-      "The editor banner reads 923.11 against our 923.12: the page aggregates raw service costs into its banner and rounds once, while its rows and its own estimate total round each service first, so one cent is the whole difference. src/verify.ts allows exactly that cent, only when every row matches, the page's own estimate total matches our 923.12, the annual follows the page's banner, the upfront matches exactly and no support plan is attached; the receipt records the allowance with both figures. Five services have no us-east-2 meter and keep the us-east-1 the fixture sets, and amazonPinpoint keeps its one live-matching absent-meter zero (substituted:1)",
+      "The editor banner reads 923.11 against our 923.12: the page adds each price subtotal already rounded to cents into its banner (AWS IoT Analytics is 23.002412 + 0.634764, so the banner adds 23.00 + 0.63), while its rows and its own estimate total round each service once, so one cent is the whole difference. src/verify.ts allows exactly that cent, only when every row matches, the page's own estimate total matches our 923.12, the annual follows the page's banner, the upfront matches exactly and no support plan is attached; the receipt records the allowance with both figures. Five services have no us-east-2 meter and keep the us-east-1 the fixture sets, and amazonPinpoint keeps its one live-matching absent-meter zero (substituted:1)",
   },
 ];
 

@@ -885,17 +885,26 @@ total by one cent.
 
 What the bundle does (`analysis/bundle.js`, offsets in characters):
 
-- The editor page initialises the banner total as a plain pair, `te={monthly:0,upfront:0}`
-  (9256023), accumulates every service into it at 9256088/9256110, adds support at 9256374, and
-  hands `monthlyCost: te.monthly` straight to the banner (9268471). The accumulation is raw
-  floating-point addition: no per-service rounding anywhere on that path.
+- The editor page seeds the banner total at 9256023, accumulates the current group into it at
+  9256088/9256110 through the helper at 873411-873600, adds support at 9256374, and hands
+  `monthlyCost: te.monthly` straight to the banner (9268471).
+- That helper is the first rounding point: `a = e => Number(new Decimal(e).toFixed(2))` (873411) is
+  applied to **each Monthly subtotal** before it is added (`t.monthly += a(subtotal.value)`, around
+  873590). The banner is therefore a sum of per-subtotal rounded values, not a raw sum.
 - The banner renders that number through `Intl.NumberFormat` with
-  `maximumFractionDigits:"2"` (module 1, export `b` at 6589-6640) - it rounds, it does not
-  truncate, so `923.117176` would print `923.12`. The annual is derived from the same value at
-  9188770 (`monthly x months + upfront`), which is why the annual follows the banner.
-- The stored total - the read-only page, the app's `totalCost`, and this engine - rounds each
-  service first (`Ze`, `Number(sum.toFixed(2))` at 215825) and only then sums
-  (`i.totalCost.monthly+=` at 217761).
+  `maximumFractionDigits:"2"` (module 1, export `b` at 6589-6640) and derives its annual from it at
+  9188770 (`monthly x months + upfront`), which is why the annual follows the banner. On an
+  already-cent value the formatter is a rounding of a rounding; there is no truncation anywhere.
+- The stored total - the read-only page, the app's `totalCost`, and this engine - sums a service's
+  subtotals at full precision and rounds once per service (`Ze`, `Number(sum.toFixed(2))` at
+  215825), then sums the services (`i.totalCost.monthly+=` at 217761).
+
+The measurement agrees with that reading and rules out the alternative. The subtotals of
+`prep-d-02` sum to `923.117176`; per-subtotal rounding gives `923.11` (AWS IoT Analytics alone is
+`23.002412 + 0.634764`, so the banner adds `23.00 + 0.63` and the row rounds `23.637176` to
+`23.64`), while per-service rounding gives `923.12`. The banner's own React prop carries
+`923.1100000000001` - the float noise of summing cent values - not `923.117176`, so the banner is
+not the raw sum rounded once at display either.
 
 The two aggregations can only disagree when some service cost carries a sub-cent part: with
 exact-cent service costs, rounding once and rounding per row give the same cents. The difference
@@ -922,11 +931,13 @@ page still renders `923.12`/`11,077.44`. `tests/banner-allowance.test.ts` covers
 refusal, and every refusal case was mutation-checked by loosening the rule and watching that test
 fail.
 
-The predictive model this replaced, and why it was rejected (2026-11-30). Two workers solved the
-same cent in the same hour. The other solution, `editorBannerRounding` with three tests in
+The predictive model this replaced, and why its rule was rejected (2026-11-30). Two workers solved
+the same cent in the same hour. The other solution, `editorBannerRounding` with three tests in
 `tests/publish-verdict.test.ts`, predicted the banner from our own per-service subtotals and
-allowed a residue of up to five cents. It was removed when this rule landed (main `2080c4f`), for
-three reasons worth keeping:
+allowed a residue of up to five cents. Its rule was rejected when this one landed (main `2080c4f`);
+the mechanism it described - per-subtotal rounding into the banner - was right, and it is credited
+here because the bundle offsets above were first cited from that work. The rule went, and now the
+dead code goes with it, for three reasons worth keeping:
 
 - It predicted the banner from our own arithmetic instead of reading what the page printed, so it
   agreed with this bundle by construction. A banner produced by a different aggregation - or by a

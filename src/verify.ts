@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
+import { decodeLiveText } from "./live-text.ts";
 
 export interface ServiceRow {
   name: string | null;
@@ -507,6 +508,16 @@ export function diffRendered(
 
   const remaining = [...rendered.services];
   const normalize = (value: string): string => value.replace(/\s+/g, " ").trim();
+  // Live's save path stores `configSummary` through an HTML sanitizer, so a raw
+  // label `Gigabytes Inserted & Indexed` is served as `... &amp; ...` and the
+  // read-only page prints that text verbatim. The definition and the editor
+  // recompute both carry the raw label, which is the reference, so decode the
+  // live side only. Expectations are never decoded: an expected label that
+  // spells an entity still fails against live's raw text, and any other label
+  // difference survives, so this cannot hide one. See analysis/FINDINGS.md
+  // section 27.
+  const liveSummary = (value: string | null | undefined): string =>
+    normalize(decodeLiveText(value ?? ""));
   for (const expected of expectation.services ?? []) {
     // Duplicate display names are normal (three EBS rows all render as
     // "Amazon Elastic Block Store (EBS)"). Match the config summary when the
@@ -517,7 +528,7 @@ export function diffRendered(
       index = remaining.findIndex(
         (candidate) =>
           normalize(candidate.name ?? "") === normalize(expected.name) &&
-          normalize(candidate.configSummary ?? "") === wanted
+          liveSummary(candidate.configSummary) === wanted
       );
     }
     if (index < 0) {
@@ -548,7 +559,7 @@ export function diffRendered(
       });
     }
     if (expected.configSummary !== undefined) {
-      const actual = (row.configSummary ?? "").replace(/\s+/g, " ").trim();
+      const actual = liveSummary(row.configSummary);
       const wanted = expected.configSummary.replace(/\s+/g, " ").trim();
       if (actual !== wanted) {
         mismatches.push({ field: `service:${expected.name}:configSummary`, expected: wanted, actual });

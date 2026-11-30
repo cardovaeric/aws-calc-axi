@@ -18,6 +18,7 @@ import type { BuildResult } from "../estimate/builder.ts";
 import type { EstimateSpec } from "../estimate/spec.ts";
 import { canonicalPayload } from "../contract.ts";
 import type { Estimate } from "../contract.ts";
+import { withLiveEncodingUndone } from "../live-text.ts";
 import { savedKeyFromUrl } from "../endpoints.ts";
 
 export const publishFlags = {
@@ -446,13 +447,19 @@ async function assembleReceipt(options: {
  * A receipt is evidence about one configuration. Without this check a link from
  * any estimate could be re-read, diffed against an unrelated spec, and written
  * up as coverage it never had.
+ *
+ * The stored copy is hashed with live's HTML encoding of `configSummary` undone
+ * (`&` arrives as `&amp;`, see analysis/FINDINGS.md section 27). The local
+ * payload is hashed exactly as built. Without this the SES link - the payload
+ * here is byte-identical otherwise - would be refused as a different
+ * configuration and could never be re-read.
  */
 function assertSameConfiguration(
   savedKey: string,
   local: Estimate,
   stored: Estimate
 ): void {
-  const remoteHash = payloadHashOf(stored);
+  const remoteHash = payloadHashOf(withLiveEncodingUndone(stored));
   const localHash = payloadHashOf(local);
   if (remoteHash !== localHash) {
     throw new Error(

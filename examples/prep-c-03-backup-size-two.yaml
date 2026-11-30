@@ -1,0 +1,103 @@
+# Slice C bundle 3: data-size backup services with cold-storage plans.
+# Same shape as bundle 2, plus one nonzero cold retention per plan where the
+# service offers one.
+name: axi-e2e prep C data-size backup two
+currency: USD
+locale: en_US
+services:
+  - code: auroraDsqlBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+      hourlyPlansColdDays: { value: 7, unit: day }
+      dailyPlansColdDays: { value: 90, unit: day }
+      weeklyPlansColdDays: { value: 12, unit: week }
+      monthlyPlansColdDays: { value: 3, unit: month }
+  - code: backupDynamoDb
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+      hourlyPlansColdDays: { value: 7, unit: day }
+      dailyPlansColdDays: { value: 90, unit: day }
+      weeklyPlansColdDays: { value: 12, unit: week }
+      monthlyPlansColdDays: { value: 3, unit: month }
+  - code: sapHanaBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      Continuous_backups_warm_retention_period: { value: 30, unit: day }
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+      hourlyPlansColdDays: { value: 7, unit: day }
+      dailyPlansColdDays: { value: 90, unit: day }
+      weeklyPlansColdDays: { value: 12, unit: week }
+      monthlyPlansColdDays: { value: 3, unit: month }
+  - code: amazonEfsBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+      hourlyPlansColdDays: { value: 7, unit: day }
+      dailyPlansColdDays: { value: 90, unit: day }
+      weeklyPlansColdDays: { value: 12, unit: week }
+      monthlyPlansColdDays: { value: 3, unit: month }
+  - code: timestreamBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+      hourlyPlansColdDays: { value: 7, unit: day }
+      dailyPlansColdDays: { value: 90, unit: day }
+      weeklyPlansColdDays: { value: 12, unit: week }
+      monthlyPlansColdDays: { value: 3, unit: month }
+  - code: vMwareBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+      hourlyPlansColdDays: { value: 7, unit: day }
+      dailyPlansColdDays: { value: 90, unit: day }
+      weeklyPlansColdDays: { value: 12, unit: week }
+      monthlyPlansColdDays: { value: 3, unit: month }
+  - code: rdsBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      Continuous_backups_warm_retention_period: { value: 30, unit: day }
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }

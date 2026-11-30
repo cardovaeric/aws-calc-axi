@@ -1,0 +1,11 @@
+# Slice C solo estimate: Anthropic model page (284 components).
+name: axi-e2e prep C anthropic
+currency: USD
+locale: en_US
+services:
+  - code: anthropic
+    region: us-east-2
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500

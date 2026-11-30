@@ -1,0 +1,104 @@
+# Slice C bundle 4: S3 storage classes and S3 management features.
+# Live defaults plus 100 GB/month of storage and nonzero request/retrieval
+# counts, so each row exercises its own meters.
+name: axi-e2e prep C s3 classes
+currency: USD
+locale: en_US
+services:
+  - code: s3GlacierInstantRetrieval
+    region: us-east-2
+    set:
+      s3GIRStorageSize: { value: 100, unit: gb|month }
+      s3GIRPutRequests: 1000
+      s3GIRGetRequests: 10000
+      s3GIRLifecycleTransitionRequests: 100
+      s3GIRDataRetrievals: { value: 10, unit: gb|month }
+  - code: amazonS3StandardInfrequentAccess
+    region: us-east-2
+    set:
+      s3IaStorageSize: { value: 100, unit: gb|month }
+      s3IaPutRequests: 1000
+      s3IaGetRequests: 10000
+      s3IaLifecycleTransitionRequests: 100
+      s3IaDataRetrievalsSize: { value: 10, unit: gb|month }
+  - code: s3OneZoneInfrequentAccess
+    region: us-east-2
+    set:
+      s3OneZoneIAStorageSize: { value: 100, unit: gb|month }
+      s3OneZoneIAPutRequests: 1000
+      s3OneZoneIaGetRequests: 10000
+      s3OneZoneIaLifecycleTransitionRequests: 100
+      s3OneZoneIaDataRetrievals: { value: 10, unit: gb|month }
+  - code: amazonS3GlacierDeepArhive
+    region: us-east-2
+    set:
+      s3GlacierDeepArchiveStorageSize: { value: 100, unit: gb|month }
+      s3GlacierDeepArchivePutRequests: 1000
+      s3GlacierDeepArchiveLifecycleTransitions: 100
+      s3GlacierDeepArchiveRestoreRequestsStandard: 10
+      s3GlacierDeepArchiveRestoreRequestsBulk: 10
+      s3GlacierDeepArchiveDataRetrievalsStandard: { value: 10, unit: gb|month }
+      s3GlacierDeepArchiveDataRetrievalsBulk: { value: 10, unit: gb|month }
+  - code: amazonS3Glacier
+    region: us-east-2
+    set:
+      s3GlacierStorage: { value: 100, unit: gb|month }
+      s3GlacierProvisionedCapacityUnits: "0"
+      s3GlacierPutRequests: 1000
+      s3GlacierLifecycleTransitions: 100
+      s3GlacierDataRetrievalRequestsStandard: 10
+      s3GlacierDataRetrievalRequestsExpedited: 10
+      s3GlacierDataRetrievalRequestsBulk: 10
+      s3GlacierDataRetrievalsStandard: { value: 10, unit: gb|month }
+      s3GlacierDataRetrievalsExpedited: { value: 10, unit: gb|month }
+      s3GlacierDataRetrievalsBulk: { value: 10, unit: gb|month }
+  - code: amazonS3IntelligentTiering
+    region: us-east-2
+    set:
+      s3IntStorage: { value: 100, unit: gb|month }
+      s3FreqPercentStorageAccessed: 80
+      s3IntPercentStorageNotAccessed: 10
+      s3ArchivePercentStorageInstantAccessed: 5
+      s3ArchivePercentStorageAccessed: 3
+      s3DeepArchivePercentStorageAccessed: 2
+      s3IntPutRequests: 1000
+      s3IntGetRequests: 10000
+      s3IntLifecycleTransitionRequests: 100
+  - code: s3Tables
+    region: us-east-2
+    set:
+      s3TablesStdStorage: { value: 100, unit: gb|month }
+      s3TablesIntStorage: { value: 10, unit: gb|month }
+      s3TablesStdTier1Requests: 1000
+      s3TablesStdTier2Requests: 10000
+      s3TablesIntTier1Requests: 100
+      s3TablesIntTier2Requests: 1000
+      s3TablesMonitoredObjects: 1000
+      s3TablesCompactedObjects: 100
+      s3TablesProcessedBytes: { value: 10, unit: gb|NA }
+      s3TablesSortCompactedObjects: 50
+      s3TablesSortProcessedBytes: { value: 5, unit: gb|NA }
+      s3TablesReplicationUpdates: 10
+  - code: s3Annotations
+    region: us-east-2
+    set:
+      annotationsStored: 1000
+      annotationsAvgSizeKB: { value: 4, unit: kb|NA }
+  - code: s3Vector
+    region: us-east-2
+    set:
+      number_of_indexes: 1
+      number_of_vectors: 1000000
+      number_of_queries: { value: 100000, unit: perMonth }
+  - code: amazonS3StorageManagement
+    region: us-east-2
+    set:
+      S3StorageLensObjects: { value: 1, unit: perMonth }
+      S3BatchJobs: { value: 10, unit: perMonth }
+      S3BatchOperationsObjects: { value: 1, unit: perMonth }
+      dataEncrypted: { value: 100, unit: gb|NA }
+      s3Inventory: { value: 1, unit: perMonth }
+      s3Analytics: { value: 1, unit: perMonth }
+      s3ObjectTagging: { value: 1000, unit: perMonth }
+      metadataExistingObjects: 1000
+      metadataUpdatePercent: 10

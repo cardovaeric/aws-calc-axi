@@ -1,0 +1,25 @@
+# Slice C selector fixture: AWS Professional Services.
+# A selector row is proved through every declared child, so this estimate
+# carries all five ProServe year children with one unit each.
+name: axi-e2e prep C professional services
+currency: USD
+locale: en_US
+services:
+  - code: awsProfessionalServices
+    region: us-east-2
+    subServices:
+      - code: proServeYear1Cost
+        set:
+          proServeY1_numberOfUnits: 1
+      - code: proServeYear2Cost
+        set:
+          proServeY2_numberOfUnits: 1
+      - code: proServeYear3Cost
+        set:
+          proServeY3_numberOfUnits: 1
+      - code: proServeYear4Cost
+        set:
+          proServeY4_numberOfUnits: 1
+      - code: proServeYear5Cost
+        set:
+          proServeY5_numberOfUnits: 1

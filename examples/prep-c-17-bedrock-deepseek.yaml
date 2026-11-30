@@ -1,0 +1,11 @@
+# Slice C solo estimate: DeepSeek model page (200 components).
+name: axi-e2e prep C deepseek
+currency: USD
+locale: en_US
+services:
+  - code: deepseek
+    region: us-east-2
+    set:
+      avgRequestsPerMinGeostan: 10
+      avgInputTokensPerRequestGeostan: 1000
+      avgOutputTokensPerRequestGeostan: 500

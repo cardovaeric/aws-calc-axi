@@ -1,0 +1,12 @@
+# Slice C solo estimate: Meta model page. It is too large (126 components)
+# to bundle, so it gets its own estimate and one geo cross-region config.
+name: axi-e2e prep C meta models
+currency: USD
+locale: en_US
+services:
+  - code: meta
+    region: us-east-2
+    set:
+      avgRequestsPerMinGeostan: 10
+      avgInputTokensPerRequestGeostan: 1000
+      avgOutputTokensPerRequestGeostan: 500

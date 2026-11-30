@@ -1,0 +1,74 @@
+# Slice C bundle 6: elastic load balancers, Location Service places, and
+# SageMaker geospatial. Live defaults plus one nonzero traffic volume per form.
+# locationServiceRouting is its own estimate (prep-c-26) because its service
+# total carries a large internal conversion row.
+name: axi-e2e prep C network and location
+currency: USD
+locale: en_US
+services:
+  - code: gatewayLoadBalancer
+    region: us-east-2
+    set:
+      numberOfGatewayAZs: 1
+      sizeOfProcessedDataPerGLB: { value: 100, unit: gb }
+      averageNumberOfNewGLBConnections: { value: 100, unit: perSecond }
+      averageGLBConnectionDuration: { value: 300, unit: sec }
+      numberOfGatewayLoadBalancerEndpoints: 1
+  - code: applicationLoadBalancer
+    region: us-east-2
+    set:
+      numberOfApplicationLoadBalancers: 1
+      sizeOfBytesProcessedForLambdaFunctionTargets: { value: 10, unit: gb }
+      sizeOfDataProcessedForEC2InstanceAndIPAddressTargets: { value: 100, unit: gb }
+      averageNumberOfNewConnectionsPerALB: { value: 100, unit: perSecond }
+      averageConnectionDuration: { value: 300, unit: sec }
+      averageNumberOfRequestsPerALBPerSecond: 100
+      averageNumberOfRuleEvaluationsPerRequest: 2
+  - code: networkLoadBalancer
+    region: us-east-2
+    set:
+      numberOfNetworkLoadBalancers: 1
+      sizeOfProcessedDataPerNLBForTCP: { value: 100, unit: gb }
+      averageNumberOfNewTCPConnections: { value: 100, unit: perSecond }
+      averageTCPConnectionDuration: { value: 300, unit: sec }
+      sizeOfDataProcessedPerNLBForUDP: { value: 10, unit: gb }
+      averageNumberOfNewUDPFlows: { value: 10, unit: perSecond }
+      averageUDPFlowduration: { value: 300, unit: sec }
+      sizeOfDataProcessedPerNLBForTLS: { value: 10, unit: gb }
+      averageNumberOfNewTLSConnections: { value: 10, unit: perSecond }
+      averageDurationForTLSConnection: { value: 300, unit: sec }
+      sizeOfDataProcessedPerNLBForMTLS: { value: 10, unit: gb }
+      averageNumberOfNewMTLSConnections: { value: 10, unit: perSecond }
+      averageDurationForMTLSConnection: { value: 300, unit: sec }
+  - code: locationServicePlaces
+    region: us-east-2
+    set:
+      numberOfAutocompleteLabelRequests: { value: 1000, unit: thousandPerMonth }
+      numberOfAutocompleteCoreRequests: { value: 1000, unit: thousandPerMonth }
+      numberOfSuggestLabelRequests: { value: 100, unit: thousandPerMonth }
+      numberOfSuggestCoreRequests: { value: 100, unit: thousandPerMonth }
+      numberOfGeocodeCore: { value: 1000, unit: thousandPerMonth }
+      numberOfGeocodeAdvanced: { value: 100, unit: thousandPerMonth }
+      numberOfGeocodeStored: { value: 10, unit: thousandPerMonth }
+      numberOfReverseCore: { value: 1000, unit: thousandPerMonth }
+      numberOfReverseAdvanced: { value: 100, unit: thousandPerMonth }
+      numberOfReverseStored: { value: 10, unit: thousandPerMonth }
+      numberOfGetPlaceCore: { value: 1000, unit: thousandPerMonth }
+      numberOfGetPlaceAdvanced: { value: 100, unit: thousandPerMonth }
+      numberOfGetPlaceStored: { value: 10, unit: thousandPerMonth }
+      numberOfSearchTextCore: { value: 1000, unit: thousandPerMonth }
+      numberOfSearchTextAdvanced: { value: 100, unit: thousandPerMonth }
+      numberOfSearchTextStored: { value: 10, unit: thousandPerMonth }
+      numberOfSearchNearbyCore: { value: 1000, unit: thousandPerMonth }
+      numberOfSearchNearbyAdvanced: { value: 100, unit: thousandPerMonth }
+      numberOfSearchNearbyStored: { value: 10, unit: thousandPerMonth }
+  - code: sagemakerGeospatialCapabilities
+    region: us-west-2
+    set:
+      Number_of_users: 10
+      Number_of_hours_instances_is_used: 100
+      Number_of_hours_geospatial_job_is_run: 100
+      Number_of_hours_model_is_run: 100
+      Storage_Volume: { value: 100, unit: gb|NA }
+      Number_of_Positions_reveresed: 1000
+      Number_of_Map_Matching_requests: 1000

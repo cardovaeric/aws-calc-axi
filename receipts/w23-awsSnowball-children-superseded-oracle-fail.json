@@ -1,0 +1,184 @@
+{
+  "estimate": "axi-e2e w23-awsSnowball-children",
+  "specHash": "2532925cbf9b37d8",
+  "payloadHash": "17db8c480a240ad0",
+  "url": "https://calculator.aws/#/estimate?id=647872434a34a7e6cb00a882add5b5aadc9baae9",
+  "savedKey": "647872434a34a7e6cb00a882add5b5aadc9baae9",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:56:34.328Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 0,
+    "upfront": 44105,
+    "total12m": 44105,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "snowballEdgeComputeOptimizedWithEc2ComputeInstances",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 0,
+        "upfront": 41032,
+        "summary": "Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Select Dimension (Up to 104 vCPUs), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 TB)"
+      },
+      {
+        "code": "snowballEdgeStorageOptimized210TbDataTransferOnly",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 0,
+        "upfront": 3073,
+        "summary": "Device type (Snowball Edge Storage Optimized 210TB), Number of days device is required (15), Number of devices (1), Number of devices with more than 100TB (1), Export storage amount (100 TB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "snowballEdgeComputeOptimizedWithEc2ComputeInstances",
+        "monthly": 0,
+        "upfront": 41032
+      },
+      {
+        "serviceCode": "snowballEdgeStorageOptimized210TbDataTransferOnly",
+        "monthly": 0,
+        "upfront": 3073
+      }
+    ],
+    "totalCost": {
+      "monthly": 0,
+      "upfront": 44105
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=647872434a34a7e6cb00a882add5b5aadc9baae9",
+    "title": "axi-e2e w23-awsSnowball-children",
+    "monthly": "0.00 USD",
+    "upfront": "44,105.00 USD",
+    "annual": "44,105.00 USD",
+    "monthlyValue": 0,
+    "upfrontValue": 44105,
+    "annualValue": 44105,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "647872434a34a7e6cb00a882add5b5aadc9baae9",
+    "services": [
+      {
+        "name": "Snowball Edge Compute Optimized with EC2 Compute Instances",
+        "upfront": "41,032.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Select Dimension (Up to 104 vCPUs), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 TB)",
+        "status": null
+      },
+      {
+        "name": "Snowball Edge Storage Optimized 210TB Data Transfer Only",
+        "upfront": "3,073.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Device type (Snowball Edge Storage Optimized 210TB), Number of days device is required (15), Number of devices (1), Number of devices with more than 100TB (1), Export storage amount (100 TB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:56:36.159Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=647872434a34a7e6cb00a882add5b5aadc9baae9",
+    "savedKey": "647872434a34a7e6cb00a882add5b5aadc9baae9",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=647872434a34a7e6cb00a882add5b5aadc9baae9",
+      "title": "axi-e2e w23-awsSnowball-children",
+      "monthly": "0.00 USD",
+      "upfront": "47,304.00 USD",
+      "annual": "47,304.00 USD",
+      "monthlyValue": 0,
+      "upfrontValue": 47304,
+      "annualValue": 47304,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 0,
+      "loadedEstimateId": "647872434a34a7e6cb00a882add5b5aadc9baae9",
+      "services": [
+        {
+          "name": "Snowball Edge Compute Optimized with EC2 Compute Instances",
+          "upfront": "41,032.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Select Dimension (Up to 104 vCPUs), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 TB)",
+          "status": "Cost updated"
+        },
+        {
+          "name": "Snowball Edge Storage Optimized 210TB Data Transfer Only",
+          "upfront": "6,272.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Device type (Snowball Edge Storage Optimized 210TB), Number of days device is required (15), Number of devices (1), Number of devices with more than 100TB (1), Export storage amount (100 TB)",
+          "status": "Cost updated"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:56:37.088Z"
+    },
+    "mismatches": [
+      {
+        "field": "upfront",
+        "expected": "44105.00",
+        "actual": "47304.00"
+      },
+      {
+        "field": "annual",
+        "expected": "44105.00",
+        "actual": "47304.00"
+      },
+      {
+        "field": "service:Snowball Edge Storage Optimized 210TB Data Transfer Only:upfront",
+        "expected": "3073.00",
+        "actual": "6272.00"
+      }
+    ],
+    "verdict": "fail",
+    "banner": {
+      "bannerMonthly": 0,
+      "serviceRowsMonthly": 0,
+      "stateTotalMonthly": 0,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e w23-awsSnowball-children",
+    "monthly": 0,
+    "upfront": 44105,
+    "annual": 44105,
+    "services": [
+      {
+        "name": "Snowball Edge Compute Optimized with EC2 Compute Instances",
+        "monthly": 0,
+        "upfront": 41032,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Select Dimension (Up to 104 vCPUs), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 TB)"
+      },
+      {
+        "name": "Snowball Edge Storage Optimized 210TB Data Transfer Only",
+        "monthly": 0,
+        "upfront": 3073,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Device type (Snowball Edge Storage Optimized 210TB), Number of days device is required (15), Number of devices (1), Number of devices with more than 100TB (1), Export storage amount (100 TB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "fail",
+  "verdictReason": "oracle: upfront, annual, service:Snowball Edge Storage Optimized 210TB Data Transfer Only:upfront"
+}

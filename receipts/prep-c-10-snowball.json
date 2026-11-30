@@ -1,16 +1,16 @@
 {
   "estimate": "axi-e2e prep C snowball",
   "specHash": "a852dca6bcf9422a",
-  "payloadHash": "a728147a4f1663fb",
-  "url": "https://calculator.aws/#/estimate?id=cb441a2c50199da091e27f61074f133d289785f7",
-  "savedKey": "cb441a2c50199da091e27f61074f133d289785f7",
-  "origin": "existing-link",
-  "publishedAt": "2026-11-30T07:38:40.165Z",
+  "payloadHash": "5b9d576e460b6a35",
+  "url": "https://calculator.aws/#/estimate?id=dd4cde5947cb75087c061a9a63a9551458496108",
+  "savedKey": "dd4cde5947cb75087c061a9a63a9551458496108",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:16:25.060Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 0,
-    "upfront": 50749,
-    "total12m": 50749,
+    "upfront": 53948,
+    "total12m": 53948,
     "currency": "USD",
     "services": [
       {
@@ -26,7 +26,7 @@
         "template": "template_0",
         "region": "us-east-1",
         "monthly": 0,
-        "upfront": 3073,
+        "upfront": 6272,
         "summary": "Device type (Snowball Edge Storage Optimized 210TB), Number of days device is required (15), Number of devices (1), Number of devices with more than 100TB (1), Export storage amount (100 TB)"
       },
       {
@@ -57,7 +57,7 @@
       {
         "serviceCode": "snowballEdgeStorageOptimized210TbDataTransferOnly",
         "monthly": 0,
-        "upfront": 3073
+        "upfront": 6272
       },
       {
         "serviceCode": "snowballEdgeComputeOptimizedGpuWithEc2ComputeInstances",
@@ -72,23 +72,23 @@
     ],
     "totalCost": {
       "monthly": 0,
-      "upfront": 50749
+      "upfront": 53948
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=cb441a2c50199da091e27f61074f133d289785f7",
+    "url": "https://calculator.aws/#/estimate?id=dd4cde5947cb75087c061a9a63a9551458496108",
     "title": "axi-e2e prep C snowball",
     "monthly": "0.00 USD",
-    "upfront": "50,749.00 USD",
-    "annual": "50,749.00 USD",
+    "upfront": "53,948.00 USD",
+    "annual": "53,948.00 USD",
     "monthlyValue": 0,
-    "upfrontValue": 50749,
-    "annualValue": 50749,
+    "upfrontValue": 53948,
+    "annualValue": 53948,
     "estimateDate": "Estimate date: November 30, 2026",
     "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
     "stateTotalMonthly": null,
-    "loadedEstimateId": "cb441a2c50199da091e27f61074f133d289785f7",
+    "loadedEstimateId": "dd4cde5947cb75087c061a9a63a9551458496108",
     "services": [
       {
         "name": "Snowball Edge Storage Optimized with EC2 Compute Instances",
@@ -101,7 +101,7 @@
       },
       {
         "name": "Snowball Edge Storage Optimized 210TB Data Transfer Only",
-        "upfront": "3,073.00 USD",
+        "upfront": "6,272.00 USD",
         "monthly": "0.00 USD",
         "description": "-",
         "region": "US East (N. Virginia)",
@@ -129,14 +129,14 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T07:56:35.878Z"
+    "capturedAt": "2026-11-30T08:16:28.951Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=cb441a2c50199da091e27f61074f133d289785f7",
-    "savedKey": "cb441a2c50199da091e27f61074f133d289785f7",
+    "url": "https://calculator.aws/#/estimate?id=dd4cde5947cb75087c061a9a63a9551458496108",
+    "savedKey": "dd4cde5947cb75087c061a9a63a9551458496108",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=cb441a2c50199da091e27f61074f133d289785f7",
+      "url": "https://calculator.aws/#/estimate?id=dd4cde5947cb75087c061a9a63a9551458496108",
       "title": "axi-e2e prep C snowball",
       "monthly": "0.00 USD",
       "upfront": "53,948.00 USD",
@@ -148,7 +148,7 @@
       "banner": null,
       "readOnlyNotice": false,
       "stateTotalMonthly": 0,
-      "loadedEstimateId": "cb441a2c50199da091e27f61074f133d289785f7",
+      "loadedEstimateId": "dd4cde5947cb75087c061a9a63a9551458496108",
       "services": [
         {
           "name": "Snowball Edge Storage Optimized with EC2 Compute Instances",
@@ -189,26 +189,10 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T07:56:37.116Z"
+      "capturedAt": "2026-11-30T08:16:30.257Z"
     },
-    "mismatches": [
-      {
-        "field": "upfront",
-        "expected": "50749.00",
-        "actual": "53948.00"
-      },
-      {
-        "field": "annual",
-        "expected": "50749.00",
-        "actual": "53948.00"
-      },
-      {
-        "field": "service:Snowball Edge Storage Optimized 210TB Data Transfer Only:upfront",
-        "expected": "3073.00",
-        "actual": "6272.00"
-      }
-    ],
-    "verdict": "fail",
+    "mismatches": [],
+    "verdict": "pass",
     "banner": {
       "bannerMonthly": 0,
       "serviceRowsMonthly": 0,
@@ -219,8 +203,8 @@
   "expectation": {
     "title": "axi-e2e prep C snowball",
     "monthly": 0,
-    "upfront": 50749,
-    "annual": 50749,
+    "upfront": 53948,
+    "annual": 53948,
     "services": [
       {
         "name": "Snowball Edge Storage Optimized with EC2 Compute Instances",
@@ -232,7 +216,7 @@
       {
         "name": "Snowball Edge Storage Optimized 210TB Data Transfer Only",
         "monthly": 0,
-        "upfront": 3073,
+        "upfront": 6272,
         "region": "US East (N. Virginia)",
         "configSummary": "Device type (Snowball Edge Storage Optimized 210TB), Number of days device is required (15), Number of devices (1), Number of devices with more than 100TB (1), Export storage amount (100 TB)"
       },
@@ -255,6 +239,5 @@
     "groupRows": []
   },
   "mismatches": [],
-  "verdict": "fail",
-  "verdictReason": "oracle: upfront, annual, service:Snowball Edge Storage Optimized 210TB Data Transfer Only:upfront"
+  "verdict": "pass"
 }

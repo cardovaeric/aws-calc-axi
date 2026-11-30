@@ -187,7 +187,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | amazonDetective | Amazon Detective | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonEFS | Amazon Elastic File System (EFS) | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonElasticContainerRegistry | Amazon Elastic Container Registry | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | amazonElasticTranscoder | Amazon Elastic Transcoder | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P2 | amazonElasticTranscoder | Amazon Elastic Transcoder | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonFileCache | Amazon File Cache | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonForecast | Amazon Forecast | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonFraudDetector | Amazon Fraud Detector | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -205,7 +205,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | amazonKinesisFirehose | Amazon Data firehose | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonKinesisVideoStreams | Amazon Kinesis Video Streams | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonLex | Amazon Lex | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | amazonLookoutForEquipment | Amazon Lookout for Equipment | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P2 | amazonLookoutForEquipment | Amazon Lookout for Equipment | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonLookoutForMetrics | Amazon Lookout for Metrics | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonLookoutForVision | Amazon Lookout for Vision | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonMacie | Amazon Macie | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -216,7 +216,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | amazonNetworkFirewall | AWS Network Firewall | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonPersonalize | Amazon Personalize | yes | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonPinpoint | Amazon Pinpoint | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | amazonPolly | Amazon Polly | yes | 100.0% | clean | 0 of 4 | - | ok | missing-price | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
+| P2 | amazonPolly | Amazon Polly | yes | 100.0% | clean | 0 of 4 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | amazonQBusiness | Amazon Q Business | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonQuantumLedgerDatabaseQldb | Amazon Quantum Ledger Database (QLDB) | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonQuickSight | Amazon QuickSight | yes | 100.0% | clean | 0 of 2 | - | ok | missing-price | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
@@ -232,7 +232,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | amazonTranscribe | Amazon Transcribe | yes | 100.0% | clean | - | - | missing-price | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonTranscribeMedical | Amazon Transcribe Medical | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonVerifiedPermissions | Amazon Verified Permissions | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | amazonWorkdocs | Amazon WorkDocs | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P2 | amazonWorkdocs | Amazon WorkDocs | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonWorkmail | Amazon WorkMail | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsAmplify | AWS Amplify | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsAppRunner | AWS App Runner | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -260,13 +260,13 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | awsGlue | AWS Glue | yes | 100.0% | clean | 0 of 9 | - | needs-input | needs-input | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | awsIamAccessAnalyzer | AWS IAM Access Analyzer | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsIoTAnalytics | AWS IoT Analytics | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | awsIoTCore | AWS IoT Core | yes | 100.0% | clean | 0 of 3 | - | ok | substituted:3 | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
+| P2 | awsIoTCore | AWS IoT Core | yes | 100.0% | clean | 0 of 3 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | awsIoTDeviceDefender | AWS IoT Device Defender | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsIoTDeviceManagement | AWS IoT Device Management | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsIoTEvents | AWS IoT Events | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsIoTGreengrass | AWS IoT Greengrass | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsIoTSiteWise | AWS IoT SiteWise | yes | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | awsIoTThingsGraph | AWS IoT Things Graph | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P2 | awsIoTThingsGraph | AWS IoT Things Graph | no | 100.0% | clean | - | - | needs-input | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsKeyManagementService | AWS Key Management Service | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsLakeFormation | AWS Lake Formation | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsResilienceHub | AWS Resilience Hub | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -288,7 +288,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 
 | priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | conformance_receipt | plan_phase | next_action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P3 | activeCustomBatchTranslation | Active Custom Batch Translation | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | activeCustomBatchTranslation | Active Custom Batch Translation | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | agentCoreBrowserTools | AgentCore Browser Tools | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | agentCoreCodeInterpreter | AgentCore Code Interpreter | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | agentCoreGateway | AgentCore Gateway | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -304,7 +304,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | amazonCarrierIp | Amazon Carrier IP | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonChime | Amazon Chime | no | 100.0% | clean | 0 of 2 | - | needs-input | unknown-region | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P3 | amazonChimeSdk | Amazon Chime SDK | no | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonChimeTCO | Amazon Chime cost comparison tool | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | amazonChimeTCO | Amazon Chime cost comparison tool | no | 100.0% | clean | - | - | ok | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonCloudWatch | Amazon CloudWatch | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonDevOpsGuru | Amazon DevOps Guru | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonDocumentDB | Amazon DocumentDB (with MongoDB compatibility) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
@@ -329,13 +329,13 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | amazonEmrTaskNode | Amazon EMR task node on EC2 | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonEventBridge | Amazon EventBridge | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonFSxForLustre | Amazon FSx for Lustre | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFSxLustreBackup | FSx Lustre | no | 100.0% | clean | - | - | missing-price | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | amazonFSxNetAppOntapBackup | FSx NetApp ONTAP | no | 100.0% | clean | - | - | missing-price | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | amazonFSxOpenZfsBackup | FSx OpenZFS | no | 100.0% | clean | - | - | missing-price | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | amazonFSxWindowsBackup | FSx Windows | no | 100.0% | clean | - | - | missing-price | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | amazonFSxLustreBackup | FSx Lustre | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | amazonFSxNetAppOntapBackup | FSx NetApp ONTAP | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | amazonFSxOpenZfsBackup | FSx OpenZFS | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | amazonFSxWindowsBackup | FSx Windows | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonGameLift | Amazon GameLift Servers | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonGameLiftStreams | Amazon GameLift Streams | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonIVS | Amazon Interactive Video Service (IVS) | no | 100.0% | clean | - | - | missing-price | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | amazonIVS | Amazon Interactive Video Service (IVS) | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonKeyspaces | Amazon Keyspaces | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonLightsail | Amazon Lightsail | yes | 100.0% | clean | 8 of 8 | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonMainframeModernization | AWS Mainframe Modernization | yes | 100.0% | clean | 2 of 2 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
@@ -349,7 +349,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | amazonQuickSightReadersAuthorsSpice | Amazon QuickSight Readers, Authors, SPICE | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonRdsBackup | RDS | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonRedshift | Amazon Redshift | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonS3 | Amazon S3 | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | amazonS3 | Amazon S3 | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonS3Backup | S3 | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonS3Glacier | S3 Glacier Flexible Retrieval | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonS3GlacierDeepArhive | S3 Glacier Deep Archive | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -380,11 +380,11 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | awsAppConfig | AWS AppConfig | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsAppFabric | AWS AppFabric | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsApplicationMigrationSvc | AWS Application Migration Service | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsBudgets | AWS Budgets | no | 100.0% | clean | - | - | missing-price | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | awsBudgets | AWS Budgets | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsCloudFormation | AWS CloudFormation | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsCloudHsm | AWS CloudHSM | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsCodeBuild | AWS CodeBuild | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCodeCommit | AWS CodeCommit | no | 100.0% | clean | - | - | missing-price | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | awsCodeCommit | AWS CodeCommit | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsCodePipeline | AWS CodePipeline | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsCostExplorer | AWS Cost Explorer | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsDatabaseMigrationService | AWS Database Migration Service | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
@@ -397,7 +397,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | awsDrsRecoveryReplication | AWS DRS - Replication | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsElementalMediaConnect | AWS Elemental MediaConnect | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsElementalMediaLive | AWS Elemental MediaLive | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsElementalMediaTailor | AWS Elemental Media Tailor | yes | 100.0% | clean | - | - | substituted:2 | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsElementalMediaTailor | AWS Elemental Media Tailor | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsEtlJobsAndDevelopmentEndpoints | AWS Glue ETL jobs and interactive sessions | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsEtlJobsFlexExecutionOption | AWS Glue ETL jobs with Flex execution option | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsGlueCrawlers | AWS Glue Crawlers | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -407,9 +407,9 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | awsGlueDataCatalogStorageRequests | AWS Glue Data Catalog storage requests | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsGlueEtlForRayJobsAndInteractiveSessions | AWS Glue ETL for Ray jobs and interactive sessions | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsGlueEtlJobsMemoryOptimizedWorkers | AWS Glue ETL jobs and interactive sessions on memory-optimized workers | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | awsIoTCoreHttp | HTTP | no | 100.0% | clean | - | - | ok | substituted:3 | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | awsIoTCoreLoRaWan | LoRaWAN | no | 100.0% | clean | - | - | substituted:3 | substituted:6 | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | awsIoTCoreMqtt | MQTT | no | 100.0% | clean | - | - | ok | substituted:3 | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | awsIoTCoreHttp | HTTP | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | awsIoTCoreLoRaWan | LoRaWAN | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | awsIoTCoreMqtt | MQTT | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsIoTFleetWise | AWS IoT FleetWise | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | aWSLambda | AWS Lambda | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsOutposts | AWS Outposts | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -435,7 +435,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | chimeSdkMessaging | Messaging | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | chimeVoiceConnectorAnalysis | Chime Voice Connector analysis | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | classicLoadBalancer | Classic Load Balancer | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | codeGuruReviewer | Amazon CodeGuru Reviewer Test | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | codeGuruReviewer | Amazon CodeGuru Reviewer Test | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | cohere | Cohere | no | 100.0% | clean | - | - | substituted:2 | substituted:4 | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | comprehendCustomClassification | Comprehend Custom Classification | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | comprehendCustomEntities | Comprehend Custom Entities | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -452,14 +452,14 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | elementalMediaConvert | AWS Elemental MediaConvert | yes | 100.0% | clean | 2 of 2 | - | substituted:3 | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | entityRecognition | Entity Recognition | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | eventDetectionPerEventType | Event Detection | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | express | Titan Express | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | express | Titan Express | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | fifoTopics | FIFO Topics | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | fsxBackup | FSX Backup | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | ftp | FTP | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | ftps | FTPS | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | gatewayLoadBalancer | Gateway Load Balancer | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | generativeTextToSpeech | Generative Text-to-Speech | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | imageGenerator | Titan Image Generator | no | 100.0% | clean | - | - | needs-input | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | generativeTextToSpeech | Generative Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | imageGenerator | Titan Image Generator | no | 100.0% | clean | - | - | needs-input | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | justInTimeNodeAccess | Just-in-time node access | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | keyPhraseExtraction | Keyphrase Extraction | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | languageDetection | Language Detection | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -471,14 +471,14 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | lightsailManagedDatabases | Lightsail Managed Databases | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | lightsailObjectStorage | Lightsail Object Storage | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | lightsailVirtualServers | Lightsail Virtual Servers | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lite | Titan Lite | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | lite | Titan Lite | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | locationServiceGeofencing | Geofences | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | locationServiceMaps | Maps | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | locationServicePlaces | Places | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | locationServiceRouting | Routes | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | locationServiceServiceResources | Service Resources | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | locationServiceTracking | Trackers | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | longFormTextToSpeech | Long-form Text-to-Speech | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | longFormTextToSpeech | Long-form Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | lumaAi | LumaAI | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | mainframeBluAge | AWS Blu Age automated refactoring | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | mainframeMicroFocus | Micro Focus replatforming | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
@@ -494,16 +494,16 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | meta | Meta | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | mistral | Mistral | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | modularDataCenter | AWS Modular Data Center (MDC) | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | multimodalEmbeddings | Titan Multimodal Embeddings | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | multimodalEmbeddings | Titan Multimodal Embeddings | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | neptuneBackup | Neptune Backup | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | networkLoadBalancer | Network Load Balancer | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | neuralTextToSpeech | Neural Text-to-Speech | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | novaCanvas | Nova Canvas | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | novaLite | Nova Lite | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | novaMicro | Nova Micro | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | novaPro | Nova Pro | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | novaReel | Nova Reel | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | omicsAnalytics | HealthOmics Analytics | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | neuralTextToSpeech | Neural Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | novaCanvas | Nova Canvas | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | novaLite | Nova Lite | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | novaMicro | Nova Micro | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | novaPro | Nova Pro | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | novaReel | Nova Reel | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | omicsAnalytics | HealthOmics Analytics | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | omicsReady2RunWorkflows | HealthOmics Ready2Run Workflows | no | 100.0% | clean | - | - | not-cached | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | omicsStorage | HealthOmics Storage | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | omicsWorkflows | HealthOmics Private Workflows | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
@@ -523,7 +523,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | realTimeDocumentTranslation | Real-Time Document Translation | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | redshiftBackup | Redshift Backup | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | rekognitionCustomLabels | Rekognition Custom Labels | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | rekognitionFaceLiveness | Rekognition Face Liveness | no | 100.0% | clean | - | - | ok | substituted:3 | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | rekognitionFaceLiveness | Rekognition Face Liveness | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | rekognitionImage | Rekognition Image | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | rekognitionStreamingVideoEvents | Rekognition Streaming Video Events | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | rekognitionVideo | Rekognition Stored Video | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -572,7 +572,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | storageGatewayBackup | Storage Gateway Backup | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | syntaxAnalysis | Syntax Analysis | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | targetedSentiment | Targeted Sentiment | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | textEmbeddings | Titan Text Embeddings | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | textEmbeddings | Titan Text Embeddings | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | timestreamBackup | Timestream Backup | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | titanTextEmbeddingsV2 | Titan Text Embeddings V2 | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | twelveLabs | TwelveLabs | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |

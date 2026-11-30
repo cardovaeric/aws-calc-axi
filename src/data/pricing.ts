@@ -24,6 +24,16 @@ export interface PricingFile {
   };
   sets?: Record<string, unknown>;
   regions: Record<string, Record<string, PriceRecord>>;
+  /**
+   * Meters the file carries outside any region (`Any`, ``, `all`, ...). Live
+   * keeps these as `globalPrices` and falls back to them whenever the selected
+   * region has no bucket *or* no such meter, so a region-less price file still
+   * prices in every region. `analysis/bundle.js` offset 1492106 splits the
+   * file into `{globalPrices, regionalPrices, nonRegionalPrices}` and the
+   * lookup is `pricingData = regions[region] || mergedNonRegion` (offset
+   * 895352). Filled by `mergeNonRegionPrices`.
+   */
+  globalPrices?: Record<string, PriceRecord>;
 }
 
 export class MissingPriceError extends Error {
@@ -52,6 +62,12 @@ const NON_REGION_KEYS = ["Any", "any", "", "all", "All", "All regions"];
  * Merge region-less meters into every regional price map, exactly as the live
  * data loader does. Without this, meters like CloudWatch's tiered request price
  * look missing in a region that actually inherits them.
+ *
+ * The merged bucket is also kept as `globalPrices`, because a file may carry
+ * *only* region-less meters (`ivs`, `codecommit`, `budgets`, ...). Live keeps
+ * `globalPrices` separate and falls back to it when `regions[region]` is
+ * absent, which is what prices those services in a region. Merging into the
+ * existing regional keys alone would leave every region empty for such a file.
  */
 export function mergeNonRegionPrices(file: PricingFile): PricingFile {
   const regions = file.regions ?? {};
@@ -60,13 +76,24 @@ export function mergeNonRegionPrices(file: PricingFile): PricingFile {
     const bucket = regions[key];
     if (bucket) shared = { ...shared, ...bucket };
   }
+  // An empty bucket is live's `null` fallback (`c.b` in the bundle returns
+  // null when no region-less key carries anything), so leave it unset and let
+  // a file with no prices at all (the retired elasticip map) stay unpriced.
   if (Object.keys(shared).length === 0) return file;
 
   const merged: Record<string, Record<string, PriceRecord>> = {};
   for (const [region, prices] of Object.entries(regions)) {
     merged[region] = NON_REGION_KEYS.includes(region) ? prices : { ...shared, ...prices };
   }
-  return { ...file, regions: merged };
+  return { ...file, regions: merged, globalPrices: shared };
+}
+
+/** The bucket live prices `regionName` from: its own meters, else the global ones. */
+function regionBucket(
+  file: PricingFile,
+  regionName: string
+): Record<string, PriceRecord> | undefined {
+  return file.regions[regionName] ?? file.globalPrices;
 }
 
 export async function loadMapping(
@@ -121,9 +148,10 @@ export function createPriceResolver(context: PriceContext): PriceResolver {
           `add it to the definition's mappingDefinitions`
       );
     }
-    const region = file.regions[context.regionName];
-    if (!region) return undefined;
-    return region[meteredUnit];
+    // Live falls back to the region-less bucket: `pricingData = regions[d] ||
+    // mergedNonRegion` (`analysis/bundle.js` offset 895352). Files whose only
+    // bucket is `Any` or `""` (ivs, codecommit, budgets) price through it.
+    return regionBucket(file, context.regionName)?.[meteredUnit];
   };
 
   return {
@@ -156,7 +184,10 @@ export function createPriceResolver(context: PriceContext): PriceResolver {
             `add it to the definition's mappingDefinitions`
         );
       }
-      return file.regions[context.regionName];
+      // Undefined only when the file carries neither this region nor a
+      // region-less bucket, which is the "mapping never had this region" data
+      // gap the pricing paths fail closed on.
+      return regionBucket(file, context.regionName);
     },
   };
 }

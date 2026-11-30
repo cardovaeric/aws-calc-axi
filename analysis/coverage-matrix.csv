@@ -200,7 +200,7 @@ P3,Phase 1 - receipts,amazonFSxOpenZfsBackup,FSx OpenZFS,service,no,no,1,1,35,35
 P3,Phase 1 - receipts,amazonFSxWindowsBackup,FSx Windows,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,missing-price,missing-price,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,amazonGameLift,Amazon GameLift Servers,service,yes,yes,1,2,29,29,100.0%,clean,,1,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonGameLiftStreams,Amazon GameLift Streams,service,yes,yes,1,1,11,11,100.0%,clean,,1,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonIVS,Amazon Interactive Video Service (IVS),service,no,no,2,20,333,333,100.0%,clean,,0,,,0,,,,,,missing-price,missing-price,no,no,no,Add fixtures and a rendered receipt
+P3,Phase 1 - receipts,amazonIVS,Amazon Interactive Video Service (IVS),service,no,no,2,20,333,333,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,amazonKeyspaces,Amazon Keyspaces,service,yes,yes,5,23,183,183,100.0%,clean,,4,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonLightsail,Amazon Lightsail,selector,yes,yes,8,9,57,57,100.0%,clean,,0,,,8,8 of 8,no,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonMainframeModernization,AWS Mainframe Modernization,selector,yes,yes,2,7,27,27,100.0%,clean,,0,,,2,2 of 2,yes,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -243,10 +243,10 @@ P3,Phase 1 - receipts,as2,AS2,service,no,no,1,1,14,14,100.0%,clean,,0,,,0,,,,,,n
 P3,Phase 1 - receipts,auroraBackup,Aurora Backup,service,no,no,1,1,51,51,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,auroraDsqlBackup,Aurora DSQL Backup,service,no,no,1,1,79,79,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,awsAppConfig,AWS AppConfig,service,no,no,2,2,34,34,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,awsBudgets,AWS Budgets,service,no,no,1,3,12,12,100.0%,clean,,0,,,0,,,,,,missing-price,missing-price,no,no,no,Add fixtures and a rendered receipt
+P3,Phase 1 - receipts,awsBudgets,AWS Budgets,service,no,no,1,3,12,12,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,awsCloudFormation,AWS CloudFormation,service,yes,yes,1,2,20,20,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsCodeBuild,AWS CodeBuild,service,yes,yes,1,7,41,41,100.0%,clean,,6,,,0,,,,,,not-cached,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,awsCodeCommit,AWS CodeCommit,service,no,no,1,1,6,6,100.0%,clean,,0,,,0,,,,,,missing-price,missing-price,no,no,no,Add fixtures and a rendered receipt
+P3,Phase 1 - receipts,awsCodeCommit,AWS CodeCommit,service,no,no,1,1,6,6,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,awsDatabaseMigrationService,AWS Database Migration Service,service,yes,yes,2,4,27,27,100.0%,clean,,2,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsDeadlineCloud,AWS Deadline Cloud,service,yes,yes,1,6,45,45,100.0%,clean,,2,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,awsDeviceFarm,AWS Device Farm,service,no,no,1,2,23,23,100.0%,clean,,0,,,0,,,,,,missing-price,missing-price,no,no,no,Add fixtures and a rendered receipt

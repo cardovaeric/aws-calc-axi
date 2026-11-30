@@ -13,6 +13,12 @@ export interface LedgerEntry {
   specPath: string;
   receiptPath: string;
   expectedMonthlyCents: number;
+  /**
+   * One-time upfront cost the page renders alongside the monthly total. Needed
+   * because an upfront-only estimate (Snowball devices, for example) has a
+   * monthly row total of 0.00 and the row would otherwise say nothing.
+   */
+  expectedUpfrontCents?: number;
   /** Support cost the page recomputes at render, when a plan is attached. */
   expectedSupportMonthlyCents?: number;
   /** Total the banner should show: services + support. */

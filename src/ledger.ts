@@ -951,6 +951,21 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "live defaults plus one nonzero value per priced API so no row can hide behind a zero; fixture is examples/prep-c-08-rekognition.yaml",
   },
+  {
+    id: "publish2-prep-c-14-bedrock-providers-use2",
+    service: "ai21 + writer + mistral + cohere",
+    template: "ai21, writer, mistral, cohere",
+    region: "us-east-2",
+    fixture:
+      "10 requests per minute at 1,000 input and 500 output tokens on each of the four third-party foundation model cards",
+    specPath: "examples/prep-c-14-bedrock-providers.yaml",
+    receiptPath: "receipts/prep-c-14-bedrock-providers.json",
+    expectedMonthlyCents: 226800,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "AI21, Mistral, and Cohere price in us-east-1 only, so those rows carry that region while Writer prices in us-east-2; fixture is examples/prep-c-14-bedrock-providers.yaml",
+  },
 ];
 
 /**

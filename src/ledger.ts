@@ -1977,6 +1977,23 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "proof that live does not charge for an advisory page, not that the service has a chargeable surface: modularDataCenter has only a single headerless info alert with no inputs, no maths, and no price mapping, so the page can only total 0.00. The saved estimate rehydrates one row at 0.00 - live's figure, matched by the editor recompute - and MDC is quoted from the AWS MDC Management Console in GovCloud rather than this form (analysis/FINDINGS.md section 29)",
   },
+  {
+    id: "prep-d-02-use2-use1",
+    service:
+      "amazonLookoutForEquipment + awsIoTThingsGraph + awsWickr + awsDataPipeline + awsIoTDeviceManagement + amazonFraudDetector + awsIoTAnalytics + amazonPinpoint + awsIoTDeviceDefender + amazonHealthImaging",
+    template:
+      "lookoutequip, awsIoTThingsGraph, Simple, template_0, IotDeviceManagementSimple, Frauddetector, template_0, pinpoint, deviceDefenderTemplate, amazonMedicalImaging",
+    region:
+      "us-east-2 (Lookout for Equipment, IoT Things Graph, Wickr, Data Pipeline and HealthImaging in us-east-1)",
+    fixture: "prep D 02: ten low-component P2 services that need a region or a table, 923.12 monthly",
+    specPath: "examples/prep-d-02.yaml",
+    receiptPath: "receipts/prep-d-02.json",
+    expectedMonthlyCents: 92312,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "The editor banner reads 923.11 against our 923.12 and that is live adding one rounded subtotal at a time: AWS IoT Analytics is 23.002412 + 0.634764, so the banner uses 23.00 + 0.63 = 23.63 while the row shows 23.64. The receipt records expectedMonthly 923.11 and bannerExplainedByRounding true; the rule is editorBannerRounding in src/commands/publish.ts with tests that a two-cent gap and any row-level difference still fail. Five services have no us-east-2 meter and keep the us-east-1 the fixture sets, and amazonPinpoint keeps its one live-matching absent-meter zero (substituted:1)",
+  },
 ];
 
 /**

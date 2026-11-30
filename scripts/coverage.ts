@@ -10,7 +10,8 @@
  *   node --experimental-strip-types scripts/coverage.ts
  *   node --experimental-strip-types scripts/coverage.ts --evaluate --offline
  *
- * Outputs `analysis/coverage-matrix.csv` and `analysis/COVERAGE_TABLE.md`.
+ * Outputs `analysis/coverage-matrix.csv`, `analysis/COVERAGE_TABLE.md`, and the
+ * prioritised receipt queue `analysis/RECEIPT_QUEUE.md` (`scripts/receipt-queue.ts`).
  */
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -21,12 +22,14 @@ import {
 } from "../src/data/catalog.ts";
 import { loadDefinition, type Card, type Component, type ServiceDefinition } from "../src/data/definitions.ts";
 import { evaluateService } from "../src/engine/service.ts";
+import { classifyReceipts, type ReceiptFile, type ReceiptSets } from "../src/ledger.ts";
 import {
   rollupSelector,
   type SelectorChildFacts,
   type StaticClass,
 } from "./coverage-selector.ts";
 import { runtimeLabel } from "./coverage-runtime.ts";
+import { renderReceiptQueue } from "./receipt-queue.ts";
 
 const SUPPORTED_INPUT = new Set([
   "bodyText",
@@ -102,6 +105,7 @@ interface Args {
   regions: string[];
   csv: string;
   markdown: string;
+  queue: string;
 }
 
 function parseArgs(argv: string[]): Args {
@@ -115,6 +119,7 @@ function parseArgs(argv: string[]): Args {
     regions: ["us-east-1", "us-east-2"],
     csv: value("--csv") ?? "analysis/coverage-matrix.csv",
     markdown: value("--md") ?? "analysis/COVERAGE_TABLE.md",
+    queue: value("--queue") ?? "analysis/RECEIPT_QUEUE.md",
   };
 }
 
@@ -155,6 +160,10 @@ interface Row {
   hard_blockers: string;
   deep_gaps: string;
   selector_children: number;
+  /** `<proved> of <served>`: how many served children hold a ledger receipt. */
+  selector_proved: string;
+  /** `yes` when a ledger receipt names the parent code itself (case-normalised). */
+  selector_own_ledger: string;
   selector_nonclean: string;
   selector_unserved: string;
   selector_blockers: string;
@@ -345,6 +354,7 @@ function selectorChildFacts(
     return {
       code,
       inCatalog: catalogCodes.has(code),
+      proved: row?.ledger_receipt === "yes",
       row: row
         ? {
             static_class: row.static_class,
@@ -446,53 +456,31 @@ async function runtimeFor(
   }
 }
 
-async function receipts(): Promise<{
-  ledger: Set<string>;
-  simulation: Set<string>;
-  conformance: Set<string>;
-}> {
-  const ledger = new Set<string>();
-  const simulation = new Set<string>();
-  const conformance = new Set<string>();
+/**
+ * Read every receipt file and classify it.
+ *
+ * The classification lives in `src/ledger.ts` next to the ledger rows: the
+ * ledger's declared `receiptPath` decides what counts as ledger evidence, so no
+ * filename pump can leave the tracker disagreeing with the ledger.
+ */
+async function receipts(): Promise<ReceiptSets> {
   let files: string[] = [];
   try {
-    files = await readdir("receipts");
+    files = (await readdir("receipts")).sort();
   } catch {
-    return { ledger, simulation, conformance };
+    return classifyReceipts([]);
   }
-  const collect = (value: unknown, target: Set<string>): void => {
-    if (Array.isArray(value)) {
-      for (const item of value) collect(item, target);
-      return;
-    }
-    const record = asRecord(value);
-    if (!record) return;
-    const serviceCode = record["serviceCode"];
-    if (typeof serviceCode === "string") target.add(serviceCode);
-    // Simulation receipts list `code` plus a cost or group on each service.
-    if (
-      typeof record["code"] === "string" &&
-      (record["monthly"] !== undefined || record["group"] !== undefined)
-    ) {
-      target.add(record["code"]);
-    }
-    for (const item of Object.values(record)) collect(item, target);
-  };
+  const evidence: ReceiptFile[] = [];
   for (const file of files) {
-    if (!file.endsWith(".json") || file.endsWith("-estimate.json")) continue;
+    if (!file.endsWith(".json")) continue;
     try {
       const parsed = JSON.parse(await readFile(join("receipts", file), "utf8")) as unknown;
-      // Research probes document a live behaviour; they are not render receipts
-      // and must not mark services as verified.
-      const kind = asRecord(parsed)?.["kind"];
-      if (kind === "research-probe") continue;
-      if (file.startsWith("conformance-")) collect(parsed, conformance);
-      else collect(parsed, file.startsWith("sim-") ? simulation : ledger);
+      evidence.push({ path: join("receipts", file), parsed });
     } catch {
       // Old or partial receipts are ignored; the table records what parsed.
     }
   }
-  return { ledger, simulation, conformance };
+  return classifyReceipts(evidence);
 }
 
 const args = parseArgs(process.argv.slice(2));
@@ -558,6 +546,8 @@ for (const entry of catalog.awsServices) {
     hard_blockers: "",
     deep_gaps: "",
     selector_children: 0,
+    selector_proved: "",
+    selector_own_ledger: "",
     selector_nonclean: "",
     selector_unserved: "",
     selector_blockers: "",
@@ -618,6 +608,8 @@ for (const [code, definition] of definitions) {
     hard_blockers: isSelector ? hardColumn : hard,
     deep_gaps: isSelector ? gapsColumn : gaps,
     selector_children: children.length,
+    selector_proved: "",
+    selector_own_ledger: isSelector ? (ledger ? "yes" : "no") : "",
     selector_nonclean: isSelector ? (rollup?.nonclean ?? []).join(";") : "",
     selector_unserved: isSelector ? (rollup?.unserved ?? []).join(";") : "",
     selector_blockers: isSelector ? (rollup?.blockers ?? "") : "",
@@ -655,20 +647,34 @@ for (const [code, definition] of definitions) {
     (sum, child) => sum + Number(child.components_supported || 0),
     0
   );
+  // A selector's own proof is its children's: a parent row cannot be proven
+  // before every served child is, but the reader still needs to see how far
+  // along it is. `proved` counts served children that hold a ledger receipt;
+  // the denominator is the children the live manifest serves, not every
+  // declared child (an unserved child has no surface to prove).
+  row.selector_proved = `${rollup.proved.length} of ${rollup.served.length}`;
   row.cards = childRows.reduce((sum, child) => sum + Number(child.cards || 0), 0);
   row.components_total = childTotal;
   row.components_supported = childSupported;
   row.surface_pct = childTotal === 0 ? "" : `${((100 * childSupported) / childTotal).toFixed(1)}%`;
-  if (children.length > 0 && children.every((child) => rowsByCode.get(child)?.simulation_receipt === "yes")) {
+  // A parent's evidence is its served children's evidence: the parent has no
+  // form of its own to render. Declared but unserved children stay out of the
+  // aggregation, exactly as they stay out of the class roll-up: they have no
+  // surface, so they can neither prove nor block the parent.
+  const served = rollup.served.length > 0;
+  if (served && childRows.every((child) => child.simulation_receipt === "yes")) {
     row.simulation_receipt = "yes";
   }
-  if (children.length > 0 && children.every((child) => rowsByCode.get(child)?.conformance_receipt === "yes")) {
+  if (served && childRows.every((child) => child.conformance_receipt === "yes")) {
     row.conformance_receipt = "yes";
   }
-  // A selector is only receipt-complete when every child has its own receipt.
-  if (!(children.length > 0 && children.every((child) => rowsByCode.get(child)?.ledger_receipt === "yes"))) {
-    row.ledger_receipt = "no";
-  }
+  // The all-children rule, unchanged: a selector is only receipt-complete when
+  // every child the live calculator serves has its own receipt. What changed is
+  // that the row now reports the truth in both directions - `selector_proved`
+  // counts how many children are proved, and a parent whose served children are
+  // all proved reads `yes` instead of waiting for a receipt entry that names the
+  // parent code, which the ledger never writes (it names the child services).
+  row.ledger_receipt = served && rollup.proved.length === rollup.served.length ? "yes" : "no";
   row.next_action =
     rollup.nextAction ||
     nextAction(
@@ -726,6 +732,8 @@ const columns: Array<keyof Row> = [
   "hard_blockers",
   "deep_gaps",
   "selector_children",
+  "selector_proved",
+  "selector_own_ledger",
   "selector_nonclean",
   "selector_unserved",
   "selector_blockers",
@@ -789,6 +797,7 @@ const compact: Array<keyof Row> = [
   "visible_use2",
   "surface_pct",
   "static_class",
+  "selector_proved",
   "deep_gaps",
   "runtime_use1",
   "runtime_use2",
@@ -798,15 +807,34 @@ const compact: Array<keyof Row> = [
   "next_action",
 ];
 
+const selectorColumns: Array<keyof Row> = [
+  "priority",
+  "service_code",
+  "selector_children",
+  "selector_proved",
+  "selector_own_ledger",
+  "selector_unserved",
+  "static_class",
+  "selector_nonclean",
+  "ledger_receipt",
+  "simulation_receipt",
+  "conformance_receipt",
+  "next_action",
+];
+
 const p0 = rows.filter((row) => row.priority === "P0");
 const p1 = rows.filter((row) => row.priority === "P1");
 const p2 = rows.filter((row) => row.priority === "P2");
 const p3 = rows.filter((row) => row.priority === "P3");
+const selectors = rows.filter((row) => row.kind === "selector");
 
 const markdown = `# Service coverage table
 
-Generated by \`scripts/coverage.ts\` on ${new Date().toISOString().slice(0, 10)}.
+Generated by \`scripts/coverage.ts\`.
 Runtime columns: ${args.evaluate ? args.regions.join(", ") : "not evaluated (pass --evaluate)"}.
+
+The header carries no wall-clock date on purpose: regenerating this file when
+nothing changed has to leave no diff. The committed file *is* the date.
 
 Machine-readable source: \`${args.csv}\`.
 The catalog's \`aWSPricingCalculatorStrings\` static string table is excluded because it has
@@ -866,6 +894,19 @@ Selector rules (\`subServiceSelector\` rows, \`kind: selector\`):
   \`next_action\` repeats the concrete child actions instead of a generic
   "resolve the non-clean children". Nothing is hidden by excluding a child: an
   unserved child is recorded in its own column.
+- \`selector_proved\` is the truth beside the parent rule: \`<proved> of <served>\`,
+  counting served children that hold a ledger receipt. A parent is only marked
+  proven when every served child is; the parent has no form of its own, so the
+  children's receipts are its receipts and it reads \`ledger_receipt=yes\` once
+  they are all proved. \`2 of 5\` is the difference between "some evidence" and
+  "nothing proved". The denominator is served children: an unserved child has
+  no surface, so it can neither prove nor block the parent.
+- \`selector_own_ledger\` records whether a ledger receipt names the parent code
+  itself, matched case-insensitively. It is not proof - \`ledger_receipt\` is the
+  all-children rule - but it separates "the parent has its own row of evidence"
+  from "only the children do", and it is why the case normalisation matters:
+  the WorkSpaces menu is \`amazonWorkSpaces\` while its Personal child and the
+  receipt that proves it are \`amazonWorkspaces\`.
 - The \`runtime\` columns of a selector are the evaluation of its
   \`defaultTemplates\` children, which is what the calculator configures when the
   service is added with defaults.
@@ -886,18 +927,32 @@ ${table(p2, compact)}
 
 ${table(p3, compact)}
 
+## Selectors
+
+Every \`subServiceSelector\` row, with the children it declares and how many of
+the served ones hold a ledger receipt. A parent is only proven when all of its
+children are, so read \`selector_proved\` - \`2 of 5\` is not "nothing proved".
+
+${table(selectors, selectorColumns)}
+
 ## Rebuild
 
 \`\`\`sh
 npm run coverage
 npm run coverage -- --evaluate --offline
+npm run receipt-queue
 \`\`\`
 `;
 await writeFile(args.markdown, markdown, "utf8");
+
+// The receipt queue is written here too, from the rows this run just built, so
+// the published work list can never be a stale copy of the matrix.
+await writeFile(args.queue, renderReceiptQueue(rows, { source: args.csv }), "utf8");
 
 if (skipped.length > 0) {
   process.stderr.write(`skipped ${skipped.length} definitions:\n${skipped.join("\n")}\n`);
 }
 process.stdout.write(`wrote ${rows.length} rows to ${args.csv} and ${args.markdown}\n`);
+process.stdout.write(`wrote the receipt queue to ${args.queue}\n`);
 process.stdout.write(`classes: ${[...counts.entries()].map(([key, value]) => `${key}=${value}`).join(", ")}\n`);
 process.stdout.write(`priorities: ${[...priorityCounts.entries()].map(([key, value]) => `${key}=${value}`).join(", ")}\n`);

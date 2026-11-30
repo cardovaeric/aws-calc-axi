@@ -1,0 +1,101 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  orderQueue,
+  renderReceiptQueue,
+  rowsFromCsv,
+  simulationOnlyRows,
+  unprovedRows,
+  type QueueRow,
+} from "../scripts/receipt-queue.ts";
+
+const ROOT = join(import.meta.dirname, "..");
+const MATRIX = "analysis/coverage-matrix.csv";
+const QUEUE = "analysis/RECEIPT_QUEUE.md";
+
+function row(overrides: Partial<QueueRow>): QueueRow {
+  return {
+    priority: "P2",
+    plan_phase: "Phase 1 - receipts",
+    service_code: "serviceA",
+    service_name: "Service A",
+    kind: "service",
+    components_total: 10,
+    static_class: "clean",
+    ledger_receipt: "no",
+    conformance_receipt: "no",
+    simulation_receipt: "no",
+    next_action: "Add fixtures and a rendered receipt",
+    ...overrides,
+  };
+}
+
+test("the queue is clean rows with no proof at all", () => {
+  const rows = [
+    row({ service_code: "proved", ledger_receipt: "yes" }),
+    row({ service_code: "conformance", conformance_receipt: "yes" }),
+    row({ service_code: "simulated", simulation_receipt: "yes" }),
+    row({ service_code: "blocked", static_class: "blocked:subtype" }),
+    row({ service_code: "queued" }),
+  ];
+  assert.deepEqual(
+    unprovedRows(rows).map((entry) => entry.service_code),
+    ["queued"]
+  );
+  assert.deepEqual(
+    simulationOnlyRows(rows).map((entry) => entry.service_code),
+    ["simulated"]
+  );
+});
+
+test("the queue orders by priority, then services, then fewest components, then code", () => {
+  const rows = [
+    row({ service_code: "p3", priority: "P3" }),
+    row({ service_code: "p0-selector", priority: "P0", kind: "selector", components_total: 1 }),
+    row({ service_code: "p0-big", priority: "P0", components_total: 40 }),
+    row({ service_code: "p0-small", priority: "P0", components_total: 3 }),
+    row({ service_code: "p0-tie", priority: "P0", components_total: 3 }),
+    row({ service_code: "p2", priority: "P2", components_total: 1 }),
+  ];
+  assert.deepEqual(
+    orderQueue(rows).map((entry) => entry.service_code),
+    // P0 services first (fewest components, then code), the selector after every
+    // service despite being the smallest row, then P2, then P3.
+    ["p0-small", "p0-tie", "p0-big", "p0-selector", "p2", "p3"]
+  );
+});
+
+test("the checked-in queue is exactly what the checked-in matrix renders", async () => {
+  // Regenerating with nothing changed has to leave no diff: the queue carries no
+  // timestamp and its order is total, so this compares byte for byte.
+  const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
+  const rendered = renderReceiptQueue(rows, { source: MATRIX });
+  assert.equal(
+    await readFile(join(ROOT, QUEUE), "utf8"),
+    rendered,
+    `${QUEUE} is stale: run \`npm run coverage\` or \`npm run receipt-queue\``
+  );
+});
+
+test("the queue lists only clean rows with no proof, and flags simulation-only rows apart", async () => {
+  const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
+  const queue = unprovedRows(rows);
+  const simulations = simulationOnlyRows(rows);
+  assert.ok(queue.length > 0);
+  for (const entry of queue) {
+    assert.equal(entry.static_class, "clean", `${entry.service_code} is clean`);
+    assert.equal(entry.ledger_receipt, "no", `${entry.service_code} has no ledger receipt`);
+    assert.equal(entry.conformance_receipt, "no", `${entry.service_code} has no conformance receipt`);
+    assert.equal(entry.simulation_receipt, "no", `${entry.service_code} has no simulation`);
+  }
+  assert.ok(simulations.length > 0, "the simulation batch is flagged");
+  for (const entry of simulations) {
+    assert.equal(entry.static_class, "clean", `${entry.service_code} is clean`);
+    assert.equal(entry.simulation_receipt, "yes");
+    assert.equal(entry.ledger_receipt, "no");
+    assert.equal(entry.conformance_receipt, "no");
+    assert.ok(!queue.includes(entry), `${entry.service_code} is not in the unproved queue`);
+  }
+});

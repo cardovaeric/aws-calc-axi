@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-25 (session 4)
+Updated: 2026-11-30 (session 5)
 
 Full service coverage assessment and implementation plan: `analysis/COVERAGE_ASSESSMENT.md`
 (2026-11-24). It supersedes the scanner picture below for planning.
@@ -114,7 +114,12 @@ simulation is in `receipts/sim-top-services.json` with the full stored estimate 
 - `npm run coverage -- --evaluate --offline`: 441-row exhaustive tracker in
   `analysis/COVERAGE_TABLE.md` (438 clean, 0 partial column-form, 0 blocked column-form,
   3 blocked by subtype; P1 0, P2 141, P3 269). P1 0 means no visible service is blocked or
-  partial, not that every clean row is proven.
+  partial, not that every clean row is proven. 57 of the 441 rows hold a ledger receipt,
+  16 are P0 conformance batches, and 27 are simulation-only.
+- `npm test`: 195 tests, pass.
+- Regeneration is deterministic: `npm run coverage -- --evaluate --offline`, `npm run ledger`,
+  and `npm run receipt-queue` each leave no diff when nothing changed (the coverage table no
+  longer stamps a wall-clock date, and the queue carries no timestamp).
 - Selector rows are scored by the children the live calculator serves and name the blocker and
   the children that carry it (`analysis/FINDINGS.md` sections 14 and 15, D-028). Two Amazon
   WorkSpaces children are dangling references in the live manifest and have no surface.
@@ -148,6 +153,31 @@ simulation is in `receipts/sim-top-services.json` with the full stored estimate 
   become P2 because their child set has no complete receipt yet, two become P3 because every
   child does). Evidence: `analysis/FINDINGS.md` section 19, D-034,
   `receipts/remap-surfaces-probe.json`.
+
+## Tracker truth and the receipt queue
+
+The tracker now agrees with the ledger by construction (`scripts/coverage.ts`,
+`src/ledger.ts`, `scripts/receipt-queue.ts`):
+
+- Receipt sets are derived from the ledger's declared `receiptPath` values, not from
+  filename prefixes. A file the ledger declares is ledger evidence; the filename
+  (`conformance-*`, `sim-*`, plain) is only the fallback for files it does not declare. The
+  three P0 conformance batches count: `ledger_receipt` yes went 41 -> 57 rows,
+  "Conformance passed - add ledger" went 16 -> 0, and those 16 rows now read "Done - ledger
+  receipt" with "Keep the rendered receipt and add regression coverage".
+- Service codes match case-insensitively, so `amazonWorkSpaces` (the menu row) sees the
+  receipt that spells it `amazonWorkspaces` (the Personal child). No catalog code or
+  definition changed; `selector_own_ledger` records that a receipt names the parent itself.
+- Selector parents report how much of themselves is proved: `selector_proved` is
+  `<proved> of <served>` - Chime SDK 2 of 5, Translate 1 of 4, WorkSpaces 3 of 4, VPC 13 of
+  13. The all-children rule still decides `ledger_receipt`: a parent reads yes only when
+  every served child is proved (VPC yes, the other three no), and an unserved child neither
+  proves nor blocks a parent.
+- `analysis/RECEIPT_QUEUE.md` (`scripts/receipt-queue.ts`, `npm run receipt-queue`) lists the
+  373 clean rows with no proof at all, ordered priority -> services before selectors ->
+  fewest components -> code, and flags the 8 clean rows whose only proof is the simulation
+  batch ("Phase 1 - promote simulation": each needs a per-service editor recompute, not a
+  stored render). `npm run coverage` rewrites it in the same pass as the matrix.
 
 ## Coverage ledger summary
 
@@ -224,10 +254,12 @@ editor at 957.46/month.
 
 ## Next three actions
 
-1. No P1 row is left, so the work is proof, not blockers: 141 P2 rows are statically clean and
-   unverified. Start with the two selectors whose children are now priceable (Amazon Chime SDK,
-   Amazon Translate) by adding the missing child fixtures and receipts, then the five Chime/Proxy
-   constant users.
+1. No P1 row is left, so the work is proof, not blockers. Work
+   `analysis/RECEIPT_QUEUE.md` top down: the two P0 rows (Amazon EC2 Dedicated Hosts, RDS for
+   Outposts), then the 8 simulation-only P0 RDS rows under "Phase 1 - promote simulation",
+   then the P2 services before the selectors that depend on them. The two selectors whose
+   children are now priceable (Amazon Chime SDK 2 of 5 proved, Amazon Translate 1 of 4) need
+   the missing child fixtures and receipts.
 2. The remaining column-form hard surface is `subComponentsList`, tiered PLC_2.0 patterns, and
    multiple price sets; no catalog definition uses the first, so tiered patterns are the next
    engine task.
@@ -239,12 +271,15 @@ editor at 957.46/month.
 
 ## Last commit
 
-See `git log -1`. This branch's work: `remap.constant` and the primary-selector remap, four new
-P1 receipts (Directory Service, Mainframe Modernization, Chime SDK, Amazon Translate) proven by
-editor recompute, and the retirement of the last two remap tracker rules. Earlier waves on this
-line: the non-clean selector audit, the dependent-selector merge and remap re-test, the P3
-receipts, data transfer pricing, `columnFormIPM`, throughput, fileSize wire-unit normalization,
-the BINUS estimate (Update + Share), and the public repository/skill install docs.
+See `git log -1`. This branch's work: tracker truth - receipt sets derived from the ledger's
+`receiptPath` (the P0 conformance batches now count as ledger evidence), case-insensitive
+service-code matching, `selector_proved`/`selector_own_ledger` on selector parents, and the
+prioritised `analysis/RECEIPT_QUEUE.md`. Earlier waves on this line: `remap.constant` and the
+primary-selector remap, four new P1 receipts (Directory Service, Mainframe Modernization,
+Chime SDK, Amazon Translate), the non-clean selector audit, the dependent-selector merge and
+remap re-test, the P3 receipts, data transfer pricing, `columnFormIPM`, throughput, fileSize
+wire-unit normalization, the BINUS estimate (Update + Share), and the public repository/skill
+install docs.
 
 ## Final summary
 

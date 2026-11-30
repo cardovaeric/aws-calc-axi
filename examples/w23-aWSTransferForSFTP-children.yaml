@@ -1,0 +1,60 @@
+# W23 selector child proof: aWSTransferForSFTP.
+# One estimate carrying 5 of the selector's 5 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 aWSTransferForSFTP children
+currency: USD
+locale: en_US
+services:
+  - code: as2
+    region: us-east-2
+    set:
+      msgSentUnder: 100
+      msgReceivedUnder: 100
+  - code: sftp
+    region: us-east-2
+    set:
+      numberOfResources: 1
+      sizeOfDataUpload:
+        value: 100
+        unit: gb|NA
+      sizeOfDataDownload:
+        value: 100
+        unit: gb|NA
+      Uploaded_data_to_be_decrypted_per_month_over_SFTP:
+        value: 10
+        unit: gb|NA
+      numberOfconnectorcalls: 100
+      sizeOfDatasentorRetrieved:
+        value: 10
+        unit: gb|NA
+  - code: ftps
+    region: us-east-2
+    set:
+      numberOfResources: 10
+      sizeOfDataUpload:
+        value: 100
+        unit: gb|NA
+      sizeOfDataDownload:
+        value: 100
+        unit: gb|NA
+      Uploaded_data_to_be_decrypted_per_month_over_FTPS:
+        value: 10
+        unit: gb|NA
+  - code: ftp
+    region: us-east-2
+    set:
+      numberOfResources: 10
+      sizeOfDataUpload:
+        value: 100
+        unit: gb|NA
+      sizeOfDataDownload:
+        value: 100
+        unit: gb|NA
+      Uploaded_data_to_be_decrypted_per_month_over_FTP:
+        value: 10
+        unit: gb|NA
+  - code: webApps
+    region: us-east-2
+    set:
+      numberOfWebApps: 4

@@ -1,0 +1,28 @@
+# W23 selector child proof: awsProfessionalServices.
+# One estimate carrying 5 of the selector's 5 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 awsProfessionalServices children
+currency: USD
+locale: en_US
+services:
+  - code: proServeYear1Cost
+    region: us-east-2
+    set:
+      proServeY1_numberOfUnits: 1
+  - code: proServeYear2Cost
+    region: us-east-2
+    set:
+      proServeY2_numberOfUnits: 1
+  - code: proServeYear3Cost
+    region: us-east-2
+    set:
+      proServeY3_numberOfUnits: 1
+  - code: proServeYear4Cost
+    region: us-east-2
+    set:
+      proServeY4_numberOfUnits: 1
+  - code: proServeYear5Cost
+    region: us-east-2
+    set:
+      proServeY5_numberOfUnits: 1

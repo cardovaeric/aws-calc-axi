@@ -1,0 +1,36 @@
+# W23 selector child proof: amazonPolly.
+# One estimate carrying 4 of the selector's 4 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 amazonPolly children
+currency: USD
+locale: en_US
+services:
+  - code: neuralTextToSpeech
+    region: us-east-1
+    set:
+      Number_of_requests_ntts:
+        value: 1000
+        unit: perMonth
+      Number_of_characters_per_request_ntts: 100
+  - code: standardTextToSpeechTts
+    region: us-east-2
+    set:
+      Number_of_requests:
+        value: 1000
+        unit: perMonth
+      Number_of_characters_per_request: 100
+  - code: longFormTextToSpeech
+    region: us-east-1
+    set:
+      Number_of_requests:
+        value: 1000
+        unit: perMonth
+      Number_of_characters_per_request: 100
+  - code: generativeTextToSpeech
+    region: us-east-1
+    set:
+      Number_of_requests:
+        value: 1000
+        unit: perMonth
+      Number_of_characters_per_request: 100

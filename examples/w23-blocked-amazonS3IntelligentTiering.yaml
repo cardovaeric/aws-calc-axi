@@ -1,0 +1,22 @@
+# W23 blocked child: amazonS3IntelligentTiering (selector amazonSimpleStorageServiceGroup).
+# The engine refuses this child today. Reproduce with:
+#   node bin/aws-calc-axi.js cost examples/w23-blocked-amazonS3IntelligentTiering.yaml --full
+# The reason is recorded in analysis/PREPARED_CHILDREN.json.
+name: axi-e2e W23 blocked amazonS3IntelligentTiering
+currency: USD
+locale: en_US
+services:
+  - code: amazonS3IntelligentTiering
+    region: us-east-2
+    set:
+      s3IntStorage:
+        value: 100
+        unit: gb|month
+      s3FreqPercentStorageAccessed: 80
+      s3IntPercentStorageNotAccessed: 10
+      s3ArchivePercentStorageInstantAccessed: 5
+      s3ArchivePercentStorageAccessed: 3
+      s3DeepArchivePercentStorageAccessed: 2
+      s3IntPutRequests: 1000
+      s3IntGetRequests: 10000
+      s3IntLifecycleTransitionRequests: 100

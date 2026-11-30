@@ -1,0 +1,125 @@
+{
+  "estimate": "axi-e2e fallback cognito-lite-mau",
+  "specHash": "2059b7f922c7d3fe",
+  "payloadHash": "fbdc41de4442f26a",
+  "url": "https://calculator.aws/#/estimate?id=060dbdfbdc8c0dc6e785142295766b4ad4b34e60",
+  "savedKey": "060dbdfbdc8c0dc6e785142295766b4ad4b34e60",
+  "publishedAt": "2026-11-30T07:39:09.220Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 7205,
+    "upfront": 0,
+    "total12m": 86460,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonCognito",
+        "template": "Cognito",
+        "region": "us-east-2",
+        "monthly": 7205,
+        "upfront": 0,
+        "summary": "Number of monthly active users (MAU) (200000), Advanced security features (Enabled), Number of token requests (0), Number of app clients (0), Optimization Rate for Token Requests (0), Optimization Rate for App Clients (0)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonCognito",
+        "monthly": 7205,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 7205,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=060dbdfbdc8c0dc6e785142295766b4ad4b34e60",
+    "title": "axi-e2e fallback cognito-lite-mau",
+    "monthly": "7,205.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "86,460.00 USD",
+    "monthlyValue": 7205,
+    "upfrontValue": 0,
+    "annualValue": 86460,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "services": [
+      {
+        "name": "Amazon Cognito",
+        "upfront": "0.00 USD",
+        "monthly": "7,205.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of monthly active users (MAU) (200000), Advanced security features (Enabled), Number of token requests (0), Number of app clients (0), Optimization Rate for Token Requests (0), Optimization Rate for App Clients (0)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:39:11.041Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=060dbdfbdc8c0dc6e785142295766b4ad4b34e60",
+    "savedKey": "060dbdfbdc8c0dc6e785142295766b4ad4b34e60",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=060dbdfbdc8c0dc6e785142295766b4ad4b34e60",
+      "title": "axi-e2e fallback cognito-lite-mau",
+      "monthly": "7,205.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "86,460.00 USD",
+      "monthlyValue": 7205,
+      "upfrontValue": 0,
+      "annualValue": 86460,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 7205,
+      "services": [
+        {
+          "name": "Amazon Cognito",
+          "upfront": "0.00 USD",
+          "monthly": "7,205.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of monthly active users (MAU) (200000), Advanced security features (Enabled), Optimization Rate for Token Requests (0), Optimization Rate for App Clients (0)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:39:37.310Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 7205,
+      "serviceRowsMonthly": 7205,
+      "stateTotalMonthly": 7205,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e fallback cognito-lite-mau",
+    "monthly": 7205,
+    "upfront": 0,
+    "annual": 86460,
+    "services": [
+      {
+        "name": "Amazon Cognito",
+        "monthly": 7205,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of monthly active users (MAU) (200000), Advanced security features (Enabled), Number of token requests (0), Number of app clients (0), Optimization Rate for Token Requests (0), Optimization Rate for App Clients (0)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

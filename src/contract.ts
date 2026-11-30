@@ -5,6 +5,8 @@
  * `totalCost` always carries both.
  */
 
+import { createHash } from "node:crypto";
+
 export interface Cost {
   monthly?: number;
   upfront?: number;
@@ -130,49 +132,93 @@ export function costUpfront(cost: Cost | undefined): number {
 }
 
 /**
- * The parts of an estimate payload that identify its configuration.
+ * Version of `pricedConfiguration` below.
+ *
+ * A receipt records this beside the hash so a reader can tell a hash it may
+ * compare from a hash minted under an older projection. Version 1 was the whole
+ * saved payload with its display text; version 2 is the priced configuration.
+ * Bump this whenever the projection changes shape: a receipt that records an
+ * older version cannot be compared, and saying so is the difference between
+ * "cannot be re-read" and a silence that reads as a pass.
+ */
+export const PRICED_CONFIGURATION_VERSION = 2;
+
+/**
+ * The parts of an estimate payload that decide what live bills.
  *
  * A saved estimate is not byte-identical to the payload that produced it: the
  * save assigns a random key to every service and group, and the stored copy
- * carries a server `createdOn` and an `estimateId`. Two payloads that differ in
- * none of those still describe the same configuration, so they are removed and
- * every record of services and groups becomes a list ordered by its own
- * identity. JSON key order is not significant either, so object keys are sorted
- * as well.
+ * carries a server `createdOn` and an `estimateId`. Those are removed, every
+ * record of services and groups becomes a list ordered by its own content, and
+ * object keys are sorted, so a spec and the stored copy of its own save hash
+ * the same.
+ *
+ * What is deliberately *not* here: the estimate name, the service display name,
+ * the region label, the config summary, the description, and a group's name.
+ * They are text, and text cannot change what live bills. Keeping them cost the
+ * ledger 28 rows that could no longer be re-read after a fixture rename and
+ * bought no evidence, because a re-read still diffs every rendered label against
+ * the link. What stays is the configuration that produces the price (service
+ * code, template, region, definition version, every `calculationComponent`), the
+ * money it produces (`serviceCost`, `groupSubtotal`, `totalCost`), the support
+ * plan, and the metadata that says which currency those numbers are in.
  *
  * Link reuse compares this shape; it is not a rendering or cost comparison and
- * it does not stand in for one.
+ * it does not stand in for one. A re-read still has to render and recompute.
  */
-export function canonicalPayload(estimate: Estimate): unknown {
+export function pricedConfiguration(estimate: Estimate): unknown {
   const service = (entry: EstimateService): unknown => ({
-    ...entry,
+    serviceCode: entry.serviceCode,
+    estimateFor: entry.estimateFor,
+    region: entry.region,
+    version: entry.version,
+    calculationComponents: sortComponents(entry.calculationComponents),
+    serviceCost: money(entry.serviceCost),
     subServices: entry.subServices
       ? [...entry.subServices]
           .map((child) => service(child as EstimateService))
-          .sort((left, right) =>
-            stableText(left).localeCompare(stableText(right))
-          )
-      : undefined,
+          .sort((left, right) => stableText(left).localeCompare(stableText(right)))
+      : null,
   });
   const group = (entry: EstimateGroup): unknown => ({
-    name: entry.name,
     services: sortRecords(entry.services, (child) => stableText(service(child))).map(service),
-    groups: sortRecords(entry.groups, (child) => child.name).map(group),
-    groupSubtotal: { ...entry.groupSubtotal },
-    totalCost: { ...entry.totalCost },
+    groups: sortRecords(entry.groups, (child) => stableText(group(child))).map(group),
+    groupSubtotal: money(entry.groupSubtotal),
+    totalCost: money(entry.totalCost),
   });
   const metaData = { ...estimate.metaData };
   delete metaData.createdOn;
   delete metaData.estimateId;
+  const support = estimate.support as Partial<EstimateSupport>;
   return {
-    name: estimate.name,
     services: sortRecords(estimate.services, (entry) => stableText(service(entry))).map(service),
-    groups: sortRecords(estimate.groups, (entry) => entry.name).map(group),
-    groupSubtotal: { ...estimate.groupSubtotal },
-    totalCost: { ...estimate.totalCost },
-    support: estimate.support,
+    groups: sortRecords(estimate.groups, (entry) => stableText(group(entry))).map(group),
+    groupSubtotal: money(estimate.groupSubtotal),
+    totalCost: money(estimate.totalCost),
+    support: sortComponents(support.calculationComponents ?? {}),
+    supportTitle: support.supportTitle ?? null,
     metaData,
   };
+}
+
+/** The hash a receipt records: sha256 of `pricedConfiguration`, 16 hex digits. */
+export function pricedConfigurationHash(estimate: Estimate): string {
+  return createHash("sha256")
+    .update(JSON.stringify(pricedConfiguration(estimate)))
+    .digest("hex")
+    .slice(0, 16);
+}
+
+/** A cost with both amounts present: the wire omits a zero `upfront`. */
+function money(cost: Cost | TotalCost | undefined): { monthly: number; upfront: number } {
+  return { monthly: cost?.monthly ?? 0, upfront: cost?.upfront ?? 0 };
+}
+
+/** Components are keyed by input id, and live does not promise their order. */
+function sortComponents(components: Record<string, unknown>): Record<string, unknown> {
+  const sorted: Record<string, unknown> = {};
+  for (const key of Object.keys(components).sort()) sorted[key] = components[key];
+  return sorted;
 }
 
 function sortRecords<T>(record: Record<string, T>, key: (value: T) => string): T[] {

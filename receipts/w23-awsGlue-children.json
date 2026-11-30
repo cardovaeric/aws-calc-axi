@@ -1,0 +1,424 @@
+{
+  "estimate": "axi-e2e w23-awsGlue-children",
+  "specHash": "7aa0f33ad669dda9",
+  "payloadHash": "bd22abbf826e8402",
+  "url": "https://calculator.aws/#/estimate?id=56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+  "savedKey": "56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:13.478Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 537.8,
+    "upfront": 0,
+    "total12m": 6453.6,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsEtlJobsAndDevelopmentEndpoints",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 484.28,
+        "upfront": 0,
+        "summary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job (10), Number of DPUs for Python Shell job (0.0625), Glue version (Glue version 5.1 and below)"
+      },
+      {
+        "code": "awsEtlJobsFlexExecutionOption",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.06,
+        "upfront": 0,
+        "summary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)"
+      },
+      {
+        "code": "awsGlueEtlJobsMemoryOptimizedWorkers",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.38,
+        "upfront": 0,
+        "summary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (0 hours per month), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)"
+      },
+      {
+        "code": "awsGlueEtlForRayJobsAndInteractiveSessions",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.45,
+        "upfront": 0,
+        "summary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (0 hour), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)"
+      },
+      {
+        "code": "awsGlueDataCatalogStorageRequests",
+        "template": "glueDataCatalog",
+        "region": "us-east-2",
+        "monthly": 20,
+        "upfront": 0,
+        "summary": "Number of Objects stored (1 million per month), Number of access requests (10 million per month)"
+      },
+      {
+        "code": "awsGlueDataBrewInteractiveSessions",
+        "template": "glueDataBrew",
+        "region": "us-east-2",
+        "monthly": 25,
+        "upfront": 0,
+        "summary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)"
+      },
+      {
+        "code": "awsGlueCrawlers",
+        "template": "glueCrawlers",
+        "region": "us-east-2",
+        "monthly": 7.33,
+        "upfront": 0,
+        "summary": "Number of crawlers (1)"
+      },
+      {
+        "code": "awsGlueDataCatalogOptimization",
+        "template": "glueOptimization",
+        "region": "us-east-2",
+        "monthly": 0.15,
+        "upfront": 0,
+        "summary": "Number of Workers (2)"
+      },
+      {
+        "code": "awsGlueDataCatalogStatistics",
+        "template": "glueOptimization",
+        "region": "us-east-2",
+        "monthly": 0.15,
+        "upfront": 0,
+        "summary": "Number of Workers (2)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsEtlJobsAndDevelopmentEndpoints",
+        "monthly": 484.28,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsEtlJobsFlexExecutionOption",
+        "monthly": 0.06,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueEtlJobsMemoryOptimizedWorkers",
+        "monthly": 0.38,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueEtlForRayJobsAndInteractiveSessions",
+        "monthly": 0.45,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueDataCatalogStorageRequests",
+        "monthly": 20,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueDataBrewInteractiveSessions",
+        "monthly": 25,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueCrawlers",
+        "monthly": 7.33,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueDataCatalogOptimization",
+        "monthly": 0.15,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueDataCatalogStatistics",
+        "monthly": 0.15,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 537.8,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+    "title": "axi-e2e w23-awsGlue-children",
+    "monthly": "537.80 USD",
+    "upfront": "0.00 USD",
+    "annual": "6,453.60 USD",
+    "monthlyValue": 537.8,
+    "upfrontValue": 0,
+    "annualValue": 6453.6,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+    "services": [
+      {
+        "name": "AWS Glue ETL jobs and interactive sessions",
+        "upfront": "0.00 USD",
+        "monthly": "484.28 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job (10), Number of DPUs for Python Shell job (0.0625), Glue version (Glue version 5.1 and below)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue ETL jobs with Flex execution option",
+        "upfront": "0.00 USD",
+        "monthly": "0.06 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue ETL jobs and interactive sessions on memory-optimized workers",
+        "upfront": "0.00 USD",
+        "monthly": "0.38 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (0 hours per month), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue ETL for Ray jobs and interactive sessions",
+        "upfront": "0.00 USD",
+        "monthly": "0.45 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (0 hour), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue Data Catalog storage requests",
+        "upfront": "0.00 USD",
+        "monthly": "20.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Objects stored (1 million per month), Number of access requests (10 million per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue DataBrew interactive sessions",
+        "upfront": "0.00 USD",
+        "monthly": "25.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue Crawlers",
+        "upfront": "0.00 USD",
+        "monthly": "7.33 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of crawlers (1)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue Data Catalog Optimization",
+        "upfront": "0.00 USD",
+        "monthly": "0.15 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Workers (2)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue Data Catalog Statistics",
+        "upfront": "0.00 USD",
+        "monthly": "0.15 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Workers (2)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:15.865Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+    "savedKey": "56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+      "title": "axi-e2e w23-awsGlue-children",
+      "monthly": "537.80 USD",
+      "upfront": "0.00 USD",
+      "annual": "6,453.60 USD",
+      "monthlyValue": 537.8,
+      "upfrontValue": 0,
+      "annualValue": 6453.6,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 537.8,
+      "loadedEstimateId": "56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+      "services": [
+        {
+          "name": "AWS Glue ETL jobs and interactive sessions",
+          "upfront": "0.00 USD",
+          "monthly": "484.28 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job (10), Number of DPUs for Python Shell job (0.0625), Glue version (Glue version 5.1 and below)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue ETL jobs with Flex execution option",
+          "upfront": "0.00 USD",
+          "monthly": "0.06 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue ETL jobs and interactive sessions on memory-optimized workers",
+          "upfront": "0.00 USD",
+          "monthly": "0.38 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue ETL for Ray jobs and interactive sessions",
+          "upfront": "0.00 USD",
+          "monthly": "0.45 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of M-DPUs for Ray ETL job (6), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue Data Catalog storage requests",
+          "upfront": "0.00 USD",
+          "monthly": "20.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Objects stored (1 million per month), Number of access requests (10 million per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue DataBrew interactive sessions",
+          "upfront": "0.00 USD",
+          "monthly": "25.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue Crawlers",
+          "upfront": "0.00 USD",
+          "monthly": "7.33 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of crawlers (1)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue Data Catalog Optimization",
+          "upfront": "0.00 USD",
+          "monthly": "0.15 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Workers (2)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue Data Catalog Statistics",
+          "upfront": "0.00 USD",
+          "monthly": "0.15 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Workers (2)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:17.723Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 537.8,
+      "serviceRowsMonthly": 537.8,
+      "stateTotalMonthly": 537.8,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e w23-awsGlue-children",
+    "monthly": 537.8,
+    "upfront": 0,
+    "annual": 6453.6,
+    "services": [
+      {
+        "name": "AWS Glue ETL jobs and interactive sessions",
+        "monthly": 484.28,
+        "region": "US East (Ohio)",
+        "configSummary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job (10), Number of DPUs for Python Shell job (0.0625), Glue version (Glue version 5.1 and below)"
+      },
+      {
+        "name": "AWS Glue ETL jobs with Flex execution option",
+        "monthly": 0.06,
+        "region": "US East (Ohio)",
+        "configSummary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)"
+      },
+      {
+        "name": "AWS Glue ETL jobs and interactive sessions on memory-optimized workers",
+        "monthly": 0.38,
+        "region": "US East (Ohio)",
+        "configSummary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (0 hours per month), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)"
+      },
+      {
+        "name": "AWS Glue ETL for Ray jobs and interactive sessions",
+        "monthly": 0.45,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (0 hour), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)"
+      },
+      {
+        "name": "AWS Glue Data Catalog storage requests",
+        "monthly": 20,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Objects stored (1 million per month), Number of access requests (10 million per month)"
+      },
+      {
+        "name": "AWS Glue DataBrew interactive sessions",
+        "monthly": 25,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)"
+      },
+      {
+        "name": "AWS Glue Crawlers",
+        "monthly": 7.33,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of crawlers (1)"
+      },
+      {
+        "name": "AWS Glue Data Catalog Optimization",
+        "monthly": 0.15,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Workers (2)"
+      },
+      {
+        "name": "AWS Glue Data Catalog Statistics",
+        "monthly": 0.15,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Workers (2)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

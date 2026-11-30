@@ -1169,6 +1169,129 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "W23 selector child proof, examples/w23-locationService-children.yaml; the rows price 575.00 Maps, 4,180.00 Places, 651,260.00 Routes, 1,142.50 Trackers, 2,172.50 Geofences, and 10.00 Service Resources monthly. The Routes total rests on a 650,000.00 RoutingConvert subtotal, and the live editor recompute returns the same 659,340.00, so the thousandPerMonth scaling is the calculator's own behaviour and the earlier scaling suspicion is dropped",
   },
+  {
+    id: "publish2-prep-a-05-use2",
+    service:
+      "amazonForecast + amazonNetworkFirewall + awsIamAccessAnalyzer + awsIoTGreengrass + awsShield + amazonLookoutForVision + amazonLex + awsAmplify + amazonWorkdocs + awsSecurityHub",
+    template:
+      "template_0, AWSnetworkfirewall, iamaccessanalyzer, template, amazonLookoutVision, lex, awsAmplify, workDocs, template_securityhub",
+    region: "us-east-2",
+    fixture: "10 single-row services in one estimate, Forecast at 0.33 up to Lookout for Vision at 7,803.20",
+    specPath: "examples/prep-a-05.yaml",
+    receiptPath: "receipts/prep-a-05.json",
+    expectedMonthlyCents: 1123407,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "Lex and WorkDocs price in us-east-1 only, so those two rows carry that region; fixture is examples/prep-a-05.yaml",
+  },
+  {
+    id: "publish2-prep-b-06-use2",
+    service:
+      "as2 + ftp + ftps + chimeBusinessCallingAnalysis + chimeVoiceConnectorAnalysis + proxyPhoneSession + amazonCarrierIp + classicLoadBalancer",
+    template:
+      "awsTransferForAS2, awsTransferForFTP, awsTransferForFTPS, Template3, Template2, Template_proxyPhone, carrierIP, template_0",
+    region: "us-east-2",
+    fixture:
+      "Transfer Family AS2/FTP/FTPS at 100 messages and 100 GB, three Chime analyses, a Carrier IP in a Wavelength zone, and one Classic Load Balancer",
+    specPath: "examples/prep-b-06.yaml",
+    receiptPath: "receipts/prep-b-06.json",
+    expectedMonthlyCents: 142519,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "Chime prices in us-east-1 and Carrier IP needs us-east-1-wl1, so those rows carry their own region; column-form and per-region Chime inputs; fixture is examples/prep-b-06.yaml",
+  },
+  {
+    id: "publish2-prep-c-08-rekognition-use2",
+    service: "rekognitionVideo + rekognitionImage + rekognitionCustomLabels",
+    template: "amazonRekognitionVideo, amazonRekognitionCustom",
+    region: "us-east-2",
+    fixture:
+      "100 minutes on each of the 9 video APIs, 1,000 images on each of the 10 image APIs, and 1 inference unit for 22 hours of custom labels",
+    specPath: "examples/prep-c-08-rekognition.yaml",
+    receiptPath: "receipts/prep-c-08-rekognition.json",
+    expectedMonthlyCents: 80601,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "live defaults plus one nonzero value per priced API so no row can hide behind a zero; fixture is examples/prep-c-08-rekognition.yaml",
+  },
+  {
+    id: "publish2-prep-c-14-bedrock-providers-use2",
+    service: "ai21 + writer + mistral + cohere",
+    template: "ai21, writer, mistral, cohere",
+    region: "us-east-2",
+    fixture:
+      "10 requests per minute at 1,000 input and 500 output tokens on each of the four third-party foundation model cards",
+    specPath: "examples/prep-c-14-bedrock-providers.yaml",
+    receiptPath: "receipts/prep-c-14-bedrock-providers.json",
+    expectedMonthlyCents: 226800,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "AI21, Mistral, and Cohere price in us-east-1 only, so those rows carry that region while Writer prices in us-east-2; fixture is examples/prep-c-14-bedrock-providers.yaml",
+  },
+  {
+    id: "publish2-prep-c-20-bedrock-openai-use2",
+    service: "openAi",
+    template: "OpenAI",
+    region: "us-east-2",
+    fixture: "10 requests per minute at 1,000 input and 500 output tokens on the one OpenAI model card",
+    specPath: "examples/prep-c-20-bedrock-openai.yaml",
+    receiptPath: "receipts/prep-c-20-bedrock-openai.json",
+    expectedMonthlyCents: 100800,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "one estimate for the 339-component OpenAI model page, split off so a single mismatch cannot hide inside a bundle; fixture is examples/prep-c-20-bedrock-openai.yaml",
+  },
+  {
+    id: "publish2-prep-c-26-location-routes-use2",
+    service: "locationServiceRouting",
+    template: "template_0",
+    region: "us-east-2",
+    fixture:
+      "10 origins and 100 destinations with core, advanced, and premium route calls, 650,000 units on the RoutingConvert row (6,512.60)",
+    specPath: "examples/prep-c-26-location-routes.yaml",
+    receiptPath: "receipts/prep-c-26-location-routes.json",
+    expectedMonthlyCents: 65126000,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "split out of the slice C bundle because the RoutingConvert row is a Monthly display row at 650,000 units, so it gets one estimate of its own; fixture is examples/prep-c-26-location-routes.yaml",
+  },
+  {
+    id: "publish2-w23-awsGlue-children-use2",
+    service: "9 awsGlue children",
+    template: "template_0, glueDataCatalog, glueDataBrew, glueCrawlers, glueOptimization",
+    region: "us-east-2",
+    fixture:
+      "all 9 served Glue children as their own rows, 10 DPUs on the Spark ETL child, 1,000 crawl minutes on the crawler child",
+    specPath: "examples/w23-awsGlue-children.yaml",
+    receiptPath: "receipts/w23-awsGlue-children.json",
+    expectedMonthlyCents: 53780,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "w23 selector child proof: every served child of the awsGlue selector carries its own row, so the parent rollup is whole; fixture is examples/w23-awsGlue-children.yaml",
+  },
+  {
+    id: "publish2-w23-awsSystemsManager-children-use2",
+    service: "8 awsSystemsManager children",
+    template:
+      "smOpsCenter, smAppConfig, paramStoreThrouhputStandard, smOnPremStandard, smDistributor, smAutomation, smJustInTimeNodeAccess, smIncidentManager",
+    region: "us-east-2",
+    fixture:
+      "all 8 served Systems Manager children as their own rows, AppConfig at 1,000 GET requests a minute and Parameter Store at 1,000 API interactions a minute",
+    specPath: "examples/w23-awsSystemsManager-children.yaml",
+    receiptPath: "receipts/w23-awsSystemsManager-children.json",
+    expectedMonthlyCents: 1691941,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "w23 selector child proof: every served child of the awsSystemsManager selector carries its own row, so the parent rollup is whole; fixture is examples/w23-awsSystemsManager-children.yaml",
+  },
 ];
 
 /**

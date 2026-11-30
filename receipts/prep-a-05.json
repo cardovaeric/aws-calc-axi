@@ -1,0 +1,460 @@
+{
+  "estimate": "axi-e2e prep-a-05",
+  "specHash": "00ac2344652a7b55",
+  "payloadHash": "3409d39a288255f0",
+  "url": "https://calculator.aws/#/estimate?id=5559d542c650cd2796084e90a51bff168f19b900",
+  "savedKey": "5559d542c650cd2796084e90a51bff168f19b900",
+  "origin": "existing-link",
+  "publishedAt": "2026-11-30T07:39:42.445Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 11234.07,
+    "upfront": 0,
+    "total12m": 134808.84,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonForecast",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.33,
+        "upfront": 0,
+        "summary": "Data imported (1 GB per month), Training hours (1 per month), Forecasting frequency (10 per month)"
+      },
+      {
+        "code": "amazonNetworkFirewall",
+        "template": "AWSnetworkfirewall",
+        "region": "us-east-2",
+        "monthly": 374.5,
+        "upfront": 0,
+        "summary": "Number of AWS Network Firewall endpoints (20), Monthly usage per endpoint (20 hours), Advanced Inspection Monthly usage per endpoint (20 hours), Number of Network Firewall secondary endpoints (20), Usage per secondary endpoint (20 hours), Data processed per month (20 GB)"
+      },
+      {
+        "code": "awsIamAccessAnalyzer",
+        "template": "iamaccessanalyzer",
+        "region": "us-east-2",
+        "monthly": 40,
+        "upfront": 0,
+        "summary": "Number of accounts to monitor (10), Average roles per account (10), Average users per account (10), Number of analyzers per account (1)"
+      },
+      {
+        "code": "awsIoTGreengrass",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 0.16,
+        "upfront": 0,
+        "summary": "Number of greengrass core devices (1), Activity Period in minutes per month (1)"
+      },
+      {
+        "code": "awsShield",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 3000,
+        "upfront": 0,
+        "summary": ""
+      },
+      {
+        "code": "amazonLookoutForVision",
+        "template": "amazonLookoutVision",
+        "region": "us-east-2",
+        "monthly": 7803.2,
+        "upfront": 0,
+        "summary": "Number of plants (2), Number of production lines per plant (2), Number of inspection points per production line (2), Number of cameras per inspection point (2), Time to train initial model (hours) (2.5), Average number of model retrains per model per month (0), Number of inference units (1), Number of production shifts per day (2), Production hours per shift (3), Production days per month (22)"
+      },
+      {
+        "code": "amazonLex",
+        "template": "lex",
+        "region": "us-east-1",
+        "monthly": 10.26,
+        "upfront": 0,
+        "summary": "Number of speech requests (Request and Response Interaction) (20), Number of text requests (Request and Response Interaction) (20), Number of speech intervals (20), Number of text requests (Streaming Conversation) (20), Number of training minutes (Automated Chatbot) (20)"
+      },
+      {
+        "code": "awsAmplify",
+        "template": "awsAmplify",
+        "region": "us-east-2",
+        "monthly": 0.22,
+        "upfront": 0,
+        "summary": "Select build instance size (Standard (8 GB Memory, 4 vCPUs)), Number of build minutes (20 per month), Data stored per month (20 MB), Data served per month (20 MB), Number of SSR requests (20 per hour), Duration of each request (in ms) (20)"
+      },
+      {
+        "code": "amazonWorkdocs",
+        "template": "workDocs",
+        "region": "us-east-1",
+        "monthly": 5,
+        "upfront": 0,
+        "summary": "Number of users (1), Storage per user (1024 GB per month)"
+      },
+      {
+        "code": "awsSecurityHub",
+        "template": "template_securityhub",
+        "region": "us-east-2",
+        "monthly": 0.4,
+        "upfront": 0,
+        "summary": "Number of Accounts (20), Number of Security Checks per Account (20), Number of Finding Ingested per Account (20), Number of Automation Rules (20), Number of criteria in each automation rule (20)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonForecast",
+        "monthly": 0.33,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonNetworkFirewall",
+        "monthly": 374.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIamAccessAnalyzer",
+        "monthly": 40,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIoTGreengrass",
+        "monthly": 0.16,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsShield",
+        "monthly": 3000,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonLookoutForVision",
+        "monthly": 7803.2,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonLex",
+        "monthly": 10.26,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsAmplify",
+        "monthly": 0.22,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonWorkdocs",
+        "monthly": 5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsSecurityHub",
+        "monthly": 0.4,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 11234.07,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=5559d542c650cd2796084e90a51bff168f19b900",
+    "title": "axi-e2e prep-a-05",
+    "monthly": "11,234.07 USD",
+    "upfront": "0.00 USD",
+    "annual": "134,808.84 USD",
+    "monthlyValue": 11234.07,
+    "upfrontValue": 0,
+    "annualValue": 134808.84,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "5559d542c650cd2796084e90a51bff168f19b900",
+    "services": [
+      {
+        "name": "Amazon Forecast",
+        "upfront": "0.00 USD",
+        "monthly": "0.33 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Data imported (1 GB per month), Training hours (1 per month), Forecasting frequency (10 per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Network Firewall",
+        "upfront": "0.00 USD",
+        "monthly": "374.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of AWS Network Firewall endpoints (20), Monthly usage per endpoint (20 hours), Advanced Inspection Monthly usage per endpoint (20 hours), Number of Network Firewall secondary endpoints (20), Usage per secondary endpoint (20 hours), Data processed per month (20 GB)",
+        "status": null
+      },
+      {
+        "name": "AWS IAM Access Analyzer",
+        "upfront": "0.00 USD",
+        "monthly": "40.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of accounts to monitor (10), Average roles per account (10), Average users per account (10), Number of analyzers per account (1)",
+        "status": null
+      },
+      {
+        "name": "AWS IoT Greengrass",
+        "upfront": "0.00 USD",
+        "monthly": "0.16 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of greengrass core devices (1), Activity Period in minutes per month (1)",
+        "status": null
+      },
+      {
+        "name": "AWS Shield",
+        "upfront": "0.00 USD",
+        "monthly": "3,000.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "-",
+        "status": null
+      },
+      {
+        "name": "Amazon Lookout for Vision",
+        "upfront": "0.00 USD",
+        "monthly": "7,803.20 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of plants (2), Number of production lines per plant (2), Number of inspection points per production line (2), Number of cameras per inspection point (2), Time to train initial model (hours) (2.5), Average number of model retrains per model per month (0), Number of inference units (1), Number of production shifts per day (2), Production hours per shift (3), Production days per month (22)",
+        "status": null
+      },
+      {
+        "name": "Amazon Lex",
+        "upfront": "0.00 USD",
+        "monthly": "10.26 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of speech requests (Request and Response Interaction) (20), Number of text requests (Request and Response Interaction) (20), Number of speech intervals (20), Number of text requests (Streaming Conversation) (20), Number of training minutes (Automated Chatbot) (20)",
+        "status": null
+      },
+      {
+        "name": "AWS Amplify",
+        "upfront": "0.00 USD",
+        "monthly": "0.22 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select build instance size (Standard (8 GB Memory, 4 vCPUs)), Number of build minutes (20 per month), Data stored per month (20 MB), Data served per month (20 MB), Number of SSR requests (20 per hour), Duration of each request (in ms) (20)",
+        "status": null
+      },
+      {
+        "name": "Amazon WorkDocs",
+        "upfront": "0.00 USD",
+        "monthly": "5.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of users (1), Storage per user (1024 GB per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Security Hub",
+        "upfront": "0.00 USD",
+        "monthly": "0.40 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Accounts (20), Number of Security Checks per Account (20), Number of Finding Ingested per Account (20), Number of Automation Rules (20), Number of criteria in each automation rule (20)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:55:44.289Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=5559d542c650cd2796084e90a51bff168f19b900",
+    "savedKey": "5559d542c650cd2796084e90a51bff168f19b900",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=5559d542c650cd2796084e90a51bff168f19b900",
+      "title": "axi-e2e prep-a-05",
+      "monthly": "11,234.07 USD",
+      "upfront": "0.00 USD",
+      "annual": "134,808.84 USD",
+      "monthlyValue": 11234.07,
+      "upfrontValue": 0,
+      "annualValue": 134808.84,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 11234.07,
+      "loadedEstimateId": "5559d542c650cd2796084e90a51bff168f19b900",
+      "services": [
+        {
+          "name": "Amazon Forecast",
+          "upfront": "0.00 USD",
+          "monthly": "0.33 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Data imported (1 GB per month), Training hours (1 per month), Forecasting frequency (10 per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Network Firewall",
+          "upfront": "0.00 USD",
+          "monthly": "374.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of AWS Network Firewall endpoints (20), Monthly usage per endpoint (20 hours), Advanced Inspection Monthly usage per endpoint (20 hours), Number of Network Firewall secondary endpoints (20), Usage per secondary endpoint (20 hours), Data processed per month (20 GB)",
+          "status": "-"
+        },
+        {
+          "name": "AWS IAM Access Analyzer",
+          "upfront": "0.00 USD",
+          "monthly": "40.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of accounts to monitor (10), Average roles per account (10), Average users per account (10), Number of analyzers per account (1)",
+          "status": "-"
+        },
+        {
+          "name": "AWS IoT Greengrass",
+          "upfront": "0.00 USD",
+          "monthly": "0.16 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of greengrass core devices (1), Activity Period in minutes per month (1)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Shield",
+          "upfront": "0.00 USD",
+          "monthly": "3,000.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Lookout for Vision",
+          "upfront": "0.00 USD",
+          "monthly": "7,803.20 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of plants (2), Number of production lines per plant (2), Number of inspection points per production line (2), Number of cameras per inspection point (2), Time to train initial model (hours) (2.5), Number of inference units (1), Number of production shifts per day (2), Production hours per shift (3), Production days per month (22)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Lex",
+          "upfront": "0.00 USD",
+          "monthly": "10.26 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of speech requests (Request and Response Interaction) (20), Number of text requests (Request and Response Interaction) (20), Number of speech intervals (20), Number of text requests (Streaming Conversation) (20), Number of training minutes (Automated Chatbot) (20)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Amplify",
+          "upfront": "0.00 USD",
+          "monthly": "0.22 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select build instance size (Standard (8 GB Memory, 4 vCPUs)), Number of build minutes (20 per month), Data stored per month (20 MB), Data served per month (20 MB), Number of SSR requests (20 per hour), Duration of each request (in ms) (20)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon WorkDocs",
+          "upfront": "0.00 USD",
+          "monthly": "5.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of users (1), Storage per user (1024 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Security Hub",
+          "upfront": "0.00 USD",
+          "monthly": "0.40 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Accounts (20), Number of Security Checks per Account (20), Number of Finding Ingested per Account (20), Number of Automation Rules (20), Number of criteria in each automation rule (20)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:55:45.936Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 11234.07,
+      "serviceRowsMonthly": 11234.07,
+      "stateTotalMonthly": 11234.07,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep-a-05",
+    "monthly": 11234.07,
+    "upfront": 0,
+    "annual": 134808.84,
+    "services": [
+      {
+        "name": "Amazon Forecast",
+        "monthly": 0.33,
+        "region": "US East (Ohio)",
+        "configSummary": "Data imported (1 GB per month), Training hours (1 per month), Forecasting frequency (10 per month)"
+      },
+      {
+        "name": "AWS Network Firewall",
+        "monthly": 374.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of AWS Network Firewall endpoints (20), Monthly usage per endpoint (20 hours), Advanced Inspection Monthly usage per endpoint (20 hours), Number of Network Firewall secondary endpoints (20), Usage per secondary endpoint (20 hours), Data processed per month (20 GB)"
+      },
+      {
+        "name": "AWS IAM Access Analyzer",
+        "monthly": 40,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of accounts to monitor (10), Average roles per account (10), Average users per account (10), Number of analyzers per account (1)"
+      },
+      {
+        "name": "AWS IoT Greengrass",
+        "monthly": 0.16,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of greengrass core devices (1), Activity Period in minutes per month (1)"
+      },
+      {
+        "name": "AWS Shield",
+        "monthly": 3000,
+        "region": "US East (Ohio)"
+      },
+      {
+        "name": "Amazon Lookout for Vision",
+        "monthly": 7803.2,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of plants (2), Number of production lines per plant (2), Number of inspection points per production line (2), Number of cameras per inspection point (2), Time to train initial model (hours) (2.5), Average number of model retrains per model per month (0), Number of inference units (1), Number of production shifts per day (2), Production hours per shift (3), Production days per month (22)"
+      },
+      {
+        "name": "Amazon Lex",
+        "monthly": 10.26,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of speech requests (Request and Response Interaction) (20), Number of text requests (Request and Response Interaction) (20), Number of speech intervals (20), Number of text requests (Streaming Conversation) (20), Number of training minutes (Automated Chatbot) (20)"
+      },
+      {
+        "name": "AWS Amplify",
+        "monthly": 0.22,
+        "region": "US East (Ohio)",
+        "configSummary": "Select build instance size (Standard (8 GB Memory, 4 vCPUs)), Number of build minutes (20 per month), Data stored per month (20 MB), Data served per month (20 MB), Number of SSR requests (20 per hour), Duration of each request (in ms) (20)"
+      },
+      {
+        "name": "Amazon WorkDocs",
+        "monthly": 5,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of users (1), Storage per user (1024 GB per month)"
+      },
+      {
+        "name": "AWS Security Hub",
+        "monthly": 0.4,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Accounts (20), Number of Security Checks per Account (20), Number of Finding Ingested per Account (20), Number of Automation Rules (20), Number of criteria in each automation rule (20)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

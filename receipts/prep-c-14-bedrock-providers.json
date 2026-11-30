@@ -1,0 +1,239 @@
+{
+  "estimate": "axi-e2e prep-c-14-bedrock-providers",
+  "specHash": "f082bb98abeb2184",
+  "payloadHash": "3f0917c2b0fcc085",
+  "url": "https://calculator.aws/#/estimate?id=4e90a9d04ae86e2906c7d72492942821c7021716",
+  "savedKey": "4e90a9d04ae86e2906c7d72492942821c7021716",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:57:04.295Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 2268,
+    "upfront": 0,
+    "total12m": 27216,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "ai21",
+        "template": "ai21",
+        "region": "us-east-1",
+        "monthly": 864,
+        "upfront": 0,
+        "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "writer",
+        "template": "writer",
+        "region": "us-east-2",
+        "monthly": 1080,
+        "upfront": 0,
+        "summary": "Location Selection (Geo-CRIS), Tier Selection (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "mistral",
+        "template": "mistral",
+        "region": "us-east-1",
+        "monthly": 36,
+        "upfront": 0,
+        "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "cohere",
+        "template": "cohere",
+        "region": "us-east-1",
+        "monthly": 288,
+        "upfront": 0,
+        "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "ai21",
+        "monthly": 864,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "writer",
+        "monthly": 1080,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "mistral",
+        "monthly": 36,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "cohere",
+        "monthly": 288,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 2268,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=4e90a9d04ae86e2906c7d72492942821c7021716",
+    "title": "axi-e2e prep-c-14-bedrock-providers",
+    "monthly": "2,268.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "27,216.00 USD",
+    "monthlyValue": 2268,
+    "upfrontValue": 0,
+    "annualValue": 27216,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "4e90a9d04ae86e2906c7d72492942821c7021716",
+    "services": [
+      {
+        "name": "AI21 Labs",
+        "upfront": "0.00 USD",
+        "monthly": "864.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "Writer",
+        "upfront": "0.00 USD",
+        "monthly": "1,080.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Location Selection (Geo-CRIS), Tier Selection (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "Mistral",
+        "upfront": "0.00 USD",
+        "monthly": "36.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "Cohere",
+        "upfront": "0.00 USD",
+        "monthly": "288.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:57:06.268Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=4e90a9d04ae86e2906c7d72492942821c7021716",
+    "savedKey": "4e90a9d04ae86e2906c7d72492942821c7021716",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=4e90a9d04ae86e2906c7d72492942821c7021716",
+      "title": "axi-e2e prep-c-14-bedrock-providers",
+      "monthly": "2,268.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "27,216.00 USD",
+      "monthlyValue": 2268,
+      "upfrontValue": 0,
+      "annualValue": 27216,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 2268,
+      "loadedEstimateId": "4e90a9d04ae86e2906c7d72492942821c7021716",
+      "services": [
+        {
+          "name": "AI21 Labs",
+          "upfront": "0.00 USD",
+          "monthly": "864.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+          "status": "-"
+        },
+        {
+          "name": "Writer",
+          "upfront": "0.00 USD",
+          "monthly": "1,080.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Location Selection (Geo-CRIS), Tier Selection (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+          "status": "-"
+        },
+        {
+          "name": "Mistral",
+          "upfront": "0.00 USD",
+          "monthly": "36.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+          "status": "-"
+        },
+        {
+          "name": "Cohere",
+          "upfront": "0.00 USD",
+          "monthly": "288.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Number of documents per month (1), Average tokens per document (1000)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:57:07.322Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 2268,
+      "serviceRowsMonthly": 2268,
+      "stateTotalMonthly": 2268,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep-c-14-bedrock-providers",
+    "monthly": 2268,
+    "upfront": 0,
+    "annual": 27216,
+    "services": [
+      {
+        "name": "AI21 Labs",
+        "monthly": 864,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "Writer",
+        "monthly": 1080,
+        "region": "US East (Ohio)",
+        "configSummary": "Location Selection (Geo-CRIS), Tier Selection (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "Mistral",
+        "monthly": 36,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "Cohere",
+        "monthly": 288,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

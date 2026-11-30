@@ -1,0 +1,114 @@
+{
+  "kind": "research-probe",
+  "subject": "What the live calculator does with #/addService/eC2Next, and the strongest evidence it permits for the eC2Next row",
+  "serviceCode": "eC2Next",
+  "recordedAt": "2026-11-30",
+  "region": "us-east-2 (US East (Ohio))",
+  "measurements": "Every figure and string below was read out of the live page on 2026-11-30 with agent-browser. The bundle offsets are byte offsets into https://calculator.aws/42c3e45d-da28-4f7f-9043-598b787291c1/static/js/bundle.js, sha256 adbd5f41de571332731f4900784216ad1e26b0473d17449e21e271d61f0ada9c.",
+  "machineChecked": "tests/receipts.test.ts parses every receipts/**/*.json file. scripts/coverage.ts finds this file through probeFor() and names it in the tracker's next_action. src/ledger.ts skips kind research-probe, so this file proves no coverage and the row stays unproved.",
+  "verdict": "The calculator has no page of its own for this code: #/addService/eC2Next is rewritten by the same alias table to the EC2 form, and the form saves a row called Amazon EC2 (1.53 USD), not a quick or advanced EC2 estimate. A saved estimate posted under eC2Next is still served and still renders the native figures (4.90 + 10.89 = 15.79 USD/month), but the live editor marks both rows Read-only and never recomputes them. A render receipt would echo the payload, which is why the research probe is the ceiling and no ledger receipt is honest.",
+  "redirect": {
+    "requested": "https://calculator.aws/#/addService/eC2Next",
+    "chain": [
+      "#/addService/eC2Next",
+      "#/addService/ec2Enhancement",
+      "#/createCalculator/ec2-enhancement"
+    ],
+    "finalUrl": "https://calculator.aws/#/createCalculator/ec2-enhancement",
+    "finalTitle": "Create estimate: Configure Amazon EC2",
+    "howItWasMeasured": "Same instrumentation as receipts/probes/w29-amazon-ec2-dedicated-hosts.json: arm history.pushState/replaceState and hashchange/popstate, then set location.hash to #/addService/eC2Next. The two intermediate hashes are the app's own rewrites.",
+    "mechanism": "The alias table is literal: offset 9334215 has `eC2Next:\"ec2Enhancement\"` and offset 9334517 redirects any alias when `qv.f()` is on, which it is in this build. Both legacy EC2 codes take the same path; the unknown-code and amazonChime controls in the dedicated-hosts probe show the rewrite is specific to these aliases."
+  },
+  "formRow": {
+    "what": "What the EC2 form produces when the request came from this code: defaults, then 'Save and add service'.",
+    "toast": "Successfully added Amazon EC2 estimate.",
+    "row": {
+      "serviceName": "Amazon EC2",
+      "status": "-",
+      "upfront": "0.00 USD",
+      "monthly": "1.53 USD",
+      "region": "US East (Ohio)",
+      "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr  No Upfront), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+    },
+    "totals": {
+      "upfront": "0.00 USD",
+      "monthly": "1.53 USD",
+      "total12m": "18.36 USD"
+    },
+    "sameAsDedicatedHosts": "Byte for byte the row the amazonEc2DedicatedHosts request produced. The requested code has no effect on the row.",
+    "screenshots": [
+      "receipts/screenshots/w29-addservice-ec2next-form.png",
+      "receipts/screenshots/w29-row-from-ec2next.png"
+    ]
+  },
+  "savedEstimate": {
+    "what": "The public estimate already published under the eC2Next code (receipts/ec2-next-render-probe.json), re-read live today. No new link was posted for this row.",
+    "url": "https://calculator.aws/#/estimate?id=3c809fb2a95a9b0cbc3cda2f3660ba5b7a139621",
+    "savedKey": "3c809fb2a95a9b0cbc3cda2f3660ba5b7a139621",
+    "configuration": "two rows on examples/ec2-next.yaml: quick estimate (Linux, t4g.nano, quantity 1, EC2 Instance Savings Plans, 30 GB) and advanced estimate (Linux, consistent 1 instance, t4g.nano, 30 GB, snapshots 2x daily, 3 GB changed)",
+    "renderedRows": [
+      {
+        "name": "quickEstimate",
+        "status": null,
+        "upfront": "0.00 USD",
+        "monthly": "4.90 USD",
+        "region": "US East (Ohio)",
+        "configSummary": "Operating system (Linux), Instance type (t4g.nano), Quantity (1), Pricing strategy (EC2 Instance Savings Plans), Storage amount (30 GB)"
+      },
+      {
+        "name": "advanceEstimate",
+        "status": null,
+        "upfront": "0.00 USD",
+        "monthly": "10.89 USD",
+        "region": "US East (Ohio)",
+        "configSummary": "Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Storage amount (30 GB), Snapshot Frequency (2x Daily), Amount changed per snapshot (3 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      }
+    ],
+    "readOnlyStatus": "status null is what the read-only page shows in the status column; both rows read 'Read-only Info' in the editor (see editor).",
+    "renderedTotals": {
+      "upfront": "0.00 USD",
+      "monthly": "15.79 USD",
+      "total12m": "189.48 USD"
+    },
+    "nativeToday": {
+      "monthly": 15.79,
+      "upfront": 0,
+      "total12m": 189.48,
+      "note": "node bin/aws-calc-axi.js cost examples/ec2-next.yaml still prints 15.79, so the stored figures and today's engine agree."
+    },
+    "payloadDrift": "The stored payload hash is 8b07370f74fb1fd7 and today's build of the same spec is 0a56d2bd2f50e346, so the link cannot be re-receipted with --reuse (publish --reuse refuses it). The drift is in the saved calculationComponents, not in the rendered figures; the figures are identical.",
+    "rowName": "The rows render by template id (quickEstimate, advanceEstimate), not by the service name, because eC2Next is isActive: false. The engine predicts this name (src/engine/service.ts), so a publish today would diff clean on the name."
+  },
+  "editor": {
+    "what": "The public page was opened and 'Update estimate' was clicked, then the DOM was read.",
+    "banner": "One of more services in your estimate are not compatible with the latest calculator release(s) and are available as read-only. You can continue to modify or add services to your estimate.",
+    "readOnlyNoticeAfterClick": false,
+    "rowStatusAfterClick": [
+      "quickEstimate: Read-only Info",
+      "advanceEstimate: Read-only Info"
+    ],
+    "totalsAfterClick": {
+      "monthly": "15.79 USD",
+      "total12m": "189.48 USD"
+    },
+    "whyItIsNotEvidence": "Both rows are read-only, so Update estimate kept the saved figures. The dedicated-hosts probe makes this unambiguous with a knowingly wrong posted cost that the editor did not correct (receipts/probes/w29-amazon-ec2-dedicated-hosts.json, postedCostEcho).",
+    "screenshot": "receipts/screenshots/w29-ec2next-editor.png"
+  },
+  "olderReceipt": {
+    "path": "receipts/ec2-next-render-probe.json",
+    "verdictOnDisk": "fail",
+    "why": "Its expectation used the catalog name 'Amazon EC2' and the page rendered quickEstimate/advanceEstimate, so the diff failed on the service name. Since the row-name rule landed (tests/row-name.test.ts), the engine predicts the template id, so the same publish today would report render pass and oracle pass. Both would be vacuous for the reason above: the editor does not recompute an inactive service, it echoes the posted cost.",
+    "consequence": "Do not read the old fail as proof the figures were wrong, and do not read a future pass as proof the calculator computed them. The figures were right; the page did not compute them."
+  },
+  "proves": [
+    "The calculator rewrites #/addService/eC2Next to the EC2 form, and the form's own save creates a row called Amazon EC2 (1.53 USD), not an EC2 quick or advanced estimate.",
+    "A saved estimate carrying serviceCode eC2Next is still served: the page renders quickEstimate 4.90 and advanceEstimate 10.89, 15.79 USD/month, matching this engine's native figure to the cent.",
+    "The live editor marks both rows Read-only and keeps the saved figures instead of recomputing them."
+  ],
+  "doesNotProve": [
+    "That a user can build a quick or advanced EC2 estimate under this code today. The only UI route to it is rewritten, and the estimate above was posted by this tool.",
+    "That a passing publish receipt would prove the live maths. The editor oracle is vacuous for an inactive service, so a receipt would only echo the payload.",
+    "Anything outside the measured configuration: us-east-2, Linux, t4g.nano, the two templates as configured. Other strategies, patterns, and regions were not measured live."
+  ],
+  "whatWouldChangeThis": "If eC2Next is served again (alias entry removed, qv.f() off, or isActive: true in the catalog), its form would be reachable and the row could carry a normal render plus editor oracle. The check is cheap: open #/addService/eC2Next and see whether it still lands on #/createCalculator/ec2-enhancement, then open a saved estimate under the code and see whether the rows still read 'Read-only Info'."
+}

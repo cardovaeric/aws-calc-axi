@@ -823,3 +823,47 @@ Before/after: the 210TB child 3,073.00 -> 6,272.00 (live 6,272.00), the <=100TB 
 38,325.00 (total 41,397.00). Evidence: `analysis/W27_COLUMN_PRICES.md`,
 `analysis/FINDINGS.md` section 24, `receipts/w27-snowball-rehydration.json`, and
 `tests/column-price.test.ts`.
+## D-040: The two `ec2Down` rows stay unproved, and a receipt for them would be an echo (2026-11-30)
+
+`amazonEc2DedicatedHosts` and `eC2Next` are the last two P0 rows without a ledger receipt. This
+decision closes the question rather than the row: the calculator does not serve either code on a
+page of its own, so the honest ceiling is a research probe, and the tracker now says that in a way
+a reader can check.
+
+What the live calculator does, measured on 2026-11-30 (`analysis/FINDINGS.md` section 27):
+
+- `#/addService/amazonEc2DedicatedHosts` and `#/addService/eC2Next` are rewritten by a literal
+  alias table in the bundle (offset 9334215, gated by `qv.f()` at 9334517) to
+  `#/addService/ec2Enhancement` and then `#/createCalculator/ec2-enhancement`. An unknown code
+  falls back to `#/addService` and an inactive non-aliased code fails with the error page, so the
+  rewrite is specific to these EC2 aliases, not a generic "inactive" path.
+- Saving the redirected form at its defaults produces the identical `Amazon EC2` row (1.53 USD)
+  for both requests. Bulk import's `EC2 Dedicated Hosts` template is the only reachable
+  dedicated-host surface and it also saves an `Amazon EC2` (`ec2Enhancement`) row.
+- A saved estimate posted under either legacy code still renders and still matches this engine's
+  native figure to the cent. But the editor marks the row `Read-only Info`, and a posted
+  `serviceCost` of 1.00 stayed 1.00 after `Update estimate` instead of being recomputed to
+  3,703.37. The editor is not an oracle for an inactive service; it echoes the payload.
+
+Decision:
+
+- **No ledger receipt for either row, and no ledger entry requesting one.** A `verdict: "pass"`
+  publish is now obtainable (the row-name rule predicts the template-id label, and the editor
+  oracle echoes), and it would prove nothing. Recording it would repeat the silent-zero mistake at
+  the evidence layer.
+- **The evidence is `receipts/probes/w29-amazon-ec2-dedicated-hosts.json` and
+  `receipts/probes/w29-ec2-next.json`, kind `research-probe`.** Each records the redirect chain,
+  the row the form produces, the posted figure, the editor echo experiment, and what the probe does
+  not prove. `scripts/coverage.ts` reads `receipts/probes/` (recursively), prefers a probe in that
+  directory when naming one, and the tracker's `next_action` names it.
+- **The tracker wording replaces "keep the native fixture; a research probe is the only possible
+  evidence" with "No live page; research probe is the ceiling"** plus the alias chain and the
+  Read-only echo. That is a `scripts/coverage.ts` change; the regenerated matrix is left
+  uncommitted as usual. `tests/receipts.test.ts` and `tests/ledger-receipts.test.ts` now walk
+  `receipts/` recursively so the probes are parsed and still classified as non-evidence.
+
+What would reopen it, checkable in a minute: `#/addService/<code>` landing anywhere other than
+`#/createCalculator/ec2-enhancement`, or an editor row under the code no longer reading
+`Read-only Info`. Either would mean the service is served again, and a normal render receipt plus
+editor oracle would become possible. Bulk import switching to `amazonEc2DedicatedHosts` rows would
+do the same. Until then the two rows stay unproved by design, and the tracker says why.

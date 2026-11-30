@@ -61,13 +61,18 @@ test("a row the calculator cannot configure is not receipts work", () => {
     row({
       service_code: "down",
       next_action:
+        "No live page; research probe is the ceiling: #/addService/eC2Next is rewritten to the EC2 form",
+    }),
+    row({
+      service_code: "down-legacy",
+      next_action:
         "Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form)",
     }),
     row({ service_code: "queued" }),
   ];
   assert.deepEqual(
     rows.map((entry) => noLivePage(entry)),
-    [true, true, false]
+    [true, true, true, false]
   );
   assert.deepEqual(
     unprovedRows(rows).map((entry) => entry.service_code),
@@ -136,6 +141,34 @@ test("a stale row proved as a zero keeps its ledger receipt and says what it pro
     "the pass carries its own context and cannot read as support for the duplicate"
   );
   assert.ok(!unprovedRows(rows).includes(entry), "amazonS3 is not in the receipt queue");
+});
+
+test("the two ec2Down rows say why a receipt is impossible and name their probe", async () => {
+  // These two rows are the deliberate unproved pair: the calculator rewrites their
+  // #/addService route to the EC2 form and the live editor echoes a posted row, so a
+  // render receipt would prove nothing. The row has to say that, name the probe, and
+  // stay out of the receipt queue (analysis/FINDINGS.md section 27).
+  const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
+  const matrix = new Map(rows.map((entry) => [entry.service_code, entry]));
+  const probes: Record<string, string> = {
+    amazonEc2DedicatedHosts: "receipts/probes/w29-amazon-ec2-dedicated-hosts.json",
+    eC2Next: "receipts/probes/w29-ec2-next.json",
+  };
+  for (const [code, probe] of Object.entries(probes)) {
+    const entry = matrix.get(code);
+    assert.ok(entry, `${code} is in the matrix`);
+    assert.match(entry.next_action, /No live page; research probe is the ceiling/, `${code} names the ceiling`);
+    assert.ok(
+      entry.next_action.includes("#/createCalculator/ec2-enhancement"),
+      `${code} records where the redirect lands`
+    );
+    assert.ok(entry.next_action.includes(probe), `${code} names its probe`);
+    assert.equal(entry.ledger_receipt, "no", `${code} stays unproved`);
+    assert.ok(noLivePage(entry), `${code} is a no-live-page row`);
+    assert.ok(!unprovedRows(rows).includes(entry), `${code} is not in the receipt queue`);
+    const parsed = JSON.parse(await readFile(join(ROOT, probe), "utf8")) as { kind?: string };
+    assert.equal(parsed.kind, "research-probe", `${probe} is a research probe, not a receipt`);
+  }
 });
 
 test("the queue lists only clean rows with no proof, and flags simulation-only rows apart", async () => {

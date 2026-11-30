@@ -90,8 +90,10 @@ is not in the bundle. The service therefore reads `blocked:subtype` with exactly
 those five named, which is the honest state rather than a clean row built on an
 unreproducible job.
 A service the calculator has shut down (`calculatorNotification: "ec2Down"`)
-has no page to render; its action says so and points at the research probe that
-carries the native figures.
+has no page of its own and no editor that recomputes it; its action says so and
+points at the research probe in `receipts/probes/` that carries the redirect
+chain, the row the EC2 form produces and the posted figure, plus what the probe
+does not prove.
 
 Selector rules (`subServiceSelector` rows, `kind: selector`):
 
@@ -132,7 +134,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 89.6% | blocked:subtype | - | - | ok | ok | no | no | Phase 3 - EC2 module | Blocked on the server-side WSPCDedicatedHost recommendation job: the five remaining subtypes are the dedicated-host cards (review table, host cost table, their maths, sqlSummary, windowsSummary) and live only fills them from that job, whose host grouping is not in the bundle; the two savings plans are refused because live never fetches a Windows savings rate (analysis/FINDINGS.md section 21) |
 | P0 | amazonAuroraMySQLCompatible | Amazon Aurora MySQL-Compatible | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonEc2DedicatedHosts | Amazon EC2 Dedicated Hosts | no | 100.0% | clean | - | - | not-cached | not-cached | no | no | Phase 1 - certify | Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form); a research probe is the only possible evidence |
+| P0 | amazonEc2DedicatedHosts | Amazon EC2 Dedicated Hosts | no | 100.0% | clean | - | - | not-cached | not-cached | no | no | Phase 1 - certify | No live page; research probe is the ceiling: #/addService/amazonEc2DedicatedHosts is rewritten (bundle alias table) to #/addService/ec2Enhancement then #/createCalculator/ec2-enhancement, and an estimate posted under the code renders a Read-only row the live editor never recomputes, so a render receipt would only echo the payload; the probe is receipts/probes/w29-amazon-ec2-dedicated-hosts.json, which records the redirect chain, the EC2 row the form produces, the posted figure and the Read-only row |
 | P0 | amazonElasticBlockStore | Amazon Elastic Block Store (EBS) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonRDSAuroraPostgreSQLCompatibleDB | Amazon Aurora PostgreSQL-Compatible DB | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonRdsCustomForOracle | Amazon RDS Custom for Oracle | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
@@ -150,7 +152,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P0 | cloudWan | Cloud WAN | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | dataTransferVpc | Data Transfer | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | ec2Enhancement | Amazon EC2 | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | eC2Next | Amazon EC2 | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - certify | Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form); the native figures are evidenced by receipts/ec2-next-render-probe.json |
+| P0 | eC2Next | Amazon EC2 | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - certify | No live page; research probe is the ceiling: #/addService/eC2Next is rewritten (bundle alias table) to #/addService/ec2Enhancement then #/createCalculator/ec2-enhancement, and an estimate posted under the code renders a Read-only row the live editor never recomputes, so a render receipt would only echo the payload; the probe is receipts/probes/w29-ec2-next.json, which records the redirect chain, the EC2 row the form produces, the posted figure and the Read-only row |
 | P0 | gatewayLoadBalancerVpc | Gateway Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | ipamVpc | IPAM | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | networkAccessAnalyzerVpc | Network Access Analyzer | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |

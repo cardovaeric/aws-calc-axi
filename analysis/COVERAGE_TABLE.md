@@ -20,14 +20,14 @@ no calculator surface.
 | Priority | Services |
 | --- | ---: |
 | P0 | 31 |
-| P2 | 110 |
-| P3 | 300 |
+| P2 | 109 |
+| P3 | 301 |
 
 | Plan phase | Services |
 | --- | ---: |
-| Done - ledger receipt | 148 |
+| Done - ledger receipt | 149 |
 | Phase 1 - certify | 2 |
-| Phase 1 - receipts | 290 |
+| Phase 1 - receipts | 289 |
 | Phase 3 - EC2 module | 1 |
 
 | Blocker | Services |
@@ -177,7 +177,6 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | amazonBedrock | Amazon Bedrock | yes | 100.0% | clean | 0 of 13 | - | substituted:2 | substituted:4 | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | amazonBedrockAgentCore | Amazon Bedrock AgentCore | yes | 100.0% | clean | 0 of 7 | - | needs-input | needs-input | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | amazonBraket | Amazon Braket | no | 100.0% | clean | - | - | needs-input | substituted:3 | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | amazonCertificateManager | AWS Certificate Manager | yes | 100.0% | clean | - | - | substituted:1 | substituted:1 | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonCloudFront | Amazon CloudFront | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonCodeGuru | Amazon CodeGuru Reviewer | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonComprehend | Amazon Comprehend | yes | 100.0% | clean | 0 of 12 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
@@ -300,6 +299,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | amazonAthena | Amazon Athena | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonAuroraBackup | Aurora | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonCarrierIp | Amazon Carrier IP | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | amazonCertificateManager | AWS Certificate Manager | yes | 100.0% | clean | - | - | substituted:1 | substituted:1 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonChime | Amazon Chime | no | 100.0% | clean | 0 of 2 | - | needs-input | unknown-region | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P3 | amazonChimeSdk | Amazon Chime SDK | no | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonChimeTCO | Amazon Chime cost comparison tool | no | 100.0% | clean | - | - | ok | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |

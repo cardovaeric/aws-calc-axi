@@ -753,6 +753,20 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "P3 slice A bundle, examples/prep-a-01.yaml; the ten rows price 190.00, 1.50, 0.04, 4,788.00, 80.00, 150.00, 0.01, 0.80, 0.01, and 300.00 monthly",
   },
+  {
+    id: "fallback-acm-api-calls-use2",
+    service: "amazonCertificateManager",
+    template: "Certificate_Manager",
+    region: "us-east-2",
+    fixture: "20,000 API calls per month",
+    specPath: "examples/fallback-acm-api-calls.yaml",
+    receiptPath: "receipts/fallback-acm-api-calls.json",
+    expectedMonthlyCents: 50,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "the pricing file's free-tier meter is keyed differently from the definition's input, so the tier fallback prices the call at 0.00 and the live page then renders 0.50 for 20,000 calls; the editor recompute confirms it",
+  },
 ];
 
 /**

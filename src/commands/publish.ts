@@ -16,7 +16,9 @@ import {
 } from "../verify.ts";
 import type { BuildResult } from "../estimate/builder.ts";
 import type { EstimateSpec } from "../estimate/spec.ts";
+import { canonicalPayload } from "../contract.ts";
 import type { Estimate } from "../contract.ts";
+import { savedKeyFromUrl } from "../endpoints.ts";
 
 export const publishFlags = {
   "--name": { type: "string" as const, description: "override the estimate name" },
@@ -28,6 +30,11 @@ export const publishFlags = {
     type: "boolean" as const,
     description:
       "recompute the published estimate in the live editor and diff it (for components the read-only probe drops, such as dataTransferV2)",
+  },
+  "--reuse": {
+    type: "string" as const,
+    description:
+      "re-read an estimate link that already exists and write its receipt, instead of posting a new one",
   },
   "--force-publish": {
     type: "boolean" as const,
@@ -50,6 +57,8 @@ Flags:
   --oracle         publish a recompute probe and diff the live UI recomputation
   --oracle-editor  open the published link, click Update estimate, and diff the
                    live editor recomputation (dataTransferV2 parity)
+  --reuse <url>    re-read this published link and write its receipt; refused
+                   when the link holds a different configuration
   --force-publish  create new links even when a matching receipt exists
   --receipt <path> write a JSON receipt with the rendered DOM snapshot
   --screenshot <path> save a PNG of the rendered page
@@ -63,6 +72,7 @@ matches the computed estimate. The saved key alone is not a receipt.
 Examples:
   aws-calc-axi publish estimate.yaml --receipt receipts/s3.json
   aws-calc-axi publish estimate.yaml --name "axi-e2e S3 Standard"
+  aws-calc-axi publish estimate.yaml --reuse "https://calculator.aws/#/estimate?id=<key>" --receipt receipts/x.json
 `;
 
 /**
@@ -95,6 +105,14 @@ export interface PublicationReceipt {
   payloadHash?: string;
   url: string;
   savedKey: string;
+  /**
+   * Where this link came from. `published` is a fresh POST; `reused-receipt` is
+   * the link already recorded at this receipt path with matching hashes;
+   * `existing-link` is a link named with `--reuse` or re-read by
+   * `verify --receipt`. Absent on receipts written before this field existed;
+   * the honest default for those is "we posted it".
+   */
+  origin?: "published" | "reused-receipt" | "existing-link";
   publishedAt: string;
   expires: string;
   native: Record<string, unknown>;
@@ -203,6 +221,8 @@ export interface PublishOptions {
   oracle?: boolean | undefined;
   oracleEditor?: boolean | undefined;
   forcePublish?: boolean | undefined;
+  /** An already-published link to re-read instead of posting a new one. */
+  reuseUrl?: string | undefined;
   flags: ParsedArgs["flags"];
 }
 
@@ -211,8 +231,21 @@ function specHashOf(spec: EstimateSpec): string {
   return createHash("sha256").update(canonical).digest("hex").slice(0, 16);
 }
 
+/**
+ * Hash of the payload's configuration.
+ *
+ * `canonicalPayload` drops the parts that change between a local build and the
+ * stored copy of the same estimate (the build timestamp, the server estimate id,
+ * and the random key the save assigns to every service and group), so two
+ * builds of one spec hash the same and a link can be matched to the spec it
+ * really holds. A spec-only hash cannot tell that the engine's wire format
+ * changed, which is why both hashes are recorded.
+ */
 function payloadHashOf(estimate: Estimate): string {
-  return createHash("sha256").update(JSON.stringify(estimate)).digest("hex").slice(0, 16);
+  return createHash("sha256")
+    .update(JSON.stringify(canonicalPayload(estimate)))
+    .digest("hex")
+    .slice(0, 16);
 }
 
 async function previousReceipt(path: string): Promise<PublicationReceipt | undefined> {
@@ -295,54 +328,52 @@ export function finalizePublicationReceipt(
   };
 }
 
-export async function runPublish(options: PublishOptions): Promise<{
-  receipt: PublicationReceipt;
-  result: BuildResult;
-}> {
-  const spec = await readSpec(options.specPath, {
-    ...(options.name ? { name: options.name } : {}),
-  });
-  const result = await buildFromSpec(spec, options.flags);
-  const specHash = specHashOf(spec);
-  const payloadHash = payloadHashOf(result.estimate);
-  const previous =
-    options.receiptPath && !options.forcePublish
-      ? await previousReceipt(options.receiptPath)
-      : undefined;
-  const reuse =
-    previous && previous.specHash === specHash && previous.payloadHash === payloadHash && previous.url
-      ? previous
-      : undefined;
+export interface PublicationEvidence {
+  url: string;
+  savedKey: string;
+  publishedAt: string;
+  origin: NonNullable<PublicationReceipt["origin"]>;
+  /** A second link whose read-only page recomputes the payload itself. */
+  probe?: { url: string; savedKey: string } | undefined;
+}
 
-  const publication = reuse
-    ? {
-        url: reuse.url,
-        savedKey: reuse.savedKey,
-        publishedAt: reuse.publishedAt,
-        response: { reused: true },
-      }
-    : await publishEstimate(result.estimate);
-  const stored = await retrieveEstimate(publication.savedKey);
+/**
+ * Read the link, diff it against the native build, take the oracle when asked,
+ * and finalize the receipt.
+ *
+ * One function serves a fresh post, a reused link, and a link re-read by
+ * `verify --receipt`, so all three produce the same evidence for the same pass
+ * rule. The rule itself lives in `finalizePublicationReceipt`.
+ */
+async function assembleReceipt(options: {
+  spec: EstimateSpec;
+  result: BuildResult;
+  specHash: string;
+  evidence: PublicationEvidence;
+  oracle: "none" | "probe" | "editor";
+  session?: string | undefined;
+}): Promise<PublicationReceipt> {
+  const { spec, result, evidence } = options;
+  const stored = await retrieveEstimate(evidence.savedKey);
   const publishedName = stored.name || spec.name;
-  const rendered = readRenderedEstimate(publication.url, {
+  const rendered = readRenderedEstimate(evidence.url, {
     ...(options.session ? { session: options.session } : {}),
     waitText: publishedName,
+    expectedEstimateId: evidence.savedKey,
   });
   const expectation = expectationFrom(result, { ...spec, name: publishedName });
   const mismatches = diffRendered(rendered, expectation);
 
   let oracle: PublicationReceipt["oracle"];
-  if (options.oracle && options.oracleEditor) {
-    throw new Error("use either --oracle or --oracle-editor, not both");
-  }
-  if (options.oracleEditor) {
+  if (options.oracle === "editor") {
     // The read-only recompute path silently drops dataTransferV2 (the probe
     // renders 0), while the editor rehydrates the saved rows. Clicking
     // Update estimate is therefore the live oracle for these components.
-    const recomputed = readRenderedEstimate(publication.url, {
+    const recomputed = readRenderedEstimate(evidence.url, {
       ...(options.session ? { session: options.session } : {}),
       waitText: publishedName,
       recompute: true,
+      expectedEstimateId: evidence.savedKey,
     });
     // The editor rebuilds the summary before the UI string table settles, so
     // the same row can render "0 TB per month" or "0 tb_month". Costs are the
@@ -354,28 +385,19 @@ export async function runPublish(options: PublishOptions): Promise<{
     );
     oracle = {
       kind: "editor-recompute",
-      url: publication.url,
-      savedKey: publication.savedKey,
+      url: evidence.url,
+      savedKey: evidence.savedKey,
       recomputed,
       mismatches: oracleMismatches,
       verdict: oracleMismatches.length === 0 ? "pass" : "fail",
     };
-  } else if (options.oracle) {
-    // Receipts written before the `kind` discriminant are probe oracles.
-    const previousOracle = reuse?.oracle;
-    const reuseProbe =
-      previousOracle &&
-      (previousOracle.kind ?? "probe") === "probe" &&
-      previousOracle.url &&
-      previousOracle.savedKey
-        ? previousOracle
-        : undefined;
-    const probe = reuseProbe
-      ? { url: reuseProbe.url, savedKey: reuseProbe.savedKey }
-      : await publishProbe(result.estimate);
+  } else if (options.oracle === "probe") {
+    const probe = evidence.probe;
+    if (!probe) throw new Error("the probe oracle needs a probe link");
     const recomputed = readRenderedEstimate(probe.url, {
       ...(options.session ? { session: options.session } : {}),
       waitText: spec.name,
+      expectedEstimateId: probe.savedKey,
     });
     const oracleMismatches = diffRendered(recomputed, expectationFrom(result, spec));
     oracle = {
@@ -388,17 +410,16 @@ export async function runPublish(options: PublishOptions): Promise<{
     };
   }
 
-  const createdOn = stored.metaData.createdOn ?? publication.publishedAt;
-  const expires = expiryOf(createdOn);
-
+  const createdOn = stored.metaData.createdOn ?? evidence.publishedAt;
   const draft: Omit<PublicationReceipt, "verdict"> = {
     estimate: spec.name,
-    specHash,
-    payloadHash,
-    url: publication.url,
-    savedKey: publication.savedKey,
-    publishedAt: publication.publishedAt,
-    expires,
+    specHash: options.specHash,
+    payloadHash: payloadHashOf(result.estimate),
+    url: evidence.url,
+    savedKey: evidence.savedKey,
+    origin: evidence.origin,
+    publishedAt: evidence.publishedAt,
+    expires: expiryOf(createdOn),
     native: {
       ...costSummary(result),
       services: result.services.map((entry) => ({
@@ -416,20 +437,189 @@ export async function runPublish(options: PublishOptions): Promise<{
     expectation,
     mismatches,
   };
-  const receipt = finalizePublicationReceipt(draft);
+  return finalizePublicationReceipt(draft);
+}
 
+/**
+ * Refuse a link whose stored payload is not the payload this spec builds.
+ *
+ * A receipt is evidence about one configuration. Without this check a link from
+ * any estimate could be re-read, diffed against an unrelated spec, and written
+ * up as coverage it never had.
+ */
+function assertSameConfiguration(
+  savedKey: string,
+  local: Estimate,
+  stored: Estimate
+): void {
+  const remoteHash = payloadHashOf(stored);
+  const localHash = payloadHashOf(local);
+  if (remoteHash !== localHash) {
+    throw new Error(
+      `refusing link ${savedKey}: its payload is ${remoteHash} but this spec builds ${localHash}. ` +
+        `Reuse only covers one configuration; publish a new link instead`
+    );
+  }
+}
+
+async function writeReceiptArtifacts(
+  receipt: PublicationReceipt,
+  options: {
+    receiptPath?: string | undefined;
+    screenshotPath?: string | undefined;
+    session?: string | undefined;
+  }
+): Promise<void> {
   if (options.receiptPath) {
     await mkdir(dirname(options.receiptPath), { recursive: true });
     await writeFile(options.receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, "utf8");
   }
   if (options.screenshotPath) {
     await mkdir(dirname(options.screenshotPath), { recursive: true });
-    captureScreenshot(publication.url, options.screenshotPath, {
+    captureScreenshot(receipt.url, options.screenshotPath, {
       ...(options.session ? { session: options.session } : {}),
-      waitText: publishedName,
+      expectedEstimateId: receipt.savedKey,
     });
   }
+}
 
+export async function runPublish(options: PublishOptions): Promise<{
+  receipt: PublicationReceipt;
+  result: BuildResult;
+}> {
+  const spec = await readSpec(options.specPath, {
+    ...(options.name ? { name: options.name } : {}),
+  });
+  const result = await buildFromSpec(spec, options.flags);
+  const specHash = specHashOf(spec);
+  const payloadHash = payloadHashOf(result.estimate);
+  if (options.oracle && options.oracleEditor) {
+    throw new Error("use either --oracle or --oracle-editor, not both");
+  }
+
+  const previous =
+    options.receiptPath && !options.forcePublish
+      ? await previousReceipt(options.receiptPath)
+      : undefined;
+  const receiptReuse =
+    !options.reuseUrl &&
+    previous &&
+    previous.specHash === specHash &&
+    previous.payloadHash === payloadHash &&
+    previous.url
+      ? previous
+      : undefined;
+
+  const publication: PublicationEvidence = options.reuseUrl
+    ? await evidenceForExistingLink(options.reuseUrl, result.estimate)
+    : receiptReuse
+      ? {
+          url: receiptReuse.url,
+          savedKey: receiptReuse.savedKey,
+          publishedAt: receiptReuse.publishedAt,
+          origin: "reused-receipt",
+        }
+      : { ...(await publishEstimate(result.estimate)), origin: "published" };
+
+  if (options.oracle) {
+    // Receipts written before the `kind` discriminant are probe oracles.
+    const previousOracle = receiptReuse?.oracle;
+    const reuseProbe =
+      previousOracle &&
+      (previousOracle.kind ?? "probe") === "probe" &&
+      previousOracle.url &&
+      previousOracle.savedKey
+        ? previousOracle
+        : undefined;
+    const probe = reuseProbe
+      ? { url: reuseProbe.url, savedKey: reuseProbe.savedKey }
+      : await publishProbe(result.estimate);
+    publication.probe = { url: probe.url, savedKey: probe.savedKey };
+  }
+
+  const receipt = await assembleReceipt({
+    spec,
+    result,
+    specHash,
+    evidence: publication,
+    oracle: options.oracleEditor ? "editor" : options.oracle ? "probe" : "none",
+    ...(options.session ? { session: options.session } : {}),
+  });
+
+  await writeReceiptArtifacts(receipt, {
+    receiptPath: options.receiptPath,
+    screenshotPath: options.screenshotPath,
+    session: options.session,
+  });
+
+  return { receipt, result };
+}
+
+/**
+ * Evidence for a link that is already published.
+ *
+ * `publish --reuse <url>` and `verify --receipt` both land here. The link must
+ * hold exactly the payload the local spec builds; nothing is posted and nothing
+ * is written when it does not.
+ */
+export async function evidenceForExistingLink(
+  url: string,
+  local: Estimate
+): Promise<PublicationEvidence> {
+  const savedKey = savedKeyFromUrl(url);
+  if (!savedKey) {
+    throw new Error(
+      `expected a calculator.aws estimate link such as https://calculator.aws/#/estimate?id=<key>, got ${url}`
+    );
+  }
+  const stored = await retrieveEstimate(savedKey);
+  assertSameConfiguration(savedKey, local, stored);
+  return {
+    url,
+    savedKey,
+    publishedAt: stored.metaData.createdOn ?? new Date().toISOString(),
+    origin: "existing-link",
+  };
+}
+
+export interface ExistingLinkOptions {
+  url: string;
+  specPath: string;
+  name?: string | undefined;
+  receiptPath?: string | undefined;
+  screenshotPath?: string | undefined;
+  session?: string | undefined;
+  oracleEditor: boolean;
+  flags: ParsedArgs["flags"];
+}
+
+/**
+ * Write the receipt a fresh post would have written, from a link that already
+ * exists. Reuse that costs no new public link: the render must still match, and
+ * the editor oracle must still agree, or the receipt is not a pass.
+ */
+export async function receiptForExistingLink(options: ExistingLinkOptions): Promise<{
+  receipt: PublicationReceipt;
+  result: BuildResult;
+}> {
+  const spec = await readSpec(options.specPath, {
+    ...(options.name ? { name: options.name } : {}),
+  });
+  const result = await buildFromSpec(spec, options.flags);
+  const evidence = await evidenceForExistingLink(options.url, result.estimate);
+  const receipt = await assembleReceipt({
+    spec,
+    result,
+    specHash: specHashOf(spec),
+    evidence,
+    oracle: options.oracleEditor ? "editor" : "none",
+    ...(options.session ? { session: options.session } : {}),
+  });
+  await writeReceiptArtifacts(receipt, {
+    receiptPath: options.receiptPath,
+    screenshotPath: options.screenshotPath,
+    session: options.session,
+  });
   return { receipt, result };
 }
 
@@ -445,6 +635,7 @@ export function publishOutput(receipt: PublicationReceipt): Record<string, unkno
       url: receipt.url,
       savedKey: receipt.savedKey,
       estimate: receipt.estimate,
+      ...(receipt.origin ? { origin: receipt.origin } : {}),
       monthly: receipt.rendered.monthlyValue,
       upfront: receipt.rendered.upfrontValue,
       annual: receipt.rendered.annualValue,
@@ -495,6 +686,7 @@ export async function publishCommand(args: ParsedArgs): Promise<Record<string, u
     oracle: args.flags["oracle"] === true,
     oracleEditor: args.flags["oracle-editor"] === true,
     forcePublish: args.flags["force-publish"] === true,
+    reuseUrl: stringFlag(args.flags, "reuse"),
     flags: args.flags,
   });
   if (receipt.verdict !== "pass" || receipt.oracle?.verdict === "fail") process.exitCode = 1;

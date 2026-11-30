@@ -1,0 +1,84 @@
+# Slice D prepared fixture: axi-e2e prep D 04 multi-card forms.
+# Every service runs the live definition defaults plus one or more nonzero
+# inputs; nothing here is published yet. Region notes are on the services
+# that do not price in us-east-2.
+name: axi-e2e prep D 04 multi-card forms
+currency: USD
+locale: en_US
+services:
+  - code: awsFinSpace
+    region: us-east-2
+    set:
+      numberOfUsers: 10
+      datastored:
+        value: 100
+        unit: "gb|month"
+      SmallTotalTime:
+        value: 100
+        unit: "hr"
+  - code: awsFargate
+    region: us-east-2
+    set:
+      numberOfTasks:
+        value: 1
+        unit: "perHour"
+      taskDuration:
+        value: 600
+        unit: "sec"
+      memoryStandardFargateOnDemand:
+        value: 2
+        unit: "gb|NA"
+  - code: amazonApiGateway
+    region: us-east-2
+    set:
+      numberOfAPIRequests:
+        value: 50
+        unit: "perMonth"
+      numberOfRESTRequests:
+        value: 50
+        unit: "perMonth"
+  - code: amazonManagedWorkflowsForApacheAirflow
+    region: us-east-2
+    set:
+      numberOfUsageHours:
+        value: 730
+        unit: "perMonth"
+  - code: amazonKendra
+    region: us-east-2
+    set:
+      edition: "developerEdition"
+  - code: amazonMQ
+    region: us-east-2
+    set:
+      numberOfBrokers: 1
+      storagePerBroker:
+        value: 200
+        unit: "gb|NA"
+  - code: awsAppRunner
+    region: us-east-2
+    set:
+      requestsPerContainer: 100
+      minProvisionedContainers: 1
+      peakHours: 12
+      peakRequests: 1000
+      nonPeakRequests: 100
+  - code: aWSStorageGateway
+    region: us-east-2
+    set:
+      sizeOfDataToFileGateway:
+        value: 1000
+        unit: "gb|month"
+  - code: amazonPersonalize
+    region: us-east-2
+    set:
+      Average_amount_of_data_ingested_ucor:
+        value: 10
+        unit: "gb|month"
+      Number_of_Users_in_dataset_ucor: 1000
+      Number_of_hours_recommender_is_active_per_month: 730
+  - code: amazonFSx
+    region: us-east-2
+    set:
+      storageCapacity:
+        value: 300
+        unit: "gb|NA"

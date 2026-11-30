@@ -1,0 +1,88 @@
+# Slice D prepared fixture: axi-e2e prep D 02 low-component services that need a region or a table.
+# Every service runs the live definition defaults plus one or more nonzero
+# inputs; nothing here is published yet. Region notes are on the services
+# that do not price in us-east-2.
+name: axi-e2e prep D 02 low-component services that need a region or a table
+currency: USD
+locale: en_US
+services:
+  - code: amazonLookoutForEquipment
+    region: us-east-1
+  - code: awsIoTThingsGraph
+    region: us-east-1
+    set:
+      numberOfFlows: 5
+      numberOfExecutionsperFlow:
+        value: 10
+        unit: "perDay"
+      numberOfStepsExecutedperFlow: 5
+      numberOfLocations: 2
+      numberOfDeploymentsperLocation:
+        value: 1
+        unit: "perDay"
+  - code: awsWickr
+    region: us-east-1
+    set:
+      Number_of_users: 100
+      Number_of_guest_users: 10
+  - code: awsDataPipeline
+    region: us-east-1
+    set:
+      Number_of_high_frequency_activities_in_a_month: 100
+      Number_of_low_frequency_activities_in_a_month: 100
+      Number_of_inactive_pipelines_per_month: 1
+  - code: awsIoTDeviceManagement
+    region: us-east-2
+    set:
+      indexUpdates: 1000
+      deviceUpdates: 100
+      indexQueries: 1000
+      remoteActions: 10
+      secureTunnels: 1
+      thingsRegistration: 100
+      commandExecutions: 100
+  - code: amazonFraudDetector
+    region: us-east-2
+    set:
+      dataProcessed:
+        value: 100
+        unit: "gb|NA"
+      numberOfModeVersions: 1
+      timeFortrainingPerModel: 1
+      numberOfPredictionsOFI: 1000
+  - code: awsIoTAnalytics
+    region: us-east-2
+    set:
+      Number_of_IoT_devices: 100
+      Data_generation_by_each_device:
+        value: 100
+        unit: "kb|NA"
+      Data_queried_per_month:
+        value: 100
+        unit: "gb|NA"
+      Number_of_queries: 100
+      Data_scanned_per_query:
+        value: 1
+        unit: "gb|NA"
+  - code: amazonPinpoint
+    region: us-east-2
+    set:
+      numberOfEmails:
+        value: 1000
+        unit: "perDay"
+      numberInAppMessageRequests:
+        value: 1000
+        unit: "perDay"
+  - code: awsIoTDeviceDefender
+    region: us-east-2
+    set:
+      auditDevices: 100
+      detectDevices: 100
+      detectMetrics: 10
+      frequencyMetricsReported: 1000
+  - code: amazonHealthImaging
+    region: us-east-1
+    set:
+      Storage_per_Month:
+        value: 100
+        unit: "gb|month"

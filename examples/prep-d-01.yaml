@@ -1,0 +1,72 @@
+# Slice D prepared fixture: axi-e2e prep D 01 plainest single-input services.
+# Every service runs the live definition defaults plus one or more nonzero
+# inputs; nothing here is published yet. Region notes are on the services
+# that do not price in us-east-2.
+name: axi-e2e prep D 01 plainest single-input services
+currency: USD
+locale: en_US
+services:
+  - code: amazonElasticContainerRegistry
+    region: us-east-2
+    set:
+      amountofdatastored:
+        value: 100
+        unit: "gb|month"
+  - code: awsWebApplicationFirewall
+    region: us-east-2
+    set:
+      numberOfWebAcls:
+        value: 1
+        unit: "perMonth"
+      numberOfRulesPerWebAcl:
+        value: 10
+        unit: "perMonth"
+      numberOfWebRequests:
+        value: 100
+        unit: "perMonth"
+  - code: awsFaultINjectorSimulator
+    region: us-east-2
+  - code: awsCodeArtifact
+    region: us-east-2
+    set:
+      sizeofArtifactsStored:
+        value: 100
+        unit: "gb|month"
+      noOfRequests:
+        value: 100
+        unit: "thousandPerMonth"
+  - code: amazonCodeGuru
+    region: us-east-2
+    set:
+      Total_number_of_repositories: 10
+  - code: awsConfig
+    region: us-east-2
+    set:
+      numberOfConfigrationItemsRecorded: 100000
+      numberOfAWSConfigRuleEvaluations: 10000
+  - code: awsKeyManagementService
+    region: us-east-2
+  - code: amazonQBusiness
+    region: us-east-1
+    set:
+      Number_of_Lite_licences: 10
+      Number_of_Pro_licences: 5
+  - code: awsAuditManager
+    region: us-east-2
+    set:
+      numberOfAccounts: 2
+      numberOfResources: 50
+      numberOfConfigurationSnapshot:
+        value: 100
+        unit: "perMonth"
+  - code: awsCloudMap
+    region: us-east-2
+    set:
+      numberNonECSResources: 1
+      numberOfAPIcall:
+        value: 1000
+        unit: "perMonth"
+      numberOfQueries:
+        value: 100
+        unit: "perSecond"
+      numberOfHostedZones: 1

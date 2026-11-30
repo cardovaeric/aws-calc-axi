@@ -16,7 +16,8 @@ export interface LedgerEntry {
   /**
    * One-time upfront cost the page renders alongside the monthly total. Needed
    * because an upfront-only estimate (Snowball devices, for example) has a
-   * monthly row total of 0.00 and the row would otherwise say nothing.
+   * monthly row total of 0.00 and the row would otherwise say nothing. A
+   * fixture that bills both records its one-off charge here too.
    */
   expectedUpfrontCents?: number;
   /** Support cost the page recomputes at render, when a plan is attached. */
@@ -693,6 +694,20 @@ export const LEDGER: LedgerEntry[] = [
     oracle: "editor",
     notes:
       "proves the second elementalMediaConvert child; the Basic tier export needs its own usage input, without it both hidden usage rows stay empty and the row prices 0.00",
+  },
+  {
+    id: "fallback-mediatailor-channel-hours-use2",
+    service: "awsElementalMediaTailor",
+    template: "mediaTailor",
+    region: "us-east-2",
+    fixture: "730 basic plus 730 standard channel assembly hours",
+    specPath: "examples/fallback-mediatailor-channel-hours.yaml",
+    receiptPath: "receipts/fallback-mediatailor-channel-hours-use2.json",
+    expectedMonthlyCents: 32850,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "fallback MediaTailor channel hours fixture: the two ad-insertion tiers are labels no price file carries and price 0 through the tier fallback, so the 1,460 channel hours bill 328.50 and the editor recompute agrees",
   },
 ];
 

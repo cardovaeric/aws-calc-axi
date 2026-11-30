@@ -624,27 +624,37 @@ export function diffRendered(
  * The one-cent banner difference an editor recompute can honestly show, and the
  * evidence that explains it.
  *
- * The editor recompute aggregates twice in the same page, and the two answers
- * differ by a cent when any service cost carries a sub-cent part:
+ * The editor recompute aggregates the same numbers twice, at different rounding
+ * points, so the two answers differ by a cent when a subtotal carries a sub-cent
+ * part:
  *
- * - its banner sums the raw, unrounded service costs and rounds once for
- *   display (`analysis/bundle.js`, `te={monthly:0,upfront:0}` at 9256023,
- *   accumulated at 9256088/9256110, handed to the banner at 9268471, formatted
- *   with `Intl.NumberFormat` at 6589-6640, which rounds);
- * - its service rows and its own estimate total round each service to two
- *   decimals first and sum afterwards (`Ze` at 215825 and
- *   `i.totalCost.monthly+=` at 217761 - the same arithmetic the save format and
- *   this engine use).
+ * - its banner adds one rounded number per price subtotal. The accumulator
+ *   helper at `analysis/bundle.js` 873411-873600 rounds every Monthly subtotal
+ *   with `Number(new Decimal(value).toFixed(2))` and adds that; the total is
+ *   seeded at 9256023, accumulated at 9256088/9256110, and handed to the banner
+ *   at 9268471, formatted once with `Intl.NumberFormat` (module 1, export `b`,
+ *   6589-6640);
+ * - its service rows, its own estimate total and this engine sum a service's
+ *   subtotals at full precision and round once per service (`Ze` at 215825,
+ *   `i.totalCost.monthly+=` at 217761).
  *
- * So a banner one cent below the rows is not a truncation and not a tolerance:
- * it is the rounding point moving. It can only happen when a service's raw cost
- * has a sub-cent part, because with exact-cent service costs the two
- * aggregations are identical. That is measurable, so this rule requires it to
- * be measured rather than assumed: every row must match to the cent, the app's
- * own estimate total must equal the expectation to the cent, and the page's
- * annual must be the figure its own banner derives (banner x 12 + upfront).
- * Two cents, a row difference, a differing estimate total, or a banner that its
- * own annual does not follow all stay failures.
+ * `prep-d-02` is the measured case: the subtotals sum to 923.117176, and
+ * `awsIoTAnalytics` alone is 23.002412 + 0.634764, so the banner adds
+ * 23.00 + 0.63 = 23.63 while the row and the estimate total round 23.637176
+ * once to 23.64. Banner 923.11, rows and estimate total 923.12. The banner's own
+ * React prop carries 923.1100000000001 - a sum of cent values, not the raw
+ * 923.117176 - which is how the two paths can be told apart, and why a
+ * truncation at display time is not what happens.
+ *
+ * So a banner one cent below the rows is not a tolerance: it is the rounding
+ * point moving, and it can only happen when a subtotal has a sub-cent part,
+ * because with exact-cent subtotals both aggregations are identical. That is
+ * measurable, so this rule requires it to be measured rather than assumed: every
+ * row must match to the cent, the app's own estimate total must equal the
+ * expectation to the cent, and the page's annual must be the figure its own
+ * banner derives (banner x 12 + upfront). Two cents, a row difference, a
+ * differing estimate total, or a banner that its own annual does not follow all
+ * stay failures.
  */
 export interface BannerAllowance {
   field: "monthly";
@@ -718,7 +728,7 @@ function bannerAllowance(
     bannerAnnual,
     expectedAnnual,
     reason:
-      "the editor banner sums raw service costs and rounds once, the rows and the estimate total round each service first; one cent, all rows and the estimate total agree",
+      "the editor banner adds each price subtotal rounded to cents, the rows and the estimate total round each service once; one cent, all rows and the estimate total agree",
   };
 }
 

@@ -1,0 +1,30 @@
+name: axi-e2e EC2 cost-optimized mix
+currency: USD
+locale: en_US
+# eC2Next is the only definition that declares `ec2AdvPricingStrategy` (the
+# legacy table). It is unserved (`calculatorNotification: ec2Down`), so this
+# fixture is native evidence only: there is no live editor to be the oracle.
+services:
+  - code: eC2Next
+    region: us-east-2
+    template: advanceEstimate
+    set:
+      selectedOS: linux
+      tenancy: shared
+      workloadSelection: daily
+      workload:
+        value:
+          workloadType: daily
+          data:
+            - id: daily-default
+              baseline: "1"
+              peak: "2"
+              hours: "8"
+              minutes: "30"
+              days: [Monday, Tuesday, Wednesday, Thursday, Friday]
+          selectedDays: [Monday, Tuesday, Wednesday, Thursday, Friday]
+      instanceType: t4g.nano
+      pricingStrategySelection: cost-optimized
+      storageAmount:
+        value: 30
+        unit: gb|NA

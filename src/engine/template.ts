@@ -6,7 +6,7 @@ import {
   type ServiceDefinition,
   type Template,
 } from "../data/definitions.ts";
-import { MissingPriceError, type PriceResolver } from "../data/pricing.ts";
+import type { PriceResolver } from "../data/pricing.ts";
 import type { ColumnFormPricingData } from "../data/column-form.ts";
 import type { CalculationComponents } from "../contract.ts";
 import { toCents } from "../contract.ts";
@@ -14,13 +14,18 @@ import { evaluateDisplayIf, type EngineValue, type ExprContext, type Operand } f
 import { evaluateInput } from "./inputs.ts";
 import { evaluateMaths, applyMathsDecimals, resolveOperandValue } from "./maths.ts";
 import {
+  exemptZeroSubstitution,
+  isVariantPriceLine,
   magicPrice,
+  MissingMeterPriceError,
   resolveTiers,
   singlePricePoint,
   tieredCost,
+  zeroSubstitution,
   type PricingContext,
   type Tier,
 } from "./pricing-engine.ts";
+import type { ZeroSubstitution } from "./zero-substitutions.ts";
 import { EngineError, UnsupportedComponentError } from "./errors.ts";
 import { componentLabel, type EvaluatedTemplate, type Subtotal } from "./types.ts";
 import {
@@ -72,6 +77,14 @@ interface Runtime {
   tiers: Map<string, Tier[]>;
   cards: string[];
   hasUpfront: boolean;
+  /** Meters priced at 0 by a live-matching fallback, in evaluation order. */
+  zeroSubstitutions: ZeroSubstitution[];
+  /**
+   * Concatenate components whose composed string dropped an operand that is
+   * absent from state (a dropdown hidden on the current tier). The composed
+   * name is then incomplete by design, which matters when a price looks it up.
+   */
+  incompleteComposes: Set<string>;
 }
 
 function exprContext(runtime: Runtime, prices: PriceResolver): ExprContext {
@@ -100,6 +113,8 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
     tiers: new Map(),
     cards: [],
     hasUpfront: false,
+    incompleteComposes: new Set(),
+    zeroSubstitutions: [],
   };
 
   const pricingContext: PricingContext = {
@@ -108,6 +123,13 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
     prices,
     get: (id) => runtime.values.get(id),
     serviceCode: definition.serviceCode,
+    templateId: template.id,
+    components: templateComponents(template).cards.flatMap(({ inputs, maths }) => [
+      ...inputs,
+      ...maths,
+    ]),
+    incompleteValues: runtime.incompleteComposes,
+    onZero: (substitution) => runtime.zeroSubstitutions.push(substitution),
   };
 
   for (const { card, inputs, maths } of templateComponents(template).cards) {
@@ -155,6 +177,7 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
     values: runtime.values,
     hasUpfront: runtime.hasUpfront,
     cards: runtime.cards,
+    zeroSubstitutions: runtime.zeroSubstitutions,
   };
 }
 
@@ -462,6 +485,19 @@ function evaluatePathPriceDisplay(runtime: Runtime, component: Component): void 
   runtime.values.set(component.id, value);
 }
 
+function missingMeter(
+  meter: string,
+  mapping: string,
+  component: Component,
+  context: PricingContext
+): MissingMeterPriceError {
+  return new MissingMeterPriceError(meter, context.regionName, mapping, {
+    componentId: component.id,
+    serviceCode: context.serviceCode,
+    ...(context.templateId === undefined ? {} : { templateId: context.templateId }),
+  });
+}
+
 function evaluatePricingComponent(
   runtime: Runtime,
   component: Component,
@@ -501,6 +537,9 @@ function evaluatePricingComponent(
         return value.replace(new RegExp(escapeRegExp(original), "g"), replacement);
       }, String(originalValue));
       runtime.values.set(component.id, replaced);
+      // A replacement over an incomplete composed name stays incomplete: the
+      // name it was meant to rewrite never matched.
+      if (runtime.incompleteComposes.has(originalId)) runtime.incompleteComposes.add(component.id);
       return;
     }
     case "concatenate": {
@@ -511,6 +550,7 @@ function evaluatePricingComponent(
       // hidden Professional add-on meters.
       const operands = (component["operands"] as Array<Record<string, unknown>> | undefined) ?? [];
       const parts: string[] = [];
+      let incomplete = false;
       for (const operand of operands) {
         if (operand["constant"] !== undefined && operand["constant"] !== null) {
           parts.push(String(operand["constant"]));
@@ -518,10 +558,19 @@ function evaluatePricingComponent(
         }
         const id = String(operand["variableId"] ?? "");
         const value = runtime.values.get(id);
-        if (value === undefined || value === null) continue;
-        if (typeof value !== "object") parts.push(String(value));
+        if (value === undefined || value === null) {
+          incomplete = true;
+          continue;
+        }
+        if (typeof value !== "object") {
+          if (runtime.incompleteComposes.has(id)) incomplete = true;
+          parts.push(String(value));
+          continue;
+        }
+        incomplete = true;
       }
       runtime.values.set(component.id, parts.join(""));
+      if (incomplete) runtime.incompleteComposes.add(component.id);
       return;
     }
     case "pricingComboV2": {
@@ -530,10 +579,11 @@ function evaluatePricingComponent(
       const variableId = first ? String(first["variableId"] ?? "") : "";
       const label = variableId ? runtime.values.get(variableId) : undefined;
       if (typeof label !== "string" || label === "") {
-        // Live reads the referenced label out of state and falls back to 0
-        // when it is absent (`y.hasOwnProperty(a) ? ... : 0`). A dropdown
+        // Case 3: live reads the referenced label out of state and falls back
+        // to 0 when it is absent (`y.hasOwnProperty(a) ? ... : 0`). A dropdown
         // hidden on the current tier (MediaConvert's Professional add-ons on
-        // Basic) is deleted from state, so its price component bills 0.
+        // Basic) is deleted from state, so its price component is not
+        // applicable and bills 0.
         runtime.values.set(component.id, 0);
         return;
       }
@@ -546,15 +596,35 @@ function evaluatePricingComponent(
       const key = first && typeof first["key"] === "string" ? first["key"] : "price";
       const record = pricingContext.prices.record(mapping, label);
       if (!record) {
-        // The live engine reads a composed meter name out of the regional map
-        // and falls back to 0 when it is absent (the "None" reservation option
-        // in MediaConnect, for example). A mapping that never loaded its
-        // region is a data gap, not a live zero, so that still fails closed.
+        // Live reads a composed meter name out of the regional map and falls
+        // back to 0 when it is absent. Three cases have to be told apart:
+        //
+        // 1. the meter is present in the map (even at 0) - billed above;
+        // 2. the meter is a real name the loaded region does not carry - a
+        //    missing price, raised loudly instead of billed at 0;
+        // 3. the name is not a real meter for this component: the composed name
+        //    dropped an operand that is hidden on the current tier (MediaConvert
+        //    Basic leaves " 4K Transcode minute"), or this line is one mapping
+        //    variant of a line another map serves (Bedrock's first-party model
+        //    price against a Marketplace model). Both are not applicable, so
+        //    they stay 0 without an error, which is what live bills.
         if (pricingContext.prices.meters(mapping) === undefined) {
-          throw new MissingPriceError(label, pricingContext.regionName, mapping);
+          throw missingMeter(label, mapping, component, pricingContext);
         }
-        runtime.values.set(component.id, 0);
-        return;
+        const exempt = exemptZeroSubstitution(label, mapping, component, pricingContext);
+        const zero =
+          exempt !== undefined
+            ? exempt
+            : isVariantPriceLine(component, pricingContext)
+              ? zeroSubstitution("variant-mapping", label, mapping, component, pricingContext)
+              : variableId !== "" && runtime.incompleteComposes.has(variableId)
+                ? zeroSubstitution("hidden-operand", label, mapping, component, pricingContext)
+                : undefined;
+        if (zero !== undefined) {
+          runtime.values.set(component.id, zero);
+          return;
+        }
+        throw missingMeter(label, mapping, component, pricingContext);
       }
       const raw = (record as unknown as Record<string, unknown>)[key];
       const value = Number(raw);
@@ -601,6 +671,10 @@ function evaluateMathsComponent(
       });
     }
     const raw = get(referenced);
+    // Incompleteness follows a value through every pure rename, so a price that
+    // composes a meter from a variable of a hidden operand is still recognised
+    // as not applicable rather than as a missing meter.
+    if (runtime.incompleteComposes.has(referenced)) runtime.incompleteComposes.add(component.id);
     // `ec2Variable` adds a `path`: the refer holds an object (the strategy
     // result) and the variable is one numeric field of it.
     const path = component["path"];

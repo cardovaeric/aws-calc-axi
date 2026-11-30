@@ -484,6 +484,12 @@ Three decisions inside that work:
   region. `singlePricePoint` and `tieredPricing` still fail closed on missing
   meters, and `pricingComboV2` still fails closed when the mapping has no price
   map for the region at all, so a data gap is not turned into a zero.
+  **Corrected by D-036 (2026-11-30):** the premise here - that live charges a
+  figure or refuses - is false. Live bills an absent meter at 0 in all three
+  pricing subtypes, and six live-verified ledger rows proved it. The engine now
+  matches live's fallbacks and reports every substitution instead of billing 0
+  quietly; the fail-closed zeros that remain are the receipt-backed entries in
+  `src/engine/live-zero-meters.ts`.
 - `replace` now applies global regex substitutions and keeps the original string
   when nothing matches, like the live engine. The previous exact-match throw
   blocked MediaConnect's `sourceType` default "0".
@@ -556,6 +562,9 @@ parts. Both are taken from the live bundle and confirmed in the live editor.
   an absent meter in a region whose map loaded, and still fails closed when the mapping never
   loaded that region - a data gap is not a live zero. This mirrors the `pricingComboV2` rule from
   D-030.
+  **Corrected by D-036 (2026-11-30):** the blanket fallback turned every dangling meter into a
+  silent zero, so D-036 narrows it to receipt-backed observations (`src/engine/live-zero-meters.ts`)
+  and reports each firing as a substitution. Live's own zero for a tier is matched separately.
 
 Scope note: live also seeds its value map with rows that declare a truthy `defaultValue` first, so
 a natively saved WorkSpaces row and summary list the defaulted rows before `Number of
@@ -717,3 +726,47 @@ Three defaults a preparation pass had to work around are now resolved the way li
   true and no tenancy option matched - a configuration live prices. The answers now resolve to the
   same fixed point, `WindowsLicenseState` carries the raw map, and a *checked* answer for an option
   the answers hide fails closed because live cannot hold it.
+## D-038: Live bills an absent meter at 0, so match it and report the substitution (2026-11-30)
+
+D-030 and D-032 recorded live's zero fallback and then let the engine bill 0 quietly, and a later
+reading of them treated "live either charges a figure or refuses" as fact. It is not.
+`analysis/W20_PRICE_DATA_GAPS.md` traced five unpriceable services and six live-verified ledger rows
+showed the same thing from the receipt side: live renders a total while its own regional map lacks
+the meter. Three lookups in the bundle do it:
+
+- `singlePricePoint`: `n = a[o] ? a[o] : 0; if (!n) return {value: 0}` (offset 497900).
+- `pricingComboV2`: reads the composed name out of the same map and falls back to 0.
+- `tieredPricing`: `f.pricingData[e.meteredUnit] ? price : 0` (offset 2823503). It never checks
+  whether a tier meter exists; the tier keeps its shape and contributes 0 to the tiered cost walk.
+
+Decisions:
+
+- **`tieredPricing` matches live exactly.** An absent tier meter prices 0 and the tier stays in the
+  shape; nothing throws. This is what makes ACM (0.50), Cognito (7,205.00), Transcribe's tier costs,
+  MediaTailor (328.50) and Firewall Manager's tier bands priceable at all. A mapping with no price
+  map for the region still fails closed: live always has a map for the region it renders, so a
+  missing bucket is our data gap, not live's zero.
+- **Every substitution is reported, never hidden.** `src/engine/zero-substitutions.ts` records
+  `{reason, serviceCode, componentId, region, meter, mapping, receipt?}` for each zero the engine
+  bills through a fallback: `tier-fallback`, `exempt-live-zero`, `variant-mapping` (Bedrock's
+  first-party vs Marketplace model line), and `hidden-operand` (a composed name that dropped an
+  operand hidden on this tier, as MediaConvert Basic does). `cost --full` lists them, the summary
+  counts them, and the coverage tracker labels the row `substituted:N` instead of `ok`.
+- **`singlePricePoint` and `pricingComboV2` fail closed unless a receipt proves live's zero.**
+  `src/engine/live-zero-meters.ts` is that list: exact meter strings with the receipt path that
+  shows live rendering the same total, no inference from siblings, no patterns. An entry only
+  applies after the lookup missed, so a price that appears later wins and the entry goes inert.
+  Every firing is labelled `exempt-live-zero`, so a matched receipt still says it matched *with
+  substitutions*.
+- **Two services stay blocked, deliberately.** Amazon Transcribe's
+  `clmRate_singlePricePoint` (`XC42fGFbdS2iKyuZuxRZ-FtqrCej3FW21HFWnKO5OoA`) and AWS Firewall
+  Manager's `globalMonthlyShieldAdvanced` (`1US4UFGAZu80jiSAQZ4GlAqvMRPp_PUzac9A01CbjNI`) are
+  `singlePricePoint` meters live bills at 0, and W20 measured both live pages (0.60 and 19,556.85).
+  Neither has a stored receipt, so both stay `missing-price` until a receipt is published or the
+  meter/loader is fixed. They are the loud half of the same rule.
+- The six live-verified rows keep their numbers untouched: MediaConnect 16,425.00, WorkSpaces
+  2,297.58, WorkSpaces pools 4,065.08, Lightsail 143.81, the RDS family 756.29 and SQL Server pricing
+  1,474.64 all rebuild to the frozen ledger value, each reporting its substitutions.
+
+Evidence: `analysis/W20_PRICE_DATA_GAPS.md`, `analysis/FINDINGS.md` section 21, and
+`tests/live-zero-meters.test.ts` / `tests/zero-substitutions.test.ts`.

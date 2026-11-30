@@ -1,0 +1,461 @@
+{
+  "estimate": "axi-e2e prep-b-04",
+  "specHash": "03f552ef28e9b658",
+  "payloadHash": "7f31d0afda473886",
+  "url": "https://calculator.aws/#/estimate?id=57a553c5fdf3413c834398a62d08ddf92b259be8",
+  "savedKey": "57a553c5fdf3413c834398a62d08ddf92b259be8",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:55:39.736Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 124.24,
+    "upfront": 0,
+    "total12m": 1490.88,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsGlueCrawlers",
+        "template": "glueCrawlers",
+        "region": "us-east-2",
+        "monthly": 0.07,
+        "upfront": 0,
+        "summary": "Number of crawlers (1)"
+      },
+      {
+        "code": "awsGlueDataCatalogOptimization",
+        "template": "glueOptimization",
+        "region": "us-east-2",
+        "monthly": 0.15,
+        "upfront": 0,
+        "summary": "Number of Workers (2)"
+      },
+      {
+        "code": "awsGlueDataCatalogStatistics",
+        "template": "glueOptimization",
+        "region": "us-east-2",
+        "monthly": 0.15,
+        "upfront": 0,
+        "summary": "Number of Workers (2)"
+      },
+      {
+        "code": "awsGlueDataCatalogStorageRequests",
+        "template": "glueDataCatalog",
+        "region": "us-east-2",
+        "monthly": 110,
+        "upfront": 0,
+        "summary": "Number of Objects stored (10 million per month), Number of access requests (10 million per month)"
+      },
+      {
+        "code": "awsGlueDataBrewInteractiveSessions",
+        "template": "glueDataBrew",
+        "region": "us-east-2",
+        "monthly": 1.41,
+        "upfront": 0,
+        "summary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)"
+      },
+      {
+        "code": "awsGlueEtlForRayJobsAndInteractiveSessions",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 0.82,
+        "upfront": 0,
+        "summary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (10 minutes), Number of M-DPUs for each provisioned Ray interactive session (5), Duration for provisioned Ray interactive sessions (10 minutes)"
+      },
+      {
+        "code": "awsGlueEtlJobsMemoryOptimizedWorkers",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 1.32,
+        "upfront": 0,
+        "summary": "Glue version (Glue version 5.1 and below), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (10 minutes per month), Glue version (Glue version 5.1 and below), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)"
+      },
+      {
+        "code": "awsEtlJobsFlexExecutionOption",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.49,
+        "upfront": 0,
+        "summary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)"
+      },
+      {
+        "code": "awsSystemsManagerOpsCenter",
+        "template": "smOpsCenter",
+        "region": "us-east-2",
+        "monthly": 0.34,
+        "upfront": 0,
+        "summary": "Frequency of OpsItems (operational work items) (100 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (1000 per month)"
+      },
+      {
+        "code": "awsSystemsManagerDistributor",
+        "template": "smDistributor",
+        "region": "us-east-2",
+        "monthly": 9.49,
+        "upfront": 0,
+        "summary": "Non-AWS/third-party software packages stored (10), Average size of non-AWS/third-party software packages (1 GB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per month), Frequency of out of region or on-premises installs (1 per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsGlueCrawlers",
+        "monthly": 0.07,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueDataCatalogOptimization",
+        "monthly": 0.15,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueDataCatalogStatistics",
+        "monthly": 0.15,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueDataCatalogStorageRequests",
+        "monthly": 110,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueDataBrewInteractiveSessions",
+        "monthly": 1.41,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueEtlForRayJobsAndInteractiveSessions",
+        "monthly": 0.82,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsGlueEtlJobsMemoryOptimizedWorkers",
+        "monthly": 1.32,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsEtlJobsFlexExecutionOption",
+        "monthly": 0.49,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsSystemsManagerOpsCenter",
+        "monthly": 0.34,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsSystemsManagerDistributor",
+        "monthly": 9.49,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 124.24,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=57a553c5fdf3413c834398a62d08ddf92b259be8",
+    "title": "axi-e2e prep-b-04",
+    "monthly": "124.24 USD",
+    "upfront": "0.00 USD",
+    "annual": "1,490.88 USD",
+    "monthlyValue": 124.24,
+    "upfrontValue": 0,
+    "annualValue": 1490.88,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "57a553c5fdf3413c834398a62d08ddf92b259be8",
+    "services": [
+      {
+        "name": "AWS Glue Crawlers",
+        "upfront": "0.00 USD",
+        "monthly": "0.07 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of crawlers (1)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue Data Catalog Optimization",
+        "upfront": "0.00 USD",
+        "monthly": "0.15 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Workers (2)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue Data Catalog Statistics",
+        "upfront": "0.00 USD",
+        "monthly": "0.15 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Workers (2)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue Data Catalog storage requests",
+        "upfront": "0.00 USD",
+        "monthly": "110.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Objects stored (10 million per month), Number of access requests (10 million per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue DataBrew interactive sessions",
+        "upfront": "0.00 USD",
+        "monthly": "1.41 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue ETL for Ray jobs and interactive sessions",
+        "upfront": "0.00 USD",
+        "monthly": "0.82 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (10 minutes), Number of M-DPUs for each provisioned Ray interactive session (5), Duration for provisioned Ray interactive sessions (10 minutes)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue ETL jobs and interactive sessions on memory-optimized workers",
+        "upfront": "0.00 USD",
+        "monthly": "1.32 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Glue version (Glue version 5.1 and below), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (10 minutes per month), Glue version (Glue version 5.1 and below), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Glue ETL jobs with Flex execution option",
+        "upfront": "0.00 USD",
+        "monthly": "0.49 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)",
+        "status": null
+      },
+      {
+        "name": "OpsCenter",
+        "upfront": "0.00 USD",
+        "monthly": "0.34 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Frequency of OpsItems (operational work items) (100 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (1000 per month)",
+        "status": null
+      },
+      {
+        "name": "Distributor",
+        "upfront": "0.00 USD",
+        "monthly": "9.49 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Non-AWS/third-party software packages stored (10), Average size of non-AWS/third-party software packages (1 GB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per month), Frequency of out of region or on-premises installs (1 per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:55:42.990Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=57a553c5fdf3413c834398a62d08ddf92b259be8",
+    "savedKey": "57a553c5fdf3413c834398a62d08ddf92b259be8",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=57a553c5fdf3413c834398a62d08ddf92b259be8",
+      "title": "axi-e2e prep-b-04",
+      "monthly": "124.24 USD",
+      "upfront": "0.00 USD",
+      "annual": "1,490.88 USD",
+      "monthlyValue": 124.24,
+      "upfrontValue": 0,
+      "annualValue": 1490.88,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 124.24,
+      "loadedEstimateId": "57a553c5fdf3413c834398a62d08ddf92b259be8",
+      "services": [
+        {
+          "name": "AWS Glue Crawlers",
+          "upfront": "0.00 USD",
+          "monthly": "0.07 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of crawlers (1)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue Data Catalog Optimization",
+          "upfront": "0.00 USD",
+          "monthly": "0.15 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Workers (2)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue Data Catalog Statistics",
+          "upfront": "0.00 USD",
+          "monthly": "0.15 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Workers (2)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue Data Catalog storage requests",
+          "upfront": "0.00 USD",
+          "monthly": "110.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Objects stored (10 million per month), Number of access requests (10 million per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue DataBrew interactive sessions",
+          "upfront": "0.00 USD",
+          "monthly": "1.41 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue ETL for Ray jobs and interactive sessions",
+          "upfront": "0.00 USD",
+          "monthly": "0.82 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (10 minutes), Number of M-DPUs for each provisioned Ray interactive session (5), Duration for provisioned Ray interactive sessions (10 minutes)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue ETL jobs and interactive sessions on memory-optimized workers",
+          "upfront": "0.00 USD",
+          "monthly": "1.32 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Glue version (Glue version 5.1 and below), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (10 minutes per month), Glue version (Glue version 5.1 and below), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Glue ETL jobs with Flex execution option",
+          "upfront": "0.00 USD",
+          "monthly": "0.49 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)",
+          "status": "-"
+        },
+        {
+          "name": "OpsCenter",
+          "upfront": "0.00 USD",
+          "monthly": "0.34 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Frequency of OpsItems (operational work items) (100 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (1000 per month)",
+          "status": "-"
+        },
+        {
+          "name": "Distributor",
+          "upfront": "0.00 USD",
+          "monthly": "9.49 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Non-AWS/third-party software packages stored (10), Average size of non-AWS/third-party software packages (1 GB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per month), Frequency of out of region or on-premises installs (1 per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:55:44.481Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 124.24,
+      "serviceRowsMonthly": 124.24,
+      "stateTotalMonthly": 124.24,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep-b-04",
+    "monthly": 124.24,
+    "upfront": 0,
+    "annual": 1490.88,
+    "services": [
+      {
+        "name": "AWS Glue Crawlers",
+        "monthly": 0.07,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of crawlers (1)"
+      },
+      {
+        "name": "AWS Glue Data Catalog Optimization",
+        "monthly": 0.15,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Workers (2)"
+      },
+      {
+        "name": "AWS Glue Data Catalog Statistics",
+        "monthly": 0.15,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Workers (2)"
+      },
+      {
+        "name": "AWS Glue Data Catalog storage requests",
+        "monthly": 110,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Objects stored (10 million per month), Number of access requests (10 million per month)"
+      },
+      {
+        "name": "AWS Glue DataBrew interactive sessions",
+        "monthly": 1.41,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)"
+      },
+      {
+        "name": "AWS Glue ETL for Ray jobs and interactive sessions",
+        "monthly": 0.82,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (10 minutes), Number of M-DPUs for each provisioned Ray interactive session (5), Duration for provisioned Ray interactive sessions (10 minutes)"
+      },
+      {
+        "name": "AWS Glue ETL jobs and interactive sessions on memory-optimized workers",
+        "monthly": 1.32,
+        "region": "US East (Ohio)",
+        "configSummary": "Glue version (Glue version 5.1 and below), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (10 minutes per month), Glue version (Glue version 5.1 and below), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)"
+      },
+      {
+        "name": "AWS Glue ETL jobs with Flex execution option",
+        "monthly": 0.49,
+        "region": "US East (Ohio)",
+        "configSummary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)"
+      },
+      {
+        "name": "OpsCenter",
+        "monthly": 0.34,
+        "region": "US East (Ohio)",
+        "configSummary": "Frequency of OpsItems (operational work items) (100 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (1000 per month)"
+      },
+      {
+        "name": "Distributor",
+        "monthly": 9.49,
+        "region": "US East (Ohio)",
+        "configSummary": "Non-AWS/third-party software packages stored (10), Average size of non-AWS/third-party software packages (1 GB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per month), Frequency of out of region or on-premises installs (1 per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

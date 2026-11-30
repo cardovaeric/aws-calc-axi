@@ -20,14 +20,14 @@ no calculator surface.
 | Priority | Services |
 | --- | ---: |
 | P0 | 31 |
-| P2 | 113 |
-| P3 | 297 |
+| P2 | 112 |
+| P3 | 298 |
 
 | Plan phase | Services |
 | --- | ---: |
-| Done - ledger receipt | 144 |
+| Done - ledger receipt | 145 |
 | Phase 1 - certify | 2 |
-| Phase 1 - receipts | 294 |
+| Phase 1 - receipts | 293 |
 | Phase 3 - EC2 module | 1 |
 
 | Blocker | Services |
@@ -252,7 +252,6 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | awsDeepRacer | AWS DeepRacer | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsElasticDisasterRecovery | AWS Elastic Disaster Recovery | yes | 100.0% | clean | 0 of 2 | - | needs-input | needs-input | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | awsElementalMediaPackage | AWS Elemental MediaPackage | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | awsElementalMediaTailor | AWS Elemental Media Tailor | yes | 100.0% | clean | - | - | substituted:2 | substituted:2 | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsEntityResolution | AWS Entity Resolution | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsFargate | AWS Fargate | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsFaultINjectorSimulator | AWS Fault Injection Service (FIS) | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -398,6 +397,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | awsDrsRecoveryReplication | AWS DRS - Replication | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsElementalMediaConnect | AWS Elemental MediaConnect | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsElementalMediaLive | AWS Elemental MediaLive | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsElementalMediaTailor | AWS Elemental Media Tailor | yes | 100.0% | clean | - | - | substituted:2 | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsEtlJobsAndDevelopmentEndpoints | AWS Glue ETL jobs and interactive sessions | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsEtlJobsFlexExecutionOption | AWS Glue ETL jobs with Flex execution option | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsGlueCrawlers | AWS Glue Crawlers | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |

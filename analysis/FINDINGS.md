@@ -1814,3 +1814,73 @@ the renewal meter is named: `US East (N. Virginia)` holds four keys - three opaq
 exist only under the two AWS GovCloud buckets. So the additional-year answer must be yes to
 reach a priced line at all; answering no bills 0.00 through five absent meters, and pricing the
 same configuration in `us-gov-west-1` reaches the full set (1,562,830.00 for 10 racks).
+
+## 27. Live HTML-escapes `configSummary` when it saves, and only its save (2026-11-30)
+
+The SES receipt (`receipts/prep-f-07-ses.json`, link
+<https://calculator.aws/#/estimate?id=1a5d372f0dd6f0f420e182d72e661a1d489901fb>) agrees on the
+money exactly - 4,912.11 rendered, `--oracle-editor` pass with zero mismatches - and fails only on
+five `configSummary` strings: live shows `Gigabytes Inserted &amp; Indexed` where our label is
+`Gigabytes Inserted & Indexed`. That is not a definition difference and not a loader difference.
+
+What each layer carries, measured:
+
+- **The definition live serves is raw.** `https://d1qsjq9pzbk1k6.cloudfront.net/data/amazonSimpleEmailService/en_US.json`
+  contains `"label":"Gigabytes Inserted & Indexed"` - a bare `&` byte. None of the 442 cached
+  definitions contains an entity reference (`&amp;`, `&lt;`, `&#39;`, ...) anywhere, so live has
+  never served an escaped label to anyone.
+- **Our loader does not decode.** `loadDefinition` is `fetchCachedJson` plus a `serviceCode`
+  check; nothing touches entities. `tests/definitions.test.ts` pins that a raw `&` arrives raw, an
+  entity arrives exactly as served, and a plain label is untouched.
+- **The stored estimate is where the escape lives.** `GET https://d3knqfixx3sbls.cloudfront.net/<key>`
+  returns our payload with one difference: every `&` in `configSummary` is `&amp;`. Canonical
+  payload hash of the stored copy is `ce8e0d195676ecb8`; with `&amp;` restored to `&` it is
+  `cc2e6b71767539ee`, the hash this repo recorded for the payload it posted. The publish POST is
+  therefore raw and the save path is what rewrites it.
+- **The save path sanitizes `configSummary` as HTML.** A probe posted with the summary
+  `PROBE amp=& lt=<tag> apos=' dq=" pre=&amp; end` was stored as
+  `PROBE amp=&amp; lt= apos=' dq=" pre=&amp; end`: the unknown element was dropped, quotes were
+  left alone, and ampersands were escaped on the way out. A second probe
+  (`https://calculator.aws/#/estimate?id=2d5e456cbe28164a638aadfbb8a9bcb39db1a693`) shows the same
+  for `serviceName`, `regionName` and `configSummary`. The endpoint *validates* instead of
+  escaping the estimate `name` and `description` ("Group Name cannot contain \">\", \"<\" and
+  \"&\""), so those never reach the store escaped.
+- **The read-only page prints the stored text verbatim.** Re-reading the link on 2026-11-30 gives
+  `Inserted &amp; Indexed (10 per month)` on all five rows; clicking Update estimate rebuilds the
+  summary from the definition and gives `Inserted & Indexed (10 per month)`. So live is internally
+  inconsistent: its own data plane says `&amp;`, its own recompute says `&`, and the definition
+  says `&`. Only the read-only render is wrong, and it is wrong for anything saved through that
+  endpoint - which includes the calculator's own front end - so a native SES estimate's share
+  page prints the entity the same way.
+
+The rule this settles: the definition text is the reference for a label, and live's stored
+`configSummary` is an HTML-encoded copy of it. The comparison decodes the live side and never the
+expectation (`decodeLiveText` in `src/live-text.ts`, used by `diffRendered`). A label that differs
+in anything but the encoding still fails, and an expectation that spells `&amp;` still fails
+against live's raw `&`, so this is not "normalise both sides" and cannot hide the class of label
+difference the Chime selector was stuck on. The same decoding is applied to the stored payload
+before `assertSameConfiguration` hashes it, otherwise a link whose summary carries `&` is refused
+forever as a different configuration and can never be re-read.
+
+Services whose labels carry an ampersand, and whether their receipts were ever exercising one
+(only `type: "input"` labels reach `configSummary`):
+
+| Service | Label | Receipts |
+| --- | --- | --- |
+| amazonSimpleEmailService | `Gigabytes Inserted & Indexed` (all five templates) | `prep-f-07-ses` - the only receipt that configures one; it is the failure above |
+| amazonFSxForNetAppOntap | `Savings from compression & deduplication` (percentInput, four variants + variable labels) | four passing receipts, none sets the savings percentages - passing by luck |
+| amazonIVS | `Real-Time Video/Audio-Only participant hours Middle East & Africa` | one passing receipt, that edge location is not configured - by luck |
+| amazonChimeTCO | `Telecom Surcharges & Fees`, `Total bill for toll-free usage (including service fees & surcharges)` | one passing receipt, neither input is enabled - by luck |
+| amazonManagedBlockchain | `[currency] total membership & instance(s) cost` (variableLabel, not a summary label) | one passing receipt - not reachable from a summary |
+| amazonQuickSightAnomalyDetection | service *name* `Amazon QuickSight Alerts & Anomaly Detection` | two passing receipts: live rebuilds `serviceName` from the definition for display (`tests/row-name.test.ts`), so the escaped stored copy never renders |
+| stabilityAi / workflow2-3 | option labels `Stability AI : SDXL 1.0 (<=50 steps)`, `(>50 steps)` | no receipt selects one; `<`/`>` survive live's sanitizer as text because they never form a tag |
+
+So nothing outside SES passes "by agreement": no other receipt has an ampersand label in its
+summary, and every one of them would have failed the same way had its fixture set that input. A
+label containing something that parses as an HTML tag would be stripped by live's save and still
+fail after decoding, which is the honest outcome - the label live displays is then gone.
+
+What is still open: live's escaping is not fixed by this and cannot be (it happens inside its
+save endpoint); `receipts/prep-f-07-ses.json` is left exactly as recorded, so the tracker keeps
+showing SES as a failing receipt until the link is re-read with `verify --receipt` on a run that
+is allowed to write receipts.

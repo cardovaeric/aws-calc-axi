@@ -63,6 +63,33 @@ const SUPPORTED_INPUT = new Set([
   "priceSelector",
   "instanceFinder",
   "pricingStrategy",
+  // Windows Server and SQL Server on Amazon EC2. These subtype names occur in
+  // no other definition (every live definition was scanned), so listing them
+  // cannot lift another service's row. Each has a handler and a proof in
+  // `tests/windows-workloads.test.ts`: the licence/tenancy conditional graph
+  // and its override contradictions, the checkbox defaults, the dropdown
+  // defaults and option filtering, the storage repeater, the passive-node
+  // field, the instance-search selection and the two presentational cards that
+  // write no value. The maths behind them (below) is differentially checked
+  // against the executed live bundle functions in the same file.
+  //
+  // Deliberately NOT listed, and why (see `analysis/FINDINGS.md`):
+  //   dedicatedHostsReviewTable, dedicatedHostsCostTable, dedicatedHostsMath,
+  //   sqlSummary, windowsSummary
+  // Live fills `dhRecommendationWorkflow` only from the server-side
+  // `WSPCDedicatedHost` recommendation job whose grouping algorithm is not in
+  // the bundle, so none of the dedicated-host cards can be produced headlessly
+  // and the engine fails closed on them.
+  "workloadsConditionalComponent",
+  "conditionalCheckboxes",
+  "workloadDropdown",
+  "inputField",
+  "windowsWorkloadStorage",
+  "sqlPassiveNode",
+  "workflowInstruction",
+  "uploadTable",
+  "workloadPriceSetFetcher",
+  "workloadsInstanceSearch",
 ]);
 
 const SUPPORTED_PRICING = new Set([
@@ -72,6 +99,11 @@ const SUPPORTED_PRICING = new Set([
   "concatenate",
   "pricingComboV2",
   "ec2PriceFetcher",
+  // `workloadStoragePricing` reads one meter per EBS storage type out of the
+  // flat `ebs` mapping and writes each as its own component id, exactly like
+  // live `No` (bundle 705437). Proven in `tests/windows-workloads.test.ts`
+  // (both storage-evaluation cases, which fail if a meter is missing).
+  "workloadStoragePricing",
 ]);
 
 const SUPPORTED_MATHS = new Set([
@@ -86,6 +118,21 @@ const SUPPORTED_MATHS = new Set([
   "ec2PriceDisplay",
   "ec2Variable",
   "ec2AdvPricingStrategyMath",
+  // Windows workload maths and its cost tables. `workloadInstanceMath` (module
+  // 561) and `workloadStorageMath` (module 562) are differentially checked
+  // against the executed live functions for four pricing plans x two
+  // quantities and eleven volume shapes x two quantities; the four summary
+  // components and `sqlLicenseSummary` are asserted through a full template
+  // evaluation. See `tests/windows-workloads.test.ts` and
+  // `analysis/W14_WINDOWS_WORKLOADS_REPORT.md`.
+  "workloadInstanceMath",
+  "workloadStorageMath",
+  "instanceCostSummary",
+  "storageCostSummary",
+  "instanceCostSummaryTable",
+  "storageCostSummaryTable",
+  "sqlLicenseSummary",
+  "instanceRecommendation",
 ]);
 
 const TOP_CODES = new Set([
@@ -530,6 +577,25 @@ function probeFor(code: string, files: ReceiptFile[]): string | undefined {
 }
 
 /**
+ * Services whose remaining surface has a named wall.
+ *
+ * The generic action is "Implement <subtypes>", which is right when nobody has
+ * got to them yet. These subtypes cannot be implemented from the data the
+ * repository already has, so the action names the missing evidence source
+ * instead of implying the next agent simply has to write the code. The
+ * reasoning lives in `analysis/FINDINGS.md` section 21 (windowsWorkloads).
+ */
+const NAMED_LIMITS: Record<string, string> = {
+  windowsWorkloads:
+    "Blocked on the server-side WSPCDedicatedHost recommendation job: the five " +
+    "remaining subtypes are the dedicated-host cards (review table, host cost " +
+    "table, their maths, sqlSummary, windowsSummary) and live only fills them " +
+    "from that job, whose host grouping is not in the bundle; the two savings " +
+    "plans are refused because live never fetches a Windows savings rate " +
+    "(analysis/FINDINGS.md section 21)",
+};
+
+/**
  * Fold the evidence and fail-closed notes into the row's action so a reader can
  * tell what a `blocked` or `clean` class does and does not claim.
  */
@@ -551,6 +617,8 @@ function withEvidenceNotes(
         : "a research probe is the only possible evidence"
     );
   }
+  const limit = NAMED_LIMITS[code];
+  if (limit && !ledger) action = limit;
   return notes.length > 0 ? `${action}; ${notes.join("; ")}` : action;
 }
 
@@ -966,6 +1034,15 @@ listed: its row keeps the subtype and \`next_action\` names the remaining
 surface. The EC2 advanced-pricing rows cleared that bar once \`workload\` and
 \`ec2AdvPricingStrategy\` were implemented (all four graphs and all six legacy
 plans, proven in \`tests/ec2.test.ts\`), so they no longer hold a subtype back.
+The same rule now covers the Windows Server and SQL Server workload editor: its
+twenty-four subtype names occur in no other definition, nineteen of them are
+implemented and proven in \`tests/windows-workloads.test.ts\`, and the five that
+stay listed (\`dedicatedHostsReviewTable\`, \`dedicatedHostsCostTable\`,
+\`dedicatedHostsMath\`, \`sqlSummary\`, \`windowsSummary\`) are the dedicated-host
+cards, which need the server-side \`WSPCDedicatedHost\` recommendation job that
+is not in the bundle. The service therefore reads \`blocked:subtype\` with exactly
+those five named, which is the honest state rather than a clean row built on an
+unreproducible job.
 A service the calculator has shut down (\`calculatorNotification: "ec2Down"\`)
 has no page to render; its action says so and points at the research probe that
 carries the native figures.

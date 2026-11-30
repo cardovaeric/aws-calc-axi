@@ -656,3 +656,39 @@ evidence, which is the quiet untruth the tier exists to prevent.
   8.53, reproducibly on 2026-11-30. No `src/ledger.ts` row was added, and no
   fresh link was published (the UTC-day cap was 25/25 until
   2026-12-01T00:00Z).
+
+## D-036: `windowsWorkloads` is allowlisted to the shared-tenancy editor, and the dedicated-host job is a recorded limit (2026-11-30)
+
+`windowsWorkloads` was the last P0 row that could not price: 17 of 48 components (35.4%). The
+shared-tenancy half is now implemented and proved, so 19 of its 24 missing subtypes join the
+`SUPPORTED_*` allowlists in `scripts/coverage.ts`. The row reads 43 of 48 (89.6%),
+`blocked:subtype`, and `missing_subtypes` names exactly the five dedicated-host instances:
+`dedicatedHostsReviewTable`, `dedicatedHostsCostTable`, `dedicatedHostsMath`, `sqlSummary`,
+`windowsSummary`.
+
+Why those five stay listed instead of being implemented: live only ever holds
+`dhRecommendationWorkflow` after the server-side `WSPCDedicatedHost` recommendation job returns
+(`Sa`, bundle 740000; API at 743119-744391). The job's bin-packing - which servers share a host,
+the per-host licence count, the unallocated capacity - is not in the bundle, so the review table,
+the host cost table, their totals and the two BYOL licence summaries cannot be produced
+headlessly. The engine throws `UNSUPPORTED_COMPONENT` naming the job rather than inventing a host
+layout, and `dedicatedHostsMath` has no reachable input. Its summation is a separate tested
+helper (`sumDedicatedHostCosts`) so the arithmetic is not an untested claim; the component still
+refuses to run without the job's table. Evidence: `analysis/FINDINGS.md` section 21.
+
+Two savings plans are refused for a different reason: live asks the price pipeline for
+`["OnDemand","Reserved"]` only (707166) and its per-instance savings-plan top-up path
+(709200/709300) answers `404 NoSuchKey` for every Windows workload probed. The savings rate never
+lands, the rate maths returns `null`, and live marks the strategy "not available". Pricing it
+from a savings rate we fetch ourselves would print a number live refuses to print.
+
+Consequences for future work:
+
+- Do not "fix" the row by allowlisting the five. They are the honest measure of what the job
+  blocks; if the job's contract is ever reverse-engineered, the same rule applies (implement,
+  prove against live, then allowlist).
+- Do not fetch savings-plan rates for this service and call the row clean. The refusal is
+  evidence-backed, not an omission.
+- The tracker guard is a test: `tests/windows-workloads.test.ts` asserts the row's numbers, its
+  class and its exact `missing_subtypes` list, so a regeneration that silently changes the story
+  fails the suite.

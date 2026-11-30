@@ -936,6 +936,21 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "Chime prices in us-east-1 and Carrier IP needs us-east-1-wl1, so those rows carry their own region; column-form and per-region Chime inputs; fixture is examples/prep-b-06.yaml",
   },
+  {
+    id: "publish2-prep-c-08-rekognition-use2",
+    service: "rekognitionVideo + rekognitionImage + rekognitionCustomLabels",
+    template: "amazonRekognitionVideo, amazonRekognitionCustom",
+    region: "us-east-2",
+    fixture:
+      "100 minutes on each of the 9 video APIs, 1,000 images on each of the 10 image APIs, and 1 inference unit for 22 hours of custom labels",
+    specPath: "examples/prep-c-08-rekognition.yaml",
+    receiptPath: "receipts/prep-c-08-rekognition.json",
+    expectedMonthlyCents: 80601,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "live defaults plus one nonzero value per priced API so no row can hide behind a zero; fixture is examples/prep-c-08-rekognition.yaml",
+  },
 ];
 
 /**

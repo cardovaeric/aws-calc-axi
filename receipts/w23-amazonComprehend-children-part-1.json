@@ -1,0 +1,461 @@
+{
+  "estimate": "axi-e2e W23 amazonComprehend children part 1 rows 1-10",
+  "specHash": "add902417ae60e21",
+  "payloadHash": "ea37071fca0b36bd",
+  "url": "https://calculator.aws/#/estimate?id=5bc276cc9e20c4cc6a7db556180c4248c01a6679",
+  "savedKey": "5bc276cc9e20c4cc6a7db556180c4248c01a6679",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:27:20.159Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 504.96,
+    "upfront": 0,
+    "total12m": 6059.52,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "piiDetection",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.04,
+        "upfront": 0,
+        "summary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)"
+      },
+      {
+        "code": "containsPii",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 1,
+        "upfront": 0,
+        "summary": "Number of documents (100000), Average characters in a document (500)"
+      },
+      {
+        "code": "entityRecognition",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.04,
+        "upfront": 0,
+        "summary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)"
+      },
+      {
+        "code": "sentimentAnalysis",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.04,
+        "upfront": 0,
+        "summary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)"
+      },
+      {
+        "code": "targetedSentiment",
+        "template": "template_targeted",
+        "region": "us-east-2",
+        "monthly": 50,
+        "upfront": 0,
+        "summary": "Number of documents asynchronous (100000), Average characters in a document asynchronous (500)"
+      },
+      {
+        "code": "comprehendCustomClassification",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 201.65,
+        "upfront": 0,
+        "summary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)"
+      },
+      {
+        "code": "comprehendCustomEntities",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 201.65,
+        "upfront": 0,
+        "summary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)"
+      },
+      {
+        "code": "keyPhraseExtraction",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.5,
+        "upfront": 0,
+        "summary": "Number of documents asynchronous (1000), Average characters in a document asynchronous (500)"
+      },
+      {
+        "code": "languageDetection",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.04,
+        "upfront": 0,
+        "summary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)"
+      },
+      {
+        "code": "syntaxAnalysis",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 50,
+        "upfront": 0,
+        "summary": "Number of documents synchronous (100000), Average characters in a document synchronous (500), Number of documents asynchronous (100000), Average characters in a document asynchronous (500)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "piiDetection",
+        "monthly": 0.04,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "containsPii",
+        "monthly": 1,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "entityRecognition",
+        "monthly": 0.04,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sentimentAnalysis",
+        "monthly": 0.04,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "targetedSentiment",
+        "monthly": 50,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "comprehendCustomClassification",
+        "monthly": 201.65,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "comprehendCustomEntities",
+        "monthly": 201.65,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "keyPhraseExtraction",
+        "monthly": 0.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "languageDetection",
+        "monthly": 0.04,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "syntaxAnalysis",
+        "monthly": 50,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 504.96,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=5bc276cc9e20c4cc6a7db556180c4248c01a6679",
+    "title": "axi-e2e W23 amazonComprehend children part 1 rows 1-10",
+    "monthly": "504.96 USD",
+    "upfront": "0.00 USD",
+    "annual": "6,059.52 USD",
+    "monthlyValue": 504.96,
+    "upfrontValue": 0,
+    "annualValue": 6059.52,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "5bc276cc9e20c4cc6a7db556180c4248c01a6679",
+    "services": [
+      {
+        "name": "Detect PII",
+        "upfront": "0.00 USD",
+        "monthly": "0.04 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+        "status": null
+      },
+      {
+        "name": "Contains PII",
+        "upfront": "0.00 USD",
+        "monthly": "1.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents (100000), Average characters in a document (500)",
+        "status": null
+      },
+      {
+        "name": "Entity Recognition",
+        "upfront": "0.00 USD",
+        "monthly": "0.04 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+        "status": null
+      },
+      {
+        "name": "Sentiment Analysis",
+        "upfront": "0.00 USD",
+        "monthly": "0.04 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+        "status": null
+      },
+      {
+        "name": "Targeted Sentiment",
+        "upfront": "0.00 USD",
+        "monthly": "50.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents asynchronous (100000), Average characters in a document asynchronous (500)",
+        "status": null
+      },
+      {
+        "name": "Comprehend Custom Classification",
+        "upfront": "0.00 USD",
+        "monthly": "201.65 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)",
+        "status": null
+      },
+      {
+        "name": "Comprehend Custom Entities",
+        "upfront": "0.00 USD",
+        "monthly": "201.65 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)",
+        "status": null
+      },
+      {
+        "name": "Keyphrase Extraction",
+        "upfront": "0.00 USD",
+        "monthly": "0.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents asynchronous (1000), Average characters in a document asynchronous (500)",
+        "status": null
+      },
+      {
+        "name": "Language Detection",
+        "upfront": "0.00 USD",
+        "monthly": "0.04 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+        "status": null
+      },
+      {
+        "name": "Syntax Analysis",
+        "upfront": "0.00 USD",
+        "monthly": "50.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents synchronous (100000), Average characters in a document synchronous (500), Number of documents asynchronous (100000), Average characters in a document asynchronous (500)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:27:22.232Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=5bc276cc9e20c4cc6a7db556180c4248c01a6679",
+    "savedKey": "5bc276cc9e20c4cc6a7db556180c4248c01a6679",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=5bc276cc9e20c4cc6a7db556180c4248c01a6679",
+      "title": "axi-e2e W23 amazonComprehend children part 1 rows 1-10",
+      "monthly": "504.96 USD",
+      "upfront": "0.00 USD",
+      "annual": "6,059.52 USD",
+      "monthlyValue": 504.96,
+      "upfrontValue": 0,
+      "annualValue": 6059.52,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 504.96,
+      "loadedEstimateId": "5bc276cc9e20c4cc6a7db556180c4248c01a6679",
+      "services": [
+        {
+          "name": "Detect PII",
+          "upfront": "0.00 USD",
+          "monthly": "0.04 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+          "status": "-"
+        },
+        {
+          "name": "Contains PII",
+          "upfront": "0.00 USD",
+          "monthly": "1.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of documents (100000), Average characters in a document (500)",
+          "status": "-"
+        },
+        {
+          "name": "Entity Recognition",
+          "upfront": "0.00 USD",
+          "monthly": "0.04 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+          "status": "-"
+        },
+        {
+          "name": "Sentiment Analysis",
+          "upfront": "0.00 USD",
+          "monthly": "0.04 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+          "status": "-"
+        },
+        {
+          "name": "Targeted Sentiment",
+          "upfront": "0.00 USD",
+          "monthly": "50.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of documents asynchronous (100000), Average characters in a document asynchronous (500)",
+          "status": "-"
+        },
+        {
+          "name": "Comprehend Custom Classification",
+          "upfront": "0.00 USD",
+          "monthly": "201.65 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)",
+          "status": "-"
+        },
+        {
+          "name": "Comprehend Custom Entities",
+          "upfront": "0.00 USD",
+          "monthly": "201.65 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)",
+          "status": "-"
+        },
+        {
+          "name": "Keyphrase Extraction",
+          "upfront": "0.00 USD",
+          "monthly": "0.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of documents asynchronous (1000), Average characters in a document asynchronous (500)",
+          "status": "-"
+        },
+        {
+          "name": "Language Detection",
+          "upfront": "0.00 USD",
+          "monthly": "0.04 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+          "status": "-"
+        },
+        {
+          "name": "Syntax Analysis",
+          "upfront": "0.00 USD",
+          "monthly": "50.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of documents synchronous (100000), Average characters in a document synchronous (500), Number of documents asynchronous (100000), Average characters in a document asynchronous (500)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:27:23.297Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 504.96,
+      "serviceRowsMonthly": 504.96,
+      "stateTotalMonthly": 504.96,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 amazonComprehend children part 1 rows 1-10",
+    "monthly": 504.96,
+    "upfront": 0,
+    "annual": 6059.52,
+    "services": [
+      {
+        "name": "Detect PII",
+        "monthly": 0.04,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)"
+      },
+      {
+        "name": "Contains PII",
+        "monthly": 1,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents (100000), Average characters in a document (500)"
+      },
+      {
+        "name": "Entity Recognition",
+        "monthly": 0.04,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)"
+      },
+      {
+        "name": "Sentiment Analysis",
+        "monthly": 0.04,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)"
+      },
+      {
+        "name": "Targeted Sentiment",
+        "monthly": 50,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents asynchronous (100000), Average characters in a document asynchronous (500)"
+      },
+      {
+        "name": "Comprehend Custom Classification",
+        "monthly": 201.65,
+        "region": "US East (Ohio)",
+        "configSummary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)"
+      },
+      {
+        "name": "Comprehend Custom Entities",
+        "monthly": 201.65,
+        "region": "US East (Ohio)",
+        "configSummary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)"
+      },
+      {
+        "name": "Keyphrase Extraction",
+        "monthly": 0.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents asynchronous (1000), Average characters in a document asynchronous (500)"
+      },
+      {
+        "name": "Language Detection",
+        "monthly": 0.04,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)"
+      },
+      {
+        "name": "Syntax Analysis",
+        "monthly": 50,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents synchronous (100000), Average characters in a document synchronous (500), Number of documents asynchronous (100000), Average characters in a document asynchronous (500)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

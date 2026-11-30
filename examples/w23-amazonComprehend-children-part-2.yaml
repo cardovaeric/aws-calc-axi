@@ -1,0 +1,20 @@
+# W23 selector child proof: amazonComprehend, part 2 of 2.
+# Rows 11-12 of the selector's 12 served children, split off because the
+# shared estimate page keeps only 10 service rows. Part 1 carries rows 1-10.
+name: axi-e2e W23 amazonComprehend children part 2 rows 11-12
+currency: USD
+locale: en_US
+services:
+  - code: comprehendTopicModeling
+    region: us-east-2
+    set:
+      documentSize:
+        value: 100
+        unit: mb|NA
+      jobsPerMonth: 100
+  - code: eventDetectionPerEventType
+    region: us-east-2
+    set:
+      documents_event: 100
+      Chars_Event: 100
+      eventTypes: 100

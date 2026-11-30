@@ -1,10 +1,11 @@
 {
   "estimate": "axi-e2e W10 step1 selector children",
   "specHash": "d1e1f89aee2e2e4f",
-  "payloadHash": "ed634d57e44ed321",
-  "url": "https://calculator.aws/#/estimate?id=4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
-  "savedKey": "4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
-  "publishedAt": "2026-11-30T03:58:03.752Z",
+  "payloadHash": "34472142a8c9a3ef",
+  "url": "https://calculator.aws/#/estimate?id=351d0d07451c759a6254f971ecb7908c7818a271",
+  "savedKey": "351d0d07451c759a6254f971ecb7908c7818a271",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:25:55.640Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 217.3,
@@ -127,7 +128,7 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
+    "url": "https://calculator.aws/#/estimate?id=351d0d07451c759a6254f971ecb7908c7818a271",
     "title": "axi-e2e W10 step1 selector children",
     "monthly": "217.30 USD",
     "upfront": "0.00 USD",
@@ -138,6 +139,8 @@
     "estimateDate": "Estimate date: November 30, 2026",
     "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "351d0d07451c759a6254f971ecb7908c7818a271",
     "services": [
       {
         "name": "Amazon EMR on EKS",
@@ -214,14 +217,14 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T03:58:06.193Z"
+    "capturedAt": "2026-11-30T08:25:58.934Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
-    "savedKey": "4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
+    "url": "https://calculator.aws/#/estimate?id=351d0d07451c759a6254f971ecb7908c7818a271",
+    "savedKey": "351d0d07451c759a6254f971ecb7908c7818a271",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
+      "url": "https://calculator.aws/#/estimate?id=351d0d07451c759a6254f971ecb7908c7818a271",
       "title": "axi-e2e W10 step1 selector children",
       "monthly": "217.30 USD",
       "upfront": "0.00 USD",
@@ -232,6 +235,8 @@
       "estimateDate": "Estimate date: November 30, 2026",
       "banner": null,
       "readOnlyNotice": false,
+      "stateTotalMonthly": 217.3,
+      "loadedEstimateId": "351d0d07451c759a6254f971ecb7908c7818a271",
       "services": [
         {
           "name": "Amazon EMR on EKS",
@@ -239,7 +244,7 @@
           "monthly": "0.08 USD",
           "description": "-",
           "region": "US East (Ohio)",
-          "configSummary": "Number of vCPU per hour (4), Amount of memory per hour (GB) (16), Job runtime (2 undefined)",
+          "configSummary": "Number of vCPU per hour (4), Amount of memory per hour (GB) (16), Job runtime (2 hours)",
           "status": "-"
         },
         {
@@ -248,7 +253,7 @@
           "monthly": "1.53 USD",
           "description": "-",
           "region": "US East (Ohio)",
-          "configSummary": "Number of vCPUs per job run (10), Amount of memory per job run (GB) (40), Total ephemeral storage per job run (GB) (100), Job runtime (2 undefined)",
+          "configSummary": "Number of vCPUs per job run (10), Amount of memory per job run (GB) (40), Total ephemeral storage per job run (GB) (100), Job runtime (2 hours)",
           "status": "-"
         },
         {
@@ -308,10 +313,16 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T03:58:33.283Z"
+      "capturedAt": "2026-11-30T08:26:00.074Z"
     },
     "mismatches": [],
-    "verdict": "pass"
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 217.3,
+      "serviceRowsMonthly": 217.3,
+      "stateTotalMonthly": 217.3,
+      "bannerMatchesServiceRows": true
+    }
   },
   "expectation": {
     "title": "axi-e2e W10 step1 selector children",

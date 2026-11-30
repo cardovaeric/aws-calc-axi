@@ -1,0 +1,18 @@
+# W23 selector child proof: amazonBedrock, half 2 of 2.
+# The three served children that do not fit beside the first ten; together the
+# two estimates carry all 13, so each child's native monthly and upfront is read
+# straight from `cost --full`.
+name: "axi-e2e W23 amazonBedrock children 2 of 2"
+currency: USD
+locale: en_US
+services:
+  - code: stabilityAi
+    region: us-east-2
+  - code: twelveLabs
+    region: us-east-2
+  - code: writer
+    region: us-east-2
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500

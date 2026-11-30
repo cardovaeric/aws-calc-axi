@@ -817,6 +817,28 @@ export function receiptServiceCodes(parsed: unknown, target: ServiceCodeSet = ne
 }
 
 /**
+ * A receipt is proof only when it passed the publisher's own ledger rule.
+ *
+ * `finalizePublicationReceipt` writes `verdict: "pass"` only when the rendered
+ * page matched AND, when an oracle was taken, the live recomputation agreed.
+ * `src/verify.ts` refuses to call anything else a pass, so this classifier must
+ * not accept what the publisher refuses to write. A missing verdict is not an
+ * assertion of one, which is also why an oracle object without a verdict does
+ * not count: absence is not agreement either.
+ *
+ * The defect this closes: a `verdict: "fail"` file still sat in `receipts/`,
+ * the filename fallback classified it as ledger evidence, and every service it
+ * named read `ledger_receipt=yes` in the tracker - a documented defect
+ * inflating coverage.
+ */
+function receiptIsProof(parsed: unknown): boolean {
+  const record = asRecord(parsed);
+  if (!record || record["verdict"] !== "pass") return false;
+  const oracle = asRecord(record["oracle"]);
+  return oracle === undefined || oracle["verdict"] === "pass";
+}
+
+/**
  * Classify parsed receipt files into the tracker's three evidence sets.
  *
  * The ledger's `receiptPath` is the authority: a file the ledger declares is
@@ -829,7 +851,8 @@ export function receiptServiceCodes(parsed: unknown, target: ServiceCodeSet = ne
  *
  * The filename is only a fallback, for files the ledger does not declare:
  * `conformance-*` is a conformance batch, `sim-*` is a stored simulation, and
- * anything else is a rendered receipt.
+ * anything else is a rendered receipt. None of those paths can prove anything
+ * unless the receipt itself passed.
  */
 export function classifyReceipts(
   files: readonly ReceiptFile[],
@@ -848,6 +871,10 @@ export function classifyReceipts(
     // Research probes document a live behaviour; they are not render receipts
     // and must not mark services as verified.
     if (asRecord(file.parsed)?.["kind"] === "research-probe") continue;
+    // A stored simulation asserts a number, not a rendered page, and carries no
+    // verdict to check. Everything else has to pass before it can prove
+    // anything; a failing receipt is evidence of a defect, never of coverage.
+    if (!name.startsWith("sim-") && !receiptIsProof(file.parsed)) continue;
     if (declared.has(path)) receiptServiceCodes(file.parsed, sets.ledger);
     if (name.startsWith("conformance-")) receiptServiceCodes(file.parsed, sets.conformance);
     else if (name.startsWith("sim-")) receiptServiceCodes(file.parsed, sets.simulation);

@@ -1,0 +1,45 @@
+# Slice C bundle 11: Systems Manager, DRS, and Glue ETL jobs.
+# Live defaults plus 100 steps / 1000 requests / 100 DPU-hours so each meter is
+# nonzero.
+name: axi-e2e prep C systems manager and dr
+currency: USD
+locale: en_US
+services:
+  - code: awsSystemsManagerAutomation
+    region: us-east-2
+    set:
+      sysManagerAutomation_numberOfSteps: { value: 5000, unit: perDay }
+      sysManagerAutomation_numberOfAWSExecuteSteps: 100
+      sysManagerAutomation_stepDuration: { value: 30, unit: sec }
+      sysManagerAutomation_numberOfPlaybookAttachments: 10
+      sysManagerAutomation_playbookSize: { value: 100, unit: kb|NA }
+  - code: awsSystemsManagerParameterStore
+    region: us-east-2
+    set:
+      sysManagerParamStore_numberOfStandardParameters: 100
+      sysManagerParamStore_numberOfAdvParameters: 10
+      sysManagerParamStore_numberOfAPIInteractions: { value: 1000, unit: perMinute }
+  - code: awsAppConfig
+    region: us-east-2
+    set:
+      sysManagerAppConfig_numberOfTargets: 100
+      sysManagerAppConfig_numberOfAppConfigs: 10
+      sysManagerAppConfig_numberOfGetAPIRequests: { value: 1000, unit: perMinute }
+      sysManagerAppConfig_numberOfConfigsReceived: { value: 10, unit: perHour }
+  - code: awsDrsRecoveryReplication
+    region: us-east-2
+    set:
+      numberOnPremiseServerReplicated: 10
+      numberOfDisk: 20
+      avgChangeRateOfDisk: 5
+      storageAmount: { value: 100, unit: gb|NA }
+      percentOfHigherPerformance: 50
+      numberOfRetentionDays: 7
+  - code: awsEtlJobsAndDevelopmentEndpoints
+    region: us-east-2
+    set:
+      numberOfDPUsForApacheSpark: 10
+      durationForApacheSparkJob: { value: 100, unit: hr }
+      durationForPythonShellJob: { value: 10, unit: hr }
+      durationForInteractiveSession: { value: 10, unit: hr }
+      durationForDevelopmentEndpoint: { value: 10, unit: hr }

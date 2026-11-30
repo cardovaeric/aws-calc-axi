@@ -1,0 +1,90 @@
+# Slice C bundle 2: data-size backup services (dataSize + warm retention).
+# Live defaults plus 100 GB of primary data, 10% annual growth, 5% daily
+# change, and one nonzero warm retention per plan.
+name: axi-e2e prep C data-size backup one
+currency: USD
+locale: en_US
+services:
+  - code: docDbBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+  - code: neptuneBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+  - code: redshiftBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+  - code: fsxBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+  - code: storageGatewayBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+  - code: auroraBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      Continuous_backups_warm_retention_period: { value: 30, unit: day }
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+  - code: s3Backup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      Continuous_backups_warm_retention_period: { value: 30, unit: day }
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+  - code: ebsBackup
+    region: us-east-2
+    set:
+      dataSize: { value: 100, unit: gb|NA }
+      annualGrowthOfPrimaryUsage: 10
+      dailyChangeOfPrimaryUsage: 5
+      hourlyPlansWarmDays: { value: 1, unit: day }
+      dailyPlansWarmDays: { value: 7, unit: day }
+      weeklyPlansWarmDays: { value: 4, unit: week }
+      monthlyPlansWarmDays: { value: 1, unit: month }
+      monthlyPlansColdDays: { value: 1, unit: month }

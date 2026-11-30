@@ -1,0 +1,36 @@
+# Slice C bundle 9: Comprehend and key phrase extraction.
+# Live defaults plus 1000 documents / 500 characters / 1 training hour so the
+# per-unit meters are exercised.
+name: axi-e2e prep C comprehend
+currency: USD
+locale: en_US
+services:
+  - code: keyPhraseExtraction
+    region: us-east-2
+    set:
+      CustomerComments_async_key: 1000
+      CustomerChars_async_key: 500
+  - code: comprehendCustomClassification
+    region: us-east-2
+    set:
+      modelTrainingRunTime: { value: 1, unit: hours }
+      modelRetentionTime: 1
+      documentsPerMin: 100
+      charsPerDoc: 500
+      modelTrainingRunTime_1: { value: 1, unit: hours }
+      modelRetentionTime_1: 1
+      documentsPerMin_1: 100
+      charsPerDoc_1: 500
+      endpointActiveDuration: { value: 12, unit: hours }
+  - code: comprehendCustomEntities
+    region: us-east-2
+    set:
+      modelTrainingRunTime: { value: 1, unit: hours }
+      modelRetentionTime: 1
+      documentsPerMin: 100
+      charsPerDoc: 500
+      modelTrainingRunTime_1: { value: 1, unit: hours }
+      modelRetentionTime_1: 1
+      documentsPerMin_1: 100
+      charsPerDoc_1: 500
+      endpointActiveDuration: { value: 12, unit: hours }

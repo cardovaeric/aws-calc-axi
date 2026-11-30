@@ -1,0 +1,31 @@
+# Slice C bundle 14: third-party foundation model providers.
+# Live defaults plus 10 requests/min for 8 hours a day at 1000 input and 500
+# output tokens. Mistral, Cohere, and AI21 are priced in us-east-1 only.
+name: axi-e2e prep C bedrock providers
+currency: USD
+locale: en_US
+services:
+  - code: ai21
+    region: us-east-1
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500
+  - code: writer
+    region: us-east-2
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500
+  - code: mistral
+    region: us-east-1
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500
+  - code: cohere
+    region: us-east-1
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500

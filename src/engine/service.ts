@@ -61,9 +61,30 @@ async function regionLookup(regionCode: string, cache?: CacheOptions): Promise<R
   return { name: record.name, nameByCode, codeByName };
 }
 
-function serviceNameFor(spec: ServiceSpec, definition: ServiceDefinition, catalog?: Catalog): string {
-  const entry = catalog?.awsServices.find((candidate) => candidate.serviceCode === spec.code);
-  return entry?.name.trim() ?? definition.serviceName;
+/**
+ * The name the calculator renders for a service row.
+ *
+ * Live discards the posted `serviceName` and derives the row name while
+ * rehydrating (`Ae`, `analysis/bundle.js` 2975600): the service is rebuilt from
+ * the definition map and gets `serviceName = definition.serviceName ||
+ * estimateFor`. The definition loader only registers catalog entries whose
+ * `isActive` is the string "true" (`sI`, bundle 9289000); a saved service with
+ * an inactive catalog entry is rebuilt from a stub with no `serviceName`, so
+ * its row falls back to `estimateFor`, the template id. That is why Amazon
+ * Chime (`amazonChime` is inactive) renders `amazonChimeClassesGroup` and why
+ * eC2Next renders `quickEstimate` and `advanceEstimate` even though both of its
+ * templates carry a title. Template titles never name a row.
+ */
+export function serviceRowName(
+  definition: ServiceDefinition,
+  estimateFor: string,
+  catalog: Catalog | undefined,
+  serviceCode: string
+): string {
+  const entry = catalog?.awsServices.find((candidate) => candidate.serviceCode === serviceCode);
+  const definitionIsRegistered = catalog === undefined || entry?.isActive === "true";
+  if (!definitionIsRegistered) return estimateFor;
+  return definition.serviceName || estimateFor;
 }
 
 async function evaluateSimpleService(
@@ -154,7 +175,7 @@ async function evaluateSimpleService(
     version: definition.version,
     region: spec.region,
     regionName,
-    serviceName: serviceNameFor(spec, definition, options.catalog),
+    serviceName: serviceRowName(definition, template.id, options.catalog, definition.serviceCode),
     description: null,
     calculationComponents: evaluated.calculationComponents,
     configSummary: evaluated.configSummary,
@@ -222,13 +243,15 @@ export async function evaluateService(
     .filter((part) => part !== "")
     .join(" ");
 
+  const estimateFor =
+    definition.templateId ?? definition.templates?.[0]?.id ?? spec.template ?? "";
   return {
     serviceCode: definition.serviceCode,
-    estimateFor: definition.templateId ?? definition.templates?.[0]?.id ?? spec.template ?? "",
+    estimateFor,
     version: definition.version,
     region: spec.region,
     regionName,
-    serviceName: serviceNameFor(spec, definition, options.catalog),
+    serviceName: serviceRowName(definition, estimateFor, options.catalog, definition.serviceCode),
     description: null,
     calculationComponents: {},
     subServices: children.map((child) => ({

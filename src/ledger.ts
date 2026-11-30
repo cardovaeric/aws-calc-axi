@@ -1010,6 +1010,22 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "w23 selector child proof: every served child of the awsGlue selector carries its own row, so the parent rollup is whole; fixture is examples/w23-awsGlue-children.yaml",
   },
+  {
+    id: "publish2-w23-awsSystemsManager-children-use2",
+    service: "8 awsSystemsManager children",
+    template:
+      "smOpsCenter, smAppConfig, paramStoreThrouhputStandard, smOnPremStandard, smDistributor, smAutomation, smJustInTimeNodeAccess, smIncidentManager",
+    region: "us-east-2",
+    fixture:
+      "all 8 served Systems Manager children as their own rows, AppConfig at 1,000 GET requests a minute and Parameter Store at 1,000 API interactions a minute",
+    specPath: "examples/w23-awsSystemsManager-children.yaml",
+    receiptPath: "receipts/w23-awsSystemsManager-children.json",
+    expectedMonthlyCents: 1691941,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "w23 selector child proof: every served child of the awsSystemsManager selector carries its own row, so the parent rollup is whole; fixture is examples/w23-awsSystemsManager-children.yaml",
+  },
 ];
 
 /**

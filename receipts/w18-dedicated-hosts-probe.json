@@ -1,0 +1,2825 @@
+{
+  "kind": "research-probe",
+  "subject": "Dedicated Hosts grouping, review table, cost table and licence summaries in windowsWorkloads",
+  "recordedAt": "2026-11-30",
+  "branch": "cardovaeric/w18-dedicated-probe",
+  "baseCommit": "8754ad7",
+  "verdict": "The dedicated-host workflow is a server-side job. Its capacity and licence arithmetic is fully determined by the job response and is proved below. The job's choice of host family and instance type is a deterministic server-side packing over an internal catalogue; the response does not expose the catalogue or the objective, so that choice cannot be reduced to a closed formula from the response. The job endpoint is publicly callable without AWS credentials (observed), so the smallest faithful implementation is to call the job, then price its rows from dedicatedhost-calc and ec2-winsql-calc.",
+  "bundle": {
+    "file": "analysis/bundle.js",
+    "sha256": "adbd5f41de571332731f4900784216ad1e26b0473d17449e21e271d61f0ada9c",
+    "url": "https://calculator.aws/42c3e45d-da28-4f7f-9043-598b787291c1/static/js/bundle.js",
+    "clientFunction": "Sa at 740000 (create/batch/start/describe/list and the post-processing into recommendationResult, hostToServersMapping, hostToLicensesMapping, machineSpecs)",
+    "uploadPreprocessing": "748190-753000 (CSV parse, licenceInformation, inputServers, machineSpecs)",
+    "serviceModel": "7806828 (WSPCDedicatedHost 2018-05-10, rest-json, sigv4, signingName execute-api)",
+    "costTable": "764473 (Ua) fetches dedicatedhost-calc and ec2-winsql-calc; 768000-770100 has the arithmetic",
+    "summaries": "770400 Fa, 771509 za (sqlSummary), 772538 qa (windowsSummary)"
+  },
+  "jobService": {
+    "serviceName": "WSPCDedicatedHost",
+    "apiVersion": "2018-05-10",
+    "protocol": "rest-json",
+    "auth": "sigv4, signingName execute-api, accepted with the app's dummy credentials {accessKeyId:'key', secretAccessKey:'creds'}; unsigned POSTs also returned HTTP 200 in this probe",
+    "endpoints": {
+      "primary": "https://d3pv0p0lgn4sbz.cloudfront.net/DedicatedHostCostCalculator",
+      "failover": "https://d1cec4jo95y6k9.cloudfront.net/DedicatedHostCostCalculator",
+      "observedBrowserEndpoint": "https://d1cec4jo95y6k9.cloudfront.net (US_WEST_2 production entry)"
+    },
+    "operations": {
+      "create": "POST / with {licenseInformation, dedicatedHostPreferences:{PreferredRegion}, sessionID} -> {DedicatedHostJobId}",
+      "batch": "POST /{jobId}/batch with {InputServers, DedicatedHostJobId, sessionID} -> {FailedServers:[]}",
+      "start": "POST /{jobId}/start with {TotalServerCount, DedicatedHostJobId, sessionID} -> {JobStatus:'IN_PROGRESS'}",
+      "describe": "POST /{jobId}/describe with {DedicatedHostJobId, sessionID} -> {JobStatus, InputServerCount, licenseInformation, DedicatedHostPreferences}",
+      "list": "POST /{jobId}/list with {DedicatedHostJobId, sessionID, NextToken?} -> {DedicatedHostRecommendationSummaryList:[...], NextToken?}"
+    },
+    "responseHostFields": [
+      "DedicatedHostInstanceFamily",
+      "DedicatedHostLicenseInformation[].{LicenseCount,LicenseProvider,LicensedSoftware}",
+      "OfferCode",
+      "ServerMatches[].{InstanceType,OptimizedVCPUCount,ServerId}",
+      "UnallocatedVirtualCores",
+      "UnallocatedVirtualCoresPercentage"
+    ]
+  },
+  "dataSources": {
+    "dedicatedHostMetadata": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/dedicatedhost-calc/metadata.json",
+    "dedicatedHostAggregations": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/dedicatedhost-calc/US%20East%20(Ohio)/primary-selector-aggregations.json",
+    "dedicatedHostReserved": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/dedicatedhost-calc/US%20East%20(Ohio)/Reserved/{family}/{vCPU}/{physicalCores}/index.json",
+    "dedicatedHostOnDemand": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/dedicatedhost-calc/US%20East%20(Ohio)/OnDemand/{family}/{vCPU}/{physicalCores}/index.json",
+    "instanceLicenceMetadata": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-winsql-calc/metadata.json",
+    "instanceLicenceIndex": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-winsql-calc/US%20East%20(Ohio)/OnDemand/Host/Windows/NA/No%20License%20required/Yes/index.json"
+  },
+  "hostFamilies": {
+    "c5d": {
+      "vcpu": 72,
+      "cores": 36,
+      "onDemand": 3.802,
+      "1yrNoUpfront": 2.395,
+      "3yrNoUpfront": 1.596,
+      "1yrAllUpfront": 19582.0,
+      "3yrAllUpfront": 36514.0
+    },
+    "c5n": {
+      "vcpu": 72,
+      "cores": 36,
+      "onDemand": 4.277,
+      "1yrNoUpfront": 2.694,
+      "3yrNoUpfront": 1.553,
+      "1yrAllUpfront": 22029.0,
+      "3yrAllUpfront": 35520.0
+    },
+    "z1d": {
+      "vcpu": 48,
+      "cores": 24,
+      "onDemand": 4.91,
+      "1yrNoUpfront": 3.094,
+      "3yrNoUpfront": 2.025,
+      "1yrAllUpfront": 25293.0,
+      "3yrAllUpfront": 46317.0
+    },
+    "m5d": {
+      "vcpu": 96,
+      "cores": 48,
+      "onDemand": 5.966,
+      "1yrNoUpfront": 3.759,
+      "3yrNoUpfront": 2.577,
+      "1yrAllUpfront": 30732.0,
+      "3yrAllUpfront": 58956.0
+    },
+    "m5n": {
+      "vcpu": 96,
+      "cores": 48,
+      "onDemand": 6.283,
+      "1yrNoUpfront": 3.958,
+      "3yrNoUpfront": 2.423,
+      "1yrAllUpfront": 32364.0,
+      "3yrAllUpfront": 55412.0
+    },
+    "r5d": {
+      "vcpu": 96,
+      "cores": 48,
+      "onDemand": 7.603,
+      "1yrNoUpfront": 4.79,
+      "3yrNoUpfront": 3.285,
+      "1yrAllUpfront": 39163.0,
+      "3yrAllUpfront": 75129.0
+    },
+    "r6id": {
+      "vcpu": 128,
+      "cores": 64,
+      "onDemand": 10.644,
+      "1yrNoUpfront": 6.69,
+      "3yrNoUpfront": 4.6,
+      "1yrAllUpfront": 54695.0,
+      "3yrAllUpfront": 105216.0
+    },
+    "m6id": {
+      "vcpu": 128,
+      "cores": 64,
+      "onDemand": 8.353,
+      "1yrNoUpfront": 5.262,
+      "3yrNoUpfront": 3.608,
+      "1yrAllUpfront": 43025.0,
+      "3yrAllUpfront": 82538.0
+    },
+    "m6a": {
+      "vcpu": 192,
+      "cores": 96,
+      "onDemand": 9.124,
+      "1yrNoUpfront": 6.035,
+      "3yrNoUpfront": 4.139,
+      "1yrAllUpfront": 49346.0,
+      "3yrAllUpfront": 94663.0
+    },
+    "c6i": {
+      "vcpu": 128,
+      "cores": 64,
+      "onDemand": 5.984,
+      "1yrNoUpfront": 3.958,
+      "3yrNoUpfront": 2.635,
+      "1yrAllUpfront": 32364.0,
+      "3yrAllUpfront": 60260.0
+    },
+    "c6a": {
+      "vcpu": 192,
+      "cores": 96,
+      "onDemand": 8.078,
+      "1yrNoUpfront": 5.344,
+      "3yrNoUpfront": 3.557,
+      "1yrAllUpfront": 43691.0,
+      "3yrAllUpfront": 81351.0
+    },
+    "r6a": {
+      "vcpu": 192,
+      "cores": 96,
+      "onDemand": 11.975,
+      "1yrNoUpfront": 7.921,
+      "3yrNoUpfront": 5.432,
+      "1yrAllUpfront": 64766.0,
+      "3yrAllUpfront": 124245.0
+    },
+    "c5": {
+      "vcpu": 72,
+      "cores": 36,
+      "onDemand": 3.366,
+      "1yrNoUpfront": 2.121,
+      "3yrNoUpfront": 1.41,
+      "1yrAllUpfront": 17338.0,
+      "3yrAllUpfront": 32263.0
+    },
+    "m5": {
+      "vcpu": 96,
+      "cores": 48,
+      "onDemand": 5.069,
+      "1yrNoUpfront": 3.193,
+      "3yrNoUpfront": 2.19,
+      "1yrAllUpfront": 26109.0,
+      "3yrAllUpfront": 50086.0
+    }
+  },
+  "singleMachineMapping": [
+    {
+      "requestVcpu": 2,
+      "requestMemoryGB": 4,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.large"
+      ],
+      "matchedVcpu": 2,
+      "unallocated": 70,
+      "unallocatedPct": 97.22,
+      "sqlStandard": 2,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 2,
+      "requestMemoryGB": 8,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.xlarge"
+      ],
+      "matchedVcpu": 4,
+      "unallocated": 68,
+      "unallocatedPct": 94.44,
+      "sqlStandard": 4,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 2,
+      "requestMemoryGB": 16,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.2xlarge"
+      ],
+      "matchedVcpu": 8,
+      "unallocated": 64,
+      "unallocatedPct": 88.89,
+      "sqlStandard": 8,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 4,
+      "requestMemoryGB": 8,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.xlarge"
+      ],
+      "matchedVcpu": 4,
+      "unallocated": 68,
+      "unallocatedPct": 94.44,
+      "sqlStandard": 4,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 4,
+      "requestMemoryGB": 16,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.2xlarge"
+      ],
+      "matchedVcpu": 8,
+      "unallocated": 64,
+      "unallocatedPct": 88.89,
+      "sqlStandard": 8,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 4,
+      "requestMemoryGB": 32,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.4xlarge"
+      ],
+      "matchedVcpu": 16,
+      "unallocated": 56,
+      "unallocatedPct": 77.78,
+      "sqlStandard": 16,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 4,
+      "requestMemoryGB": 64,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.9xlarge"
+      ],
+      "matchedVcpu": 36,
+      "unallocated": 36,
+      "unallocatedPct": 50.0,
+      "sqlStandard": 36,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 4,
+      "requestMemoryGB": 96,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.18xlarge"
+      ],
+      "matchedVcpu": 72,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 72,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 4,
+      "requestMemoryGB": 128,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.18xlarge"
+      ],
+      "matchedVcpu": 72,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 72,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 4,
+      "requestMemoryGB": 192,
+      "hostFamily": "c5n",
+      "matchedInstanceTypes": [
+        "c5n.18xlarge"
+      ],
+      "matchedVcpu": 72,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 72,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 4,
+      "requestMemoryGB": 256,
+      "hostFamily": "z1d",
+      "matchedInstanceTypes": [
+        "z1d.12xlarge"
+      ],
+      "matchedVcpu": 48,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 48,
+      "windowsStandard": 24
+    },
+    {
+      "requestVcpu": 8,
+      "requestMemoryGB": 16,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.2xlarge"
+      ],
+      "matchedVcpu": 8,
+      "unallocated": 64,
+      "unallocatedPct": 88.89,
+      "sqlStandard": 8,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 8,
+      "requestMemoryGB": 32,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.4xlarge"
+      ],
+      "matchedVcpu": 16,
+      "unallocated": 56,
+      "unallocatedPct": 77.78,
+      "sqlStandard": 16,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 8,
+      "requestMemoryGB": 64,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.9xlarge"
+      ],
+      "matchedVcpu": 36,
+      "unallocated": 36,
+      "unallocatedPct": 50.0,
+      "sqlStandard": 36,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 8,
+      "requestMemoryGB": 128,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.18xlarge"
+      ],
+      "matchedVcpu": 72,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 72,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 8,
+      "requestMemoryGB": 192,
+      "hostFamily": "c5n",
+      "matchedInstanceTypes": [
+        "c5n.18xlarge"
+      ],
+      "matchedVcpu": 72,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 72,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 8,
+      "requestMemoryGB": 256,
+      "hostFamily": "z1d",
+      "matchedInstanceTypes": [
+        "z1d.12xlarge"
+      ],
+      "matchedVcpu": 48,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 48,
+      "windowsStandard": 24
+    },
+    {
+      "requestVcpu": 16,
+      "requestMemoryGB": 32,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.4xlarge"
+      ],
+      "matchedVcpu": 16,
+      "unallocated": 56,
+      "unallocatedPct": 77.78,
+      "sqlStandard": 16,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 16,
+      "requestMemoryGB": 64,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.9xlarge"
+      ],
+      "matchedVcpu": 36,
+      "unallocated": 36,
+      "unallocatedPct": 50.0,
+      "sqlStandard": 36,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 16,
+      "requestMemoryGB": 128,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.18xlarge"
+      ],
+      "matchedVcpu": 72,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 72,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 16,
+      "requestMemoryGB": 256,
+      "hostFamily": "z1d",
+      "matchedInstanceTypes": [
+        "z1d.12xlarge"
+      ],
+      "matchedVcpu": 48,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 48,
+      "windowsStandard": 24
+    },
+    {
+      "requestVcpu": 32,
+      "requestMemoryGB": 64,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.9xlarge"
+      ],
+      "matchedVcpu": 36,
+      "unallocated": 36,
+      "unallocatedPct": 50.0,
+      "sqlStandard": 36,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 32,
+      "requestMemoryGB": 128,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.18xlarge"
+      ],
+      "matchedVcpu": 72,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 72,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 32,
+      "requestMemoryGB": 256,
+      "hostFamily": "z1d",
+      "matchedInstanceTypes": [
+        "z1d.12xlarge"
+      ],
+      "matchedVcpu": 48,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 48,
+      "windowsStandard": 24
+    },
+    {
+      "requestVcpu": 48,
+      "requestMemoryGB": 384,
+      "hostFamily": "z1d",
+      "matchedInstanceTypes": [
+        "z1d.12xlarge"
+      ],
+      "matchedVcpu": 48,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 48,
+      "windowsStandard": 24
+    },
+    {
+      "requestVcpu": 64,
+      "requestMemoryGB": 128,
+      "hostFamily": "c5d",
+      "matchedInstanceTypes": [
+        "c5d.18xlarge"
+      ],
+      "matchedVcpu": 72,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 72,
+      "windowsStandard": 36
+    },
+    {
+      "requestVcpu": 64,
+      "requestMemoryGB": 256,
+      "hostFamily": "m5d",
+      "matchedInstanceTypes": [
+        "m5d.16xlarge"
+      ],
+      "matchedVcpu": 64,
+      "unallocated": 32,
+      "unallocatedPct": 33.33,
+      "sqlStandard": 64,
+      "windowsStandard": 48
+    },
+    {
+      "requestVcpu": 64,
+      "requestMemoryGB": 512,
+      "hostFamily": "r5d",
+      "matchedInstanceTypes": [
+        "r5d.16xlarge"
+      ],
+      "matchedVcpu": 64,
+      "unallocated": 32,
+      "unallocatedPct": 33.33,
+      "sqlStandard": 64,
+      "windowsStandard": 48
+    },
+    {
+      "requestVcpu": 96,
+      "requestMemoryGB": 384,
+      "hostFamily": "m5d",
+      "matchedInstanceTypes": [
+        "m5d.24xlarge"
+      ],
+      "matchedVcpu": 96,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 96,
+      "windowsStandard": 48
+    },
+    {
+      "requestVcpu": 128,
+      "requestMemoryGB": 512,
+      "hostFamily": "m6id",
+      "matchedInstanceTypes": [
+        "m6id.32xlarge"
+      ],
+      "matchedVcpu": 128,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 128,
+      "windowsStandard": 64
+    },
+    {
+      "requestVcpu": 192,
+      "requestMemoryGB": 768,
+      "hostFamily": "m6a",
+      "matchedInstanceTypes": [
+        "m6a.48xlarge"
+      ],
+      "matchedVcpu": 192,
+      "unallocated": 0,
+      "unallocatedPct": 0.0,
+      "sqlStandard": 192,
+      "windowsStandard": 96
+    },
+    {
+      "requestVcpu": 256,
+      "requestMemoryGB": 1024,
+      "hostFamily": null,
+      "matchedInstanceTypes": [],
+      "matchedVcpu": null,
+      "unallocated": null,
+      "unallocatedPct": null,
+      "recommendation": false
+    }
+  ],
+  "grouping": [
+    {
+      "case": "2 servers 2vCPU/4GB",
+      "hosts": [
+        {
+          "family": "c5d",
+          "instances": [
+            "c5d.large",
+            "c5d.large"
+          ],
+          "unallocated": 68,
+          "sqlStandard": 4,
+          "windowsStandard": 36
+        }
+      ]
+    },
+    {
+      "case": "5 servers 2vCPU/4GB",
+      "hosts": [
+        {
+          "family": "c5d",
+          "instances": [
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large"
+          ],
+          "unallocated": 62,
+          "sqlStandard": 10,
+          "windowsStandard": 108
+        }
+      ]
+    },
+    {
+      "case": "36 servers 2vCPU/4GB",
+      "hosts": [
+        {
+          "family": "c5d",
+          "instances": [
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large"
+          ],
+          "unallocated": 0,
+          "sqlStandard": 72,
+          "windowsStandard": 648
+        }
+      ]
+    },
+    {
+      "case": "37 servers 2vCPU/4GB",
+      "hosts": [
+        {
+          "family": "m5d",
+          "instances": [
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large",
+            "m5d.large"
+          ],
+          "unallocated": 22,
+          "sqlStandard": 74,
+          "windowsStandard": 912
+        }
+      ],
+      "note": "The job moved the whole set from c5d (72 vCPU) to m5d (96 vCPU) instead of opening a second c5d host."
+    },
+    {
+      "case": "10 servers 8vCPU/16GB",
+      "hosts": [
+        {
+          "family": "m5d",
+          "instances": [
+            "m5d.2xlarge",
+            "m5d.2xlarge",
+            "m5d.2xlarge",
+            "m5d.2xlarge",
+            "m5d.2xlarge",
+            "m5d.2xlarge",
+            "m5d.2xlarge",
+            "m5d.2xlarge",
+            "m5d.2xlarge",
+            "m5d.2xlarge"
+          ],
+          "unallocated": 16,
+          "sqlStandard": 80,
+          "windowsStandard": 240
+        }
+      ]
+    },
+    {
+      "case": "4 servers 4vCPU/256GB",
+      "hosts": [
+        {
+          "family": "r6id",
+          "instances": [
+            "r6id.8xlarge",
+            "r6id.8xlarge",
+            "r6id.8xlarge",
+            "r6id.8xlarge"
+          ],
+          "unallocated": 0,
+          "sqlStandard": 128,
+          "windowsStandard": 128
+        }
+      ]
+    },
+    {
+      "case": "100 servers 2vCPU/4GB",
+      "hosts": [
+        {
+          "family": "c6a",
+          "instances": [
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large"
+          ],
+          "unallocated": 0,
+          "sqlStandard": 192,
+          "windowsStandard": 4608
+        },
+        {
+          "family": "c5d",
+          "instances": [
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large"
+          ],
+          "unallocated": 64,
+          "sqlStandard": 8,
+          "windowsStandard": 72
+        }
+      ],
+      "note": "Multi-host packing; one row per host, so the table can grow more than one row per family."
+    },
+    {
+      "case": "200 servers 2vCPU/4GB",
+      "hosts": [
+        {
+          "family": "c6a",
+          "instances": [
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large"
+          ],
+          "unallocated": 0
+        },
+        {
+          "family": "c5d",
+          "instances": [
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large",
+            "c5d.large"
+          ],
+          "unallocated": 56
+        },
+        {
+          "family": "c6a",
+          "instances": [
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large",
+            "c6a.large"
+          ],
+          "unallocated": 0
+        }
+      ]
+    },
+    {
+      "case": "2 servers 64vCPU/256GB",
+      "hosts": [
+        {
+          "family": "m6id",
+          "instances": [
+            "m6id.16xlarge",
+            "m6id.16xlarge"
+          ],
+          "unallocated": 0,
+          "sqlStandard": 128,
+          "windowsStandard": 64
+        }
+      ]
+    },
+    {
+      "case": "2 servers 128vCPU/512GB",
+      "hosts": [
+        {
+          "family": "m6id",
+          "instances": [
+            "m6id.32xlarge"
+          ],
+          "unallocated": 0
+        },
+        {
+          "family": "m6a",
+          "instances": [
+            "m6a.32xlarge"
+          ],
+          "unallocated": 64
+        }
+      ]
+    },
+    {
+      "case": "2 servers 192vCPU/768GB",
+      "hosts": [
+        {
+          "family": "m6a",
+          "instances": [
+            "m6a.48xlarge"
+          ],
+          "unallocated": 0
+        },
+        {
+          "family": "m6a",
+          "instances": [
+            "m6a.48xlarge"
+          ],
+          "unallocated": 0
+        }
+      ]
+    },
+    {
+      "case": "5 servers 48vCPU/384GB",
+      "hosts": [
+        {
+          "family": "z1d",
+          "instances": [
+            "z1d.12xlarge"
+          ],
+          "unallocated": 0
+        },
+        {
+          "family": "r6a",
+          "instances": [
+            "r6a.12xlarge",
+            "r6a.12xlarge",
+            "r6a.12xlarge",
+            "r6a.12xlarge"
+          ],
+          "unallocated": 0
+        }
+      ]
+    },
+    {
+      "case": "2vCPU/4GB + 8vCPU/16GB",
+      "hosts": [
+        {
+          "family": "c5n",
+          "instances": [
+            "c5n.large",
+            "c5n.2xlarge"
+          ],
+          "unallocated": 62
+        }
+      ],
+      "note": "Mixed sizes; the same two servers alone are c5d. The job switched to c5n."
+    },
+    {
+      "case": "2vCPU/4GB + 64vCPU/256GB",
+      "hosts": [
+        {
+          "family": "m5n",
+          "instances": [
+            "m5n.16xlarge",
+            "m5n.large"
+          ],
+          "unallocated": 30
+        }
+      ],
+      "note": "Mixed sizes; 64vCPU/256GB alone is m5d.16xlarge. The job switched to m5n."
+    },
+    {
+      "case": "2vCPU/4GB + 4vCPU/256GB",
+      "hosts": [
+        {
+          "family": "m5n",
+          "instances": [
+            "m5n.16xlarge",
+            "m5n.large"
+          ],
+          "unallocated": 30
+        }
+      ],
+      "note": "The 4vCPU/256GB server alone is z1d.12xlarge; grouped with 2vCPU/4GB it is m5n.16xlarge."
+    },
+    {
+      "case": "2vCPU/4GB + 192vCPU/768GB",
+      "hosts": [
+        {
+          "family": "m6a",
+          "instances": [
+            "m6a.48xlarge"
+          ],
+          "unallocated": 0
+        },
+        {
+          "family": "c5d",
+          "instances": [
+            "c5d.large"
+          ],
+          "unallocated": 70
+        }
+      ],
+      "note": "Two host families, two rows."
+    }
+  ],
+  "licenceRules": {
+    "source": "hostToLicensesMapping built from the job's DedicatedHostLicenseInformation; licenceType strips the trailing _YYYY and replaces underscores with spaces",
+    "sqlStandard": "sum of the matched instance type vCPU on the host, unless any SQL Enterprise server is on the host",
+    "sqlEnterprise": "host physical cores; supersedes SQL Standard on that host",
+    "sqlWeb": "same shape as SQL Standard, but the upload table rejects SQL Server Web (HTTP 400 / Declined), so it is always 0 in practice",
+    "windowsStandard": "host physical cores * ceil(number of Windows Standard servers on the host / 2); a Datacenter server on the host supersedes Standard",
+    "windowsDatacenter": "host physical cores; supersedes Windows Standard on that host",
+    "examples": [
+      {
+        "case": "1 server c5d 2vCPU/4GB",
+        "sqlStandard": 2,
+        "windowsStandard": 36
+      },
+      {
+        "case": "1 server c5d 4vCPU/16GB",
+        "sqlStandard": 8,
+        "windowsStandard": 36
+      },
+      {
+        "case": "5 servers c5d 2vCPU/4GB",
+        "sqlStandard": 10,
+        "windowsStandard": 108
+      },
+      {
+        "case": "36 servers c5d 2vCPU/4GB",
+        "sqlStandard": 72,
+        "windowsStandard": 648
+      },
+      {
+        "case": "1 server z1d 4vCPU/256GB",
+        "sqlStandard": 48,
+        "windowsStandard": 24
+      },
+      {
+        "case": "3 servers SQL Enterprise 2vCPU/4GB",
+        "sqlEnterprise": 36,
+        "windowsStandard": 72
+      },
+      {
+        "case": "3 servers Windows Datacenter 2vCPU/4GB",
+        "sqlStandard": 6,
+        "windowsDatacenter": 36
+      },
+      {
+        "case": "2 Windows Standard + 2 Windows Datacenter 2vCPU/4GB",
+        "windowsDatacenter": 36,
+        "windowsStandard": 0
+      },
+      {
+        "case": "2 SQL Standard + 2 SQL Enterprise 2vCPU/4GB",
+        "sqlEnterprise": 36,
+        "sqlStandard": 0
+      },
+      {
+        "case": "2 Linux + 1 Windows Standard 2vCPU/4GB",
+        "sqlStandard": 2,
+        "windowsStandard": 36
+      }
+    ]
+  },
+  "costRows": [
+    {
+      "case": "c5d 1x2vCPU/4GB, Standard 1yr No Upfront",
+      "hostFamily": "c5d",
+      "hostHourly": 2.395,
+      "instanceHourly": 0.092,
+      "instanceRate": "c5d.large",
+      "hourly": 2.487,
+      "displayHourly": 2.49,
+      "monthly": 1815.51,
+      "first12": 21786.12
+    },
+    {
+      "case": "c5d 1x4vCPU/16GB, Standard 1yr No Upfront",
+      "hostFamily": "c5d",
+      "hostHourly": 2.395,
+      "instanceHourly": 0.368,
+      "instanceRate": "c5d.2xlarge",
+      "hourly": 2.763,
+      "displayHourly": 2.76,
+      "monthly": 2016.99,
+      "first12": 24203.88
+    },
+    {
+      "case": "c5d 5x2vCPU/4GB, Standard 1yr No Upfront",
+      "hostFamily": "c5d",
+      "hostHourly": 2.395,
+      "instanceHourly": 0.46,
+      "instanceRate": "5 x c5d.large",
+      "hourly": 2.855,
+      "displayHourly": 2.86,
+      "monthly": 2084.15,
+      "first12": 25009.8
+    },
+    {
+      "case": "z1d 1x4vCPU/256GB, Standard 1yr No Upfront",
+      "hostFamily": "z1d",
+      "hostHourly": 3.094,
+      "instanceHourly": 2.208,
+      "instanceRate": "z1d.12xlarge",
+      "hourly": 5.302,
+      "displayHourly": 5.3,
+      "monthly": 3870.46,
+      "first12": 46445.52
+    },
+    {
+      "case": "z1d 1x4vCPU/256GB, Standard 1yr No Upfront, Windows BYOL",
+      "hostFamily": "z1d",
+      "hostHourly": 3.094,
+      "instanceHourly": 0,
+      "instanceRate": null,
+      "hourly": 3.094,
+      "displayHourly": 3.09,
+      "monthly": 2258.62,
+      "first12": 27103.44
+    },
+    {
+      "case": "z1d 1x4vCPU/256GB, Standard 3yr All Upfront",
+      "hostFamily": "z1d",
+      "hostHourly": 0,
+      "hostUpfront": 46317,
+      "instanceHourly": 2.208,
+      "hourly": 2.208,
+      "displayHourly": 0,
+      "monthly": 0,
+      "upfront": 104343.24,
+      "first12": 104343.24,
+      "arithmetic": "730 * 2.208 = 1611.84 per month; 1611.84 * 12 * 3 = 58026.24; 58026.24 + 46317 = 104343.24"
+    },
+    {
+      "case": "m6a 1x192vCPU/768GB, Standard 1yr No Upfront",
+      "hostFamily": "m6a",
+      "hostHourly": 6.035,
+      "instanceHourly": 8.832,
+      "instanceRate": "m6a.48xlarge",
+      "hourly": 14.867,
+      "displayHourly": 14.87,
+      "monthly": 10852.91,
+      "first12": 130234.92
+    },
+    {
+      "case": "2 hosts: m6a 192vCPU/768GB + c5d 2vCPU/4GB",
+      "hostMonthly": [
+        10852.91,
+        1815.51
+      ],
+      "totalMonthly": 12668.42,
+      "totalUpfront": 0
+    },
+    {
+      "case": "m5d 1x64vCPU/256GB, Standard 1yr No Upfront",
+      "hostFamily": "m5d",
+      "hostHourly": 3.759,
+      "instanceHourly": 0,
+      "instanceRate": "m5d.16xlarge missing from ec2-winsql-calc index",
+      "displayHourly": 3.76,
+      "monthly": 2744.07,
+      "first12": 32928.84
+    },
+    {
+      "case": "r5d 1x64vCPU/512GB, Standard 1yr No Upfront",
+      "hostFamily": "r5d",
+      "hostHourly": 4.79,
+      "instanceHourly": 0,
+      "instanceRate": "r5d.16xlarge missing from ec2-winsql-calc index",
+      "displayHourly": 4.79,
+      "monthly": 3496.7,
+      "first12": 41960.4
+    }
+  ],
+  "summaryRows": [
+    {
+      "case": "c5d 1x2vCPU/4GB",
+      "sqlSummary": {
+        "enterprise": 0,
+        "standard": 2,
+        "web": 0
+      },
+      "windowsSummary": {
+        "standard": 36,
+        "datacenter": 0
+      }
+    },
+    {
+      "case": "c5d 5x2vCPU/4GB",
+      "sqlSummary": {
+        "enterprise": 0,
+        "standard": 10,
+        "web": 0
+      },
+      "windowsSummary": {
+        "standard": 108,
+        "datacenter": 0
+      }
+    },
+    {
+      "case": "z1d 1x4vCPU/256GB",
+      "sqlSummary": {
+        "enterprise": 0,
+        "standard": 48,
+        "web": 0
+      },
+      "windowsSummary": {
+        "standard": 24,
+        "datacenter": 0
+      }
+    },
+    {
+      "case": "2 hosts m6a+c5d",
+      "sqlSummary": {
+        "enterprise": 0,
+        "standard": 194,
+        "web": 0
+      },
+      "windowsSummary": {
+        "standard": 132,
+        "datacenter": 0
+      }
+    },
+    {
+      "case": "3 servers SQL Enterprise",
+      "sqlSummary": {
+        "enterprise": 36,
+        "standard": 0,
+        "web": 0
+      },
+      "windowsSummary": {
+        "standard": 72,
+        "datacenter": 0
+      }
+    },
+    {
+      "case": "3 servers Windows Datacenter",
+      "sqlSummary": {
+        "enterprise": 0,
+        "standard": 6,
+        "web": 0
+      },
+      "windowsSummary": {
+        "standard": 0,
+        "datacenter": 36
+      }
+    }
+  ],
+  "uiDefects": [
+    {
+      "what": "Trailing newline in the uploaded CSV crashes the page",
+      "evidence": "receipts/screenshots/w18-dh-03-first-upload.png; console TypeError: Cannot read properties of undefined (reading 'toUpperCase') at bundle.js:1:5482653",
+      "cause": "the parser splits the CSV on newlines and keeps the empty final row; validation calls toUpperCase on undefined OSEdition",
+      "workaround": "write the CSV without a trailing newline"
+    },
+    {
+      "what": "Floating-point capacity text",
+      "evidence": "Review Dedicated Hosts for c5d 2vCPU/4GB shows 2.780000000000001% (2 of 72 used); screenshot w18-dh-06 shows the same for the c5d row",
+      "cause": "100 - 97.22 is not exactly 2.78 in binary floating point; the live table does not round the percentage for display",
+      "parity": "reproduce the live text if byte-identical rendering is required"
+    },
+    {
+      "what": "Used-capacity denominator uses requested vCPU, not matched instance vCPU",
+      "evidence": "4vCPU/16GB -> c5d.2xlarge (8 vCPU), UnallocatedVirtualCores 64, page shows 11.11% (4 of 68 used); screenshot w18-dh-14",
+      "cause": "the review table computes usedVCPUs from machineSpecs[server].vCPU (the input 4) and adds UnallocatedVirtualCores (64); the host has 72 and the matched instance uses 8",
+      "parity": "the live text is internally inconsistent; if the engine is to match live exactly it must reproduce 4 of 68, not 8 of 72"
+    },
+    {
+      "what": "Missing instance licence rates silently become 0",
+      "evidence": "m5d.16xlarge and r5d.16xlarge have no entry in ec2-winsql-calc OnDemand/Host/Windows/NA/No License required/Yes; cost table shows m5d 3.76/2,744.07 and r5d 4.79/3,496.70, omitting the Windows fee; screenshots w18-dh-16",
+      "cause": "the client looks up the matched instance type in the licence map and uses ?? 0",
+      "consequence": "live under-prices these shapes; an implementation that aims at parity must reproduce the omission, not invent a rate"
+    },
+    {
+      "what": "First-12-month formatting drops a trailing zero",
+      "evidence": "5x2vCPU/4GB cost row shows 25,009.8 while the total shows 2,084.15; r5d row shows 3,496.7 while the total shows 3,496.70",
+      "cause": "the row formatter uses a numeric value that serialises 25009.80 as 25009.8",
+      "parity": "reproduce the live text if byte-identical rendering is required"
+    },
+    {
+      "what": "Empty-state grammar",
+      "evidence": "empty review table: 'Dedicated Hosts generate automatically when your machine specification are uploaded.'",
+      "parity": "copy the live string verbatim"
+    }
+  ],
+  "screenshots": [
+    "receipts/screenshots/w18-dh-01-initial.png",
+    "receipts/screenshots/w18-dh-02-dedicated-selected.png",
+    "receipts/screenshots/w18-dh-03-first-upload.png",
+    "receipts/screenshots/w18-dh-05-mixed-two-hosts-full.png",
+    "receipts/screenshots/w18-dh-06-mixed-review-table.png",
+    "receipts/screenshots/w18-dh-07-mixed-cost-table.png",
+    "receipts/screenshots/w18-dh-08-mixed-license-summary.png",
+    "receipts/screenshots/w18-dh-09-five-hosts-full.png",
+    "receipts/screenshots/w18-dh-10-five-review-table.png",
+    "receipts/screenshots/w18-dh-11-five-cost-table.png",
+    "receipts/screenshots/w18-dh-12-byol-windows-cost.png",
+    "receipts/screenshots/w18-dh-13-byol-windows-review.png",
+    "receipts/screenshots/w18-dh-14-four16-review-capacity-bug.png",
+    "receipts/screenshots/w18-dh-15-four16-cost.png",
+    "receipts/screenshots/w18-dh-16-r5d-missing-instance-fee.png",
+    "receipts/screenshots/w18-dh-17-z1d-3yr-allupfront-cost.png",
+    "receipts/screenshots/w18-dh-18-z1d-review-table.png",
+    "receipts/screenshots/w18-dh-19-z1d-cost-table.png",
+    "receipts/screenshots/w18-dh-20-dedicated-empty-review.png",
+    "receipts/screenshots/w18-dh-21-dedicated-empty-cost.png",
+    "receipts/screenshots/w18-dh-22-z1d-input-table.png",
+    "receipts/screenshots/w18-dh-23-z1d-review-table.png",
+    "receipts/screenshots/w18-dh-24-z1d-cost-table.png",
+    "receipts/screenshots/w18-dh-25-c5d2x4-input-table.png",
+    "receipts/screenshots/w18-dh-26-c5d2x4-review-table.png",
+    "receipts/screenshots/w18-dh-27-c5d2x4-cost-table.png",
+    "receipts/screenshots/w18-dh-28-m5d-missing-instance-fee.png",
+    "receipts/screenshots/w18-dh-29-m5d-review-table.png"
+  ],
+  "rawCases": {
+    "c5d_1x_2vCPU_4GB": {
+      "rows": [
+        {
+          "name": "srv",
+          "os": "Windows Server Standard 2019",
+          "sql": "SQL Server Standard 2019",
+          "vcpu": 2,
+          "mem": 4,
+          "qty": 1
+        }
+      ],
+      "createRequest": {
+        "licenseInformation": [
+          {
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          },
+          {
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          }
+        ],
+        "dedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "sessionID": "07265ee7-0b31-48a4-a0ea-7d25ff390c10"
+      },
+      "createResponse": {
+        "DedicatedHostJobId": "e5b2e26f-559a-44b7-9e5d-bacca8d60979"
+      },
+      "batchRequest": {
+        "InputServers": [
+          {
+            "ServerId": "server-0",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          }
+        ],
+        "DedicatedHostJobId": "e5b2e26f-559a-44b7-9e5d-bacca8d60979",
+        "sessionID": "07265ee7-0b31-48a4-a0ea-7d25ff390c10"
+      },
+      "batchResponse": {
+        "FailedServers": []
+      },
+      "startRequest": {
+        "TotalServerCount": 1,
+        "DedicatedHostJobId": "e5b2e26f-559a-44b7-9e5d-bacca8d60979",
+        "sessionID": "07265ee7-0b31-48a4-a0ea-7d25ff390c10"
+      },
+      "startResponse": {
+        "JobStatus": "IN_PROGRESS"
+      },
+      "describeRequest": {
+        "DedicatedHostJobId": "e5b2e26f-559a-44b7-9e5d-bacca8d60979",
+        "sessionID": "07265ee7-0b31-48a4-a0ea-7d25ff390c10"
+      },
+      "describeResponse": {
+        "DedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "InputServerCount": 1,
+        "JobStatus": "COMPLETE",
+        "licenseInformation": [
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+          },
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+          }
+        ]
+      },
+      "listRequest": {
+        "DedicatedHostJobId": "e5b2e26f-559a-44b7-9e5d-bacca8d60979",
+        "sessionID": "07265ee7-0b31-48a4-a0ea-7d25ff390c10"
+      },
+      "listResponse": {
+        "DedicatedHostRecommendationSummaryList": [
+          {
+            "DedicatedHostInstanceFamily": "c5d",
+            "DedicatedHostLicenseInformation": [
+              {
+                "LicenseCount": 2,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+              },
+              {
+                "LicenseCount": 36,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+              }
+            ],
+            "OfferCode": "SUUTG27ZY54ME7CF.JRTCKXETXF.6YS6EN2CT7",
+            "ServerMatches": [
+              {
+                "InstanceType": "c5d.large",
+                "OptimizedVCPUCount": 2,
+                "ServerId": "server-0"
+              }
+            ],
+            "UnallocatedVirtualCores": 70,
+            "UnallocatedVirtualCoresPercentage": 97.22
+          }
+        ]
+      }
+    },
+    "c5d_1x_4vCPU_16GB": {
+      "rows": [
+        {
+          "name": "srv",
+          "os": "Windows Server Standard 2019",
+          "sql": "SQL Server Standard 2019",
+          "vcpu": 4,
+          "mem": 16,
+          "qty": 1
+        }
+      ],
+      "createRequest": {
+        "licenseInformation": [
+          {
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          },
+          {
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          }
+        ],
+        "dedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "sessionID": "9416cdda-a429-49d6-9e2c-c6db83eccc76"
+      },
+      "createResponse": {
+        "DedicatedHostJobId": "318c5561-548f-49f3-94ac-0d483d20664d"
+      },
+      "batchRequest": {
+        "InputServers": [
+          {
+            "ServerId": "server-0",
+            "NumCpus": 4,
+            "MemoryInGB": 16.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          }
+        ],
+        "DedicatedHostJobId": "318c5561-548f-49f3-94ac-0d483d20664d",
+        "sessionID": "9416cdda-a429-49d6-9e2c-c6db83eccc76"
+      },
+      "batchResponse": {
+        "FailedServers": []
+      },
+      "startRequest": {
+        "TotalServerCount": 1,
+        "DedicatedHostJobId": "318c5561-548f-49f3-94ac-0d483d20664d",
+        "sessionID": "9416cdda-a429-49d6-9e2c-c6db83eccc76"
+      },
+      "startResponse": {
+        "JobStatus": "IN_PROGRESS"
+      },
+      "describeRequest": {
+        "DedicatedHostJobId": "318c5561-548f-49f3-94ac-0d483d20664d",
+        "sessionID": "9416cdda-a429-49d6-9e2c-c6db83eccc76"
+      },
+      "describeResponse": {
+        "DedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "InputServerCount": 1,
+        "JobStatus": "COMPLETE",
+        "licenseInformation": [
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+          },
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+          }
+        ]
+      },
+      "listRequest": {
+        "DedicatedHostJobId": "318c5561-548f-49f3-94ac-0d483d20664d",
+        "sessionID": "9416cdda-a429-49d6-9e2c-c6db83eccc76"
+      },
+      "listResponse": {
+        "DedicatedHostRecommendationSummaryList": [
+          {
+            "DedicatedHostInstanceFamily": "c5d",
+            "DedicatedHostLicenseInformation": [
+              {
+                "LicenseCount": 8,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+              },
+              {
+                "LicenseCount": 36,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+              }
+            ],
+            "OfferCode": "SUUTG27ZY54ME7CF.JRTCKXETXF.6YS6EN2CT7",
+            "ServerMatches": [
+              {
+                "InstanceType": "c5d.2xlarge",
+                "OptimizedVCPUCount": 4,
+                "ServerId": "server-0"
+              }
+            ],
+            "UnallocatedVirtualCores": 64,
+            "UnallocatedVirtualCoresPercentage": 88.89
+          }
+        ]
+      }
+    },
+    "z1d_1x_4vCPU_256GB": {
+      "rows": [
+        {
+          "name": "srv",
+          "os": "Windows Server Standard 2019",
+          "sql": "SQL Server Standard 2019",
+          "vcpu": 4,
+          "mem": 256,
+          "qty": 1
+        }
+      ],
+      "createRequest": {
+        "licenseInformation": [
+          {
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          },
+          {
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          }
+        ],
+        "dedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "sessionID": "96236b0e-1509-4638-bd61-b215258857e7"
+      },
+      "createResponse": {
+        "DedicatedHostJobId": "1a67c461-0bb7-4bd0-98db-d350f168bbb8"
+      },
+      "batchRequest": {
+        "InputServers": [
+          {
+            "ServerId": "server-0",
+            "NumCpus": 4,
+            "MemoryInGB": 256.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          }
+        ],
+        "DedicatedHostJobId": "1a67c461-0bb7-4bd0-98db-d350f168bbb8",
+        "sessionID": "96236b0e-1509-4638-bd61-b215258857e7"
+      },
+      "batchResponse": {
+        "FailedServers": []
+      },
+      "startRequest": {
+        "TotalServerCount": 1,
+        "DedicatedHostJobId": "1a67c461-0bb7-4bd0-98db-d350f168bbb8",
+        "sessionID": "96236b0e-1509-4638-bd61-b215258857e7"
+      },
+      "startResponse": {
+        "JobStatus": "IN_PROGRESS"
+      },
+      "describeRequest": {
+        "DedicatedHostJobId": "1a67c461-0bb7-4bd0-98db-d350f168bbb8",
+        "sessionID": "96236b0e-1509-4638-bd61-b215258857e7"
+      },
+      "describeResponse": {
+        "DedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "InputServerCount": 1,
+        "JobStatus": "COMPLETE",
+        "licenseInformation": [
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+          },
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+          }
+        ]
+      },
+      "listRequest": {
+        "DedicatedHostJobId": "1a67c461-0bb7-4bd0-98db-d350f168bbb8",
+        "sessionID": "96236b0e-1509-4638-bd61-b215258857e7"
+      },
+      "listResponse": {
+        "DedicatedHostRecommendationSummaryList": [
+          {
+            "DedicatedHostInstanceFamily": "z1d",
+            "DedicatedHostLicenseInformation": [
+              {
+                "LicenseCount": 48,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+              },
+              {
+                "LicenseCount": 24,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+              }
+            ],
+            "OfferCode": "2X2DM6WXDK7WRDEG.JRTCKXETXF.6YS6EN2CT7",
+            "ServerMatches": [
+              {
+                "InstanceType": "z1d.12xlarge",
+                "OptimizedVCPUCount": 4,
+                "ServerId": "server-0"
+              }
+            ],
+            "UnallocatedVirtualCores": 0,
+            "UnallocatedVirtualCoresPercentage": 0.0
+          }
+        ]
+      }
+    },
+    "c5d_5x_2vCPU_4GB": {
+      "rows": [
+        {
+          "name": "srv",
+          "os": "Windows Server Standard 2019",
+          "sql": "SQL Server Standard 2019",
+          "vcpu": 2,
+          "mem": 4,
+          "qty": 5
+        }
+      ],
+      "createRequest": {
+        "licenseInformation": [
+          {
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          },
+          {
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          }
+        ],
+        "dedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "sessionID": "d24f046e-7f0a-4b66-906b-69a91815272a"
+      },
+      "createResponse": {
+        "DedicatedHostJobId": "46af93ea-71da-4d43-b3be-af509eda76d3"
+      },
+      "batchRequest": {
+        "InputServers": [
+          {
+            "ServerId": "server-0",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          },
+          {
+            "ServerId": "server-1",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          },
+          {
+            "ServerId": "server-2",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          },
+          {
+            "ServerId": "server-3",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          },
+          {
+            "ServerId": "server-4",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          }
+        ],
+        "DedicatedHostJobId": "46af93ea-71da-4d43-b3be-af509eda76d3",
+        "sessionID": "d24f046e-7f0a-4b66-906b-69a91815272a"
+      },
+      "batchResponse": {
+        "FailedServers": []
+      },
+      "startRequest": {
+        "TotalServerCount": 5,
+        "DedicatedHostJobId": "46af93ea-71da-4d43-b3be-af509eda76d3",
+        "sessionID": "d24f046e-7f0a-4b66-906b-69a91815272a"
+      },
+      "startResponse": {
+        "JobStatus": "IN_PROGRESS"
+      },
+      "describeRequest": {
+        "DedicatedHostJobId": "46af93ea-71da-4d43-b3be-af509eda76d3",
+        "sessionID": "d24f046e-7f0a-4b66-906b-69a91815272a"
+      },
+      "describeResponse": {
+        "DedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "InputServerCount": 5,
+        "JobStatus": "COMPLETE",
+        "licenseInformation": [
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+          },
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+          }
+        ]
+      },
+      "listRequest": {
+        "DedicatedHostJobId": "46af93ea-71da-4d43-b3be-af509eda76d3",
+        "sessionID": "d24f046e-7f0a-4b66-906b-69a91815272a"
+      },
+      "listResponse": {
+        "DedicatedHostRecommendationSummaryList": [
+          {
+            "DedicatedHostInstanceFamily": "c5d",
+            "DedicatedHostLicenseInformation": [
+              {
+                "LicenseCount": 10,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+              },
+              {
+                "LicenseCount": 108,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+              }
+            ],
+            "OfferCode": "SUUTG27ZY54ME7CF.JRTCKXETXF.6YS6EN2CT7",
+            "ServerMatches": [
+              {
+                "InstanceType": "c5d.large",
+                "OptimizedVCPUCount": 2,
+                "ServerId": "server-0"
+              },
+              {
+                "InstanceType": "c5d.large",
+                "OptimizedVCPUCount": 2,
+                "ServerId": "server-1"
+              },
+              {
+                "InstanceType": "c5d.large",
+                "OptimizedVCPUCount": 2,
+                "ServerId": "server-2"
+              },
+              {
+                "InstanceType": "c5d.large",
+                "OptimizedVCPUCount": 2,
+                "ServerId": "server-3"
+              },
+              {
+                "InstanceType": "c5d.large",
+                "OptimizedVCPUCount": 2,
+                "ServerId": "server-4"
+              }
+            ],
+            "UnallocatedVirtualCores": 62,
+            "UnallocatedVirtualCoresPercentage": 86.11
+          }
+        ]
+      }
+    },
+    "mix_c5d_m6a": {
+      "rows": [
+        {
+          "name": "srv",
+          "os": "Windows Server Standard 2019",
+          "sql": "SQL Server Standard 2019",
+          "vcpu": 2,
+          "mem": 4,
+          "qty": 1
+        },
+        {
+          "name": "srv",
+          "os": "Windows Server Standard 2019",
+          "sql": "SQL Server Standard 2019",
+          "vcpu": 192,
+          "mem": 768,
+          "qty": 1
+        }
+      ],
+      "createRequest": {
+        "licenseInformation": [
+          {
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          },
+          {
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          }
+        ],
+        "dedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "sessionID": "35ad8bf9-a3bb-4294-8ba8-3ac4535d519c"
+      },
+      "createResponse": {
+        "DedicatedHostJobId": "4c551ada-9141-464c-b11e-1eb924af73b6"
+      },
+      "batchRequest": {
+        "InputServers": [
+          {
+            "ServerId": "server-0",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          },
+          {
+            "ServerId": "server-1",
+            "NumCpus": 192,
+            "MemoryInGB": 768.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          }
+        ],
+        "DedicatedHostJobId": "4c551ada-9141-464c-b11e-1eb924af73b6",
+        "sessionID": "35ad8bf9-a3bb-4294-8ba8-3ac4535d519c"
+      },
+      "batchResponse": {
+        "FailedServers": []
+      },
+      "startRequest": {
+        "TotalServerCount": 2,
+        "DedicatedHostJobId": "4c551ada-9141-464c-b11e-1eb924af73b6",
+        "sessionID": "35ad8bf9-a3bb-4294-8ba8-3ac4535d519c"
+      },
+      "startResponse": {
+        "JobStatus": "IN_PROGRESS"
+      },
+      "describeRequest": {
+        "DedicatedHostJobId": "4c551ada-9141-464c-b11e-1eb924af73b6",
+        "sessionID": "35ad8bf9-a3bb-4294-8ba8-3ac4535d519c"
+      },
+      "describeResponse": {
+        "DedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "InputServerCount": 2,
+        "JobStatus": "COMPLETE",
+        "licenseInformation": [
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+          },
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+          }
+        ]
+      },
+      "listRequest": {
+        "DedicatedHostJobId": "4c551ada-9141-464c-b11e-1eb924af73b6",
+        "sessionID": "35ad8bf9-a3bb-4294-8ba8-3ac4535d519c"
+      },
+      "listResponse": {
+        "DedicatedHostRecommendationSummaryList": [
+          {
+            "DedicatedHostInstanceFamily": "m6a",
+            "DedicatedHostLicenseInformation": [
+              {
+                "LicenseCount": 192,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+              },
+              {
+                "LicenseCount": 96,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+              }
+            ],
+            "OfferCode": "SXFRBPVUHNKM6BQ6.JRTCKXETXF.6YS6EN2CT7",
+            "ServerMatches": [
+              {
+                "InstanceType": "m6a.48xlarge",
+                "OptimizedVCPUCount": 192,
+                "ServerId": "server-1"
+              }
+            ],
+            "UnallocatedVirtualCores": 0,
+            "UnallocatedVirtualCoresPercentage": 0.0
+          },
+          {
+            "DedicatedHostInstanceFamily": "c5d",
+            "DedicatedHostLicenseInformation": [
+              {
+                "LicenseCount": 2,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+              },
+              {
+                "LicenseCount": 36,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+              }
+            ],
+            "OfferCode": "SUUTG27ZY54ME7CF.JRTCKXETXF.6YS6EN2CT7",
+            "ServerMatches": [
+              {
+                "InstanceType": "c5d.large",
+                "OptimizedVCPUCount": 2,
+                "ServerId": "server-0"
+              }
+            ],
+            "UnallocatedVirtualCores": 70,
+            "UnallocatedVirtualCoresPercentage": 97.22
+          }
+        ]
+      }
+    },
+    "sql_ent_3x_2vCPU_4GB": {
+      "rows": [
+        {
+          "name": "srv",
+          "os": "Windows Server Standard 2019",
+          "sql": "SQL Server Enterprise 2019",
+          "vcpu": 2,
+          "mem": 4,
+          "qty": 3
+        }
+      ],
+      "createRequest": {
+        "licenseInformation": [
+          {
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          },
+          {
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_ENTERPRISE_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          }
+        ],
+        "dedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "sessionID": "25eb2d48-e259-4fc5-a79a-79fee96853ff"
+      },
+      "createResponse": {
+        "DedicatedHostJobId": "9d2ba61f-d18a-4d07-b864-01a0298f02b5"
+      },
+      "batchRequest": {
+        "InputServers": [
+          {
+            "ServerId": "server-0",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          },
+          {
+            "ServerId": "server-1",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          },
+          {
+            "ServerId": "server-2",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          }
+        ],
+        "DedicatedHostJobId": "9d2ba61f-d18a-4d07-b864-01a0298f02b5",
+        "sessionID": "25eb2d48-e259-4fc5-a79a-79fee96853ff"
+      },
+      "batchResponse": {
+        "FailedServers": []
+      },
+      "startRequest": {
+        "TotalServerCount": 3,
+        "DedicatedHostJobId": "9d2ba61f-d18a-4d07-b864-01a0298f02b5",
+        "sessionID": "25eb2d48-e259-4fc5-a79a-79fee96853ff"
+      },
+      "startResponse": {
+        "JobStatus": "IN_PROGRESS"
+      },
+      "describeRequest": {
+        "DedicatedHostJobId": "9d2ba61f-d18a-4d07-b864-01a0298f02b5",
+        "sessionID": "25eb2d48-e259-4fc5-a79a-79fee96853ff"
+      },
+      "describeResponse": {
+        "DedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "InputServerCount": 3,
+        "JobStatus": "COMPLETE",
+        "licenseInformation": [
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+          },
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_ENTERPRISE_2019"
+          }
+        ]
+      },
+      "listRequest": {
+        "DedicatedHostJobId": "9d2ba61f-d18a-4d07-b864-01a0298f02b5",
+        "sessionID": "25eb2d48-e259-4fc5-a79a-79fee96853ff"
+      },
+      "listResponse": {
+        "DedicatedHostRecommendationSummaryList": [
+          {
+            "DedicatedHostInstanceFamily": "c5d",
+            "DedicatedHostLicenseInformation": [
+              {
+                "LicenseCount": 36,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "SQL_SERVER_ENTERPRISE_2019"
+              },
+              {
+                "LicenseCount": 72,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "WINDOWS_SERVER_STANDARD_2019"
+              }
+            ],
+            "OfferCode": "SUUTG27ZY54ME7CF.JRTCKXETXF.6YS6EN2CT7",
+            "ServerMatches": [
+              {
+                "InstanceType": "c5d.large",
+                "ServerId": "server-0"
+              },
+              {
+                "InstanceType": "c5d.large",
+                "ServerId": "server-1"
+              },
+              {
+                "InstanceType": "c5d.large",
+                "ServerId": "server-2"
+              }
+            ],
+            "UnallocatedVirtualCores": 66,
+            "UnallocatedVirtualCoresPercentage": 91.67
+          }
+        ]
+      }
+    },
+    "win_dc_3x_2vCPU_4GB": {
+      "rows": [
+        {
+          "name": "srv",
+          "os": "Windows Server Datacenter 2019",
+          "sql": "SQL Server Standard 2019",
+          "vcpu": 2,
+          "mem": 4,
+          "qty": 3
+        }
+      ],
+      "createRequest": {
+        "licenseInformation": [
+          {
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_DATACENTER_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          },
+          {
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019",
+            "CustomerLicenseTerm": {
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE",
+              "LicenseEffectiveDate": "2019/05/20"
+            }
+          }
+        ],
+        "dedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "sessionID": "bb3b1010-c20d-4d9e-a858-2bcde2db957c"
+      },
+      "createResponse": {
+        "DedicatedHostJobId": "59b039ab-6ee4-4803-bed9-9fce3d6d4123"
+      },
+      "batchRequest": {
+        "InputServers": [
+          {
+            "ServerId": "server-0",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          },
+          {
+            "ServerId": "server-1",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          },
+          {
+            "ServerId": "server-2",
+            "NumCpus": 2,
+            "MemoryInGB": 4.0,
+            "ApplicableLicenses": [
+              "license-0",
+              "license-1"
+            ],
+            "Hypervisor": "ESXi"
+          }
+        ],
+        "DedicatedHostJobId": "59b039ab-6ee4-4803-bed9-9fce3d6d4123",
+        "sessionID": "bb3b1010-c20d-4d9e-a858-2bcde2db957c"
+      },
+      "batchResponse": {
+        "FailedServers": []
+      },
+      "startRequest": {
+        "TotalServerCount": 3,
+        "DedicatedHostJobId": "59b039ab-6ee4-4803-bed9-9fce3d6d4123",
+        "sessionID": "bb3b1010-c20d-4d9e-a858-2bcde2db957c"
+      },
+      "startResponse": {
+        "JobStatus": "IN_PROGRESS"
+      },
+      "describeRequest": {
+        "DedicatedHostJobId": "59b039ab-6ee4-4803-bed9-9fce3d6d4123",
+        "sessionID": "bb3b1010-c20d-4d9e-a858-2bcde2db957c"
+      },
+      "describeResponse": {
+        "DedicatedHostPreferences": {
+          "PreferredRegion": "us-east-2"
+        },
+        "InputServerCount": 3,
+        "JobStatus": "COMPLETE",
+        "licenseInformation": [
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-0",
+            "LicensedSoftware": "WINDOWS_SERVER_DATACENTER_2019"
+          },
+          {
+            "CustomerLicenseTerm": {
+              "LicenseEffectiveDate": "2019/05/20",
+              "LicenseEntitlement": "MICROSOFT_SOFTWARE_ASSURANCE"
+            },
+            "LicenseId": "license-1",
+            "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+          }
+        ]
+      },
+      "listRequest": {
+        "DedicatedHostJobId": "59b039ab-6ee4-4803-bed9-9fce3d6d4123",
+        "sessionID": "bb3b1010-c20d-4d9e-a858-2bcde2db957c"
+      },
+      "listResponse": {
+        "DedicatedHostRecommendationSummaryList": [
+          {
+            "DedicatedHostInstanceFamily": "c5d",
+            "DedicatedHostLicenseInformation": [
+              {
+                "LicenseCount": 6,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "SQL_SERVER_STANDARD_2019"
+              },
+              {
+                "LicenseCount": 36,
+                "LicenseProvider": "CUSTOMER",
+                "LicensedSoftware": "WINDOWS_SERVER_DATACENTER_2019"
+              }
+            ],
+            "OfferCode": "SUUTG27ZY54ME7CF.JRTCKXETXF.6YS6EN2CT7",
+            "ServerMatches": [
+              {
+                "InstanceType": "c5d.large",
+                "OptimizedVCPUCount": 2,
+                "ServerId": "server-0"
+              },
+              {
+                "InstanceType": "c5d.large",
+                "OptimizedVCPUCount": 2,
+                "ServerId": "server-1"
+              },
+              {
+                "InstanceType": "c5d.large",
+                "OptimizedVCPUCount": 2,
+                "ServerId": "server-2"
+              }
+            ],
+            "UnallocatedVirtualCores": 66,
+            "UnallocatedVirtualCoresPercentage": 91.67
+          }
+        ]
+      }
+    }
+  },
+  "browserCases": [
+    {
+      "input": "1 x 2vCPU/4GB",
+      "plan": "Standard 1yr No Upfront",
+      "hosts": [
+        {
+          "family": "c5d",
+          "instances": 1,
+          "licenseCount": 38,
+          "usedCapacity": "2.780000000000001% (2 of 72 used)",
+          "hourly": 2.49,
+          "monthly": 1815.51,
+          "first12": 21786.12
+        }
+      ],
+      "totalMonthly": 1815.51,
+      "totalUpfront": 0,
+      "screenshots": [
+        "w18-dh-25",
+        "w18-dh-26",
+        "w18-dh-27"
+      ]
+    },
+    {
+      "input": "1 x 4vCPU/16GB",
+      "plan": "Standard 1yr No Upfront",
+      "hosts": [
+        {
+          "family": "c5d",
+          "instances": 1,
+          "licenseCount": 44,
+          "usedCapacity": "11.11% (4 of 68 used)",
+          "hourly": 2.76,
+          "monthly": 2016.99,
+          "first12": 24203.88
+        }
+      ],
+      "totalMonthly": 2016.99,
+      "totalUpfront": 0,
+      "screenshots": [
+        "w18-dh-14",
+        "w18-dh-15"
+      ]
+    },
+    {
+      "input": "1 x 4vCPU/256GB",
+      "plan": "Standard 1yr No Upfront",
+      "hosts": [
+        {
+          "family": "z1d",
+          "instances": 1,
+          "licenseCount": 72,
+          "usedCapacity": "100% (4 of 4 used)",
+          "hourly": 5.3,
+          "monthly": 3870.46,
+          "first12": 46445.52
+        }
+      ],
+      "totalMonthly": 3870.46,
+      "totalUpfront": 0,
+      "screenshots": [
+        "w18-dh-18",
+        "w18-dh-19",
+        "w18-dh-22"
+      ]
+    },
+    {
+      "input": "5 x 2vCPU/4GB",
+      "plan": "Standard 1yr No Upfront",
+      "hosts": [
+        {
+          "family": "c5d",
+          "instances": 5,
+          "licenseCount": 118,
+          "usedCapacity": "13.89% (10 of 72 used)",
+          "hourly": 2.86,
+          "monthly": 2084.15,
+          "first12": 25009.8
+        }
+      ],
+      "totalMonthly": 2084.15,
+      "totalUpfront": 0,
+      "screenshots": [
+        "w18-dh-09",
+        "w18-dh-10",
+        "w18-dh-11"
+      ]
+    },
+    {
+      "input": "2vCPU/4GB + 192vCPU/768GB",
+      "plan": "Standard 1yr No Upfront",
+      "hosts": [
+        {
+          "family": "m6a",
+          "instances": 1,
+          "licenseCount": 288,
+          "usedCapacity": "100% (192 of 192 used)",
+          "hourly": 14.87,
+          "monthly": 10852.91,
+          "first12": 130234.92
+        },
+        {
+          "family": "c5d",
+          "instances": 1,
+          "licenseCount": 38,
+          "usedCapacity": "2.780000000000001% (2 of 72 used)",
+          "hourly": 2.49,
+          "monthly": 1815.51,
+          "first12": 21786.12
+        }
+      ],
+      "totalMonthly": 12668.42,
+      "totalUpfront": 0,
+      "screenshots": [
+        "w18-dh-05",
+        "w18-dh-06",
+        "w18-dh-07",
+        "w18-dh-08"
+      ]
+    },
+    {
+      "input": "1 x 4vCPU/256GB, Windows BYOL",
+      "plan": "Standard 1yr No Upfront",
+      "hosts": [
+        {
+          "family": "z1d",
+          "instances": 1,
+          "licenseCount": 72,
+          "usedCapacity": "100% (4 of 4 used)",
+          "hourly": 3.09,
+          "monthly": 2258.62,
+          "first12": 27103.44
+        }
+      ],
+      "totalMonthly": 2258.62,
+      "totalUpfront": 0,
+      "screenshots": [
+        "w18-dh-12",
+        "w18-dh-13"
+      ]
+    },
+    {
+      "input": "1 x 4vCPU/256GB",
+      "plan": "Standard 3yr Full Upfront",
+      "hosts": [
+        {
+          "family": "z1d",
+          "instances": 1,
+          "licenseCount": 72,
+          "usedCapacity": "100% (4 of 4 used)",
+          "hourly": 0,
+          "monthly": 0,
+          "first12": 104343.24,
+          "upfront": 104343.24
+        }
+      ],
+      "totalMonthly": 0,
+      "totalUpfront": 104343.24,
+      "screenshots": [
+        "w18-dh-17"
+      ]
+    },
+    {
+      "input": "1 x 64vCPU/256GB",
+      "plan": "Standard 1yr No Upfront",
+      "hosts": [
+        {
+          "family": "m5d",
+          "instances": 1,
+          "licenseCount": 112,
+          "usedCapacity": "66.67% (64 of 96 used)",
+          "hourly": 3.76,
+          "monthly": 2744.07,
+          "first12": 32928.84
+        }
+      ],
+      "totalMonthly": 2744.07,
+      "totalUpfront": 0,
+      "screenshots": [
+        "w18-dh-28",
+        "w18-dh-29"
+      ]
+    },
+    {
+      "input": "1 x 64vCPU/512GB",
+      "plan": "Standard 1yr No Upfront",
+      "hosts": [
+        {
+          "family": "r5d",
+          "instances": 1,
+          "licenseCount": 112,
+          "usedCapacity": "66.67% (64 of 96 used)",
+          "hourly": 4.79,
+          "monthly": 3496.7,
+          "first12": 41960.4
+        }
+      ],
+      "totalMonthly": 3496.7,
+      "totalUpfront": 0,
+      "screenshots": [
+        "w18-dh-16"
+      ]
+    }
+  ]
+}

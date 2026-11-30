@@ -48,6 +48,7 @@ import type { WindowsPrefetch } from "./windows-loader.ts";
 import {
   conditionalOptionValue,
   matchConditionalOption,
+  resolveCheckboxValues,
   type WindowsMachine,
   type WindowsVolume,
 } from "./windows-workloads.ts";
@@ -316,7 +317,12 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
       const noDefault = component["noDefaultItem"] === true;
       const fallback = noDefault ? undefined : options[0]?.id;
       const explicit = override.value ?? override.selected;
-      const declared = component["defaultDropDownItem"];
+      // Live `_getDefaultOption` (bundle 487319) tests `defaultDropDownItem`
+      // for truthiness (`if (t)`), so the empty string a definition uses to
+      // mean "no pick" falls through to the first option exactly like a
+      // missing key. Treating it as a declared selection dropped the answer
+      // (Snowball's hidden `dimensionMeasures`) and broke the meter it builds.
+      const declared = component["defaultDropDownItem"] || undefined;
       let raw = explicit ?? declared ?? fallback;
       const present = raw !== undefined && raw !== null && raw !== "";
       let selectedId = present ? String(raw) : "";
@@ -381,11 +387,31 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
         ? (component["defaultOption"] as Record<string, unknown>)
         : undefined;
 
-      const defaultId = defaultOption
+      // Live builds the option list first (`y`, bundle 2177350): a component
+      // without `dropDownFrequency` only offers `<size>|NA`. `defaultOption` is
+      // then looked up in that list and falls back to the first option
+      // (`_getDefaultOption`, bundle 2177602), so a default that names a
+      // frequency this component does not offer resolves to the first option
+      // instead of failing. amazonLookoutForEquipment declares
+      // `{size: "gb", frequency: "month"}` with no frequency dropdown and
+      // `outputFrequency: "NA"`; live selects `gb|NA`.
+      const liveOptionIds =
+        frequencyOptions.length > 0
+          ? sizeOptions.flatMap((size) =>
+              frequencyOptions.map((frequency) => `${size.id}|${frequency.id}`)
+            )
+          : sizeOptions.map((size) => `${size.id}|NA`);
+      const declaredDefault = defaultOption
         ? `${String(defaultOption["size"] ?? outputSize)}|${String(
-            defaultOption["frequency"] ?? "NA"
+            defaultOption["frequency"] || "NA"
           )}`
-        : `${sizeOptions[0]?.id ?? outputSize}|${frequencyOptions[0]?.id ?? "NA"}`;
+        : undefined;
+      const defaultId =
+        (declaredDefault && liveOptionIds.includes(declaredDefault)
+          ? declaredDefault
+          : undefined) ??
+        liveOptionIds[0] ??
+        `${sizeOptions[0]?.id ?? outputSize}|${frequencyOptions[0]?.id ?? "NA"}`;
       // The live wire format is always `<size>|<frequency>`. A bare size
       // override keeps the component's default frequency.
       const requestedId = override.unit ?? defaultId;
@@ -842,32 +868,22 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
 
     case "conditionalCheckboxes": {
       // Live `Wn` (bundle 647702) stores each option as its own boolean
-      // component; the container saves `{checkedStates}` (`Gn`, 647020). The
-      // prefetch already resolved the defaults and overrides in licence order.
+      // component and the container as `{checkedStates}` (`Gn`, 647020). An
+      // option the licence answers do not offer holds `null` (`Vn`, 646167),
+      // and the values settle in licence order, so the prefetch already
+      // resolved them; a bare component resolves the same way here.
       const options = Array.isArray(component["options"])
         ? (component["options"] as Array<Record<string, unknown>>)
         : [];
-      const license = context.windows?.license;
-      const checkedStates: Record<string, boolean> = {};
-      const extraValues: Record<string, boolean> = {};
+      const resolved =
+        context.windows?.license.checkedStates ??
+        resolveCheckboxValues([component], context.overrides);
+      const checkedStates: Record<string, boolean | null> = {};
+      const extraValues: Record<string, boolean | null> = {};
       for (const option of options) {
         const id = option["id"];
         if (typeof id !== "string") continue;
-        let checked: boolean;
-        if (license) {
-          checked =
-            id === "bringWindowsLicense"
-              ? license.bringWindowsLicense
-              : id === "bringSQLLicense"
-                ? license.bringSQLLicense
-                : id === "haveSoftwareAssurance"
-                  ? license.haveSoftwareAssurance
-                  : false;
-        } else {
-          const overridden = overrideValue(context.overrides, id);
-          checked =
-            overridden === undefined ? option["prechecked"] === true : Boolean(overridden);
-        }
+        const checked = resolved[id] ?? null;
         checkedStates[id] = checked;
         extraValues[id] = checked;
       }

@@ -1,57 +1,62 @@
 # W22 - price-data gaps: what live does, what changed, what is not ours
 
-Branch `cardovaeric/w22-price-data`, based on `main` at `7b026d4`.
-Evidence was gathered on 2026-11-30 against the live calculator build
-`42c3e45d-da28-4f7f-9043-598b787291c1` (`https://calculator.aws/…/static/js/bundle.js`,
-9.87 MB, sha256 prefix `adbd5f41de571332`). Offsets below are byte offsets in that
-bundle, the same convention as `analysis/FINDINGS.md`. Live numbers come from the
-rendered `#/addService/<code>` pages; native numbers come from
-`src/engine/service.ts` on this branch.
+Branch `cardovaeric/w22-price-data`, rebased onto `main` at `bfe4d79` (the wave
+started at `7b026d4`; `main` advanced while this ran, and the branch carries the
+newer base). Evidence was gathered on 2026-11-30 against the live calculator
+build `42c3e45d-da28-4f7f-9043-598b787291c1`
+(`https://calculator.aws/…/static/js/bundle.js`, 9.87 MB, sha256 prefix
+`adbd5f41de571332`). Offsets below are byte offsets in that bundle, the same
+convention as `analysis/FINDINGS.md`. Live numbers were read off the rendered
+`#/addService/<code>` pages; native numbers come from `src/engine/service.ts` on
+this branch, and the "before" numbers from the same probes run against a clean
+`bfe4d79` tree (`git archive`, same cache).
 
 Two changes close the gaps:
 
 | Change | File | Why |
 | --- | --- | --- |
 | Non-region price fallback | `src/data/pricing.ts` | A mapping whose only bucket is `Any`/`""` now prices in every region, exactly like live's `regions[region] \|\| mergedNonRegion` |
-| Live card-visibility strategies | `src/engine/card-visibility.ts` (called from `src/engine/template.ts`) | A card is hidden by live's strategy chain, not by "any missing meter"; hidden cards drop their inputs *and* their maths |
+| Live card-visibility strategies | `src/engine/card-visibility.ts` (called from `src/engine/template.ts`) | A card is hidden by live's strategy chain, not by "any missing meter"; a hidden card drops its inputs *and* its maths |
 
-Both are loader/visibility rules. No pricing maths, no estimates, no fixtures,
-no receipts were touched.
+Both are loader/visibility rules. No pricing maths, no estimates, no fixtures, no
+receipts were touched. The rebase touched two existing test files
+(`tests/live-zero-meters.test.ts`, `tests/missing-price.test.ts`) only to keep
+their synthetic cards visible under the new rule; see "How this composes with
+main's no-silent-zero rule".
 
 ## Summary
 
-| # | Service | Live | Before | After |
+| # | Service | Live | Before (`bfe4d79`) | After |
 | --- | --- | --- | --- | --- |
 | 1 | `amazonIVS` | prices; 10 Basic input hours North America = 2.00 | `MissingPriceError` | 2.00 |
-| 2 | `awsIoTCoreLoRaWan` | Messaging + Device Location cards hidden; 100 devices / 1000 shadow / 1000 registry / 1 rule = 0.13 | `MissingPriceError` | 0.13, same cards |
-| 3 | `awsIoTCoreHttp` / `awsIoTCoreMqtt` | Device Location hidden in us-east-2; 100 devices x 10,000 messages = 1.00 (HTTP) / 1.35 with connectivity (MQTT) | `MissingPriceError` in us-east-2 | 1.00 / 1.35, same cards |
-| 4 | four FSx backup rows | no cards at all, 0.00 | card with inputs, priced 0 by treating the absent meter as 0 | no cards, 0.00, no saved inputs |
+| 2 | `awsIoTCoreLoRaWan` | 4 cards (Messaging and Device Location hidden); 100 devices / 1000 shadow / 1000 registry / 1 rule = 0.13 | 0.13 but 6 cards, a `LoRaWAN Message cost` line, `substituted:6` | 0.13, 4 cards, no substitution |
+| 3 | `awsIoTCoreHttp` / `awsIoTCoreMqtt` | Device Location hidden in us-east-2; 100 devices x 10,000 messages = 1.00 (HTTP) / 1.35 with connectivity (MQTT) | same totals but with the Device Location card and `substituted:3` | 1.00 / 1.35, 5 / 6 cards, no substitution |
+| 4 | four FSx backup rows | no cards at all, 0.00 | `MissingPriceError` | no cards, 0.00, no saved inputs |
 | 5 | `awsCodeCommit` | 6 active users = 1.00 | `MissingPriceError` | 1.00 |
 | 5 | `awsBudgets` | 2 action-enabled budgets + 1 monthly report = 6.01 | `MissingPriceError` | 6.01 |
 | 5 | `amazonS3` | page retired (`isActive: false`); priced through the `amazonS3*` children | `needs-input` | card hidden, 0.00 (not observable live) |
-| 5 | `amazonElasticIP` | page retired; EIP pricing sold as `publicIpv4Address` | `needs-input` | card hidden, 0.00 (not observable live) |
+| 5 | `amazonElasticIP` | page retired; EIP pricing sold as `publicIpv4Address` | `needs-input` | unchanged (`needs-input`; its card has present meters, so it is not hidden) |
 | 6 | `codeGuruReviewer` | page retired (`isActive: false`) | `needs-input` | card hidden, 0.00 (not observable live) |
-| 6 | `awsSystemsManagerOnPremisesInstanceManagement` | Advanced tier card hidden; Standard tier renders 0.00 | Advanced card with 0.00 | Advanced card hidden, 0.00; Standard still 2.00 (a `condition` gap, see below) |
-| 6 | `lumaAi` | page prices 0.00 (model ids are not price keys) | needs input, then 0 | 0.00 |
-| 7 | five alert-only definitions | informational page, alert card, no inputs, 0.00 | same | same |
+| 6 | `awsSystemsManagerOnPremisesInstanceManagement` | Advanced tier card hidden; Standard tier renders 0.00 | `smOnPremAdv`: `MissingPriceError` | `smOnPremAdv`: no card, 0.00. Standard still 2.00 vs live 0.00 (a `condition` gap, see below) |
+| 6 | `lumaAi` | page prices 0.00 (model ids are not price keys) | needs input, then 0 | unchanged |
+| 7 | five alert-only definitions | informational page, no inputs, no total | same | same |
 
-Coverage delta for `npm run coverage -- --evaluate --offline`, us-east-1 and
-us-east-2 cells only:
+Coverage delta for `npm run coverage -- --evaluate --offline` (base tree vs this
+branch), us-east-1 and us-east-2 cells only:
 
 | Transition | Cells |
 | --- | --- |
-| `missing-price` -> `ok` | 27 |
-| `needs-input` -> `ok` | 19 |
-| `error` -> `ok` | 1 |
-| `needs-input` -> `missing-price` | 1 |
+| `missing-price` -> `ok` | 41 |
+| `needs-input` -> `ok` | 6 |
+| `substituted:N` -> `ok` | 8 |
+| any -> error / `missing-price` | 0 |
 
-37 of 441 service rows changed. One of the 27 `missing-price -> ok` cells is
-`awsElementalMediaTailor`, which W20 had recorded as needing the tier zero
-fallback; the hidden card removes the need (see the W20 overlap section).
-`analysis/COVERAGE_TABLE.md`,
+36 of 441 service rows changed, and every change is a row that was failing or
+reporting a substitution and now prices without one. The four FSx backups are
+the sharpest signal: on the current base they are `missing-price` in both
+regions, so without this branch they are unpriceable. `analysis/COVERAGE_TABLE.md`,
 `analysis/coverage-matrix.csv` and `analysis/RECEIPT_QUEUE.md` were regenerated by
-that command; the matrix diff is exactly the cells above and the receipt queue is
-unchanged.
+that command.
 
 ---
 
@@ -82,17 +87,18 @@ region-less bucket into *existing* regional keys only, so a file with no regiona
 key produced no entries for any region.
 
 **Our behaviour before.** `MissingPriceError: no price for metered unit
-"z49djwMWl0D-35lsOAPeAx9f0tpfKX-yCQyBaqdtlJw" in US East (N. Virginia)`
-(and the same in us-east-2).
+"z49djwMWl0D-35lsOAPeAx9f0tpfKX-yCQyBaqdtlJw"`, both regions
+(`analysis/W20_PRICE_DATA_GAPS.md` records the same loader split for the same
+reason).
 
 **Fix.** `mergeNonRegionPrices` keeps the merged region-less bucket as
 `PricingFile.globalPrices`; `createPriceResolver`'s lookup, `has`, `record` and
-`meters` fall back to it. An empty region-less bucket stays unset so a file with
+`meters` fall back to it. An empty region-less bucket stays unset, so a file with
 no prices at all (the retired `elasticip` map) remains unpriced instead of
 silently becoming 0.
 
 **After.** us-east-1 and us-east-2 both `monthly=2` for the same 10 hours;
-before, both regions raised `MissingPriceError`.
+before, both raised `MissingPriceError`. Matches live to the cent.
 
 **Tests.** `tests/pricing-data.test.ts`: "a region-less-only price file prices
 in a region", "a region-less bucket is merged into every regional bucket,
@@ -107,7 +113,8 @@ zero".
 **Live.** `#/addService/awsIoTCoreLoRaWan` renders **four** cards - Devices,
 Device Shadow, Registry, Rules Engine - and no Messaging, no Device Location.
 With 100 devices, 1000 shadow operations, 1000 registry requests and 1 rule the
-page reads `Total Monthly cost: 0.13 USD`.
+page reads `Total Monthly cost: 0.13 USD`. The four cards visible and the two
+hidden are the whole evidence for gap 2 and gap 3 together.
 
 **Source.** `pricing/2.0/meteredUnitMaps/iot/USD/current/iot.json` carries
 `Messages Up to 1B` / `Messages Next 4B` / `Messages Over 5B` (the MQTT/HTTP
@@ -115,8 +122,8 @@ tiers) and a flat `LoRaWAN Messages` = 0.000065, but **no**
 `LoRaWAN Messages Up to 1B`, `… Next 4B`, `… Over 5B`. The LoRaWAN definition's
 `tieredPricing` still names those three, so no region has them. The definition
 also sets `backwardCompatibility.hideCardWhenMissing: true`, but that flag
-belongs to the legacy `hideCard` helper (offset 423860); the modern page uses the
-strategy chain (offset 2942466) and ignores it.
+belongs to the legacy `hideCard` helper (offset 423860) and the modern page uses
+the strategy chain (offset 2942466) instead.
 
 **Live rule.** First matching strategy decides (`S.find(...)`):
 
@@ -129,10 +136,15 @@ strategy chain (offset 2942466) and ignores it.
 4. Default - no meters: always display.
 
 The Messaging card contributes three tier meters, none present, so the Multiple
-strategy hides it. (It is not hidden because of the flag.)
+strategy hides it. It is not hidden because of the flag, and a card that has
+thirteen meters with one missing stays visible (see the Workspaces note in
+`src/engine/card-visibility.ts`).
 
-**Our behaviour before.** `MissingPriceError: no price for metered unit
-"LoRaWAN Messages Up to 1B" in US East (N. Virginia)`, both regions.
+**Our behaviour before.** `monthly=0.13` already (main's tier zero fallback
+prices the absent tiers at 0), but with six cards, an extra `LoRaWAN Message
+cost` line, three extra inputs (`numberOfMessagesLoRaWAN`, the location frequency
+input) and a `substituted:6` runtime cell. The saved estimate and the config
+summary did not match live.
 
 **Fix.** `src/engine/card-visibility.ts` implements the strategy chain;
 `evaluateTemplate` skips a hidden card's inputs and maths, which is what live
@@ -140,7 +152,7 @@ does (the card is not rendered, so nothing in it is saved or priced).
 
 **After.** us-east-2: `monthly=0.13` with cards `Devices / Device Shadow /
 Registry / Rules Engine` and `operationShadowTotalPrice=0.13`. Identical to live,
-cent and card list.
+cent and card list; `runtime_use2` moves `substituted:6 -> ok`.
 
 **Tests.** `tests/pricing-data.test.ts`: "a card whose meters are all missing is
 hidden", "a card with one missing meter is hidden, not priced", "a hidden card
@@ -156,29 +168,29 @@ Messaging, Device Shadow, Registry, Rules Engine and **no Device Location** card
 
 **Source.** Exactly what the report said: the `iot` map's `US East (Ohio)`
 bucket has no `Position 0 to 1000000`, `Position 1000000 to 5000000` or
-`Position 5000000 to Inf`, while `US East (N. Virginia)` has all three. The
-meter exists under the same key in other regions; there is no other region code
-or key to load for Ohio.
+`Position 5000000 to Inf`, while `US East (N. Virginia)` has all three. The meter
+exists under the same key in other regions; there is no other region code or key
+to load for Ohio, and live does not fall back to another region's prices.
 
 **Live behaviour.** The Device Location card carries three tier meters, none in
 Ohio, so the Multiple strategy hides it; the remaining cards price normally.
-Live does **not** fall back to another region's prices.
 
-**Our behaviour before.** `MissingPriceError: no price for metered unit
-"Position 0 to 1000000" in US East (Ohio)`, even though the card's own inputs
-were hidden by their `displayIf` (`exists` on those meters). The `tieredPricing`
-component evaluated anyway and failed closed.
+**Our behaviour before.** The totals were already right (the absent tiers were
+zero-substituted), but the card, its two inputs and a `Device Location cost` line
+were still there, and the runtime cell read `substituted:3`. The card's own
+inputs were hidden by their `displayIf` (`exists` on those meters), which is why
+the numbers agreed while the form did not.
 
 **Fix.** Same card-visibility change as gap 2 (tiered meters participate in the
 strategy set).
 
 **After.** `awsIoTCoreHttp`, us-east-2, `numberOfDevices=100`,
 `numberOfMessages=10000`: `monthly=1`, `messageTotalPrice=1`, cards `Devices /
-Messaging / Device Shadow / Registry / Rules Engine`. `awsIoTCoreMqtt` in
-us-east-2 with the same usage: `monthly=1.35` (`connectionTotalPrice=0.35`,
-`messageTotalPrice=1`) with cards `Devices / Connectivity / Messaging / Device
-Shadow / Registry / Rules Engine`. Before, both were
-`MissingPriceError "Position 0 to 1000000"`.
+Messaging / Device Shadow / Registry / Rules Engine` - no substitution.
+`awsIoTCoreMqtt` with the same usage: `monthly=1.35`
+(`connectionTotalPrice=0.35`, `messageTotalPrice=1`) with cards `Devices /
+Connectivity / Messaging / Device Shadow / Registry / Rules Engine`. Live shows
+exactly those card sets.
 
 **Tests.** "a tiered cache with one present tier keeps the card" and "a card
 whose meters are all missing is hidden" cover both sides.
@@ -209,12 +221,15 @@ to load** - the labels the backup definitions name are not in the file at all.
 `singlePricePoint`), which is absent, so the Single Metered Unit Strategy hides
 the card. The service then has no inputs and no subtotals, hence 0.00.
 
-**Our behaviour before.** The card rendered with its seven inputs and the
-missing meter was read as 0, so the number matched live by accident while the
-saved state did not (live saves no inputs). Under the in-flight fail-closed
-change to pricing maths this would have become a hard error.
+**Our behaviour before.** `MissingPriceError: no price for metered unit "Storage
+OpenZFS" in US East (Ohio); component "backupWarmPrice" requires it` - the
+no-silent-zero rule (`bfe4d79`) rejects the absent single meter. Under the older
+base the card rendered and the absent meter was read as 0, so the number matched
+live while the saved state did not.
 
-**Fix.** Card visibility, as above. No price key was invented.
+**Fix.** Card visibility, as above. No price key was invented, and no exemption
+was added to `src/engine/live-zero-meters.ts`: the card is hidden, so there is
+nothing to exempt.
 
 **After.** `amazonFSxLustreBackup`, `amazonFSxNetAppOntapBackup`,
 `amazonFSxOpenZfsBackup`, `amazonFSxWindowsBackup`: `monthly=0`, `cards=[]`,
@@ -281,7 +296,8 @@ Elastic IP / public IPv4 under `publicIpv4Address`, which prices from
 (`Hourly charge for In use Public IPv4 Addresses per Hrs`,
 `… Idle Public IPv4 Addresses per Hrs`, `… Active IP Addresses per hours`).
 That service already loads and prices here (`publicIpv4Address` is `ok` in both
-regions). Nothing to load for `amazonElasticIP` itself.
+regions). Nothing to load for `amazonElasticIP` itself, and its own card keeps
+its present meters, so it stays `needs-input` (not a hidden card).
 
 ---
 
@@ -307,13 +323,14 @@ them is `Instance advanced per Hrs`, so live hides the `Advanced Instance Tier`
 card (its only meter) and keeps the pricing-free Standard card visible (Default
 strategy).
 
-Our behaviour: the `smOnPremAdv` template used to render the Advanced card with
-a 0.00 subtotal; it now renders no card, like live. The `smOnPremStandard`
-template still reports `monthly=2` where live reports 0.00, because live's
-`condition` input (`sysManagerOnPrem_Hider`) removes the two hidden fake inputs
-from state and the addition then reads 0, while our engine keeps them. That is a
-`condition`/input-state gap in `src/engine/inputs.ts` - outside this task's lane
-and not a price-data gap. Recorded here so it is not lost.
+Our behaviour: the `smOnPremAdv` template used to raise `MissingPriceError
+"Instance advanced per Hrs"`; it now renders no card and 0.00, like live. The
+`smOnPremStandard` template still reports `monthly=2` where live reports 0.00,
+because live's `condition` input (`sysManagerOnPrem_Hider`) removes the two
+hidden fake inputs from the state and the addition then reads 0, while our
+engine keeps them. That is a `condition`/input-state gap in
+`src/engine/inputs.ts` - outside this task's lane and not a price-data gap.
+Recorded here so it is not lost.
 
 ### 6c `lumaAi` - model ids are not price keys
 
@@ -348,52 +365,126 @@ was changed.
 
 ---
 
+## How this composes with main's no-silent-zero rule
+
+`bfe4d79` ("Merge the no-silent-zero pricing rule and the substitution record")
+made the engine distinguish three cases: a present meter prices, an absent tier
+prices 0 with a `tier-fallback` substitution, and an absent `singlePricePoint`
+raises `MissingPriceError` unless the meter is in
+`src/engine/live-zero-meters.ts` (a receipt-backed observation that live bills it
+0). The card rule sits in front of all three and needs two carve-outs to compose:
+
+1. **A mapping that never loaded the region is a data gap, not a live absence.**
+   When a gated meter's mapping has no bucket for the region (and no region-less
+   bucket), the card stays visible so the pricing path fails closed with a named
+   meter. Live's legacy caller has the same guard
+   (`j = typeof allMeteredUnits === "object" && !isEmpty(allMeteredUnits)` before
+   `hideCard`). Without it, a service whose whole regional map is missing (the
+   `chime` map has no Ohio bucket at all) would silently vanish into 0 instead of
+   reporting the gap.
+2. **A receipt-backed live zero counts as present for visibility.** If the
+   single absent meter is in `LIVE_ZERO_METERS`, live was *observed* rendering
+   that card, so the card stays open and the exemption fires as before. This is
+   why the two existing test files changed: their synthetic cards were built with
+   exactly one metered unit, and live hides that shape, so the tests now add a
+   second present meter to keep the card visible. Their assertions - the error
+   naming meter, component and region, and the exemption firing - are unchanged.
+
+With those two carve-outs the two rules agree, and `npm test` (332 tests) is
+green on the rebased base.
+
 ## Overlap with W20's five services
 
-`analysis/W20_PRICE_DATA_GAPS.md` (merged as `e40629d`) researched
-`amazonCertificateManager`, `amazonCognito`, `amazonTranscribe`,
-`awsElementalMediaTailor` and `awsFirewallManager`. Its loader section agrees with
-this branch: the same `pricingData = regions[region] || mergedNonRegion` lookup
-and the same region-less key list. Its conclusion was that live zeroes a missing
-*tier* price, so the fix for all five is the zero fallback in `resolveTiers`
-(`src/engine/pricing-engine.ts`, outside this task's lane).
+`analysis/W20_PRICE_DATA_GAPS.md` researched `amazonCertificateManager`,
+`amazonCognito`, `amazonTranscribe`, `awsElementalMediaTailor` and
+`awsFirewallManager`. Its loader section agrees with this branch: the same
+`pricingData = regions[region] || mergedNonRegion` lookup and the same
+region-less key list. Its conclusion was that live zeroes a missing *tier* price,
+so the fix for all five is the tier zero fallback, which `bfe4d79` implements.
 
 What this branch changes for those five, measured on the same two regions:
 
-| Service | Before | After | Why |
+| Service | Before (`bfe4d79`) | After | Why |
 | --- | --- | --- | --- |
-| `awsElementalMediaTailor` | `missing-price` | `ok`, 328.50 | The only meter the failing table needs is in the `Ad Insertion` card, which live hides. Hiding the card means `resolveTiers` never sees the two label-shaped tiers, so this service now matches live **without** the maths fallback. Live page: no `Ad Insertion` card, `Total Monthly cost: 328.50 USD`; ours: 328.50 with cards `Channel Assembly / Ad Transcode`. |
-| `amazonCertificateManager` | `missing-price` | unchanged | Its free-tier meter is not absent: it is published case-different (`-VSpze…-r994` vs the definition's `-VSpze…-R994`) in every bucket including Ohio. Live matches exactly, misses it, and prices the tier 0. A case-insensitive lookup would be a new behaviour, not a data fix, so nothing changed. |
+| `awsElementalMediaTailor` | `substituted:2`, 328.50, `Ad Insertion` card present with a 0 line | `ok`, 328.50, cards `Channel Assembly / Ad Transcode` | The failing table is in the `Ad Insertion` card, which live hides. Hiding it means `resolveTiers` never sees the two label-shaped tiers, so the substitution disappears. Live page: no `Ad Insertion` card, `Total Monthly cost: 328.50 USD` - now identical. |
+| `amazonCertificateManager` | `substituted:1` | unchanged | Its free-tier meter is not absent: it is published case-different (`-VSpze…-r994` vs the definition's `-VSpze…-R994`) in every bucket including Ohio. Live matches exactly, misses it, and prices the tier 0. The existing substitution reproduces that; a case-insensitive lookup would be new behaviour, not a data fix. |
 | `amazonCognito` | `needs-input` | unchanged | The four `cognitoUserPool_tierPriceLimitedUse` meters exist only under the two GovCloud region keys, and not in the `Any` bucket (which holds three unrelated zero prices). The region-less fallback cannot and should not pull GovCloud prices into a commercial region. |
-| `amazonTranscribe` | `missing-price` | unchanged | W20's 14 absent tier meters are still absent; they sit in cards live renders, and the Multiple strategy keeps those cards visible. The remaining difference is the tier zero fallback. |
+| `amazonTranscribe` | `missing-price` | unchanged | W20's 14 absent tier meters are still absent; they sit in cards live renders, and the Multiple strategy keeps those cards visible. The remaining difference is about which tiers the maths may zero, not the card set. |
 | `awsFirewallManager` | `missing-price` | unchanged | Its nine missing meters exist only as `"<id> V1"` keys in the region-less bucket; live does not read that dimension either. |
 
 So the two investigations overlap only on the loader: W20's five needed no new
 data, and this branch supplies one of the two engine behaviours W20 said
-MediaTailor needed (the hidden card), leaving the tier zero fallback to the
-maths work.
+MediaTailor needed (the hidden card), leaving the tier zero fallback to the maths
+work that has since landed.
 
 ---
 
+## The refused-meter list from the re-baseline
+
+A re-baseline on the prepared fixtures found 17 refusals, each naming one absent
+`singlePricePoint` meter. Seven were routed here. Every definition and map below
+was re-fetched today, and none of the seven is stale data: all seven live
+definitions are byte-identical to the copies this repo loads.
+
+The answer to all seven is the same shape: **live has no key in that region and
+bills the line 0**. Live's `singlePricePoint` and `pricingComboV2` read
+`map[meter] || 0` (bundle offsets 497900 and 2823503), so an absent key is a
+zero. This engine was stricter for those two lookups (`bfe4d79`), and that
+strictness is what turned these into refusals. The coordinator's follow-up makes
+the rule uniform in `src/engine/pricing-engine.ts`, which the pricing worker
+owns; this branch does not touch it. None of the seven needs loader work, and no
+meter price was invented.
+
+| Service (fixture region) | Meter | Where the meter is | Card | With the uniform fallback |
+| --- | --- | --- | --- | --- |
+| `amazonFSxLustreBackup` (us-east-2) | `Per GB-Mo Persistent Lustre Storage with Throughput Capacity` | Nowhere: none of the four backup labels is in any of the `fsx` map's 40 buckets, no `Any` bucket, `sets` empty | one metered unit, hidden by live's single-unit strategy | **Fixed here, no fallback needed.** Live renders the page with no cards and 0.00 (verified). Before: `MissingPriceError`; after: 0.00, `cards=[]`, no saved inputs. |
+| `amazonQBusiness` (us-east-2) | `Amazon Q Index-Enterprise Enterprise Index` | `q.json` US East (N. Virginia) and US West (Oregon) only; Ohio has 10 keys, none an index meter (the sibling `Amazon Q Index Index` is absent too) | "Service settings" also carries the Lite and Pro subscription meters, both present, so the card is visible | prices, 460.00 |
+| `amazonPinpoint` (us-east-2) | `Email Messages` | present in 12 of 13 region buckets, absent from Ohio's 16 keys | "Channels" keeps Google Push and In-app (present), so visible | prices, 1.70 |
+| `amazonPersonalize` (us-east-2) | `Batch Content Generation per Batch Recommendations` | present in 4 regions (use1, usw2, Tokyo, Singapore); Ohio carries `Batch Inference V2 per Batch Recommendations` instead, and the live definition (v0.0.33) still names the old label | 10 present meters, visible | prices, 19.55 |
+| `awsDeviceFarm` (us-west-2) | `androidPayAsYouGo` | not a map key: the raw concatenation of `DeviceOS=android` and `usageType=PayAsYouGo`; the failing component is `DeviceSlotPrice`, whose `replace` list only covers `iosunlimited`/`androidunlimited`, and the slot input is hidden on this tier | visible; `DevicePrice` prices from `Pay as you go automated tests on Android per Minutes` | prices, 175.00 |
+| `amazonTechnic` (us-east-1) | `Compute 1 Year T1` | `mdc.json` US East (N. Virginia) has 4 keys, only `Compute 1 Year T1ContUse` named; the T1/T2/US/T2ContUse/USCont labels exist only under the two GovCloud buckets | "Upfront Pricing" is visible (`T1ContUse` present) | prices, 97,676.00 (upfront) |
+| `amazonS3StandardInfrequentAccess` (us-east-2) | `Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests` | absent everywhere; the live definition (v0.0.58) keeps it on `s3StandardInfrequentAccess_generated_3_old` while the current `_generated_3` names the present `… per Requests` key | 8 meters, 7 present, visible | prices, 1.37 (unchanged) |
+
+**These six totals are not live renders.** They are what this engine prices with
+the refused line at 0 (measured on a throwaway copy with the uniform fallback
+applied), cross-checked against live's loader and the visible card. They must not
+appear in a receipt as a live figure. `amazonFSxLustreBackup` is the one that was
+rendered live directly (0.00, no cards) and matches.
+
+**DeviceFarm is not a definition defect.** Live's own definition (v0.0.6,
+byte-identical to ours) carries the same `DeviceSlotMUs` replacement list
+(`iosunlimited` / `androidunlimited` only), so live also composes
+`androidPayAsYouGo`, also misses the map, and bills 0. It is the zero fallback,
+nothing more.
+
+Three further entries in the same refusal list were not routed to either group
+and look like the same live-zero shape: `amazonElasticContainerRegistry` (the
+DSSE meter exists in 2 regions, not Ohio), `rekognitionStreamingVideoEvents`
+(`Live Streams per Minutes Processed` in 5 regions, not Ohio) and
+`sagemakerGeospatialCapabilities` (`geospatial notebook usage charges` in no
+region; only `geospatial subscription charges` exists).
+
+### Coupling to retire with the exemption list
+
+`src/engine/card-visibility.ts` imports `liveZeroMeter` for one carve-out: a
+meter recorded in `src/engine/live-zero-meters.ts` counts as present for the card
+decision, because live was observed rendering that card. With the uniform
+fallback this carve-out changes no real card (every exempted meter sits on a
+card live renders because other meters are present, so the Multiple strategy
+already keeps it). When the exemption list is retired, delete the two-line
+carve-out and its import in the same change.
+
 ## Found along the way, not fixed
 
-1. **`chimeSdk` in us-east-2 now reports `missing-price` instead of
-   `needs-input`.** The `chime` map has no `US East (Ohio)` bucket at all and no
-   `Any` bucket, so `AmazonChime minutes sdk` is genuinely unpriced there. Hiding
-   the Chime SDK cards (live hides them too) removed the required-input error
-   that used to mask this. Live bills 0 for an absent regional map; this engine
-   deliberately fails closed, which is the policy the in-flight maths change is
-   tightening. The row now states the real data gap instead of hiding it.
-2. **`exists` uses the declared mapping, live uses the union of the service's
+1. **`exists` uses the declared mapping, live uses the union of the service's
    mappings.** One definition differs: `awsIoTCoreLoRaWan`'s Rules Engine
    `dataPerBasicIngestRule` tests `exists "ActionsExecuted"` with
    `mappingDefinitionName: "appflow"` (a definition typo) while the meter lives in
    `iot`. Live's `exists` reads `allMeteredUnits`, so it sees it; ours would look
    in `appflow`. Today the enclosing `or` short-circuits on
    `RulesTriggered`, so nothing changes, but a future edit to that expression
-   would. Across the catalog it is the only such case (`awsIoTCoreLoRaWan`
-   `Rules Engine`).
-3. **`pricingComboV2` dependency traces are not folded into the card unit set.**
+   would. It is the only such case in the catalog.
+2. **`pricingComboV2` dependency traces are not folded into the card unit set.**
    Live resolves a `pricingComboV2` chain statically when it can (a
    `concatenate`/`replace` of constants) and adds the resulting meter to the
    card's unit set. Our card rule only collects `singlePricePoint` and
@@ -401,9 +492,15 @@ maths work.
    resolvable `pricingComboV2` would fall to the Default strategy (always show).
    No catalog definition reaches a statically resolvable single meter this way,
    so the difference is latent. Documented in `src/engine/card-visibility.ts`.
-4. **`condition` inputs do not remove their targets from state.** The SSM
+3. **`condition` inputs do not remove their targets from state.** The SSM
    on-prem Standard card bills 2.00 where live bills 0.00 (gap 6b). This is
    `src/engine/inputs.ts` logic, not price data.
+4. **`amazonIVSChat` in us-east-2 is still `missing-price` on this base.** Its
+   card has two `singlePricePoint` meters and only one is absent from the Ohio
+   bucket, so the Multiple strategy keeps the card (correct: live renders it) and
+   the absent meter raises under the current no-silent-zero rule. Live bills that
+   line 0; the uniform fallback under discussion fixes it, and no loader change
+   is involved.
 5. **Region keys versus region codes.** Live keys regional buckets by location
    *name* and looks them up with the region name (`t.regions[d]`), while this
    engine's `meteredUnit`/`tiers` lookups use the region *code* (the
@@ -416,20 +513,21 @@ maths work.
 
 ```sh
 npm run typecheck                      # clean
-npm test                               # 296 pass, 0 fail (10 new)
+npm test                               # 332 pass, 0 fail (10 new)
 npm run lint                           # clean
 npm run coverage -- --evaluate --offline
 ```
 
-`tests/pricing-data.test.ts` is the regression net for both changes: 6 of its 10
-tests fail if `src/data/pricing.ts` and `src/engine/template.ts` are reverted to
-`main` (checked with `git stash`), and the remaining 4 are guards for cases that
-must not change (an empty price file stays unpriced, a multi-meter card stays
-visible when one meter is missing, a column-form card is never hidden for price
-reasons, a single present meter keeps the card).
+`tests/pricing-data.test.ts` is the regression net for both changes: 7 of its 10
+tests fail when `src/data/pricing.ts` and `src/engine/template.ts` are reverted to
+the base (measured by running the file against a clean `bfe4d79` tree with only
+`src/engine/card-visibility.ts` copied in). The three that still pass are guards
+for behaviour that must not change: an empty price file stays unpriced, a
+multi-meter card stays visible when one meter is missing, and a column-form card
+is never hidden for price reasons.
 
 Regression evidence for services that already had rendered receipts: every
 ledger fixture was rebuilt offline and compared with its `expectedMonthlyCents`.
-46 of 47 match, exactly as on `main`; the one mismatch
+The count matches the base exactly; the one mismatch
 (`groups-support-business-use2`) predates this branch and comes from a
 support-cost difference in that ad-hoc rebuild, not from these changes.

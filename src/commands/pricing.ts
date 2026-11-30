@@ -4,6 +4,7 @@ import { stringFlag } from "../cli/args.ts";
 import { cacheOptions, loadDataPlane, requirePositional, requireString } from "./shared.ts";
 import { loadDefinition, templateById } from "../data/definitions.ts";
 import { createPriceResolver, loadServiceMappings } from "../data/pricing.ts";
+import { priceColumn } from "../engine/pricing-engine.ts";
 import { regionName } from "../data/catalog.ts";
 import { CURRENCY } from "../endpoints.ts";
 
@@ -82,7 +83,7 @@ export async function pricingCommand(args: ParsedArgs): Promise<Record<string, u
       if (component.subType === "singlePricePoint") {
         const unit = resolveMeterLabel(component, region);
         if (filter && !unit.toLowerCase().includes(filter)) continue;
-        const price = prices.price(mapping, unit);
+        const price = prices.price(mapping, unit, priceColumn(component, () => undefined));
         rows.push({
           component: component.id,
           mapping,

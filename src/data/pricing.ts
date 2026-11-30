@@ -12,6 +12,12 @@ export interface PriceRecord {
   /** Data transfer meters name their source or destination location. */
   "To Location"?: string;
   "From Location"?: string;
+  /**
+   * A row can carry its real amount in a named column instead of `price`.
+   * Snowball's job-fee rows hold `price: "1.0000000000"` as a placeholder and
+   * put the amount in `Job Fee` (`analysis/W27_COLUMN_PRICES.md`).
+   */
+  [column: string]: string | undefined;
 }
 
 export interface PricingFile {
@@ -123,6 +129,35 @@ export function mergeNonRegionPrices(file: PricingFile): PricingFile {
   return { ...file, regions: merged, globalPrices: shared };
 }
 
+/**
+ * Read the amount live bills from a price record.
+ *
+ * Live resolves a column key and then reads it before the `price` field:
+ *
+ *   const {key: h, variableKeyId: m} = inputData;
+ *   let v = n[resolvedKey(h, m)] || n.price;
+ *
+ * (`analysis/bundle.js` offset 498506, the editor recompute; the maths path at
+ * offset 2991348 defaults the key to `price` and reads `map[label][key]`).
+ * `resolvedKey` returns the declared `key`, or the selected value of
+ * `variableKeyId`, and defaults to `price` when neither is declared. The `||`
+ * is truthiness, so a present-but-empty column falls back to `price`, while the
+ * string `"0"` is a real zero. Snowball's job-fee rows are the reason this
+ * matters: `price` is the placeholder `1.0000000000` and `Job Fee` carries the
+ * real 3200/1800.
+ */
+export function priceFromRecord(
+  record: PriceRecord,
+  column: string | undefined
+): number | undefined {
+  const raw =
+    column === undefined || column === "price"
+      ? record.price
+      : record[column] || record.price;
+  const value = Number(raw);
+  return Number.isFinite(value) ? value : undefined;
+}
+
 /** The bucket live prices `regionName` from: its own meters, else the global ones. */
 function regionBucket(
   file: PricingFile,
@@ -164,10 +199,16 @@ export interface PriceContext {
 }
 
 export interface PriceResolver {
-  /** Resolve a metered unit price, or undefined when the unit is absent. */
-  price(mappingDefinitionName: string, meteredUnit: string): number | undefined;
+  /**
+   * Resolve a metered unit price, or undefined when the unit is absent.
+   *
+   * `column` is the record field live reads: a component's declared `key` (for
+   * example Snowball's `Job Fee`), or the selected value of its
+   * `variableKeyId`. Omitted means the ordinary `price` field.
+   */
+  price(mappingDefinitionName: string, meteredUnit: string, column?: string): number | undefined;
   /** Resolve or throw. Use when a visible component genuinely needs the price. */
-  requirePrice(mappingDefinitionName: string, meteredUnit: string): number;
+  requirePrice(mappingDefinitionName: string, meteredUnit: string, column?: string): number;
   /** Whether a metered unit exists in this region (drives displayIf `exists`). */
   has(mappingDefinitionName: string, meteredUnit: string): boolean;
   /** Raw price record, for definitions that read a non-price field. */
@@ -196,14 +237,13 @@ export function createPriceResolver(context: PriceContext): PriceResolver {
   return {
     regionName: context.regionName,
     currency: context.currency,
-    price(mappingDefinitionName, meteredUnit) {
+    price(mappingDefinitionName, meteredUnit, column) {
       const record = lookup(mappingDefinitionName, meteredUnit);
       if (!record) return undefined;
-      const value = Number(record.price);
-      return Number.isFinite(value) ? value : undefined;
+      return priceFromRecord(record, column);
     },
-    requirePrice(mappingDefinitionName, meteredUnit) {
-      const value = this.price(mappingDefinitionName, meteredUnit);
+    requirePrice(mappingDefinitionName, meteredUnit, column) {
+      const value = this.price(mappingDefinitionName, meteredUnit, column);
       if (value === undefined) {
         throw new MissingPriceError(meteredUnit, context.regionName, mappingDefinitionName);
       }

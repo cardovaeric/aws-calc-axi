@@ -1,0 +1,180 @@
+{
+  "kind": "research-probe",
+  "subject": "Whether a codeGuruReviewer receipt can exist: what live offers for CodeGuru Reviewer, which definition live serves for codeGuruReviewer, what live prices for it, and whether live's own saved payload for that code can exist at all",
+  "serviceCode": "codeGuruReviewer",
+  "recordedAt": "2026-11-30",
+  "region": "us-east-2 (US East (Ohio))",
+  "branch": "cardovaeric/w45-codeguru",
+  "baseCommit": "ad4fb01",
+  "machineChecked": "tests/receipts.test.ts parses every receipts/**/*.json file; classifyReceipts (src/ledger.ts 2183) skips `kind: research-probe` as evidence, and probeFor (scripts/coverage.ts 715) names a probe in receipts/probes/ for the code in its filename, so nothing here marks the tracker row proved.",
+  "measurements": "Every string, figure, offset and payload below was read from the live calculator on 2026-11-30 with agent-browser, plus the stored payloads fetched from the retrieve endpoint. Bundle offsets are byte offsets into https://calculator.aws/42c3e45d-da28-4f7f-9043-598b787291c1/static/js/bundle.js, sha256 adbd5f41de571332731f4900784216ad1e26b0473d17449e21e271d61f0ada9c - the same build analysis/FINDINGS.md sections 21 and 28 cite, served again this session.",
+  "verdict": "A codeGuruReviewer receipt is impossible in principle, and not because of our payload. Live deletes any saved service whose serviceCode is codeGuruReviewer during rehydration (bundle 9281190, constant at 9280944), before it looks at components, serviceName or cost, and it builds its definition map only from catalog entries with isActive \"true\" (bundle 9289136), so the Test definition is never registered either. The product itself is sold and proved live as amazonCodeGuru: live's own UI saved 130.00/month for 2 repositories x 250,000 LOC, and our engine reproduces that payload to every field except two numeric inputs it stores as numbers where live stores strings - a difference live already accepts (the prep-d-01 editor recomputes our numeric-valued CodeGuru row today). No receipt was recorded for codeGuruReviewer; none can be.",
+  "answers": {
+    "does live still offer CodeGuru Reviewer": {
+      "answer": "Yes, under a different service code: amazonCodeGuru, catalog name \"Amazon CodeGuru Reviewer\", isActive \"true\", slug CodeGuruReviewer. It is not a child of another service and there is no second CodeGuru entry in the live UI.",
+      "measured": "#/addService lists \"AWS services (160)\" and holds one CodeGuru row, \"Amazon CodeGuru Reviewer\" with its Product page link. Find Service \"codeguru\" -> \"AWS services (1)\", the same row. \"reviewer\" -> \"AWS services (2)\" (Amazon CodeGuru Reviewer, Amazon Augmented AI). \"reviewer test\" -> \"AWS services (0)\". The live catalog manifest (https://d1qsjq9pzbk1k6.cloudfront.net/manifest/en_US.json, 442 entries) carries exactly two CodeGuru entries, and the only one with isActive \"true\" is amazonCodeGuru.",
+      "route": "#/addService/amazonCodeGuru is rewritten to #/createCalculator/CodeGuruReviewer, title \"Create estimate: Configure Amazon CodeGuru Reviewer\", and the form renders: \"Total number of repositories\" (1), \"Average lines of code (LOC) per repository\" (1000), and the dropdown \"Do you plan to run additional full repository scans?\" (No)."
+    },
+    "is the Test definition the one live serves for codeGuruReviewer": {
+      "answer": "Yes. The catalog entry for codeGuruReviewer names it \"Amazon CodeGuru Reviewer Test\", isActive \"false\", slug CodeGuruReviewerv2, and points at https://d1qsjq9pzbk1k6.cloudfront.net/data/codeGuruReviewer/en_US.json - version 0.0.14, serviceName \"Amazon CodeGuru Reviewer Test\", serviceCode codeGuruReviewer, 6 numericInputs (NoOfDev, NoOfPR, NoOfFiles, NoOfLines, NoOfRevisions, NoOfLinesInRev) and one singlePricePoint. So live still serves that file; it simply never registers it.",
+      "nuance": "The same product is served under a second, different definition: amazonCodeGuru is version 0.0.22 and prices repository size in 100K-LOC tiers, not pull-request lines. The Test file is the pre-2021 pricing-plan model - live's own deprecation copy for this code says so (see whyLiveDropsIt.bannerCopy).",
+      "notReachable": "Neither identifier opens the Test page. #/addService/codeGuruReviewer and #/createCalculator/codeGuruReviewer both end on https://calculator.aws/#/addService (the service list, title \"Add service - AWS Pricing Calculator\"); #/addService/codegurureviewer does the same. The Test entry's own slug does too: #/createCalculator/CodeGuruReviewerv2 ends on #/addService. The slug route that does work is the active entry's: #/addService/CodeGuruReviewer and #/addService/amazonCodeGuru both end on #/createCalculator/CodeGuruReviewer, the amazonCodeGuru form. So the route resolves a service code or an active slug, and the only CodeGuru page live can open is the one for amazonCodeGuru.",
+      "sameHandleOtherCodes": "For comparison, the same session measured #/addService/amazonS3 and #/addService/amazonChime: both also end on #/addService with no error text, while #/addService/amazonCodeGuru loads its form."
+    },
+    "does live price anything for it": {
+      "answer": "No. The Test definition's only pricing component asks for the meter \"CodeGuru per 100LinesOfCode\", and that meter does not exist in the live codeguru price map. The map does price the product under amazonCodeGuru, so the mapping itself is healthy - the Test definition names a meter live stopped publishing.",
+      "priceMap": "https://calculator.aws/pricing/2.0/meteredUnitMaps/codeguru/USD/current/codeguru.json holds 11 region buckets (Tokyo, Singapore, Sydney, Frankfurt, Stockholm, Ireland, London, N. Virginia, Ohio, Oregon, Any). Every bucket carries the same meter names: \"CodeGuru per hours\", \"CodeGuru MachineLearningBuildModels for 0 to Inf per hours\", \"CodeGuru MachineLearningLambdaBuildModels for 0 to Inf per hours\", \"CodeGuru MachineLearningRepositorySizeLowPriceTierBuildModels for 0 to Inf per 100K-LinesofCode\" (10.00), \"...HighPriceTier...\" (30.00), \"...AboveThresholds...\" (10.00). \"CodeGuru per 100LinesOfCode\" appears in none of them.",
+      "consequence": "Even if live's UI could open the Test page, the price component would resolve nothing and the card would hide, exactly as our engine does (examples/stale-zero-codeguru.yaml prices 0.00 with empty calculationComponents). There is no live figure for codeGuruReviewer to diff against.",
+      "liveProductDoesPrice": "The product live sells does price: the live UI, filled through its own form with 2 repositories x 250,000 LOC and the dropdown at No, totals \"Total Upfront cost: 0.00 USD\" / \"Total Monthly cost: 130.00 USD\" (12 months 1,560.00), which is ceil(500000/100000) = 5 tiers priced 1 x 10.00 + 4 x 30.00."
+    },
+    "does live's own saved payload for it exist at all": {
+      "answer": "No, and live cannot produce one. Three independent walls, all live-side: (1) the definition is not registered, because the definition map is built only for catalog entries whose isActive is the string \"true\" (bundle 9289136), so there is no page and no rehydration source for the code; (2) the Add service route has no case for it and falls back to the list; (3) rehydration unconditionally deletes any service whose serviceCode is codeGuruReviewer, top-level or inside a group (bundle 9281190-9281429). The camel-case string codeGuruReviewer appears exactly once in the whole 9.87 MB bundle, in that delete list at 9280977. The bundle's only other CodeGuru references are the generic AWS service-name map entry `codegurureviewer` (3992503, an AWS console link prefix) and the banner copy under key `CodeGuru` (8989339); neither routes or renders anything.",
+      "observable": "Loading our own published link for the code (https://calculator.aws/#/estimate?id=efeb0dc8594eff43d37107e288f67e471b3b4b0e) shows the read-only page with \"Empty Estimate\" / \"You don't have any estimates to display\" and 0.00 USD totals, with no service row, no \"Sorry\" page and no banner. After \"Update estimate\", live's own in-memory estimate (sessionStorage awspc-root-estimate-v1) reads services: {} - live has already deleted the row from its own state, so a share or export from there would write an estimate with no services."
+    }
+  },
+  "whyLiveDropsIt": {
+    "bundle": "https://calculator.aws/42c3e45d-da28-4f7f-9043-598b787291c1/static/js/bundle.js",
+    "sha256": "adbd5f41de571332731f4900784216ad1e26b0473d17449e21e271d61f0ada9c",
+    "deleteList": "9280944: `const BA=\"amazonDynamoDbCombined\",FA=\"codeGuruReviewer\",zA=\"amazonSageMakerGroundTruth\",qA=\"amazonElasticIP\",...`. codeGuruReviewer sits in the same list as the explicitly \"Corrupted\" amazonDynamoDbCombined code, with no date condition of its own (only amazonSageMakerGroundTruth carries a date test).",
+    "deleteHelper": "9281190 `function $A(e,t,r){const{services:n}=e,...`: for every service in a group, `(serviceCode===BA || serviceCode===FA || (serviceCode===zA && createdOn before 2021-12-20)) && delete n[e]`. It recurses into child groups, so a CodeGuru service cannot hide inside a group either.",
+    "topLevelFilter": "~9293000-9294197: the same reduce over top-level services ends `v.includes(BA)||v.includes(FA)?r=!0:m[v]=e[v]`; r is isServiceDown, and at 9294741 `(p||h||m||b||g||w||S||_)&&(a={...a, services:d})` replaces the estimate's services with the filtered map. That is the `services: []` the recorded publishes saw.",
+    "activeOnlyMap": "9289136: `r.awsServices.forEach(t=>{if(\"true\"===t.isActive){... n.set(t.serviceCode,...)}})`. An inactive entry contributes no definition, which is also why a row for such a code is named by its template id - src/engine/service.ts:72-96 already documents this and models it.",
+    "bulkImport": "8935340: the Bulk import service list is `e.serviceList.filter(e=>e.isActive&&e.bulkImportEnabled&&...)`, so an isActive \"false\" entry cannot appear there either. Checked on the page as well: the Add service and Bulk import lists are the only service pickers live has.",
+    "bannerCopy": "8989339: the reason live itself gives for this code is a globalnotice string under key `CodeGuru`: \"If you generated estimates for CodeGuru Reviewer between March 18, 2021 10:00 GMT and April 5, 2021 15:00 GMT, your estimates are no longer accurate due to a pricing plan change. Please create new estimates at\" + link \"CodeGuru Reviewer calculator.\" That banner is unreachable: the filter hard-codes `isCodeGuruServiceDown:!1` (9294197), and the banner component (8988165) picks its text with isServiceDown first, so a dropped CodeGuru row would print the DynamoDB copy if it printed anything. On this build the page shows no banner at all - only Empty Estimate."
+  },
+  "liveServedProduct": {
+    "what": "Live's own payload for the product live sells (amazonCodeGuru), created in the live UI, so it is live's specification and not ours.",
+    "link": "https://calculator.aws/#/estimate?id=48f661a7065e4f4d6ebadacb801f81cb31bff54a",
+    "built": "Opened #/addService/amazonCodeGuru (which becomes #/createCalculator/CodeGuruReviewer), left the region at US East (Ohio), set Total number of repositories = 2 and Average lines of code (LOC) per repository = 250000, left the additional-full-repository-scans dropdown at No, used Save and view summary, then Share -> Agree and continue -> the public share link below.",
+    "readOnlyPage": "130.00 USD monthly / 0.00 USD upfront / 1,560.00 USD for 12 months, one row \"Amazon CodeGuru Reviewer\", config summary \"Total number of repositories (2), Average lines of code (LOC) per repository (250000), Do you plan to run additional full repository scans? (No)\". `node bin/aws-calc-axi.js verify` on the link: pass, monthly 130.00 USD, stored service amazonCodeGuru 130.",
+    "editorRecompute": "Update estimate -> the row shows status `-` (not Read-only Info), 0.00 USD upfront, 130.00 USD monthly, US East (Ohio). The oracle is a real recompute for this code, so a receipt for amazonCodeGuru is possible - and one exists (receipts/prep-d-01.json).",
+    "storedPayload": {
+      "name": "My Estimate",
+      "services": {
+        "amazonCodeGuru-350ee67d-2971-4b3a-8ea0-c1e939942be2": {
+          "calculationComponents": {
+            "Total_number_of_repositories": {
+              "value": "2"
+            },
+            "Lines_of_code_(LOC)_per_repository": {
+              "value": "250000"
+            },
+            "additionalRepScan": {
+              "value": "0"
+            }
+          },
+          "serviceCode": "amazonCodeGuru",
+          "region": "us-east-2",
+          "estimateFor": "template_0",
+          "version": "0.0.22",
+          "description": null,
+          "serviceCost": {
+            "monthly": 130
+          },
+          "serviceName": "Amazon CodeGuru Reviewer",
+          "regionName": "US East (Ohio)",
+          "configSummary": "Total number of repositories (2), Average lines of code (LOC) per repository (250000), Do you plan to run additional full repository scans? (No)"
+        }
+      },
+      "groups": {},
+      "groupSubtotal": {
+        "monthly": 130
+      },
+      "totalCost": {
+        "monthly": 130,
+        "upfront": 0
+      },
+      "support": {},
+      "metaData": {
+        "locale": "en_US",
+        "currency": "USD",
+        "createdOn": "2026-11-30T14:03:51.050Z",
+        "source": "calculator-platform",
+        "estimateId": "48f661a7065e4f4d6ebadacb801f81cb31bff54a"
+      }
+    }
+  },
+  "diffAgainstOurs": {
+    "config": "the same values as the live form, built as an estimate file: `code: amazonCodeGuru`, `region: us-east-2`, `Total_number_of_repositories: 2`, `Lines_of_code_(LOC)_per_repository: 250000`, `additionalRepScan: \"0\"`.",
+    "ourEngineMonthly": 130,
+    "liveMonthly": 130,
+    "summaryMatches": "Our configSummary is byte-identical to live's: \"Total number of repositories (2), Average lines of code (LOC) per repository (250000), Do you plan to run additional full repository scans? (No)\".",
+    "differences": [
+      "Total_number_of_repositories.value: live saves the string \"2\"; we save the number 2.",
+      "Lines_of_code_(LOC)_per_repository.value: live saves the string \"250000\"; we save the number 250000.",
+      "Everything else matches byte for byte: serviceCode, region, estimateFor template_0, version 0.0.22, serviceName, regionName, description null, serviceCost.monthly 130, the additionalRepScan string \"0\", and the configSummary text. Our payload adds no extra components and drops none."
+    ],
+    "ourPayload": {
+      "services": {
+        "amazonCodeGuru-<uuid>": {
+          "calculationComponents": {
+            "Total_number_of_repositories": {
+              "value": 2
+            },
+            "Lines_of_code_(LOC)_per_repository": {
+              "value": 250000
+            },
+            "additionalRepScan": {
+              "value": "0"
+            }
+          },
+          "serviceCode": "amazonCodeGuru",
+          "region": "us-east-2",
+          "estimateFor": "template_0",
+          "version": "0.0.22",
+          "description": null,
+          "serviceCost": {
+            "monthly": 130
+          },
+          "serviceName": "Amazon CodeGuru Reviewer",
+          "regionName": "US East (Ohio)",
+          "configSummary": "Total number of repositories (2), Average lines of code (LOC) per repository (250000), Do you plan to run additional full repository scans? (No)"
+        }
+      },
+      "groups": {},
+      "totalCost": {
+        "monthly": 130,
+        "upfront": 0
+      }
+    },
+    "doesTheDiffMatter": "No. Live rehydrates numeric values for this definition: the existing receipt link https://calculator.aws/#/estimate?id=49895cdcf226fa3836d4dab0b65d0bb1a0f16902 was opened and updated this session and its CodeGuru row shows status `-` with 10.00 USD and the full config summary, i.e. live recomputed our numeric payload rather than echoing it. The w42 windows probe also records live storing its own numeric fields as strings, so string-valued numericInput is live's habit, not a rule our payload breaks.",
+    "whyNotFixedHere": "The fix would be ours (src/engine/inputs.ts saves numericInput values as numbers), but it is not this service's blocker, it is not required by any failing receipt, and it has a ledger-wide cost: pricedConfiguration (src/contract.ts:169) hashes calculationComponents as they are saved, so changing the JSON type of every numericInput value changes payloadHash for every numericInput service and reverifyState (src/ledger.ts:2369) would mark those receipts stale, or force a PRICED_CONFIGURATION_VERSION bump that drops them to the facts-only comparison. That migration needs its own diff, its own before/after editor evidence, and a full re-read; doing it here on one sample to make a code that live deletes look tidier would be the kind of unproven broad change the evidence rules exist to stop. Nothing in the codeGuruReviewer outcome depends on it."
+  },
+  "codeGuruReviewerToday": {
+    "ourFixture": "examples/stale-zero-codeguru.yaml (6 inputs: 10 developers, 10 PRs, 10 files, 100 LOC, 2 revisions, 20 LOC per revision)",
+    "ourFigure": "0.00 monthly, 0.00 upfront, empty calculationComponents, row name template_0, empty configSummary",
+    "ourPublishedLink": "https://calculator.aws/#/estimate?id=efeb0dc8594eff43d37107e288f67e471b3b4b0e",
+    "readOnlyPage": "0.00 USD / 0.00 USD / 0.00 USD, table shows \"Empty Estimate\" and \"You don't have any estimates to display\", no service row, no error page, no banner. Re-measured this session.",
+    "editorRecompute": "After Update estimate: still Empty Estimate, no rows, so there is no status, no row cost and no state total to compare. The oracle has nothing to recompute, which is the difference between this code and the four advisory pages proved in FINDINGS section 29.",
+    "rehydrationState": "sessionStorage awspc-root-estimate-v1 after Update estimate: {\"estimate\":{\"name\":\"axi-e2e stale zero codeguru reviewer\",\"services\":{},\"groups\":{},\"groupSubtotal\":{},\"totalCost\":{\"monthly\":0,\"upfront\":0},...}} - live rewrote its own in-memory estimate without the service."
+  },
+  "receiptsConsideredAndRejected": [
+    "Post our codeGuruReviewer payload and take the read-only 0.00 as a render: rejected. The page renders \"Empty Estimate\" with no service row; there is no row to match, and the editor deletes it again, so neither gate exists.",
+    "Post it and take the editor 0.00 as a recompute: rejected. Live has deleted the service before computing; the 0.00 is the total of an empty estimate, not of this service.",
+    "Take live's amazonCodeGuru link as a codeGuruReviewer receipt: rejected as a codeGuruReviewer receipt, because the service code, definition version and saved components are amazonCodeGuru's. It is a real receipt for that code (prep-d-01 holds the ledger row), and it is the only spot where this product is proved.",
+    "Hand-write a codeGuruReviewer payload with the six inputs saved to see whether live keeps the row: rejected before trying, because the delete is unconditional on the service code, not on the payload. The bundle is the proof and a hand-written payload cannot override it."
+  ],
+  "recordedClaimCorrections": [
+    "FINDINGS section 25 records #/addService/<code> answering \"Sorry, something went wrong. Return to the AWS Pricing Calculator\" for the four stale/deprecated codes. In this session, on the same bundle (sha256 adbd5f41), that page does not appear: #/addService/codeGuruReviewer, #/createCalculator/codeGuruReviewer, #/addService/amazonS3 and #/addService/amazonChime all land on https://calculator.aws/#/addService within 0.6 s, title \"Add service - AWS Pricing Calculator\", with the service list rendered and \"Sorry\" absent from the body. The error state still exists in the bundle (addService page hasError branch at 9297215), so the earlier measurement was probably a transient definition fetch failure. Either way the route refusal is real and now silent: no configuration page, no explanation.",
+    "FINDINGS section 25 says \"neither definition has a serviceName\", which explains the template-id row name by a property the files do not have: /data/codeGuruReviewer/en_US.json carries serviceName \"Amazon CodeGuru Reviewer Test\" (0.0.14) and /data/amazonS3/en_US.json carries \"Amazon S3\" (0.0.1). The real cause is the isActive-only definition map (bundle 9289136), so no definition exists to name the row and it falls back to estimateFor - exactly what src/engine/service.ts:72-96 already says.",
+    "The recorded \"live discards the service at rehydration\" understates it: live deletes it by service code, also inside groups, without a date test, and separately never loads its definition. Both walls are live-side, so no payload shape can pass either."
+  ],
+  "proves": [
+    "Live still sells CodeGuru Reviewer as amazonCodeGuru (isActive \"true\", slug CodeGuruReviewer); there is no other live route, search hit, bulk-import entry or child service for it.",
+    "For the codeGuruReviewer code live serves exactly the catalog's \"Amazon CodeGuru Reviewer Test\" definition (0.0.14), which prices on the meter \"CodeGuru per 100LinesOfCode\" that the live codeguru map does not publish in any of its 11 regions.",
+    "Live's own saved payload for amazonCodeGuru exists, prices 130.00 for 2 repositories x 250,000 LOC, and the editor recomputes that row (status `-`), so the product's live specification is measurable.",
+    "Our engine matches that specification to the cent and to every saved field except the two numericInput values' JSON type, a difference live accepts and recomputes.",
+    "No payload, ours or live's, can render a row for codeGuruReviewer: live deletes the service code during rehydration (bundle 9281190) and never registers the definition (9289136)."
+  ],
+  "doesNotProve": [
+    "That the codeGuruReviewer row is proved. It is not, and this probe is a research probe the tracker does not count.",
+    "That our save format is wrong for numericInput generally. It is a habitual-difference observation; live's rehydration accepts numbers and this session re-verified it on a passing receipt.",
+    "That live will keep refusing forever. The delete list is a constant in the shipped bundle; a future build could drop it, and then the definition is still inactive and still names a missing meter."
+  ],
+  "whatWouldChangeThis": [
+    "A live build that removes codeGuruReviewer from the delete list at 9280944 and re-activates the catalog entry, plus a price map that publishes \"CodeGuru per 100LinesOfCode\". Only then could live's UI create a payload for the code, and only then would a receipt be worth chasing.",
+    "If the coordinator wants the product's proof to name this row, amazonCodeGuru is the code to point at: prep-d-01 already holds a passing receipt for it, and this session re-verified that link's editor recompute today."
+  ],
+  "engineFixesMadeInThisSession": [],
+  "engineFixesNotMade": "No engine or fixture change was made. The only diff against live is the numericInput string-vs-number save shape, which live accepts and which is not this service's blocker (see diffAgainstOurs.whyNotFixedHere). Changing examples/ or the tracker text is the coordinator's job at landing."
+}

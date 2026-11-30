@@ -1,0 +1,152 @@
+name: axi-e2e Prep A 10
+currency: USD
+locale: en_US
+services:
+  - code: amazonPolly
+    region: us-east-1
+    subServices:
+      - code: neuralTextToSpeech
+        set:
+          Number_of_requests_ntts:
+            value: 20
+            unit: perMonth
+          Number_of_characters_per_request_ntts: 20
+      - code: standardTextToSpeechTts
+        set:
+          Number_of_requests:
+            value: 100
+            unit: perMonth
+          Number_of_characters_per_request: 100
+      - code: longFormTextToSpeech
+        set:
+          Number_of_requests:
+            value: 20
+            unit: perMonth
+          Number_of_characters_per_request: 20
+      - code: generativeTextToSpeech
+        set:
+          Number_of_requests:
+            value: 20
+            unit: perMonth
+          Number_of_characters_per_request: 20
+  - code: awsStepFunctions
+    region: us-east-2
+    subServices:
+      - code: stepFunctionStandard
+        set:
+          stateTransition: 100
+          numberOfExecutions:
+            value: 100
+            unit: perMonth
+  - code: aWSTransferForSFTP
+    region: us-east-2
+    subServices:
+      - code: as2
+        set:
+          msgSentUnder: 10
+          msgReceivedUnder: 10
+  - code: awsElasticDisasterRecovery
+    region: us-east-2
+    subServices:
+      - code: awsDrsRecoveryReplication
+        set:
+          numberOnPremiseServerReplicated: 10
+          numberOfDisk: 10
+          avgChangeRateOfDisk: 50
+          storageAmount:
+            value: 10
+            unit: mb|NA
+          percentOfHigherPerformance: 50
+  - code: amazonComprehendMedical
+    region: us-east-2
+    subServices:
+      - code: medicalNamedEntityAndRelationshipExtractionNeReApi
+        set:
+          Number_of_text_(utf-8)_documents: 10
+          Average_characters_in_a_document: 10
+          Number_of_text_(utf-8)_documents_a: 10
+          Average_characters_in_a_document_a: 10
+  - code: awsSnowball
+    region: us-east-2
+    subServices:
+      - code: snowballEdgeComputeOptimizedWithEc2ComputeInstances
+        set:
+          numberOfDevices_upFront: 1
+          storageAmount:
+            value: 100
+            unit: gb|NA
+  - code: amazonBedrockAgentCore
+    region: us-east-2
+    subServices:
+      - code: agentCoreRuntime
+        set:
+          Number_of_agentsessions_per_month: 10
+          Average_session_duration_seconds: 10
+          IO_wait_time_percentage: 50
+          Average_vCPU_excluding_IO_wait: 10
+          Average_session_memory_GB: 10
+  - code: amazonRekognition
+    region: us-east-2
+    subServices:
+      - code: rekognitionImage
+        set:
+          labelsAPI:
+            value: 20
+            unit: perMonth
+          contentModerationAPI:
+            value: 20
+            unit: perMonth
+          detectTextAPI:
+            value: 20
+            unit: perMonth
+          celebrityAPI:
+            value: 20
+            unit: perMonth
+          PPEAPI:
+            value: 20
+            unit: perMonth
+          numberOfImagesProcessedWithImageProperties:
+            value: 20
+            unit: perMonth
+          detectFacesAPI:
+            value: 20
+            unit: perMonth
+          compareFacesAPI:
+            value: 20
+            unit: perMonth
+          indexFacesAPI:
+            value: 20
+            unit: perMonth
+          associateFacesAPI:
+            value: 20
+            unit: perMonth
+          searchUsersAPI:
+            value: 20
+            unit: perMonth
+          searchUsersbyimageAPI:
+            value: 20
+            unit: perMonth
+          searchFacesAPI:
+            value: 20
+            unit: perMonth
+          searchFacesbyImageAPI:
+            value: 20
+            unit: perMonth
+          facesStored:
+            value: 20
+            unit: perMonth
+          usersStored:
+            value: 20
+            unit: perMonth
+  - code: elasticLoadBalancing
+    region: us-east-2
+    subServices:
+      - code: applicationLoadBalancer
+  - code: awsGlue
+    region: us-east-2
+    subServices:
+      - code: awsEtlJobsAndDevelopmentEndpoints
+        set:
+          durationForInteractiveSession:
+            value: 10
+            unit: min

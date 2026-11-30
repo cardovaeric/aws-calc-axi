@@ -1,0 +1,122 @@
+name: axi-e2e Prep A 06
+currency: USD
+locale: en_US
+services:
+  - code: awsWickr
+    region: us-east-1
+    set:
+      Number_of_users: 10
+      Number_of_guest_users: 10
+  - code: awsDataPipeline
+    region: us-east-1
+    set:
+      Number_of_high_frequency_activities_in_a_month: 20
+      Number_of_low_frequency_activities_in_a_month: 20
+      Number_of_inactive_pipelines_per_month: 20
+      Number_of_high_frequency_activities_in_a_month_OP: 20
+      Number_of_low_frequency_activities_in_a_month_OP: 20
+      Number_of_inactive_pipelines_per_month_OP: 20
+  - code: awsIoTDeviceManagement
+    region: us-east-2
+    set:
+      indexUpdates: 20
+      deviceUpdates: 20
+      dataPerIndexUpdate:
+        value: 20
+        unit: bytes|NA
+      indexQueries: 20
+      remoteActions: 20
+      secureTunnels: 20
+      thingsRegistration: 20
+      commandExecutions: 20
+  - code: amazonFraudDetector
+    region: us-east-2
+    set:
+      dataProcessed:
+        value: 20
+        unit: mb|NA
+      numberOfModeVersions: 20
+      timeFortrainingPerModel: 20
+      numberOfModelsHosted: 20
+      numberOfPredictionsOFI: 20
+      numberOfPredictionsTFI: 20
+      numberOfPredictionsRFI: 20
+  - code: awsCloudMap
+    region: us-east-2
+    set:
+      numberNonECSResources: 20
+      numRegisteredResourcesAPI: 20
+      numberOfAPIcall:
+        value: 20
+        unit: perSecond
+      numRegisteredResourcesDNS: 20
+      numberOfHostedZones: 20
+      numberOfQueries:
+        value: 20
+        unit: perSecond
+  - code: awsIoTAnalytics
+    region: us-east-2
+    set:
+      Number_of_IoT_devices: 20
+      Data_generation_by_each_device:
+        value: 20
+        unit: kb|month
+      Number_of_data_pipelines: 20
+      Data_queried_per_month:
+        value: 20
+        unit: kb|month
+      Number_of_queries: 20
+      Data_scanned_per_query:
+        value: 20
+        unit: mb|NA
+      Number_of_queries_1: 20
+      Average_ACU_execution_time:
+        value: 20
+        unit: sec
+  - code: awsLakeFormation
+    region: us-east-2
+    set:
+      dataScanned:
+        value: 20
+        unit: gb|NA
+      Storage: 20
+      Request: 20
+      numberOfTables: 20
+      numberOfSmallFiles: 20
+      sizeOfSmallFile:
+        value: 20
+        unit: mb|NA
+  - code: amazonPinpoint
+    region: us-east-2
+    set:
+      numberInAppMessageRequests:
+        value: 1000
+        unit: perDay
+      numberOfEmails:
+        value: 1000
+        unit: perDay
+      numberOfPushNotifications:
+        value: 1000
+        unit: perDay
+      numberMTAs:
+        value: 1000
+        unit: perMonth
+      numberOfEvents:
+        value: 1000
+        unit: perDay
+  - code: amazonHealthImaging
+    region: us-east-1
+    set:
+      Storage_per_Month:
+        value: 10
+        unit: mb|month
+  - code: awsIoTDeviceDefender
+    region: us-east-2
+    set:
+      auditDevices: 20
+      detectDevices: 20
+      detectMetrics: 20
+      frequencyMetricsReported: 20
+      detectMLDevices: 20
+      detectMLMetrics: 20
+      frequencyMLMetricsReported: 20

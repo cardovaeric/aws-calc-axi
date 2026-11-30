@@ -1,0 +1,43 @@
+name: axi-e2e Prep A 02
+currency: USD
+locale: en_US
+services:
+  - code: awsCloudHsm
+    region: us-east-2
+    set:
+      totalNumberOfHSMs: 20
+      totalNumberOfHSMs_2: 20
+  - code: awsPaymentCryptography
+    region: us-east-2
+  - code: awsCostExplorer
+    region: us-east-1
+    set:
+      Number_of_API_requests: 20
+      Number_of_UsageRecords_PerMonth: 20
+  - code: awsApplicationMigrationSvc
+    region: us-east-2
+    set:
+      numberOfServers: 20
+      numberOfHours: 20
+  - code: awsTelcoNetworkBuilder
+    region: us-east-1
+  - code: awsAppFabric
+    region: us-east-1
+  - code: awsCodePipeline
+    region: us-east-2
+    set:
+      numberOfPipelines: 20
+      numberOfPipelines_v2: 20
+  - code: awsSecretsManager
+    region: us-east-2
+  - code: aWSDataSync
+    region: us-east-2
+    set:
+      sizeOfDataCopied:
+        value: 10
+        unit: gb|NA
+      sizeOfDataCopied_enhanced:
+        value: 10
+        unit: gb|NA
+  - code: awsIoTFleetWise
+    region: us-east-1

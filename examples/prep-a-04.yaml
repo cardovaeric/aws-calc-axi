@@ -1,0 +1,95 @@
+name: axi-e2e Prep A 04
+currency: USD
+locale: en_US
+services:
+  - code: amazonLookoutForEquipment
+    region: us-east-1
+    set:
+      Average_amount_of_data_to_be_ingested_per_month_per_asset:
+        value: 2
+        unit: gb|NA
+  - code: awsWebApplicationFirewall
+    region: us-east-2
+    set:
+      numberOfWebAcls:
+        value: 20
+        unit: perMonth
+      numberOfRulesPerWebAcl:
+        value: 20
+        unit: perMonth
+      numberOfRuleGroupsPerWebAcl:
+        value: 20
+        unit: perMonth
+      numberOfRulesPerRuleGroup:
+        value: 20
+        unit: perMonth
+      numberOfManangedRules:
+        value: 20
+        unit: perMonth
+      numberOfWebRequests:
+        value: 20
+        unit: perMonth
+  - code: awsAuditManager
+    region: us-east-2
+    set:
+      numberOfAccounts: 20
+      numberOfResources: 20
+      numberOfConfigurationSnapshot:
+        value: 20
+        unit: perMonth
+      numberofConfigurationChange:
+        value: 20
+        unit: perMonth
+      numberofComplianceCheck:
+        value: 20
+        unit: perMonth
+  - code: awsFaultINjectorSimulator
+    region: us-east-2
+  - code: awsIoTThingsGraph
+    region: us-east-1
+    set:
+      numberOfFlows: 20
+      numberOfStepsExecutedperFlow: 20
+      numberOfLocations: 20
+      numberOfExecutionsperFlow:
+        value: 20
+        unit: perMonth
+      numberOfDeploymentsperLocation:
+        value: 20
+        unit: perMonth
+  - code: amazonCodeGuru
+    region: us-east-2
+  - code: amazonQBusiness
+    region: us-east-2
+    set:
+      Number_of_Lite_licences: 20
+      Number_of_Pro_licences: 20
+      Number_of_documents_(Enterprise): 20
+      Number_of_documents_(Starter): 20
+  - code: awsConfig
+    region: us-east-2
+    set:
+      numberOfConfigrationItemsRecorded: 20
+      Number_of_Periodic_Configuration_items_recorded: 20
+      numberOfAWSConfigRuleEvaluations: 20
+      numberOfConformancePackEvaluations: 20
+  - code: awsKeyManagementService
+    region: us-east-2
+  - code: amazonElasticTranscoder
+    region: us-east-1
+    set:
+      videoAssetsTranscodingFrequency:
+        value: 20
+        unit: perMonth
+      averageDurationOfVideoAssets:
+        value: 20
+        unit: min
+      countOFSDOutputs: 20
+      countOFHDOutputs: 20
+      audioAssetsTranscodingFrequency:
+        value: 20
+        unit: perMonth
+      averageDurationOfAudioAssets:
+        value: 20
+        unit: min
+      countOFAudioOutputs: 20

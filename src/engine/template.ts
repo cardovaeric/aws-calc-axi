@@ -30,6 +30,19 @@ import {
   type Ec2StrategyState,
 } from "./ec2.ts";
 import type { Ec2Prefetch } from "./ec2-loader.ts";
+import type { WindowsPrefetch } from "./windows-loader.ts";
+import {
+  asNumber,
+  groupStorageVolumes,
+  instanceRateCosts,
+  instanceUpfrontCosts,
+  sqlLicenseCores,
+  storageMath,
+  type StorageLimits,
+  type StoragePriceSet,
+  type WindowsMachine,
+  type WindowsStrategy,
+} from "./windows-workloads.ts";
 
 export interface TemplateContext {
   definition: ServiceDefinition;
@@ -46,6 +59,8 @@ export interface TemplateContext {
   columnForms: Map<string, ColumnFormPricingData>;
   /** Prefetched EC2 instance index for the template's ec2PriceFetcher. */
   ec2?: Ec2Prefetch | undefined;
+  /** Prefetched windowsWorkloads state (tenancy, machines, price sets). */
+  windows?: WindowsPrefetch | undefined;
 }
 
 interface Runtime {
@@ -267,6 +282,7 @@ function precomputeInputs(
       regionCodeByName: context.regionCodeByName,
       columnForms: context.columnForms,
       ...(context.ec2 ? { ec2: context.ec2 } : {}),
+      ...(context.windows ? { windows: context.windows } : {}),
       get: (id) => runtime.values.get(id) as EngineValue,
     });
     precomputed.set(component.id, result);
@@ -288,6 +304,9 @@ function applyInputResult(
     runtime.values.set(id, value);
   }
   if (result.saved) runtime.saved[component.id] = result.saved;
+  for (const [id, saved] of Object.entries(result.extraSaved ?? {})) {
+    runtime.saved[id] = saved;
+  }
   if (result.configSummary) runtime.summary.push(result.configSummary);
 }
 
@@ -334,6 +353,7 @@ function evaluateComponent(
       evaluatePathPriceDisplay(runtime, component);
       return;
     }
+    if (evaluateWindowsDisplay(runtime, component, context)) return;
     if (DISPLAY_ONLY_SUBTYPES.has(component.subType ?? "")) {
       runtime.values.set(component.id, 0);
       return;
@@ -357,6 +377,7 @@ function evaluateComponent(
       regionCodeByName: context.regionCodeByName,
       columnForms: context.columnForms,
       ...(context.ec2 ? { ec2: context.ec2 } : {}),
+      ...(context.windows ? { windows: context.windows } : {}),
       get: (id) => runtime.values.get(id) as EngineValue,
     });
     runtime.values.set(component.id, result.value);
@@ -364,6 +385,9 @@ function evaluateComponent(
       runtime.values.set(id, value);
     }
     if (result.saved) runtime.saved[component.id] = result.saved;
+    for (const [id, saved] of Object.entries(result.extraSaved ?? {})) {
+      runtime.saved[id] = saved;
+    }
     if (result.configSummary) runtime.summary.push(result.configSummary);
     return;
   }
@@ -543,6 +567,10 @@ function evaluatePricingComponent(
       runtime.values.set(component.id, value);
       return;
     }
+    case "workloadStoragePricing": {
+      evaluateWorkloadStoragePricing(runtime, component, pricingContext);
+      return;
+    }
     default:
       throw new UnsupportedComponentError({
         serviceCode: pricingContext.serviceCode,
@@ -559,6 +587,7 @@ function evaluateMathsComponent(
   component: Component,
   context: TemplateContext
 ): void {
+  if (evaluateWindowsMaths(runtime, component, context)) return;
   const subType = component.subType ?? "basicMaths";
   const get = (id: string): unknown => runtime.values.get(id);
 
@@ -693,4 +722,489 @@ function evaluateEc2AdvanceMaths(
   const tenancy = ec2Tenancy(runtime.values.get(tenancyId));
   const values = advancePricingFromState(state as Ec2StrategyState, tenancy);
   runtime.values.set(component.id, values);
+}
+
+/* ------------------------------------------------------------------------- *
+ * windowsWorkloads components
+ * ------------------------------------------------------------------------- */
+
+function windowsRuntime(context: TemplateContext): WindowsPrefetch {
+  if (!context.windows) {
+    throw new EngineError(
+      `windowsWorkloads component needs the prefetched workload state in ` +
+        `${context.definition.serviceCode}/${context.template.id}`,
+      "UNSUPPORTED_COMPONENT",
+      { componentId: "windowsWorkloads" }
+    );
+  }
+  return context.windows;
+}
+
+function windowsMachineFor(
+  context: TemplateContext,
+  componentId: string
+): WindowsMachine {
+  const windows = windowsRuntime(context);
+  const index = componentId.lastIndexOf("_");
+  const machine = index < 0 ? undefined : windows.machines.get(componentId.slice(index + 1));
+  if (!machine) {
+    throw new EngineError(
+      `windowsWorkloads machine "${componentId}" has no resolved machine`,
+      "MISSING_INPUT",
+      { componentId }
+    );
+  }
+  return machine;
+}
+
+/** The pricing strategy the maths components read (live `attributeId`). */
+function windowsStrategy(runtime: Runtime): WindowsStrategy {
+  const state = runtime.values.get("pricingStrategy");
+  const record =
+    typeof state === "object" && state !== null ? (state as Record<string, unknown>) : {};
+  const attributeId = String(record["attributeId"] ?? "");
+  const [model = "", term = "", payment = ""] = attributeId.split(":");
+  if (attributeId === "") {
+    throw new EngineError(
+      `windowsWorkloads needs the pricingStrategy value before the instance maths`,
+      "MISSING_INPUT",
+      { componentId: "pricingStrategy" }
+    );
+  }
+  return { attributeId, model, term, payment };
+}
+
+/**
+ * `workloadStoragePricing` (live `Ro`/`No`, bundle 703800): every storage type
+ * is one metered unit of the `ebs` mapping, written as its own component id.
+ */
+function evaluateWorkloadStoragePricing(
+  runtime: Runtime,
+  component: Component,
+  pricingContext: PricingContext
+): void {
+  const storageTypes =
+    typeof component["storageTypes"] === "object" && component["storageTypes"] !== null
+      ? (component["storageTypes"] as Record<string, unknown>)
+      : {};
+  const prices: Record<string, number> = {};
+  for (const [storageType, meter] of Object.entries(storageTypes)) {
+    if (typeof meter !== "string" || meter === "") continue;
+    const price = pricingContext.prices.requirePrice("ebs", meter);
+    prices[storageType] = price;
+    runtime.values.set(storageType, price);
+  }
+  runtime.values.set(component.id, prices);
+}
+
+/** Storage price set the maths reads: one runtime value per storage type. */
+function storagePrices(component: Component, runtime: Runtime): StoragePriceSet {
+  const types = Array.isArray(component["storageTypes"])
+    ? (component["storageTypes"] as unknown[])
+    : [];
+  const prices: StoragePriceSet = {};
+  for (const type of types) {
+    if (typeof type !== "string") continue;
+    const raw = runtime.values.get(type);
+    const value = Number(raw);
+    if (!Number.isFinite(value)) {
+      throw new EngineError(
+        `workloadStorageMath "${component.id}" has no price for storage type "${type}"`,
+        "MISSING_PRICE",
+        { componentId: component.id, storageType: type }
+      );
+    }
+    prices[type] = value;
+  }
+  return prices;
+}
+
+function storageLimits(component: Component): StorageLimits {
+  const limits = component["storageParametersLimit"];
+  return typeof limits === "object" && limits !== null
+    ? (limits as StorageLimits)
+    : {};
+}
+
+function strategyModelKey(strategy: WindowsStrategy): string {
+  return strategy.attributeId.split(":")[0] ?? "";
+}
+
+function record0(value: unknown): Record<string, unknown> {
+  return typeof value === "object" && value !== null
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+/**
+ * `workloadInstanceMath` (module 561, bundle 2422380). One entry per dynamic
+ * card, the EC2 rate/upfront costs, and the five model subtotals plus the
+ * upfront subtotal the sibling `priceDisplay` rows read.
+ */
+function evaluateWorkloadInstanceMath(
+  runtime: Runtime,
+  component: Component,
+  context: TemplateContext
+): void {
+  const windows = windowsRuntime(context);
+  const strategy = windowsStrategy(runtime);
+  const decimals = typeof component["decimalPlaces"] === "number" ? component["decimalPlaces"] : 2;
+  const value: Record<string, unknown> = {};
+  let monthlyTotal = 0;
+  let upfrontTotal = 0;
+  for (const id of windows.machineIds) {
+    const machine = windows.machines.get(id);
+    if (!machine) continue;
+    const rateCosts = instanceRateCosts(machine.instance, strategy, machine.quantity, decimals);
+    const upfrontCosts = instanceUpfrontCosts(
+      machine.instance,
+      strategy,
+      machine.quantity,
+      decimals
+    );
+    if (!rateCosts || !upfrontCosts) {
+      throw new EngineError(
+        `no ${strategy.attributeId} rate for ${machine.instance.instanceType} ` +
+          `(${machine.operatingSystemName}/${machine.preInstalledSw})`,
+        "MISSING_PRICE",
+        { componentId: component.id, instanceType: machine.instance.instanceType, plan: strategy.attributeId }
+      );
+    }
+    monthlyTotal += rateCosts.totalMonthlyCost;
+    upfrontTotal += upfrontCosts.totalUpfrontCost;
+    value[id] = {
+      instanceType: machine.instance,
+      quantity: machine.quantity,
+      sqlServer: machine.sqlServerVersion,
+      vcpus: machine.optimizeCpus,
+      windowsServer: machine.operatingSystem,
+      rateCosts,
+      upfrontCosts,
+    };
+  }
+
+  const subTotalIds = record0(component["subTotalIds"]);
+  const monthlyIds = record0(subTotalIds["monthly"]);
+  const selected = strategyModelKey(strategy);
+  for (const [key, id] of Object.entries(monthlyIds)) {
+    if (typeof id !== "string") continue;
+    runtime.values.set(id, key === selected ? monthlyTotal : 0);
+  }
+  const upfrontId = subTotalIds["upfront"];
+  if (typeof upfrontId === "string") runtime.values.set(upfrontId, upfrontTotal);
+  runtime.values.set(component.id, value);
+
+  const saved = Object.fromEntries(
+    Object.entries(value).map(([id, entry]) => {
+      const record = entry as {
+        instanceType: { attributes: Record<string, string> };
+        quantity: number;
+        sqlServer: string;
+        vcpus: number;
+        windowsServer: string;
+      };
+      return [
+        id,
+        {
+          instanceType: record.instanceType.attributes["aws:ec2:instanceType"],
+          quantity: record.quantity,
+          sqlServer: record.sqlServer,
+          vcpus: record.vcpus,
+          windowsServer: record.windowsServer,
+        },
+      ];
+    })
+  );
+  runtime.saved[component.id] = {
+    value: saved,
+  } as unknown as CalculationComponents[string];
+}
+
+/**
+ * `workloadStorageMath` (module 562, bundle 2428800): per dynamic card and per
+ * storage type, the EBS storage/IOPS/throughput cost, plus the storage subtotal
+ * (`totalStorageCost`).
+ */
+function evaluateWorkloadStorageMath(
+  runtime: Runtime,
+  component: Component,
+  context: TemplateContext
+): void {
+  const windows = windowsRuntime(context);
+  const decimals = typeof component["decimalPlaces"] === "number" ? component["decimalPlaces"] : 2;
+  const prices = storagePrices(component, runtime);
+  const limits = storageLimits(component);
+  const value: Record<string, unknown> = {};
+  let monthlySubtotal = 0;
+  for (const id of windows.machineIds) {
+    const machine = windows.machines.get(id);
+    if (!machine) continue;
+    const grouped = groupStorageVolumes(machine.storage);
+    const result = storageMath(grouped, machine.quantity, prices, limits, decimals);
+    monthlySubtotal += result.monthlySubtotal;
+    value[id] = result.storageMath;
+  }
+  const subTotalId = component["subTotalId"];
+  if (typeof subTotalId === "string") runtime.values.set(subTotalId, monthlySubtotal);
+  runtime.values.set(component.id, value);
+
+  const saved: Record<string, unknown> = {};
+  for (const [machineId, types] of Object.entries(value)) {
+    const record = types as Record<string, Array<Record<string, unknown>>>;
+    const perType: Record<string, unknown> = {};
+    for (const [type, volumes] of Object.entries(record)) {
+      perType[type] = volumes.map((volume) => ({
+        iops: volume["iops"],
+        throughput: volume["throughput"],
+        volumeCount: volume["volumeCount"],
+        volumeSize: volume["volumeSize"],
+      }));
+    }
+    saved[machineId] = perType;
+  }
+  runtime.saved[component.id] = { value: saved } as unknown as CalculationComponents[string];
+}
+
+/**
+ * `dedicatedHostsMath` (module 703, bundle 2845333): the dedicated-host totals
+ * are the sum of the cost table rows. Live only fills that table from the
+ * `WSPCDedicatedHost` recommendation job (`Aa`/`Ua`), which the bundle cannot
+ * reproduce; without it this component has nothing to add up.
+ */
+function evaluateDedicatedHostsMath(runtime: Runtime, component: Component): void {
+  const items = runtime.values.get("dhCostTableAllItems");
+  if (!Array.isArray(items)) {
+    throw new EngineError(
+      "dedicatedHostsMath needs the dedicated-host cost table, which live fills " +
+        "from the WSPCDedicatedHost recommendation job " +
+        "(analysis/bundle.js 748190/764473). That job is server-side and cannot " +
+        "be reproduced from the bundle; the dedicated-host path fails closed.",
+      "UNSUPPORTED_COMPONENT",
+      { componentId: component.id, missing: "dhCostTableAllItems" }
+    );
+  }
+  let monthly = 0;
+  let upfront = 0;
+  for (const entry of items) {
+    const row = record0(entry);
+    monthly += asNumber(row["MonthlyCost"]);
+    upfront += asNumber(row["UpfrontCost"]);
+  }
+  const rounded = {
+    totalCostMonthly: Number(new Decimal(monthly).toFixed(2)),
+    totalCostUpfront: Number(new Decimal(upfront).toFixed(2)),
+  };
+  runtime.values.set("totalMonthlyDedicatedHostsPrice", rounded.totalCostMonthly);
+  runtime.values.set("totalUpfrontDedicatedHostsPrice", rounded.totalCostUpfront);
+  runtime.values.set(component.id, rounded);
+}
+
+/** Dispatch for the windowsWorkloads maths subtypes; false when not ours. */
+function evaluateWindowsMaths(
+  runtime: Runtime,
+  component: Component,
+  context: TemplateContext
+): boolean {
+  switch (component.subType) {
+    case "workloadInstanceMath":
+      evaluateWorkloadInstanceMath(runtime, component, context);
+      return true;
+    case "workloadStorageMath":
+      evaluateWorkloadStorageMath(runtime, component, context);
+      return true;
+    case "dedicatedHostsMath":
+      evaluateDedicatedHostsMath(runtime, component);
+      return true;
+    default:
+      return false;
+  }
+}
+
+/** Live `Ne` sqlLicenseSummary (bundle 2065100): BYOL core counts. */
+function sqlLicenseCoresFor(windows: WindowsPrefetch): {
+  standard: number;
+  enterprise: number;
+  web: number;
+} {
+  const machines = windows.machineIds
+    .map((id) => windows.machines.get(id))
+    .filter((machine): machine is WindowsMachine => machine !== undefined)
+    .map((machine) => {
+      const optimized = Math.max(machine.optimizeCpus, 4);
+      const cores = optimized !== machine.cpu ? optimized : machine.cpu;
+      return {
+        sqlServerVersion: machine.sqlServerVersion,
+        cores,
+        quantity: machine.quantity,
+        passive: machine.passiveNodes,
+      };
+    });
+  return sqlLicenseCores(machines);
+}
+
+/** Live `Fa` (bundle 770400): sum one licence type over the recommendation. */
+function licenceCores(hostToLicensesMapping: unknown, type: string): number {
+  const mapping = record0(hostToLicensesMapping);
+  let total = 0;
+  for (const entries of Object.values(mapping)) {
+    if (!Array.isArray(entries)) continue;
+    for (const entry of entries) {
+      const row = record0(entry);
+      if (row["licenseType"] === type) total += asNumber(row["licenseCount"]);
+    }
+  }
+  return total;
+}
+
+/**
+ * Display components. Each writes the value live's connected component derives
+ * (no subtotal); `instanceRecommendation` additionally provides the instance
+ * object the price fetcher and the maths read.
+ */
+function evaluateWindowsDisplay(
+  runtime: Runtime,
+  component: Component,
+  context: TemplateContext
+): boolean {
+  switch (component.subType) {
+    case "instanceRecommendation": {
+      windowsRuntime(context);
+      const machine = windowsMachineFor(context, component.id);
+      runtime.values.set(component.id, machine.instance);
+      return true;
+    }
+    case "instanceCostSummary": {
+      const windows = windowsRuntime(context);
+      const maths = record0(runtime.values.get("workloadInstanceMath"));
+      const rows = windows.machineIds
+        .filter((id) => maths[id] !== undefined)
+        .map((id) => ({ machineId: id, ...record0(maths[id]) }));
+      runtime.values.set(component.id, rows);
+      return true;
+    }
+    case "storageCostSummary": {
+      // Live's `storageCostSummary` renders the breakdown; its id is the
+      // storage subtotal id (`totalStorageCost`), which `workloadStorageMath`
+      // already wrote. Do not overwrite the number with rows.
+      return true;
+    }
+    case "instanceCostSummaryTable": {
+      runtime.values.set(component.id, instanceCostRows(context, runtime));
+      return true;
+    }
+    case "storageCostSummaryTable": {
+      runtime.values.set(component.id, storageCostRows(context, runtime));
+      return true;
+    }
+    case "sqlLicenseSummary": {
+      const windows = windowsRuntime(context);
+      const cores = sqlLicenseCoresFor(windows);
+      const value = {
+        sqlServerStandard: cores.standard,
+        sqlServerEnterprise: cores.enterprise,
+        sqlServerWeb: cores.web,
+      };
+      runtime.values.set(component.id, value);
+      runtime.saved[component.id] = { value } as unknown as CalculationComponents[string];
+      return true;
+    }
+    case "sqlSummary":
+    case "windowsSummary": {
+      const recommendation = record0(runtime.values.get("dhRecommendationWorkflow"));
+      const mapping = recommendation["hostToLicensesMapping"];
+      const value =
+        component.subType === "sqlSummary"
+          ? {
+              enterprise: licenceCores(mapping, "SQL SERVER ENTERPRISE"),
+              standard: licenceCores(mapping, "SQL SERVER STANDARD"),
+              web: licenceCores(mapping, "SQL SERVER WEB"),
+            }
+          : {
+              standard: licenceCores(mapping, "WINDOWS SERVER STANDARD"),
+              datacenter: licenceCores(mapping, "WINDOWS SERVER DATACENTER"),
+            };
+      runtime.values.set(component.id, value);
+      return true;
+    }
+    default:
+      return false;
+  }
+}
+
+interface InstanceMathEntry {
+  instanceType: { instanceType: string; attributes: Record<string, string> };
+  quantity: number;
+  rateCosts: Record<string, unknown>;
+  upfrontCosts: Record<string, unknown>;
+}
+
+/** Live `We`/`Ke` (bundle 2073300): the cost-details instance table rows. */
+function instanceCostRows(
+  context: TemplateContext,
+  runtime: Runtime
+): Array<Record<string, unknown>> {
+  const windows = windowsRuntime(context);
+  const maths = record0(runtime.values.get("workloadInstanceMath"));
+  const rows: Array<Record<string, unknown>> = [];
+  windows.machineIds.forEach((id, index) => {
+    const machine = windows.machines.get(id);
+    if (!machine) return;
+    const entry = record0(maths[id]) as unknown as InstanceMathEntry | Record<string, never>;
+    if (Object.keys(entry).length === 0) return;
+    const rateCosts = record0(entry.rateCosts);
+    const upfrontCosts = record0(entry.upfrontCosts);
+    rows.push({
+      machineSpecification: index + 1,
+      hourlyCost: rateCosts["totalHourlyCost"] ?? null,
+      monthlyCost: rateCosts["totalMonthlyCost"] ?? null,
+      firstYearCost: (
+        asNumber(rateCosts["firstYearRateCost"]) + asNumber(upfrontCosts["totalUpfrontCost"])
+      ).toFixed(2),
+      description: machine.description,
+      operatingSystem: machine.operatingSystem,
+      sqlServerVersion: machine.sqlServerVersion,
+      sqlPassiveNode: machine.passiveNodes,
+      sqlLicenseQuantity: String(Math.max(asNumber(machine.optimizeCpus), 4)),
+      instanceType: machine.instance.instanceType,
+      vCPUs: machine.instance.attributes["aws:ec2:vcpu"],
+      memory: machine.instance.attributes["aws:ec2:memory"],
+      quantity: machine.quantity,
+      optimizeCpus: machine.optimizeCpus,
+    });
+  });
+  return rows;
+}
+
+/** Live `Je` (bundle 2077900): the cost-details storage table rows. */
+function storageCostRows(
+  context: TemplateContext,
+  runtime: Runtime
+): Array<Record<string, unknown>> {
+  const windows = windowsRuntime(context);
+  const maths = record0(runtime.values.get("workloadStorageMath"));
+  const rows: Array<Record<string, unknown>> = [];
+  windows.machineIds.forEach((id, index) => {
+    const machine = windows.machines.get(id);
+    if (!machine) return;
+    const types = record0(maths[id]);
+    for (const [storageType, volumes] of Object.entries(types)) {
+      if (!Array.isArray(volumes)) continue;
+      for (const volume of volumes) {
+        const row = record0(volume);
+        rows.push({
+          storageType,
+          machineSpecification: index + 1,
+          description: machine.description,
+          unitMonthlyCost: row["unitMonthlyCost"],
+          totalMonthlyCost: row["totalMonthlyCost"],
+          firstYearCost: row["firstYearRateCost"],
+          quantity: row["volumeCount"],
+          volumeSize: row["volumeSize"],
+          iops: row["iops"],
+          throughput: row["throughput"],
+        });
+      }
+    }
+  });
+  return rows;
 }

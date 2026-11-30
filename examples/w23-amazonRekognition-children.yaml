@@ -1,0 +1,69 @@
+# W23 selector child proof: amazonRekognition.
+# One estimate carrying 5 of the selector's 5 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 amazonRekognition children
+currency: USD
+locale: en_US
+services:
+  - code: rekognitionImage
+    region: us-east-2
+    set:
+      labelsAPI:
+        value: 1000
+        unit: perMonth
+      contentModerationAPI:
+        value: 1000
+        unit: perMonth
+      detectTextAPI:
+        value: 1000
+        unit: perMonth
+      celebrityAPI:
+        value: 1000
+        unit: perMonth
+      PPEAPI:
+        value: 1000
+        unit: perMonth
+      detectFacesAPI:
+        value: 1000
+        unit: perMonth
+      compareFacesAPI:
+        value: 1000
+        unit: perMonth
+      indexFacesAPI:
+        value: 1000
+        unit: perMonth
+      searchFacesAPI:
+        value: 1000
+        unit: perMonth
+      facesStored:
+        value: 1000
+        unit: perMonth
+  - code: rekognitionVideo
+    region: us-east-2
+    set:
+      labelDetectionMin: 100
+      contentModerationMin: 100
+      textDetectionMin: 100
+      faceDetectionMin: 100
+      celebrityRecognitionMin: 100
+      faceSearchMin: 100
+      personPathingMin: 100
+      shotDetectionMin: 100
+      techCuesDetectionMin: 100
+  - code: rekognitionStreamingVideoEvents
+    region: us-east-1
+    set:
+      StreaminglabelDetectionMin: 100
+      StreamingFaceSearchMin: 100
+  - code: rekognitionCustomLabels
+    region: us-east-2
+    set:
+      durationTraining: 10
+      durationInference: 8
+      inferenceUnits: 1
+      inferenceUsage: 22
+  - code: rekognitionFaceLiveness
+    region: us-east-2
+    set:
+      Numberoffacelivenesscheckspermonth: 10000

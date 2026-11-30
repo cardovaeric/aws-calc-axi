@@ -1,0 +1,157 @@
+# W23 selector child proof: locationService.
+# One estimate carrying 6 of the selector's 6 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 locationService children
+currency: USD
+locale: en_US
+services:
+  - code: locationServiceMaps
+    region: us-east-2
+    set:
+      numberOfDynamicMapTiles:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfStaticMapTiles:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfOpenMapTiles:
+        value: 1000
+        unit: thousandPerMonth
+  - code: locationServicePlaces
+    region: us-east-2
+    set:
+      numberOfAutocompleteLabelRequests:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfAutocompleteCoreRequests:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfSuggestLabelRequests:
+        value: 100
+        unit: thousandPerMonth
+      numberOfSuggestCoreRequests:
+        value: 100
+        unit: thousandPerMonth
+      numberOfGeocodeCore:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfGeocodeAdvanced:
+        value: 100
+        unit: thousandPerMonth
+      numberOfGeocodeStored:
+        value: 10
+        unit: thousandPerMonth
+      numberOfReverseCore:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfReverseAdvanced:
+        value: 100
+        unit: thousandPerMonth
+      numberOfReverseStored:
+        value: 10
+        unit: thousandPerMonth
+      numberOfGetPlaceCore:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfGetPlaceAdvanced:
+        value: 100
+        unit: thousandPerMonth
+      numberOfGetPlaceStored:
+        value: 10
+        unit: thousandPerMonth
+      numberOfSearchTextCore:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfSearchTextAdvanced:
+        value: 100
+        unit: thousandPerMonth
+      numberOfSearchTextStored:
+        value: 10
+        unit: thousandPerMonth
+      numberOfSearchNearbyCore:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfSearchNearbyAdvanced:
+        value: 100
+        unit: thousandPerMonth
+      numberOfSearchNearbyStored:
+        value: 10
+        unit: thousandPerMonth
+  - code: locationServiceRouting
+    region: us-east-2
+    set:
+      numberOfOrigins: 10
+      numberOfdestinations: 100
+      numberOfCoreRouteCalls:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfAdvancedRouteCalls:
+        value: 100
+        unit: thousandPerMonth
+      numberOfCoreRoutes:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfAdvancedRoutes:
+        value: 100
+        unit: thousandPerMonth
+      numberOfPremiumRoutes:
+        value: 10
+        unit: thousandPerMonth
+      numberOfRoadAdvanced:
+        value: 100
+        unit: thousandPerMonth
+      numberOfPremiumRequests:
+        value: 10
+        unit: thousandPerMonth
+      numberOfOptimizeAdvanced:
+        value: 100
+        unit: thousandPerMonth
+      numberOfOptimizePremium:
+        value: 10
+        unit: thousandPerMonth
+      numberOfIsolinesAdvanced:
+        value: 100
+        unit: thousandPerMonth
+      numberOfIsolinesPremium:
+        value: 10
+        unit: thousandPerMonth
+  - code: locationServiceTracking
+    region: us-east-2
+    set:
+      numberOfPositionsWritten:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfPositionsRead:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfDevicesDeleted:
+        value: 1000
+        unit: thousandPerMonth
+      Device_Integrity_evaluated:
+        value: 1000
+        unit: thousandPerMonth
+  - code: locationServiceGeofencing
+    region: us-east-2
+    set:
+      numberOfPositionsEvaluated:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfGeofencesCreatedDeletedDescribed:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfGeofenceListRequests:
+        value: 1000
+        unit: thousandPerMonth
+      numberOfGeofenceMonthsStored:
+        value: 1000
+        unit: thousandPerMonth
+      Forecasted_geofence_events:
+        value: 1000
+        unit: thousandPerMonth
+  - code: locationServiceServiceResources
+    region: us-east-2
+    set:
+      numberOfServiceResource:
+        value: 1000
+        unit: thousandPerMonth

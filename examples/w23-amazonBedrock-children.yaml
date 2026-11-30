@@ -1,0 +1,78 @@
+# W23 selector child proof: amazonBedrock.
+# One estimate carrying 13 of the selector's 13 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 amazonBedrock children
+currency: USD
+locale: en_US
+services:
+  - code: ai21
+    region: us-east-1
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500
+  - code: amazon
+    region: us-east-2
+    set:
+      modelSelectiongeoStan: hOVX6YV0nc7dJsBt_QBM3iHB3scS6hhBba9iJNP2DHY
+      selectedModel_odgeoStan: "34444"
+      avgRequestsPerMingeoStan: 10
+      avgInputTokensPerRequestgeoStan: 1000
+      avgOutputTokensPerRequestgeoStan: 500
+  - code: anthropic
+    region: us-east-2
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500
+  - code: cohere
+    region: us-east-1
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500
+  - code: deepseek
+    region: us-east-2
+    set:
+      avgRequestsPerMinGeostan: 10
+      avgInputTokensPerRequestGeostan: 1000
+      avgOutputTokensPerRequestGeostan: 500
+  - code: lumaAi
+    region: us-east-2
+    set:
+      requestsPerBatch: 100
+  - code: meta
+    region: us-east-2
+    set:
+      avgRequestsPerMinGeostan: 10
+      avgInputTokensPerRequestGeostan: 1000
+      avgOutputTokensPerRequestGeostan: 500
+  - code: mistral
+    region: us-east-1
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500
+  - code: openAi
+    region: us-east-2
+    set:
+      avgRequestsPerMinGlobalstan: 10
+      avgInputTokensPerRequestGlobalstan: 1000
+      avgOutputTokensPerRequestGlobalstan: 500
+  - code: qwen
+    region: us-east-2
+    set:
+      avgRequestsPerMinGeostan: 10
+      avgInputTokensPerRequestGeostan: 1000
+      avgOutputTokensPerRequestGeostan: 500
+  - code: stabilityAi
+    region: us-east-2
+  - code: twelveLabs
+    region: us-east-2
+  - code: writer
+    region: us-east-2
+    set:
+      avgRequestsPerMin: 10
+      avgInputTokensPerRequest: 1000
+      avgOutputTokensPerRequest: 500

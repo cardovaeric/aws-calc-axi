@@ -1,0 +1,24 @@
+# W23 selector child proof: awsSnowball.
+# One estimate carrying 2 of the selector's 2 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 awsSnowball children
+currency: USD
+locale: en_US
+services:
+  - code: snowballEdgeComputeOptimizedWithEc2ComputeInstances
+    region: us-east-1
+    set:
+      numberOfDevices_monthly: 1
+      storageAmount:
+        value: 100
+        unit: tb|NA
+  - code: snowballEdgeStorageOptimized210TbDataTransferOnly
+    region: us-east-1
+    set:
+      numberOfDays: 15
+      numberOfDevices_onDemand: 1
+      numberOfDevicesmorethan100TB_onDemand: 1
+      storageAmount:
+        value: 100
+        unit: tb|NA

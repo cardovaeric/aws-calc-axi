@@ -1,0 +1,43 @@
+# W23 selector child proof: amazonComprehendMedical.
+# One estimate carrying 5 of the selector's 5 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 amazonComprehendMedical children
+currency: USD
+locale: en_US
+services:
+  - code: medicalNamedEntityAndRelationshipExtractionNeReApi
+    region: us-east-2
+    set:
+      Number_of_text_(utf-8)_documents: 100
+      Average_characters_in_a_document: 100
+      Number_of_text_(utf-8)_documents_a: 100
+      Average_characters_in_a_document_a: 100
+  - code: medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi
+    region: us-east-2
+    set:
+      Number_of_text_(utf-8)_documents: 100
+      Average_characters_in_a_document: 100
+      Number_of_text_(utf-8)_documents_a: 100
+      Average_characters_in_a_document_a: 100
+  - code: medicalIcd10CmOntologyLinkingApi
+    region: us-east-2
+    set:
+      Number_of_text_(utf-8)_documents: 100
+      Average_characters_in_a_document: 100
+      Number_of_text_(utf-8)_documents_a: 100
+      Average_characters_in_a_document_a: 100
+  - code: medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi
+    region: us-east-2
+    set:
+      Number_of_text_(utf-8)_documents: 100
+      Average_characters_in_a_document: 100
+      Number_of_text_(utf-8)_documents_a: 100
+      Average_characters_in_a_document_a: 100
+  - code: medicalRxNormOntologyLinkingApi
+    region: us-east-2
+    set:
+      Number_of_text_(utf-8)_documents: 100
+      Average_characters_in_a_document: 100
+      Number_of_text_(utf-8)_documents_a: 100
+      Average_characters_in_a_document_a: 100

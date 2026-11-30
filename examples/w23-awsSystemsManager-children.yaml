@@ -1,0 +1,78 @@
+# W23 selector child proof: awsSystemsManager.
+# One estimate carrying 8 of the selector's 8 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 awsSystemsManager children
+currency: USD
+locale: en_US
+services:
+  - code: awsSystemsManagerOpsCenter
+    region: us-east-2
+    set:
+      sysManagerOpsCenter_numberOfOpsItems:
+        value: 1000
+        unit: perMonth
+      sysManagerOpsCenter_numberOfOpsItemAPIRequests:
+        value: 100000
+        unit: perMonth
+  - code: awsAppConfig
+    region: us-east-2
+    set:
+      sysManagerAppConfig_numberOfTargets: 100
+      sysManagerAppConfig_numberOfAppConfigs: 10
+      sysManagerAppConfig_numberOfGetAPIRequests:
+        value: 1000
+        unit: perMinute
+      sysManagerAppConfig_numberOfConfigsReceived:
+        value: 10
+        unit: perHour
+  - code: awsSystemsManagerParameterStore
+    region: us-east-2
+    set:
+      sysManagerParamStore_numberOfStandardParameters: 100
+      sysManagerParamStore_numberOfAdvParameters: 10
+      sysManagerParamStore_numberOfAPIInteractions:
+        value: 1000
+        unit: perMinute
+  - code: awsSystemsManagerOnPremisesInstanceManagement
+    region: us-east-2
+    set:
+      sysManagerOnPrem_numberOfOnPremInstancestoManage: 100
+  - code: awsSystemsManagerDistributor
+    region: us-east-2
+    set:
+      sysManagerDist_numberOfNonAWSPackages: 100
+      sysManagerDist_nonAWSPackSize:
+        value: 10
+        unit: mb|NA
+      sysManagerDist_numberOfGetDescAPIRequests:
+        value: 1000
+        unit: perDay
+      sysManagerDist_numberOfInstalls:
+        value: 10
+        unit: perMonth
+  - code: awsSystemsManagerAutomation
+    region: us-east-2
+    set:
+      sysManagerAutomation_numberOfSteps:
+        value: 5000
+        unit: perDay
+      sysManagerAutomation_numberOfAWSExecuteSteps: 100
+      sysManagerAutomation_stepDuration:
+        value: 30
+        unit: sec
+      sysManagerAutomation_numberOfPlaybookAttachments: 10
+      sysManagerAutomation_playbookSize:
+        value: 100
+        unit: kb|NA
+  - code: justInTimeNodeAccess
+    region: us-east-2
+    set:
+      justInTime_numberOfhours: 100
+  - code: awsSystemsManagerIncidentManager
+    region: us-east-2
+    set:
+      numberOfResponsePlans: 5
+      sysManagerIncidentResponse_hours:
+        value: 100
+        unit: perMonth

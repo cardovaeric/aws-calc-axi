@@ -175,7 +175,18 @@ test("the queue lists only clean rows with no proof, and flags simulation-only r
   const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
   const queue = unprovedRows(rows);
   const simulations = simulationOnlyRows(rows);
-  assert.ok(queue.length > 0);
+  // The queue may legitimately be empty: on 2026-11-30 every clean row that a
+  // live page can prove had been proved, and the only unproved rows left were
+  // the recorded no-live-page ones, which the queue excludes by design. So
+  // assert the shape and the consistency of the list rather than its size -
+  // an emptiness check would fail exactly when the work is finished.
+  assert.equal(
+    queue.length,
+    rows.filter((row) => row.static_class === "clean" && row.ledger_receipt === "no"
+      && row.conformance_receipt === "no" && row.simulation_receipt === "no"
+      && !noLivePage(row)).length,
+    "the queue is exactly the clean unproved rows that have a live page"
+  );
   for (const entry of queue) {
     assert.equal(entry.static_class, "clean", `${entry.service_code} is clean`);
     assert.equal(entry.ledger_receipt, "no", `${entry.service_code} has no ledger receipt`);

@@ -1,0 +1,39 @@
+# AWS Elemental MediaLive output pricing, On Demand / AVC / Standard at the
+# offered SD and HD rows. The old engine hid the On Demand active-hours input
+# because the column form that exports its Reserve Type is declared later in
+# the card, and then billed every output row at 0.00.
+name: axi-e2e W11 MediaLive output pricing
+currency: USD
+locale: en_US
+services:
+  - code: mediaLiveInput1
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Reserve Type: On Demand
+        Pipeline: Standard
+        Input: AVC
+        Resolution: SD
+        Bit Rate: <10mbps
+  - code: mediaLiveOutput1
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Reserve Type: On Demand
+        Pipeline: Standard
+        Output: AVC
+        Video Quality: Standard
+        Resolution: SD
+        Bit Rate: <10mbps
+        Frame Rate: <=30fps
+  - code: mediaLiveOutput1
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Reserve Type: On Demand
+        Pipeline: Standard
+        Output: AVC
+        Video Quality: Standard
+        Resolution: HD
+        Bit Rate: 10-20mbps
+        Frame Rate: <=30fps

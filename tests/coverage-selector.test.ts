@@ -264,7 +264,11 @@ test("Amazon WorkSpaces keeps six declared children, four served and two unserve
   assert.equal(row["selector_nonclean"], "");
   assert.equal(row["selector_blockers"], "");
   assert.equal(row["static_class"], "clean");
-  assert.equal(row["priority"], "P2");
+  // The WorkSpaces Pools receipt proves the fourth served child, so the
+  // parent now has a ledger receipt and moves to the remaining-work tier.
+  assert.equal(row["priority"], "P3");
+  assert.equal(row["selector_proved"], "4 of 4");
+  assert.equal(row["ledger_receipt"], "yes");
 });
 
 test("Amazon EMR's three node children are clean now that utilization rows are native", async () => {
@@ -374,12 +378,12 @@ test("a runtime label separates an engine gap from a cache gap and a crash", () 
 test("a parent row counts the children it has proved", async () => {
   const rows = await trackerRows();
   // The counts come from the receipts: Chime SDK proves all five served
-  // children, Translate all four, WorkSpaces Personal, Core, and Managed
-  // Instances, and VPC every served child.
+  // children, Translate all four, WorkSpaces Personal, Core, Managed
+  // Instances, and Pools, and VPC every served child.
   const expected: Record<string, string> = {
     amazonChimeSdk: "5 of 5",
     amazonTranslate: "4 of 4",
-    amazonWorkSpaces: "3 of 4",
+    amazonWorkSpaces: "4 of 4",
     amazonVirtualPrivateCloud: "13 of 13",
   };
   for (const [code, proved] of Object.entries(expected)) {
@@ -387,10 +391,9 @@ test("a parent row counts the children it has proved", async () => {
     assert.ok(row, `${code} is in the tracker`);
     assert.equal(row["selector_proved"], proved, `${code} reports its proved children`);
   }
-  // The all-children rule still decides the ledger column: WorkSpaces has one
-  // served child without a receipt and reads no, while Chime SDK, Translate,
-  // and VPC read yes now that every served child is proved.
-  assert.equal(rows.find((entry) => entry["service_code"] === "amazonWorkSpaces")!["ledger_receipt"], "no");
+  // The all-children rule decides the ledger column: WorkSpaces, Chime SDK,
+  // Translate, and VPC all read yes now that every served child is proved.
+  assert.equal(rows.find((entry) => entry["service_code"] === "amazonWorkSpaces")!["ledger_receipt"], "yes");
   assert.equal(rows.find((entry) => entry["service_code"] === "amazonChimeSdk")!["ledger_receipt"], "yes");
   assert.equal(rows.find((entry) => entry["service_code"] === "amazonTranslate")!["ledger_receipt"], "yes");
   assert.equal(rows.find((entry) => entry["service_code"] === "amazonVirtualPrivateCloud")!["ledger_receipt"], "yes");

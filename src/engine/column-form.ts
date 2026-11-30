@@ -1328,7 +1328,11 @@ export function evaluateColumnForm(
         ? Number(value)
         : value;
     }
-    if (utilizationRow?.exportValueAs) {
+    if (utilizationRow?.exportValueAs && utilizationRow.selectorId) {
+      // Live only re-exports a row value when the row has a selector id to
+      // save under (`h[e.selectorId]`); a utilization row without one still
+      // prices the form but its exported hours are absent from the saved
+      // estimate and from an editor recompute.
       extraValues[utilizationRow.exportValueAs] = totalHours;
     }
     return {
@@ -1398,7 +1402,11 @@ export function evaluateColumnForm(
   monthly = Number(monthly.toFixed(4));
   upfront = Number(upfront.toFixed(4));
 
-  if (utilizationRow?.exportValueAs) {
+  if (utilizationRow?.exportValueAs && utilizationRow.selectorId) {
+    // Live only re-exports a row value when the row has a selector id to save
+    // under (`h[e.selectorId]`). RDS for SQL Server's utilization row has no
+    // selector id, so its `utilizationOut` is missing after a save/reopen and
+    // the proxy and Database Insights maths that require it recompute to 0.
     extraValues[utilizationRow.exportValueAs] = totalHours;
   }
   for (const [type, id] of Object.entries(component.calculationId ?? {})) {

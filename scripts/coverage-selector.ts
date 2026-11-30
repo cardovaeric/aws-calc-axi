@@ -45,6 +45,12 @@ export interface SelectorChildFacts {
     | undefined;
   /** False when the live manifest has no entry for the child code. */
   inCatalog: boolean;
+  /**
+   * True when the child row holds its own ledger receipt. A selector parent has
+   * no form of its own, so its children's receipts are the only evidence that
+   * can prove it.
+   */
+  proved?: boolean;
 }
 
 export interface SelectorRollup {
@@ -55,6 +61,10 @@ export interface SelectorRollup {
   unserved: string[];
   /** Declared children that are catalog services but have no loaded definition. */
   missingDefinition: string[];
+  /** Served children that hold a ledger receipt, in declaration order. */
+  proved: string[];
+  /** Served children with no ledger receipt, in declaration order. */
+  unproved: string[];
   /** Served children that are not clean, in declaration order. */
   nonclean: string[];
   /** Union of the non-clean children's blockers, verbatim. */
@@ -96,6 +106,8 @@ export function rollupSelector(children: SelectorChildFacts[]): SelectorRollup {
   const served: string[] = [];
   const unserved: string[] = [];
   const missingDefinition: string[] = [];
+  const proved: string[] = [];
+  const unproved: string[] = [];
   const nonclean: string[] = [];
   const groups = new Map<string, string[]>();
   const actions = new Map<string, string[]>();
@@ -117,6 +129,8 @@ export function rollupSelector(children: SelectorChildFacts[]): SelectorRollup {
       continue;
     }
     served.push(child.code);
+    if (child.proved === true) proved.push(child.code);
+    else unproved.push(child.code);
     if (row.static_class === "clean") continue;
     nonclean.push(child.code);
     missingSubtypes.push(...splitList(row.missing_subtypes));
@@ -159,6 +173,8 @@ export function rollupSelector(children: SelectorChildFacts[]): SelectorRollup {
     served,
     unserved,
     missingDefinition,
+    proved,
+    unproved,
     nonclean,
     missingSubtypes: unique(missingSubtypes).join(";"),
     hardBlockers: unique(hardBlockers).join(";"),

@@ -14,11 +14,13 @@ function child(
   klass: string,
   blockers: { missing?: string; hard?: string; gaps?: string } = {},
   action = "",
-  inCatalog = true
+  inCatalog = true,
+  proved = false
 ): SelectorChildFacts {
   return {
     code,
     inCatalog,
+    proved,
     row: {
       static_class: klass,
       missing_subtypes: blockers.missing ?? "",
@@ -31,6 +33,32 @@ function child(
 
 test("a selector with no declared children has no surface", () => {
   assert.equal(rollupSelector([]).klass, "no-surface");
+});
+
+test("a clean selector still reports how many served children are proved", () => {
+  // The all-children rule is unchanged: this parent is not proven. What changed
+  // is that it no longer reads like a parent with no evidence at all.
+  const rollup = rollupSelector([
+    child("a", "clean", {}, "", true, true),
+    child("b", "clean", {}, "", true, true),
+    child("c", "clean"),
+    child("d", "clean"),
+    child("e", "clean"),
+  ]);
+  assert.equal(rollup.klass, "clean");
+  assert.equal(rollup.served.length, 5);
+  assert.deepEqual(rollup.proved, ["a", "b"]);
+  assert.deepEqual(rollup.unproved, ["c", "d", "e"]);
+});
+
+test("an unserved child is neither proved nor unproved", () => {
+  const rollup = rollupSelector([
+    child("a", "clean", {}, "", true, true),
+    { code: "ghost", inCatalog: false },
+  ]);
+  assert.deepEqual(rollup.proved, ["a"]);
+  assert.deepEqual(rollup.unproved, []);
+  assert.deepEqual(rollup.served, ["a"]);
 });
 
 test("clean children make a clean selector", () => {
@@ -340,4 +368,50 @@ test("a runtime label separates an engine gap from a cache gap and a crash", () 
   );
   assert.equal(runtimeLabel(new TypeError("boom")), "error");
   assert.equal(runtimeLabel(undefined), "error");
+});
+
+test("a parent row counts the children it has proved", async () => {
+  const rows = await trackerRows();
+  // Three parents that read `ledger_receipt=no` with no way to tell "some
+  // evidence" from "nothing proved". The counts come from the receipts: Chime
+  // SDK proves PSTN Audio and SIP Trunking, Translate proves document
+  // translation, WorkSpaces proves Personal, Core, and Managed Instances.
+  const expected: Record<string, string> = {
+    amazonChimeSdk: "2 of 5",
+    amazonTranslate: "1 of 4",
+    amazonWorkSpaces: "3 of 4",
+    amazonVirtualPrivateCloud: "13 of 13",
+  };
+  for (const [code, proved] of Object.entries(expected)) {
+    const row = rows.find((entry) => entry["service_code"] === code);
+    assert.ok(row, `${code} is in the tracker`);
+    assert.equal(row["selector_proved"], proved, `${code} reports its proved children`);
+  }
+  // The all-children rule still decides the ledger column: the two parents with
+  // unproved children read no, and the VPC parent, whose every child is proved,
+  // reads yes.
+  assert.equal(rows.find((entry) => entry["service_code"] === "amazonWorkSpaces")!["ledger_receipt"], "no");
+  assert.equal(rows.find((entry) => entry["service_code"] === "amazonChimeSdk")!["ledger_receipt"], "no");
+  assert.equal(rows.find((entry) => entry["service_code"] === "amazonTranslate")!["ledger_receipt"], "no");
+  assert.equal(rows.find((entry) => entry["service_code"] === "amazonVirtualPrivateCloud")!["ledger_receipt"], "yes");
+});
+
+test("every selector's proved count is a real count of its served children", async () => {
+  const rows = await trackerRows();
+  for (const row of rows.filter((entry) => entry["kind"] === "selector")) {
+    const match = /^(\d+) of (\d+)$/.exec(row["selector_proved"] ?? "");
+    assert.ok(match, `${row["service_code"]} reports \`<proved> of <served>\``);
+    const proved = Number(match![1]);
+    const served = Number(match![2]);
+    const unserved = (row["selector_unserved"] ?? "").split(";").filter(Boolean).length;
+    assert.ok(proved <= served, `${row["service_code"]}: proved is at most served`);
+    assert.equal(
+      served + unserved,
+      Number(row["selector_children"]),
+      `${row["service_code"]}: served plus unserved is the declared child count`
+    );
+    if (row["ledger_receipt"] === "yes") {
+      assert.equal(proved, served, `${row["service_code"]}: a proven parent has every child proved`);
+    }
+  }
 });

@@ -483,6 +483,131 @@ export const LEDGER: LedgerEntry[] = [
   },
 ];
 
+/**
+ * Service codes compare case-insensitively.
+ *
+ * The live manifest does not spell a code the same way twice: the WorkSpaces
+ * menu is `amazonWorkSpaces`, its Personal child and the receipt that proves
+ * it are `amazonWorkspaces`. The catalog keeps the live spelling of both, so
+ * neither may be renamed; the match is what normalises.
+ */
+export function normalizeServiceCode(code: string): string {
+  return code.trim().toLowerCase();
+}
+
+/** A set of service codes that adds and matches case-insensitively. */
+export class ServiceCodeSet {
+  readonly #codes = new Map<string, string>();
+
+  add(code: string): void {
+    const trimmed = code.trim();
+    const key = normalizeServiceCode(trimmed);
+    if (key === "" || this.#codes.has(key)) return;
+    this.#codes.set(key, trimmed);
+  }
+
+  has(code: string): boolean {
+    return this.#codes.has(normalizeServiceCode(code));
+  }
+
+  get size(): number {
+    return this.#codes.size;
+  }
+
+  /** The spellings the evidence used, in first-seen order. */
+  values(): string[] {
+    return [...this.#codes.values()];
+  }
+}
+
+/** One parsed receipt file, keyed by its repository-relative path. */
+export interface ReceiptFile {
+  path: string;
+  parsed: unknown;
+}
+
+/** Which kind of evidence each receipt file is, by the service codes it names. */
+export interface ReceiptSets {
+  /** Rendered receipts: the ledger's own evidence. */
+  ledger: ServiceCodeSet;
+  /** Stored simulations: a number, but not a rendered page. */
+  simulation: ServiceCodeSet;
+  /** P0 conformance batches. */
+  conformance: ServiceCodeSet;
+}
+
+/** The receipt files the ledger declares as its own evidence. */
+export function declaredReceiptPaths(entries: readonly LedgerEntry[] = LEDGER): Set<string> {
+  return new Set(entries.map((entry) => entry.receiptPath.replace(/^\.\//, "")));
+}
+
+/** Every service code a receipt names, wherever it appears in the document. */
+export function receiptServiceCodes(parsed: unknown, target: ServiceCodeSet = new ServiceCodeSet()): ServiceCodeSet {
+  if (Array.isArray(parsed)) {
+    for (const item of parsed) receiptServiceCodes(item, target);
+    return target;
+  }
+  const record = asRecord(parsed);
+  if (!record) return target;
+  const serviceCode = record["serviceCode"];
+  if (typeof serviceCode === "string") target.add(serviceCode);
+  // Simulation receipts list `code` plus a cost or group on each service.
+  if (
+    typeof record["code"] === "string" &&
+    (record["monthly"] !== undefined || record["group"] !== undefined)
+  ) {
+    target.add(record["code"]);
+  }
+  for (const item of Object.values(record)) receiptServiceCodes(item, target);
+  return target;
+}
+
+/**
+ * Classify parsed receipt files into the tracker's three evidence sets.
+ *
+ * The ledger's `receiptPath` is the authority: a file the ledger declares is
+ * ledger evidence, so the tracker cannot report `ledger_receipt=no` for a
+ * service whose receipt the ledger already points at. This is why the P0
+ * conformance batches count: `p0-eks-ebs-conformance-use2`, `p0-vpc-*` name
+ * `receipts/conformance-p0-*.json` as their receipt. A declared conformance
+ * batch is still recorded as conformance evidence too, because that is what it
+ * is.
+ *
+ * The filename is only a fallback, for files the ledger does not declare:
+ * `conformance-*` is a conformance batch, `sim-*` is a stored simulation, and
+ * anything else is a rendered receipt.
+ */
+export function classifyReceipts(
+  files: readonly ReceiptFile[],
+  entries: readonly LedgerEntry[] = LEDGER
+): ReceiptSets {
+  const sets: ReceiptSets = {
+    ledger: new ServiceCodeSet(),
+    simulation: new ServiceCodeSet(),
+    conformance: new ServiceCodeSet(),
+  };
+  const declared = declaredReceiptPaths(entries);
+  for (const file of files) {
+    const path = file.path.replace(/^\.\//, "");
+    const name = path.split("/").pop() ?? path;
+    if (!name.endsWith(".json") || name.endsWith("-estimate.json")) continue;
+    // Research probes document a live behaviour; they are not render receipts
+    // and must not mark services as verified.
+    if (asRecord(file.parsed)?.["kind"] === "research-probe") continue;
+    if (declared.has(path)) receiptServiceCodes(file.parsed, sets.ledger);
+    if (name.startsWith("conformance-")) receiptServiceCodes(file.parsed, sets.conformance);
+    else if (name.startsWith("sim-")) receiptServiceCodes(file.parsed, sets.simulation);
+    else receiptServiceCodes(file.parsed, sets.ledger);
+  }
+  return sets;
+}
+
+function asRecord(value: unknown): Record<string, unknown> | undefined {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : undefined;
+}
+
 export interface LedgerReceiptView {
   verdict?: string;
   url?: string;

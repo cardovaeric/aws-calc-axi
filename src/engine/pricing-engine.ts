@@ -29,6 +29,66 @@ export interface PricingContext {
   prices: PriceResolver;
   get(componentId: string): unknown;
   serviceCode: string;
+  templateId?: string;
+  /**
+   * Every component in the template, in declaration order. Price lines that
+   * live splits across mappings (Bedrock's first-party vs Marketplace model
+   * price) are recognised by comparing against this list.
+   */
+  components?: readonly Component[];
+  /**
+   * Component ids whose string value is an incomplete composed meter name,
+   * because an operand was absent from state by design (a dropdown hidden on
+   * the current tier). Live composes the same malformed name and bills 0.
+   */
+  incompleteValues?: ReadonlySet<string>;
+}
+
+/**
+ * A metered unit the loaded price data does not carry.
+ *
+ * Keeps the loader's missing-price class and message prefix (the tracker maps
+ * `MissingPriceError` to `missing-price`), and adds the component and service
+ * that asked for the meter so the blocked row says what to fix. A silent zero
+ * here used to become a receipt that looked plausible and a row that looked
+ * proved; live either charges a figure or refuses to price.
+ */
+export class MissingMeterPriceError extends MissingPriceError {
+  readonly componentId: string;
+  readonly serviceCode: string;
+  readonly templateId?: string;
+
+  constructor(
+    meter: string,
+    region: string,
+    mapping: string,
+    details: { componentId: string; serviceCode: string; templateId?: string | undefined }
+  ) {
+    super(meter, region, mapping);
+    // `scripts/coverage-runtime.ts` classifies by name, so this stays
+    // "MissingPriceError" rather than the subclass name.
+    this.name = "MissingPriceError";
+    this.componentId = details.componentId;
+    this.serviceCode = details.serviceCode;
+    if (details.templateId !== undefined) this.templateId = details.templateId;
+    this.message =
+      `no price for metered unit "${meter}" in ${region} (mapping definition "${mapping}"); ` +
+      `component "${details.componentId}" in ${details.serviceCode}` +
+      `${details.templateId ? `/${details.templateId}` : ""} requires it`;
+  }
+}
+
+function missingMeter(
+  meter: string,
+  mapping: string,
+  component: Component,
+  context: PricingContext
+): MissingMeterPriceError {
+  return new MissingMeterPriceError(meter, context.regionName, mapping, {
+    componentId: component.id,
+    serviceCode: context.serviceCode,
+    ...(context.templateId === undefined ? {} : { templateId: context.templateId }),
+  });
 }
 
 function mappingName(component: Component): string {
@@ -44,15 +104,20 @@ function mappingName(component: Component): string {
 }
 
 /** Resolve the metered unit label for this region (or another component's value). */
-function meteredUnitFor(component: Component, context: PricingContext): string {
+function meteredUnitFor(
+  component: Component,
+  context: PricingContext
+): { meter: string; composedFrom?: string } {
   const meteredUnit = component["meteredUnit"];
-  if (typeof meteredUnit === "string") return meteredUnit;
+  if (typeof meteredUnit === "string") return { meter: meteredUnit };
   if (typeof meteredUnit === "object" && meteredUnit !== null) {
     const record = meteredUnit as Record<string, unknown>;
     const originalId = record["originalId"];
     if (typeof originalId === "string" && originalId !== "") {
       const referenced = context.get(originalId);
-      if (typeof referenced === "string" && referenced !== "") return referenced;
+      if (typeof referenced === "string" && referenced !== "") {
+        return { meter: referenced, composedFrom: originalId };
+      }
       throw new EngineError(
         `pricing component "${component.id}" needs component "${originalId}" ` +
           `to select a metered unit`,
@@ -61,9 +126,9 @@ function meteredUnitFor(component: Component, context: PricingContext): string {
       );
     }
     const regional = record[context.regionCode];
-    if (typeof regional === "string" && regional !== "") return regional;
+    if (typeof regional === "string" && regional !== "") return { meter: regional };
     const allRegions = record["allRegions"];
-    if (typeof allRegions === "string" && allRegions !== "") return allRegions;
+    if (typeof allRegions === "string" && allRegions !== "") return { meter: allRegions };
   }
   throw new EngineError(
     `pricing component "${component.id}" has no metered unit for ${context.regionCode}`,
@@ -73,25 +138,76 @@ function meteredUnitFor(component: Component, context: PricingContext): string {
 }
 
 /**
+ * Identity of one *price line*. Live declares the same line more than once when
+ * the price can come from more than one mapping: Bedrock's model price exists
+ * once for first-party models and once for the Marketplace catalog, with the
+ * same label and the same selected-model refer, and the model the user picked
+ * is carried by exactly one of the two regional maps.
+ */
+function priceLineKey(component: Component): string | undefined {
+  const label = component["label"];
+  if (typeof label !== "string" || label === "") return undefined;
+  const refers = Array.isArray(component["refers"])
+    ? (component["refers"] as Array<Record<string, unknown>>)
+    : [];
+  const refer = refers
+    .map((entry) => (typeof entry["variableId"] === "string" ? entry["variableId"] : ""))
+    .join(",");
+  return `${component.subType ?? ""}|${label}|${refer}`;
+}
+
+/**
+ * Whether this component is one mapping variant of a price line that the
+ * definition also declares against a different mapping.
+ *
+ * `true` means the component is not applicable when its own map lacks the
+ * meter: live resolves the same line from whichever variant map carries the
+ * selected value and bills the other one at 0, because the buyer chose the
+ * variant (a Marketplace model, say) and the first-party meter does not exist
+ * for it. That is the "not applicable" case, not a missing price.
+ */
+export function isVariantPriceLine(component: Component, context: PricingContext): boolean {
+  const own = component["mappingDefinitionName"];
+  const key = priceLineKey(component);
+  if (key === undefined || typeof own !== "string") return false;
+  return (context.components ?? []).some(
+    (other) =>
+      other !== component &&
+      other["mappingDefinitionName"] !== own &&
+      priceLineKey(other) === key
+  );
+}
+
+/**
  * Resolve a `singlePricePoint` price.
  *
  * Live reads the meter out of the regional map and falls back to 0 when the
  * map does not carry it (`n = a[o] ? a[o] : 0; if (!n) return {value: 0}`,
- * `analysis/bundle.js` offset 497900). Workspaces Personal/Core rely on that:
- * `additionalBundleUnitPrice2` names
- * `Application Bundle Performance Plus License BYOL Windows Office 2019
- * AlwaysOn`, a meter no region carries. A mapping that never loaded its region
- * is a data gap rather than a live zero, so that still fails closed.
+ * `analysis/bundle.js` offset 497900). That fallback is what makes a dangling
+ * meter look priced, so this engine now distinguishes the three cases instead:
+ *
+ * 1. the meter is present (including a `0` price) - its price is the answer;
+ * 2. the meter is absent from the loaded region - this is a missing price, and
+ *    the error names the meter, the component, and the region;
+ * 3. the component is one variant of a line another mapping serves - not
+ *    applicable here, so 0 without an error.
+ *
+ * A mapping that never loaded its region is a data gap rather than a live zero,
+ * so that still fails closed.
  */
 export function singlePricePoint(component: Component, context: PricingContext): number {
-  const meter = meteredUnitFor(component, context);
+  const { meter, composedFrom } = meteredUnitFor(component, context);
   const magic = magicPrice(meter);
   if (magic !== undefined) return magic;
   const mapping = mappingName(component);
   if (context.prices.meters(mapping) === undefined) {
-    throw new MissingPriceError(meter, context.regionName, mapping);
+    throw missingMeter(meter, mapping, component, context);
   }
-  if (!context.prices.has(mapping, meter)) return 0;
+  if (!context.prices.has(mapping, meter)) {
+    if (isVariantPriceLine(component, context)) return 0;
+    if (composedFrom !== undefined && context.incompleteValues?.has(composedFrom)) return 0;
+    throw missingMeter(meter, mapping, component, context);
+  }
   return context.prices.requirePrice(mapping, meter);
 }
 
@@ -124,7 +240,7 @@ export function resolveTiers(component: Component, context: PricingContext): Tie
       );
     }
     if (!context.prices.has(mapping, tier.meteredUnit)) {
-      throw new MissingPriceError(tier.meteredUnit, context.regionName, mapping);
+      throw missingMeter(tier.meteredUnit, mapping, component, context);
     }
     return {
       startOfTier: Number(tier.startOfTier),

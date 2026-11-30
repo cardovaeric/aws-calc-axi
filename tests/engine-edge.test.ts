@@ -203,6 +203,102 @@ test("throughput overrides convert gigabytes per second to megabytes", () => {
   assert.deepEqual(result.saved, { value: 1, unit: "gbps" });
 });
 
+test("a duration input saves the dropdown option id, not the unit label", () => {
+  // Comprehend's `modelTrainingRunTime` offers `{label: "hours", value: "hr"}`.
+  // Live rehydration finds the saved unit with an exact match on `value`
+  // (`Me`, analysis/bundle.js 2994600); saving the label "hours" left the
+  // option undefined, printed "1 undefined" in the config summary, and priced
+  // one second instead of one hour.
+  const result = evaluateInput(
+    input({
+      subType: "durationInput",
+      label: "Model training run time",
+      defaultValue: 1,
+      defaultDuration: "hr",
+      outputDurationUnit: "sec",
+      outputDecimalPlaces: 2,
+      displayInConfigSummary: true,
+      dropDownDuration: [
+        { label: "seconds", value: "sec" },
+        { label: "minutes", value: "min" },
+        { label: "hours", value: "hr" },
+      ],
+    }),
+    { ...context, overrides: {} }
+  );
+  assert.equal(result.value, 3600);
+  assert.deepEqual(result.saved, { value: 1, unit: "hr" });
+  assert.equal(result.configSummary, "Model training run time (1 hours)");
+});
+
+test("a duration default spelled as a label selects the first option like live", () => {
+  // Comprehend's `modelTrainingRunTime_1` and `endpointActiveDuration` declare
+  // `defaultDuration: "hours"` while the options are `hr|sec|min`. Live matches
+  // only option values and otherwise takes `options[0]` (`_getDefaultOption`,
+  // bundle 490612), so the payload must say "hr". Saving the raw "hours" is the
+  // defect this test pins: live cannot find that option and loses the unit.
+  const result = evaluateInput(
+    input({
+      subType: "durationInput",
+      label: "Model training run time",
+      defaultValue: 1,
+      defaultDuration: "hours",
+      outputDurationUnit: "sec",
+      displayInConfigSummary: true,
+      dropDownDuration: [
+        { label: "hours", value: "hr" },
+        { label: "seconds", value: "sec" },
+        { label: "minutes", value: "min" },
+      ],
+    }),
+    { ...context, overrides: {} }
+  );
+  assert.equal(result.value, 3600);
+  assert.deepEqual(result.saved, { value: 1, unit: "hr" });
+  assert.equal(result.configSummary, "Model training run time (1 hours)");
+});
+
+test("a duration override accepts the unit label but saves the option id", () => {
+  const result = evaluateInput(
+    input({
+      subType: "durationInput",
+      label: "Duration for provisioned endpoint",
+      defaultValue: 12,
+      defaultDuration: "hours",
+      outputDurationUnit: "sec",
+      dropDownDuration: [
+        { label: "hours", value: "hr" },
+        { label: "seconds", value: "sec" },
+        { label: "minutes", value: "min" },
+      ],
+    }),
+    { ...context, overrides: { field: { value: 12, unit: "hours" } } }
+  );
+  assert.equal(result.value, 43200);
+  assert.deepEqual(result.saved, { value: 12, unit: "hr" });
+});
+
+test("a duration override naming an unoffered unit fails closed", () => {
+  assert.throws(
+    () =>
+      evaluateInput(
+        input({
+          subType: "durationInput",
+          label: "Duration",
+          defaultValue: 1,
+          defaultDuration: "hr",
+          outputDurationUnit: "sec",
+          dropDownDuration: [
+            { label: "seconds", value: "sec" },
+            { label: "hours", value: "hr" },
+          ],
+        }),
+        { ...context, overrides: { field: { value: 1, unit: "day" } } }
+      ),
+    /unit "day" is not one of sec, hr/
+  );
+});
+
 test("allowDecimals checks the typed amount, not the converted value", () => {
   // Live `performFrequencyCalculation` validates the amount the user typed for
   // decimals and the converted rate for min/max. 1000 operations per day is a
@@ -608,6 +704,47 @@ function evaluate(definition: ServiceDefinition, prices = pricing) {
     columnForms: new Map(),
   });
 }
+
+test("a service with frequency and utilization inputs round-trips their units", () => {
+  // Both subtypes save `{value, unit}` and live's rehydrator looks that unit up
+  // by its own id (`Me`, analysis/bundle.js 2994600): a frequency option id and
+  // one of the fixed utilization duration ids. The wire shape must survive a
+  // full template evaluation unchanged.
+  const definition = templateFor({
+    inputs: [
+      input({
+        id: "operations",
+        subType: "frequency",
+        label: "Operations",
+        defaultValue: 1000,
+        defaultFrequency: "perDay",
+        outputFrequency: "perMonth",
+        decimalPlaces: 2,
+        options: [
+          { label: "per day", id: "perDay" },
+          { label: "per month", id: "perMonth" },
+        ],
+      }),
+      input({
+        id: "hoursUsed",
+        subType: "utilization",
+        label: "Hours used",
+        defaultValue: 730,
+        defaultDuration: "hoursPerMonth",
+        roundUpToHours: true,
+      }),
+    ],
+  });
+  const result = evaluate(definition);
+  assert.deepEqual(result.calculationComponents["operations"], {
+    value: 1000,
+    unit: "perDay",
+  });
+  assert.deepEqual(result.calculationComponents["hoursUsed"], {
+    value: "730",
+    unit: "hoursPerMonth",
+  });
+});
 
 test("replace keeps the original string when no replacement matches, like the live engine", () => {
   const definition = templateFor({

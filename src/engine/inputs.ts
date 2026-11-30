@@ -6,6 +6,7 @@ import {
   convertThroughput,
   convertDuration,
   roundConverted,
+  normalizeTimeUnit,
   DEFAULT_UTILIZATION_DECIMALS,
   DEFAULT_UTILIZATION_DURATION,
   DEFAULT_UTILIZATION_VALUE,
@@ -89,6 +90,32 @@ function asOptions(value: unknown): Option[] {
     .filter((entry): entry is Record<string, unknown> => typeof entry === "object" && entry !== null)
     .map((entry) => ({ id: optionId(entry), label: optionLabel(entry) }))
     .filter((option) => option.id !== "");
+}
+
+/**
+ * A duration unit as the live dropdown spells it.
+ *
+ * Live rehydration reads the saved `unit` with an exact match against the
+ * dropdown option's `value` (`Me`, `analysis/bundle.js` 2994600), so the only
+ * unit a payload may carry is an offered option id. Overrides are friendlier
+ * than the UI: a label ("hours" for `value: "hr"`) or an alias ("hour") names
+ * the same unit, but it must still resolve to an offered option before it is
+ * saved, otherwise live shows "1 undefined" and prices the raw amount.
+ */
+function resolveDurationOption(options: Option[], requested: string): Option | undefined {
+  const exact = options.find((option) => option.id === requested);
+  if (exact) return exact;
+  const trimmed = requested.trim();
+  const label = options.find(
+    (option) => option.label.toLowerCase() === trimmed.toLowerCase()
+  );
+  if (label) return label;
+  const normalised = normalizeTimeUnit(requested);
+  return options.find(
+    (option) =>
+      normalizeTimeUnit(option.id) === normalised ||
+      normalizeTimeUnit(option.label) === normalised
+  );
 }
 
 interface OverrideShape {
@@ -645,8 +672,31 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
       const numeric = numericValue(component, raw, context);
       assertDecimals(component, numeric, raw, context);
       const present = raw !== undefined && raw !== null && raw !== "";
-      const selectedId = override.unit ?? String(component["defaultDuration"] ?? outputUnit);
-      const option = options.find((entry) => entry.id === selectedId);
+      // Live `_getDefaultOption` (bundle 490612) matches `defaultDuration`
+      // against option values and otherwise takes the first option. A
+      // definition may spell the default as a label (Comprehend's
+      // `defaultDuration: "hours"` against `{value: "hr", label: "hours"}`);
+      // live selects the first option there, so the payload must too.
+      const declaredDefault =
+        component["defaultDuration"] === undefined
+          ? undefined
+          : String(component["defaultDuration"]);
+      const option =
+        override.unit === undefined
+          ? options.find((entry) => entry.id === declaredDefault) ?? options[0]
+          : resolveDurationOption(options, override.unit);
+      if (override.unit !== undefined && !option && options.length > 0) {
+        throw new InputValidationError({
+          serviceCode: context.serviceCode,
+          componentId: component.id,
+          label,
+          problem:
+            `unit "${override.unit}" is not one of ` +
+            options.map((entry) => entry.id).join(", "),
+          value: override.unit,
+        });
+      }
+      const selectedId = option?.id ?? override.unit ?? declaredDefault ?? outputUnit;
       // Live `calculateDuration`: exact seconds-per-unit ratio, ROUND_UP at
       // `outputDecimalPlaces` (default two). The same unit keeps the raw value.
       const decimals =

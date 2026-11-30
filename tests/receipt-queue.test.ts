@@ -8,6 +8,7 @@ import {
   renderReceiptQueue,
   rowsFromCsv,
   simulationOnlyRows,
+  staleProofRows,
   unprovedRows,
   type QueueRow,
 } from "../scripts/receipt-queue.ts";
@@ -95,6 +96,49 @@ test("the queue orders by priority, then services, then fewest components, then 
     // service despite being the smallest row, then P2, then P3.
     ["p0-small", "p0-tie", "p0-big", "p0-selector", "p2", "p3"]
   );
+});
+
+test("a stale-but-passing row is its own category, never proved-and-fine", () => {
+  // The defect this closes: a pass whose payload the engine no longer builds is
+  // still "proved" by the proof rule, so nothing in the queue mentioned it and a
+  // reader went looking for evidence that cannot be re-opened. It is not an
+  // unproved row either: the fix is a re-read of the recorded link, which spends
+  // no link, so it must not be queued as publish work.
+  const rows = [
+    row({ service_code: "stale-proof", ledger_receipt: "yes", reverify: "stale" }),
+    row({ service_code: "fresh-proof", ledger_receipt: "yes", reverify: "yes" }),
+    row({ service_code: "unproved", ledger_receipt: "no", reverify: "" }),
+  ];
+  assert.deepEqual(
+    staleProofRows(rows).map((entry) => entry.service_code),
+    ["stale-proof"]
+  );
+  assert.ok(!unprovedRows(rows).some((entry) => entry.service_code === "stale-proof"));
+  const rendered = renderReceiptQueue(rows);
+  assert.match(rendered, /\*\*1\*\* proved rows can no longer be re-read/);
+  assert.match(rendered, /## Stale proofs - re-read, do not re-mint/);
+  assert.match(rendered, /re-read the recorded link/);
+  // The stale row is in its own table and not in the publish queue table.
+  const staleSection = rendered.slice(rendered.indexOf("## Stale proofs"));
+  assert.match(staleSection, /\| 1 \| P2 \| stale-proof \|/);
+  const queueSection = rendered.slice(rendered.indexOf("## Queue"), rendered.indexOf("## Phase 1"));
+  assert.doesNotMatch(queueSection, /stale-proof/);
+});
+
+test("a matrix with nothing stale renders no stale section, so the queue stays byte-stable", () => {
+  // Every matrix built before the column existed has no `reverify` field, and a
+  // matrix whose receipts all still build has no stale row. Neither may change
+  // the file: the checked-in queue is compared byte for byte below.
+  for (const rows of [
+    [row({ service_code: "proved", ledger_receipt: "yes" })],
+    [row({ service_code: "proved", ledger_receipt: "yes", reverify: "yes" })],
+    [row({ service_code: "proved", ledger_receipt: "yes", reverify: "unchecked" })],
+  ]) {
+    assert.deepEqual(staleProofRows(rows), []);
+    const rendered = renderReceiptQueue(rows);
+    assert.doesNotMatch(rendered, /Stale proofs/);
+    assert.doesNotMatch(rendered, /can no longer be re-read/);
+  }
 });
 
 test("the checked-in queue is exactly what the checked-in matrix renders", async () => {

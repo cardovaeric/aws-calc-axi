@@ -4,6 +4,7 @@
  * `expectedMonthlyCents` is the frozen native result. A row is only `pass` when
  * the public page renders that value and the recompute probe agrees.
  */
+import { PRICED_CONFIGURATION_VERSION } from "./contract.ts";
 export interface LedgerEntry {
   id: string;
   service: string;
@@ -2211,4 +2212,113 @@ export function formatCoverage(
   lines.push("the stored result, the rendered DOM snapshot, the recompute probe, and the verdict.");
   lines.push("");
   return lines.join("\n");
+}
+
+/**
+ * Whether the current build still produces what a receipt proved.
+ *
+ * A pass is a statement about one payload. The payload lives on a public link,
+ * and the engine keeps moving: a price data refresh, a unit fix, a renamed
+ * fixture. When the build no longer reproduces the receipt, the row still says
+ * `pass` while nothing can re-read it, which is the one state a ledger must not
+ * be quiet about. `reverifyState` answers the question the tracker publishes as
+ * its `reverify` column, and the receipt queue reads that column.
+ *
+ * Two sources, in this order:
+ *
+ * 1. `payloadVersion` and `payloadHash`. A receipt that records the current
+ *    `PRICED_CONFIGURATION_VERSION` was compared with `pricedConfiguration`, the
+ *    same projection `publish --reuse` applies, so the answer is exact.
+ * 2. A receipt minted before that version has no comparable hash. Its `native`
+ *    block still records the money it proved - the estimate total and each
+ *    service's code, template, region, cost and config summary - so those are
+ *    compared instead. This cannot see a quantity that leaves the price alone,
+ *    which is why the hash answers wherever it exists and why new receipts
+ *    always record it.
+ */
+export interface ReverifyReceiptView {
+  verdict?: string;
+  oracle?: { verdict?: string };
+  payloadHash?: string;
+  payloadVersion?: number;
+  native?: {
+    monthly?: number;
+    upfront?: number;
+    services?: Array<{
+      code?: string;
+      template?: string;
+      region?: string;
+      monthly?: number;
+      upfront?: number;
+      summary?: string;
+    }>;
+  };
+}
+
+/** The priced facts a fresh build produces, in the receipt's `native` shape. */
+export interface ReverifyBuild {
+  payloadHash: string;
+  monthly: number;
+  upfront: number;
+  services: Array<{
+    code: string;
+    template: string;
+    region: string;
+    monthly: number;
+    upfront: number;
+    summary: string;
+  }>;
+}
+
+/**
+ * - `yes`: today's build still produces what the receipt proved;
+ * - `stale`: it does not, so the receipt can no longer be re-read;
+ * - `unchecked`: the fixture did not build here (or the receipt records nothing
+ *   to compare), which is not evidence either way;
+ * - `unmapped`: the row is proved by a receipt no ledger entry declares, so
+ *   there is no fixture to rebuild even in principle;
+ * - `none`: no receipt at all.
+ */
+export type ReverifyState = "yes" | "stale" | "unchecked" | "unmapped" | "none";
+
+/** A comparable digest of priced facts: cents, and no key order to depend on. */
+function factsKey(facts: {
+  monthly?: number;
+  upfront?: number;
+  services?: Array<{
+    code?: string;
+    template?: string;
+    region?: string;
+    monthly?: number;
+    upfront?: number;
+    summary?: string;
+  }>;
+}): string {
+  const cents = (value: number | undefined): number => Math.round((value ?? 0) * 100);
+  const services = (facts.services ?? [])
+    .map((service) =>
+      [
+        service.code ?? "",
+        service.template ?? "",
+        service.region ?? "",
+        cents(service.monthly),
+        cents(service.upfront),
+        service.summary ?? "",
+      ].join("|")
+    )
+    .sort();
+  return [cents(facts.monthly), cents(facts.upfront), ...services].join("\n");
+}
+
+export function reverifyState(
+  receipt: ReverifyReceiptView | undefined,
+  build: ReverifyBuild | undefined
+): ReverifyState {
+  if (!receipt) return "none";
+  if (!build) return "unchecked";
+  if (receipt.payloadVersion === PRICED_CONFIGURATION_VERSION && receipt.payloadHash) {
+    return receipt.payloadHash === build.payloadHash ? "yes" : "stale";
+  }
+  if (!receipt.native) return "unchecked";
+  return factsKey(receipt.native) === factsKey(build) ? "yes" : "stale";
 }

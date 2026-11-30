@@ -42,6 +42,12 @@ export interface QueueRow {
   surface_pct?: string;
   static_class: string;
   ledger_receipt: string;
+  /**
+   * Whether the current build still produces what the ledger receipt proved
+   * (`yes`, `stale`, `unchecked`). Absent on a matrix built before the column
+   * existed, which is not the same as `yes`.
+   */
+  reverify?: string;
   conformance_receipt: string;
   simulation_receipt: string;
   selector_proved?: string;
@@ -104,6 +110,20 @@ export function unprovedRows(rows: readonly QueueRow[]): QueueRow[] {
   return rows.filter((row) => isClean(row) && !isProved(row) && !noLivePage(row));
 }
 
+/**
+ * Proved rows that can no longer be re-read.
+ *
+ * A `pass` whose payload the engine no longer builds is still proved - the page
+ * was opened and matched at the time - but nothing can check it again, and a
+ * work list that stayed silent about it would keep sending readers to evidence
+ * that cannot be re-opened. The fix is a re-read of the recorded link, not a new
+ * link: a fresh post would prove the same figures again and spend a link to do
+ * it.
+ */
+export function staleProofRows(rows: readonly QueueRow[]): QueueRow[] {
+  return rows.filter((row) => row.ledger_receipt === "yes" && row.reverify === "stale");
+}
+
 /** Clean rows whose only proof is a stored simulation. */
 export function simulationOnlyRows(rows: readonly QueueRow[]): QueueRow[] {
   return rows.filter(
@@ -155,6 +175,7 @@ export function renderReceiptQueue(
   const source = options.source ?? "analysis/coverage-matrix.csv";
   const queue = orderQueue(unprovedRows(rows));
   const simulations = orderQueue(simulationOnlyRows(rows));
+  const stale = orderQueue(staleProofRows(rows));
   const lines: string[] = [];
 
   lines.push("# Receipt queue");
@@ -194,6 +215,21 @@ export function renderReceiptQueue(
     "  entry, or a service that redirects to another form), so the research probe is"
   );
   lines.push("  their ceiling. See `analysis/FINDINGS.md` section 25.");
+  if (stale.length > 0) {
+    lines.push(
+      `- **${stale.length}** proved rows can no longer be re-read (\`reverify=stale\`).`
+    );
+    lines.push(
+      "  They are listed under \"Stale proofs\": the receipt is still evidence that the"
+    );
+    lines.push(
+      "  page matched when it was minted, but the build no longer produces that payload,"
+    );
+    lines.push(
+      "  so re-read the recorded link. Do not post a new one: it would prove the same"
+    );
+    lines.push("  figures again and spend a link doing it.");
+  }
   lines.push(
     "- Everything else is either not statically clean (an engine or tracker task, not"
   );
@@ -249,6 +285,38 @@ export function renderReceiptQueue(
     );
   }
   lines.push("");
+  if (stale.length > 0) {
+    lines.push("## Stale proofs - re-read, do not re-mint");
+    lines.push("");
+    lines.push(
+      `${stale.length} rows hold a passing ledger receipt whose payload the current build`
+    );
+    lines.push(
+      "no longer produces. Each is a `reverify=stale` row in the tracker: the page was"
+    );
+    lines.push(
+      "opened and matched when it was minted, and that is still true, but nothing can"
+    );
+    lines.push(
+      "check it again until the recorded link is re-read. `verify <url> --expect"
+    );
+    lines.push(
+      "<spec> --receipt <path>` spends no new link and rewrites the receipt with the"
+    );
+    lines.push(
+      "priced hash the tracker compares. A fresh publish would prove the same figures"
+    );
+    lines.push("again, so it is not the work.");
+    lines.push("");
+    lines.push("| # | Priority | Service | Kind | Components | Next action |");
+    lines.push("| ---: | --- | --- | --- | ---: | --- |");
+    for (const [index, row] of stale.entries()) {
+      lines.push(
+        `| ${index + 1} | ${cell(row.priority)} | ${cell(row.service_code)} | ${cell(row.kind)} | ${components(row)} | ${cell(row.next_action)} |`
+      );
+    }
+    lines.push("");
+  }
   lines.push("## Rebuild");
   lines.push("");
   lines.push("```sh");
@@ -315,7 +383,8 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
   await writeFile(QUEUE, renderReceiptQueue(rows, { source: MATRIX }), "utf8");
   const queue = unprovedRows(rows);
   const simulations = simulationOnlyRows(rows);
+  const stale = staleProofRows(rows);
   process.stdout.write(
-    `wrote ${QUEUE}: ${queue.length} clean rows without proof, ${simulations.length} simulation-only rows\n`
+    `wrote ${QUEUE}: ${queue.length} clean rows without proof, ${simulations.length} simulation-only rows, ${stale.length} stale proofs to re-read\n`
   );
 }

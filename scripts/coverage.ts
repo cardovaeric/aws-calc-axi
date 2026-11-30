@@ -23,7 +23,22 @@ import {
 } from "../src/data/catalog.ts";
 import { loadDefinition, type Card, type Component, type ServiceDefinition } from "../src/data/definitions.ts";
 import { evaluateService } from "../src/engine/service.ts";
-import { classifyReceipts, type ReceiptFile, type ReceiptSets } from "../src/ledger.ts";
+import { buildEstimate, type BuildResult } from "../src/estimate/builder.ts";
+import { loadSpecFile } from "../src/estimate/spec.ts";
+import { pricedConfigurationHash } from "../src/contract.ts";
+import { loadRuntimeConfig } from "../src/data/support.ts";
+import {
+  classifyReceipts,
+  LEDGER,
+  normalizeServiceCode,
+  receiptServiceCodes,
+  reverifyState,
+  type ReceiptFile,
+  type ReceiptSets,
+  type ReverifyBuild,
+  type ReverifyReceiptView,
+  type ReverifyState,
+} from "../src/ledger.ts";
 import {
   rollupSelector,
   type SelectorChildFacts,
@@ -239,6 +254,8 @@ interface Row {
   runtime_use1: string;
   runtime_use2: string;
   ledger_receipt: string;
+  /** Whether today's build still produces what that ledger receipt proved. */
+  reverify: string;
   simulation_receipt: string;
   conformance_receipt: string;
   next_action: string;
@@ -557,6 +574,105 @@ async function receipts(): Promise<{ sets: ReceiptSets; files: ReceiptFile[] }> 
 }
 
 /**
+ * The priced facts a build produces, in the shape a receipt's `native` block
+ * records: the estimate total and each service's code, template, region, cost
+ * and config summary. `reverifyState` compares exactly these fields.
+ */
+function buildFacts(result: BuildResult): ReverifyBuild {
+  return {
+    payloadHash: pricedConfigurationHash(result.estimate),
+    monthly: result.serviceTotal.monthly,
+    upfront: result.serviceTotal.upfront,
+    services: result.services.map((entry) => ({
+      code: entry.evaluated.serviceCode,
+      template: entry.evaluated.estimateFor,
+      region: entry.evaluated.region,
+      monthly: entry.evaluated.serviceCost.monthly ?? 0,
+      upfront: entry.evaluated.serviceCost.upfront ?? 0,
+      summary: entry.evaluated.configSummary,
+    })),
+  };
+}
+
+/**
+ * `stale` outranks `unchecked` outranks `unmapped` outranks `yes`; `none` is
+ * not evidence at all. One unreadable proof leaves the claim unreadable.
+ */
+function worstReverify(states: readonly ReverifyState[]): ReverifyState {
+  const live = states.filter((state) => state !== "none");
+  for (const state of ["stale", "unchecked", "unmapped"] as const) {
+    if (live.includes(state)) return state;
+  }
+  return live.length > 0 ? "yes" : "none";
+}
+
+/**
+ * Whether each service's ledger receipt can still be re-read today.
+ *
+ * The column is derived, not stored: every ledger fixture is built by the engine
+ * in this pass and compared with what its receipt recorded (`reverifyState`). A
+ * receipt that passed but whose payload the build no longer produces is a row
+ * that cannot be checked again, and the tracker has to say so rather than show
+ * the pass alone. A fixture that fails to build is `unchecked`, never `yes`: an
+ * unbuildable fixture is not evidence either way.
+ *
+ * A service can be proved by more than one ledger row (a bundle and a solo
+ * fixture); the worst state wins, because one unreadable proof leaves the claim
+ * unreadable.
+ */
+async function reverifyByService(
+  files: readonly ReceiptFile[],
+  cache: { offline?: boolean }
+): Promise<Map<string, ReverifyState>> {
+  const byPath = new Map(
+    files.map((file) => [file.path.replace(/^\.\//, ""), file.parsed] as const)
+  );
+  const states = new Map<string, ReverifyState[]>();
+  let supportConfig: Awaited<ReturnType<typeof loadRuntimeConfig>> | undefined;
+  for (const entry of LEDGER) {
+    const parsed = byPath.get(entry.receiptPath.replace(/^\.\//, ""));
+    if (!parsed) continue;
+    const receipt = parsed as ReverifyReceiptView;
+    // Only a passing receipt is a claim worth re-checking; a failing one is
+    // already a defect finding and the ledger records it as such.
+    if (receipt.verdict !== "pass") continue;
+    let build: ReverifyBuild | undefined;
+    try {
+      const spec = await loadSpecFile(entry.specPath);
+      if (spec.support && !supportConfig) supportConfig = await loadRuntimeConfig(cache);
+      const result = await buildEstimate(spec, {
+        catalog,
+        cache,
+        ...(supportConfig ? { supportConfig } : {}),
+      });
+      build = buildFacts(result);
+    } catch {
+      build = undefined;
+    }
+    const state = reverifyState(receipt, build);
+    // The same code set the proof rule uses: a receipt can name its services in
+    // `native`, in `stored`, or as a simulation row, and the column must follow
+    // `ledger_receipt` or a proved row would show no state at all.
+    for (const code of receiptServiceCodes(parsed).values()) {
+      const key = normalizeServiceCode(code);
+      const list = states.get(key) ?? [];
+      list.push(state);
+      states.set(key, list);
+    }
+  }
+  const resolved = new Map<string, ReverifyState>();
+  for (const [code, list] of states) resolved.set(code, worstReverify(list));
+  // A row can be proved by a receipt file the ledger does not declare (the
+  // tracker falls back to the filename for those). It has no fixture, so it is
+  // `unmapped`: a pass, but one nothing in the ledger can rebuild.
+  for (const code of receiptSets.ledger.values()) {
+    const key = normalizeServiceCode(code);
+    if (!resolved.has(key)) resolved.set(key, "unmapped");
+  }
+  return resolved;
+}
+
+/**
  * A service the calculator has shut down.
  *
  * `calculatorNotification: "ec2Down"` is set on `eC2Next` and
@@ -755,6 +871,10 @@ const [catalog, regionMap, receiptEvidence] = await Promise.all([
   receipts(),
 ]);
 const receiptSets = receiptEvidence.sets;
+// Derived in this pass, never read from a stored field: every ledger fixture is
+// built and compared with what its receipt proved, so a pass that can no longer
+// be re-read cannot hide behind the word "pass".
+const reverify = await reverifyByService(receiptEvidence.files, cache);
 const visible1 = new Set(
   visibleServices(catalog, regionMap, { region: "us-east-1" }).map((entry) => entry.serviceCode)
 );
@@ -822,6 +942,7 @@ for (const entry of catalog.awsServices) {
     runtime_use1: "not-run",
     runtime_use2: "not-run",
     ledger_receipt: "no",
+    reverify: "",
     simulation_receipt: "no",
     conformance_receipt: "no",
     next_action: "Fetch the missing definition and re-run coverage",
@@ -891,6 +1012,7 @@ for (const [code, definition] of definitions) {
     runtime_use1: runtime.get(code)?.["us-east-1"] ?? "not-run",
     runtime_use2: runtime.get(code)?.["us-east-2"] ?? "not-run",
     ledger_receipt: ledger ? "yes" : "no",
+    reverify: reverify.get(normalizeServiceCode(code)) ?? "",
     simulation_receipt: sim ? "yes" : "no",
     conformance_receipt: conform ? "yes" : "no",
     next_action: action,
@@ -950,6 +1072,13 @@ for (const [code, definition] of definitions) {
   // all proved reads `yes` instead of waiting for a receipt entry that names the
   // parent code, which the ledger never writes (it names the child services).
   row.ledger_receipt = served && rollup.proved.length === rollup.served.length ? "yes" : "no";
+  // A parent is proved through its children, so it can only be re-read through
+  // them too: the worst child state is the parent's answer.
+  const childStates = childRows
+    .map((child) => child.reverify)
+    .filter((state): state is ReverifyState => state !== "");
+  const rolled = worstReverify(childStates);
+  row.reverify = rolled === "none" ? "" : rolled;
   row.next_action =
     rollup.nextAction ||
     nextAction(
@@ -1015,6 +1144,7 @@ const columns: Array<keyof Row> = [
   "runtime_use1",
   "runtime_use2",
   "ledger_receipt",
+  "reverify",
   "simulation_receipt",
   "conformance_receipt",
   "next_action",
@@ -1077,6 +1207,7 @@ const compact: Array<keyof Row> = [
   "runtime_use1",
   "runtime_use2",
   "ledger_receipt",
+  "reverify",
   "conformance_receipt",
   "plan_phase",
   "next_action",
@@ -1092,6 +1223,7 @@ const selectorColumns: Array<keyof Row> = [
   "static_class",
   "selector_nonclean",
   "ledger_receipt",
+  "reverify",
   "simulation_receipt",
   "conformance_receipt",
   "next_action",
@@ -1189,6 +1321,21 @@ has no page of its own and no editor that recomputes it; its action says so and
 points at the research probe in \`receipts/probes/\` that carries the redirect
 chain, the row the EC2 form produces and the posted figure, plus what the probe
 does not prove.
+
+\`reverify\` is derived in this pass, not read from a stored field: every ledger
+fixture is built and compared with what its receipt recorded, over the same
+priced configuration the reuse guard applies (\`pricedConfiguration\` in
+\`src/contract.ts\`: components, costs, currency, and never display text).
+\`yes\` means today's build still produces that payload, so the receipt can be
+re-read without posting a new link. \`stale\` means it does not: the row still
+says \`ledger_receipt=yes\`, but the figure it froze is one the engine no longer
+produces, so nothing can check it again and the receipt queue lists it under
+"stale proofs" instead of leaving the pass alone. \`unchecked\` means the fixture
+did not build in this run, which is not evidence either way. A receipt minted
+before \`payloadVersion\` 2 records no comparable hash, so the older path compares
+the money and the summaries it recorded; re-reading the link
+(\`verify <url> --expect <spec> --receipt <path>\`) settles it and spends no
+link.
 
 Selector rules (\`subServiceSelector\` rows, \`kind: selector\`):
 

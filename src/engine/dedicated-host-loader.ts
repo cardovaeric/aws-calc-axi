@@ -32,6 +32,7 @@ import {
   buildDedicatedHostRequest,
   dedicatedHostCostRows,
   dedicatedHostInstanceFeeIncluded,
+  dedicatedHostUploadText,
   dedicatedHostWorkflow,
   mapDedicatedHostRecommendations,
   parseDedicatedHostUpload,
@@ -49,6 +50,12 @@ export interface DedicatedHostPrefetch {
   pricingMap: DedicatedHostPricingMap;
   plan: DedicatedHostPlan;
   includeInstanceFee: boolean;
+  /**
+   * The upload text live keeps in `allText`. Empty when nothing was uploaded.
+   * No trailing newline: live re-parses it on rehydration and its parser dies
+   * on the blank row (probe uploadShape.liveUiTrap).
+   */
+  allText?: string | undefined;
 }
 
 /** A job runner the tests can replace with the recorded probe pairs. */
@@ -102,6 +109,7 @@ function emptyPrefetch(plan: DedicatedHostPlan, includeInstanceFee: boolean): De
     pricingMap: {},
     plan,
     includeInstanceFee,
+    allText: "",
   };
 }
 
@@ -112,7 +120,17 @@ function unique(values: Iterable<string>): string[] {
 export async function prepareDedicatedHosts(
   options: PrepareDedicatedHostsOptions
 ): Promise<DedicatedHostPrefetch> {
-  const rows = parseDedicatedHostUpload(uploadOverride(options.overrides));
+  const upload = uploadOverride(options.overrides);
+  const rows = parseDedicatedHostUpload(upload);
+  // Live stores the upload text verbatim in `allText` and re-parses it on
+  // rehydration, so keep the CSV the user gave (minus trailing blank lines) and
+  // build the same text for a structured row list.
+  const allText =
+    rows.length === 0
+      ? ""
+      : typeof upload === "string"
+        ? upload.replace(/\r\n/g, "\n").replace(/\n+$/, "")
+        : dedicatedHostUploadText(rows);
   const includeInstanceFee = dedicatedHostInstanceFeeIncluded(
     options.license.bringWindowsLicense,
     options.license.bringSQLLicense,
@@ -166,5 +184,6 @@ export async function prepareDedicatedHosts(
     pricingMap: priced.pricingMap,
     plan: options.plan,
     includeInstanceFee,
+    allText,
   };
 }

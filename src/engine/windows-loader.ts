@@ -67,6 +67,16 @@ export interface WindowsPrefetch {
   priceByOs: Map<string, Ec2PriceData>;
   navigator: Map<string, WindowsNavigatorEntry>;
   strategy: WindowsStrategy;
+  /**
+   * Both pricing strategy components, resolved whichever tenancy is in force.
+   * Live saves both (`pricingStrategy` and `pricingStrategyDedicatedHosts`) on
+   * both paths, and its rehydration fails the hidden one when it is absent
+   * ("Could not parse saved value for a saved component").
+   */
+  strategies?: {
+    pricingStrategy: WindowsStrategy;
+    pricingStrategyDedicatedHosts: WindowsStrategy;
+  } | undefined;
   license: WindowsLicenseState;
   /** Live `filteredInstances` on the `instanceRecommendation` definition. */
   filteredInstances: string[];
@@ -700,6 +710,21 @@ export async function prepareWindows(
     });
   }
   const strategy = strategyFromInput(strategyComponent, options.overrides);
+  const dedicatedStrategyComponent = inputs.find(
+    (component) =>
+      component.subType === "pricingStrategy" &&
+      component.id === "pricingStrategyDedicatedHosts"
+  );
+  // A trimmed definition (some unit tests build one card) may not declare the
+  // hidden strategy; it then shares the visible one, which is still live's
+  // shape (both keys present).
+  const dedicatedStrategy = dedicatedStrategyComponent
+    ? strategyFromInput(dedicatedStrategyComponent, options.overrides)
+    : strategy;
+  const strategies = {
+    pricingStrategy: strategy,
+    pricingStrategyDedicatedHosts: dedicatedStrategy,
+  };
 
   const recommendationComponent = inputs.find(
     (component) => component.subType === "instanceRecommendation"
@@ -720,6 +745,7 @@ export async function prepareWindows(
     priceByOs,
     navigator: new Map(),
     strategy,
+    strategies,
     license: licenseState,
     filteredInstances: filtered,
     template,
@@ -730,19 +756,6 @@ export async function prepareWindows(
   // maths) only exists on shared tenancy; the dedicated path is driven by the
   // bulk-upload recommendation service (see windows-workloads.ts).
   if (workflow === "dedicated") {
-    const dedicatedStrategyComponent = inputs.find(
-      (component) =>
-        component.subType === "pricingStrategy" &&
-        component.id === "pricingStrategyDedicatedHosts"
-    );
-    if (!dedicatedStrategyComponent) {
-      throw new EngineError(
-        "windowsWorkloads has no pricingStrategyDedicatedHosts component",
-        "BAD_DEFINITION",
-        { serviceCode: "windowsWorkloads" }
-      );
-    }
-    const dedicatedStrategy = strategyFromInput(dedicatedStrategyComponent, options.overrides);
     const dedicated = await prepareDedicatedHosts({
       overrides: options.overrides,
       regionCode: options.regionCode,

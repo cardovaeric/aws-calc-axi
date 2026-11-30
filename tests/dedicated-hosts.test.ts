@@ -1101,6 +1101,79 @@ test("prepareDedicatedHosts runs the job once and prices the recorded rows", asy
   ]);
 });
 
+test("the saved allText is the upload without a trailing newline", async () => {
+  // Live stores the file text in `allText` and re-parses it on rehydration; its
+  // parser splits on "\n" and dies on the blank final row, which is why a CSV
+  // with a trailing newline crashes the page (probe uploadShape.liveUiTrap) and
+  // why the saved text must not keep one.
+  const csv =
+    "Machine Specification,OS Edition,SQL Edition,VCPU,Memory (GB),Quantity\n" +
+    "srv,Windows Server Standard 2019,SQL Server Standard 2019,2,4,1\n";
+  const raw = probe.rawCases["c5d_5x_2vCPU_4GB"]!;
+  const prefetch = await prepareDedicatedHosts({
+    overrides: { bulkUploadTable: csv },
+    regionCode: "us-east-2",
+    regionName: "US East (Ohio)",
+    plan: RESERVED_1YR_NO_UPFRONT,
+    license: DEDICATED_LICENSE,
+    jobClient: {
+      async run() {
+        return {
+          hosts: raw.listResponse.DedicatedHostRecommendationSummaryList,
+          describe: raw.describeResponse,
+          jobId: raw.createResponse.DedicatedHostJobId,
+          endpoint: "recorded",
+        };
+      },
+    },
+    priceLoader: async ({ families }) => pricesFor(families, RESERVED_1YR_NO_UPFRONT),
+  });
+  assert.equal(
+    prefetch.allText,
+    "Machine Specification,OS Edition,SQL Edition,VCPU,Memory (GB),Quantity\n" +
+      "srv,Windows Server Standard 2019,SQL Server Standard 2019,2,4,1"
+  );
+  assert.ok(!prefetch.allText!.endsWith("\n"));
+});
+
+test("a structured upload is saved as the equivalent CSV text", async () => {
+  const raw = probe.rawCases["c5d_5x_2vCPU_4GB"]!;
+  const prefetch = await prepareDedicatedHosts({
+    overrides: {
+      bulkUploadTable: [
+        {
+          machineSpecification: "srv",
+          operatingSystem: "Windows Server Standard 2019",
+          sqlEdition: "SQL Server Standard 2019",
+          vCPU: 2,
+          memoryGiB: 4,
+          quantity: 1,
+        },
+      ],
+    },
+    regionCode: "us-east-2",
+    regionName: "US East (Ohio)",
+    plan: RESERVED_1YR_NO_UPFRONT,
+    license: DEDICATED_LICENSE,
+    jobClient: {
+      async run() {
+        return {
+          hosts: raw.listResponse.DedicatedHostRecommendationSummaryList,
+          describe: raw.describeResponse,
+          jobId: raw.createResponse.DedicatedHostJobId,
+          endpoint: "recorded",
+        };
+      },
+    },
+    priceLoader: async ({ families }) => pricesFor(families, RESERVED_1YR_NO_UPFRONT),
+  });
+  assert.equal(
+    prefetch.allText,
+    "Machine Specification,OS Edition,SQL Edition,VCPU,Memory (GB),Quantity\n" +
+      "srv,Windows Server Standard 2019,SQL Server Standard 2019,2,4,1"
+  );
+});
+
 test("an empty upload never starts the job and prices nothing", async () => {
   const prefetch = await prepareDedicatedHosts({
     overrides: {},

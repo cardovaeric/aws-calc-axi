@@ -1902,6 +1902,66 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "proof of a zero, not support for the service: amazonS3 is isActive=false, live sells S3 through amazonSimpleStorageServiceGroup, and this duplicate's tier meters (\"General Purpose Standard 0/51200/512000\") are not in the s3 map, so live hides its only card. The saved estimate rehydrates a single row worth 0.00 - live's figure, matched by the editor recompute - which proves we do not invent a charge for the dead definition. The addService route answers \"Sorry, something went wrong\" for this code and no user can configure it (analysis/FINDINGS.md section 25)",
   },
+  {
+    id: "advisory-zero-amazon-devops-guru-use1",
+    service: "amazonDevOpsGuru (advisory-only page)",
+    template: "amazonDevOpsGuru",
+    region: "us-east-1",
+    fixture:
+      "one information-only card with no inputs and no maths; 0.00 monthly and 0.00 upfront",
+    specPath: "examples/advisory-zero-amazon-devops-guru.yaml",
+    receiptPath: "receipts/advisory-zero-amazon-devops-guru.json",
+    expectedMonthlyCents: 0,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "proof that live does not charge for an advisory page, not that the service has a chargeable surface: amazonDevOpsGuru has only a single info alert (\"DevOps Guru pricing estimates\") with no inputs, no maths, and no price mapping, so the page can only total 0.00. The saved estimate rehydrates one row at 0.00 - live's figure, matched by the editor recompute - and the alert sends the reader to the DevOps Guru console Cost estimator, so any chargeable surface lives outside the calculator (analysis/FINDINGS.md section 29)",
+  },
+  {
+    id: "advisory-zero-aws-outposts-use1",
+    service: "awsOutposts (advisory-only page)",
+    template: "awsOutpostsTemplate",
+    region: "us-east-1",
+    fixture:
+      "one information-only card with no inputs and no maths; 0.00 monthly and 0.00 upfront",
+    specPath: "examples/advisory-zero-aws-outposts.yaml",
+    receiptPath: "receipts/advisory-zero-aws-outposts.json",
+    expectedMonthlyCents: 0,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "proof that live does not charge for an advisory page, not that the service has a chargeable surface: awsOutposts has only a single info alert (\"Outposts pricing estimates\") with no inputs, no maths, and no price mapping, so the page can only total 0.00. The saved estimate rehydrates one row at 0.00 - live's figure, matched by the editor recompute - and Outposts is quoted from a pre-configured or custom configuration rather than this form (analysis/FINDINGS.md section 29)",
+  },
+  {
+    id: "advisory-zero-aws-snowmobile-usgw1",
+    service: "awsSnowmobile (advisory-only page)",
+    template: "smOnPremStandard",
+    region: "us-gov-west-1",
+    fixture:
+      "one information-only card with no inputs and no maths; 0.00 monthly and 0.00 upfront",
+    specPath: "examples/advisory-zero-aws-snowmobile.yaml",
+    receiptPath: "receipts/advisory-zero-aws-snowmobile.json",
+    expectedMonthlyCents: 0,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "proof that live does not charge for an advisory page, not that the service has a chargeable surface: awsSnowmobile has only a single info alert (\"Snowmobile pricing estimates\") with no inputs, no maths, and no price mapping, so the page can only total 0.00. The saved estimate rehydrates one row at 0.00 - live's figure, matched by the editor recompute - and Snowmobile is capacity priced through an AWS account manager. The fixture uses us-gov-west-1 because it is the only region the definition declares; the first publish failed only because our expectation used the price-map name \"AWS GovCloud (US)\" while the page renders the location label \"AWS GovCloud (US-West)\", which is now fixed (analysis/FINDINGS.md section 29)",
+  },
+  {
+    id: "advisory-zero-modular-data-center-use1",
+    service: "modularDataCenter (advisory-only page)",
+    template: "awsMDCTemplate",
+    region: "us-east-1",
+    fixture:
+      "one information-only card with no inputs and no maths; 0.00 monthly and 0.00 upfront",
+    specPath: "examples/advisory-zero-modular-data-center.yaml",
+    receiptPath: "receipts/advisory-zero-modular-data-center.json",
+    expectedMonthlyCents: 0,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "proof that live does not charge for an advisory page, not that the service has a chargeable surface: modularDataCenter has only a single headerless info alert with no inputs, no maths, and no price mapping, so the page can only total 0.00. The saved estimate rehydrates one row at 0.00 - live's figure, matched by the editor recompute - and MDC is quoted from the AWS MDC Management Console in GovCloud rather than this form (analysis/FINDINGS.md section 29)",
+  },
 ];
 
 /**

@@ -1,0 +1,14 @@
+# amazonDevOpsGuru is an advisory-only page: its one card is an info alert
+# ("DevOps Guru pricing estimates") with no inputs and no maths, and the
+# definition carries no price mapping at all. The page can only ever total
+# 0.00, so this estimate proves that live does not charge for the page. It does
+# not prove the service has a chargeable surface: the alert itself sends the
+# reader to the DevOps Guru console Cost estimator
+# (analysis/FINDINGS.md section 29). Published on its own because a bundle of
+# advisory rows would only show one of them.
+name: axi-e2e advisory zero amazon devops guru
+currency: USD
+locale: en_US
+services:
+  - code: amazonDevOpsGuru
+    region: us-east-1

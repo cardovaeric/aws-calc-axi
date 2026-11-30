@@ -1,0 +1,14 @@
+# awsOutposts is an advisory-only page: its one card is an info alert
+# ("Outposts pricing estimates") with no inputs and no maths, and the
+# definition carries no price mapping at all. The page can only ever total
+# 0.00, so this estimate proves that live does not charge for the page. It does
+# not prove the service has a chargeable surface: Outposts is quoted from a
+# pre-configured or custom configuration, not from this form
+# (analysis/FINDINGS.md section 29). Published on its own because a bundle of
+# advisory rows would only show one of them.
+name: axi-e2e advisory zero aws outposts
+currency: USD
+locale: en_US
+services:
+  - code: awsOutposts
+    region: us-east-1

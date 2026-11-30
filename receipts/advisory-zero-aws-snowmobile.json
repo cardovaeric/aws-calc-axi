@@ -1,0 +1,127 @@
+{
+  "estimate": "axi-e2e advisory zero aws snowmobile",
+  "specHash": "9c7bc2e596f55179",
+  "payloadHash": "0488be267f49ae86",
+  "url": "https://calculator.aws/#/estimate?id=d4bb2c4c34de3c9237d1e2b7a0b7758f24ffd088",
+  "savedKey": "d4bb2c4c34de3c9237d1e2b7a0b7758f24ffd088",
+  "origin": "published",
+  "publishedAt": "2026-11-30T09:13:28.830Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 0,
+    "upfront": 0,
+    "total12m": 0,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsSnowmobile",
+        "template": "smOnPremStandard",
+        "region": "us-gov-west-1",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsSnowmobile",
+        "monthly": 0,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 0,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=d4bb2c4c34de3c9237d1e2b7a0b7758f24ffd088",
+    "title": "axi-e2e advisory zero aws snowmobile",
+    "monthly": "0.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "0.00 USD",
+    "monthlyValue": 0,
+    "upfrontValue": 0,
+    "annualValue": 0,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "d4bb2c4c34de3c9237d1e2b7a0b7758f24ffd088",
+    "services": [
+      {
+        "name": "AWS Snowmobile",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "AWS GovCloud (US-West)",
+        "configSummary": "-",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T09:13:30.561Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=d4bb2c4c34de3c9237d1e2b7a0b7758f24ffd088",
+    "savedKey": "d4bb2c4c34de3c9237d1e2b7a0b7758f24ffd088",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=d4bb2c4c34de3c9237d1e2b7a0b7758f24ffd088",
+      "title": "axi-e2e advisory zero aws snowmobile",
+      "monthly": "0.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "0.00 USD",
+      "monthlyValue": 0,
+      "upfrontValue": 0,
+      "annualValue": 0,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 0,
+      "loadedEstimateId": "d4bb2c4c34de3c9237d1e2b7a0b7758f24ffd088",
+      "services": [
+        {
+          "name": "AWS Snowmobile",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "AWS GovCloud (US-West)",
+          "configSummary": "-",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T09:13:31.482Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 0,
+      "serviceRowsMonthly": 0,
+      "stateTotalMonthly": 0,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e advisory zero aws snowmobile",
+    "monthly": 0,
+    "upfront": 0,
+    "annual": 0,
+    "services": [
+      {
+        "name": "AWS Snowmobile",
+        "monthly": 0,
+        "region": "AWS GovCloud (US-West)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

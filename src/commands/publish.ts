@@ -94,13 +94,6 @@ export interface OracleBannerEvidence {
   stateTotalMonthly: number | null;
   /** True only when the banner equals the sum of its own service rows. */
   bannerMatchesServiceRows: boolean;
-  /**
-   * The banner the per-subtotal rounding rule predicts, recorded only when it
-   * differs from the service-row sum (see `editorBannerRounding`).
-   */
-  expectedMonthly?: number | null;
-  /** True when the banner equals that predicted figure to the cent. */
-  bannerExplainedByRounding?: boolean;
 }
 
 export interface PublicationReceipt {
@@ -285,10 +278,7 @@ function moneyOfText(text: string | null): number | null {
 }
 
 /** Banner vs its own service rows vs the app state's estimate total. */
-export function oracleBannerEvidence(
-  rendered: RenderedEstimate,
-  expectedBannerMonthly: number | null = null
-): OracleBannerEvidence {
+export function oracleBannerEvidence(rendered: RenderedEstimate): OracleBannerEvidence {
   const values = rendered.services
     .map((row) => moneyOfText(row.monthly))
     .filter((value): value is number => value !== null);
@@ -296,7 +286,7 @@ export function oracleBannerEvidence(
     ? Math.round(values.reduce((sum, value) => sum + value, 0) * 100) / 100
     : null;
   const bannerMonthly = rendered.monthlyValue ?? null;
-  const base: OracleBannerEvidence = {
+  return {
     bannerMonthly,
     serviceRowsMonthly,
     stateTotalMonthly: rendered.stateTotalMonthly ?? null,
@@ -305,81 +295,6 @@ export function oracleBannerEvidence(
       serviceRowsMonthly !== null &&
       Math.abs(bannerMonthly - serviceRowsMonthly) < 0.005,
   };
-  if (expectedBannerMonthly === null || expectedBannerMonthly === undefined) return base;
-  return {
-    ...base,
-    expectedMonthly: expectedBannerMonthly,
-    bannerExplainedByRounding:
-      bannerMonthly !== null && Math.abs(bannerMonthly - expectedBannerMonthly) < 0.005,
-  };
-}
-
-/**
- * The banner live's editor recomputes, and the residue that separates it from
- * the total our native build reports.
- *
- * live's banner helper (`analysis/bundle.js` offset 873512) adds one rounded
- * number per priceDisplay subtotal:
- *
- *   const a = (e) => Number(new Decimal(e).toFixed(2));  // per subtotal
- *   subtotals.forEach((st) => { if (st.costType === "Monthly") monthly += a(st.value) })
- *
- * A service row adds its subtotals at full precision and rounds once, so the
- * two figures part company exactly when a subtotal carries a sub-cent part.
- * `prep-d-02` is the case that exposed it: AWS IoT Analytics is 23.002412 +
- * 0.634764, so the banner uses 23.00 + 0.63 = 23.63 while the row shows 23.64,
- * and the editor banner is 923.11 where the stored total is 923.12.
- *
- * This is not a tolerance. The expected banner is computed exactly and the
- * comparison stays `|actual - expected| < 0.005`; what it replaces is expecting
- * the editor banner to equal our native total, which it does not whenever the
- * residue is non-zero. Three guards keep it honest. The per-service sum must
- * agree with the raw sum, or the model does not hold and the old exact rule
- * applies unchanged. The residue is bounded at five cents: each sub-cent
- * subtotal can move it by at most half a cent, so a larger gap is a maths
- * difference rather than live's rounding (measured cases are one cent here and
- * two cents across the two Comprehend custom-label children). And no support
- * plan may be attached, because the live banner includes support and this
- * prediction does not.
- */
-export interface EditorBannerRounding {
-  /** Sum of the Monthly subtotals, each rounded to cents: what live adds. */
-  monthly: number;
-  annual: number;
-  /** Sum of the raw subtotals: what the stored total rounds to. */
-  rawMonthly: number;
-  /** Rounded residue in cents; negative means the banner lands below the rows. */
-  residueCents: number;
-}
-
-const MAX_ROUNDING_RESIDUE_CENTS = 5;
-
-export function editorBannerRounding(result: BuildResult): EditorBannerRounding | null {
-  if (result.support) return null;
-  const services = result.services.filter((entry) => entry.path.startsWith("services["));
-  if (services.length === 0) return null;
-  const round2 = (value: number): number => Math.round(value * 100) / 100;
-  let rawMonthly = 0;
-  let perSubtotal = 0;
-  let perService = 0;
-  for (const entry of services) {
-    const monthly = entry.evaluated.subtotals
-      .filter((subtotal) => subtotal.costType === "Monthly")
-      .map((subtotal) => subtotal.value);
-    const serviceRaw = monthly.reduce((sum, value) => sum + value, 0);
-    rawMonthly += serviceRaw;
-    perSubtotal += monthly.reduce((sum, value) => sum + round2(value), 0);
-    perService += round2(serviceRaw);
-  }
-  const totalMonthly = round2(rawMonthly);
-  // A row that is not its own rounded subtotal sum means the model does not
-  // hold for this estimate, so no prediction is offered.
-  if (Math.abs(perService - totalMonthly) > 0.005) return null;
-  const monthly = round2(perSubtotal);
-  const residueCents = Math.round((monthly - totalMonthly) * 100);
-  if (Math.abs(residueCents) > MAX_ROUNDING_RESIDUE_CENTS) return null;
-  const upfront = result.serviceTotal.upfront;
-  return { monthly, annual: twelveMonth(monthly, upfront), rawMonthly, residueCents };
 }
 
 /**
@@ -397,10 +312,7 @@ export function finalizePublicationReceipt(
   const oracle = rest.oracle
     ? {
         ...rest.oracle,
-        banner: oracleBannerEvidence(
-          rest.oracle.recomputed,
-          rest.oracle.banner?.expectedMonthly ?? null
-        ),
+        banner: oracleBannerEvidence(rest.oracle.recomputed),
         verdict: rest.oracle.mismatches.length === 0 ? ("pass" as const) : ("fail" as const),
       }
     : undefined;
@@ -480,10 +392,11 @@ async function assembleReceipt(options: {
     // deterministic signal; summary shape is covered by unit tests and the
     // stored native render.
     //
-    // The editor's banner also aggregates raw service costs where its rows
-    // aggregate rounded ones, so the banner total can be one cent away from the
-    // total every row agrees with. `diffOracleRecompute` allows exactly that,
-    // and only with the page's own evidence behind it.
+    // The editor's banner adds each price subtotal already rounded to cents,
+    // where its rows sum the same subtotals and round once per service, so the
+    // banner total can be one cent away from the total every row agrees with.
+    // `diffOracleRecompute` allows exactly that, and only with the page's own
+    // evidence behind it.
     const oracleDiff = diffOracleRecompute(
       recomputed,
       expectationFrom(

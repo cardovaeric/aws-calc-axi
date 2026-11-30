@@ -9,9 +9,10 @@ import {
 
 /**
  * The shape of examples/prep-d-02.yaml as the editor recompute renders it
- * (measured 2026-11-30): the banner is the raw service-sum rounded once, so it
- * prints 923.11, while every row and the app's own estimate total round each
- * service first and sum to 923.12. The page's annual follows its banner.
+ * (measured 2026-11-30): the banner adds each price subtotal already rounded to
+ * cents, so it prints 923.11, while every row and the app's own estimate total
+ * sum the subtotals at full precision and round once per service, giving 923.12.
+ * The page's annual follows its banner.
  */
 function row(name: string, monthly: string): ServiceRow {
   return {

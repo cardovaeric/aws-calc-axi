@@ -567,7 +567,7 @@ async function receipts(): Promise<{ sets: ReceiptSets; files: ReceiptFile[] }> 
  * editor marks a posted row Read-only instead of recomputing it. A render
  * receipt would therefore echo the payload back, so a research probe is the
  * ceiling. The measurements are in `receipts/probes/` and `analysis/FINDINGS.md`
- * section 27.
+ * section 28.
  */
 function downService(definition: ServiceDefinition): boolean {
   return text(definition["calculatorNotification"]) === "ec2Down";
@@ -656,6 +656,35 @@ const STALE_ENTRY_REASONS: Record<string, string> = {
 };
 
 /**
+ * Services whose whole calculator surface is an information panel.
+ *
+ * Each of these definitions carries one card with a single `alert` component,
+ * no inputs, no maths, and no price mapping, so the page can only ever total
+ * 0.00. A passing receipt proves live does not charge for the page; it does
+ * not prove the service has a chargeable surface, because every alert sends the
+ * reader somewhere else (a console cost estimator, an account manager, or the
+ * MDC management console). A code whose saved estimate the app drops at
+ * rehydration (`services: []`) is not this class - that is the
+ * `codeGuruReviewer` no-live-page case - so a ledger receipt here also records
+ * that the page accepted the estimate. Evidence in `analysis/FINDINGS.md`
+ * section 29.
+ */
+const ADVISORY_ONLY_REASONS: Record<string, string> = {
+  amazonDevOpsGuru:
+    "its only card is the info alert \"DevOps Guru pricing estimates\", which points at the " +
+    "DevOps Guru console Cost estimator",
+  awsOutposts:
+    "its only card is the info alert \"Outposts pricing estimates\", which quotes a " +
+    "pre-configured or custom configuration through AWS sales",
+  awsSnowmobile:
+    "its only card is the info alert \"Snowmobile pricing estimates\", which quotes a " +
+    "capacity-priced engagement through an AWS account manager",
+  modularDataCenter:
+    "its only card is a headerless info alert, which quotes MDC through the AWS MDC " +
+    "Management Console in GovCloud",
+};
+
+/**
  * Fold the evidence and fail-closed notes into the row's action so a reader can
  * tell what a `blocked` or `clean` class does and does not claim.
  */
@@ -680,7 +709,7 @@ function withEvidenceNotes(
     notes.push(
       probe
         ? `the probe is ${probe}, which records the redirect chain, the EC2 row the form produces, the posted figure and the Read-only row`
-        : "no research probe is kept yet, so the redirect chain and the posted figure are recorded only in analysis/FINDINGS.md section 27"
+        : "no research probe is kept yet, so the redirect chain and the posted figure are recorded only in analysis/FINDINGS.md section 28"
     );
   } else if (staleEntry(entry)) {
     const why = STALE_ENTRY_REASONS[code]
@@ -696,6 +725,20 @@ function withEvidenceNotes(
       action = `Keep the native fixture; no live page (${why}); a research probe is the ceiling`;
       notes.push(
         "the addService route answers \"Sorry, something went wrong\", so the calculator cannot configure it"
+      );
+    }
+  } else if (ADVISORY_ONLY_REASONS[code]) {
+    const why = ADVISORY_ONLY_REASONS[code];
+    if (ledger) {
+      // The zero is real but narrow: the page has nothing to price, so the
+      // receipt must never be read as proof of a chargeable surface.
+      notes.push(
+        `the receipt proves live's 0.00 for an information-only page (${why}); it does not prove the service has a chargeable surface`
+      );
+    } else {
+      action = "Add a fixture and a rendered receipt for the information-only page";
+      notes.push(
+        `the only page is an information panel (${why}), so the page can only total 0.00`
       );
     }
   }

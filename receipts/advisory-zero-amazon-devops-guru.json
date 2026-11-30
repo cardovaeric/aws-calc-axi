@@ -1,0 +1,127 @@
+{
+  "estimate": "axi-e2e advisory zero amazon devops guru",
+  "specHash": "cda5682cbcd2db31",
+  "payloadHash": "5a407dc778579a9f",
+  "url": "https://calculator.aws/#/estimate?id=20551f7ccc5a0769625ed2cf3a747674dde35f3e",
+  "savedKey": "20551f7ccc5a0769625ed2cf3a747674dde35f3e",
+  "origin": "existing-link",
+  "publishedAt": "2026-11-30T09:10:03.010Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 0,
+    "upfront": 0,
+    "total12m": 0,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonDevOpsGuru",
+        "template": "amazonDevOpsGuru",
+        "region": "us-east-1",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonDevOpsGuru",
+        "monthly": 0,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 0,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=20551f7ccc5a0769625ed2cf3a747674dde35f3e",
+    "title": "axi-e2e advisory zero amazon devops guru",
+    "monthly": "0.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "0.00 USD",
+    "monthlyValue": 0,
+    "upfrontValue": 0,
+    "annualValue": 0,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "20551f7ccc5a0769625ed2cf3a747674dde35f3e",
+    "services": [
+      {
+        "name": "Amazon DevOps Guru",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "-",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T09:13:09.639Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=20551f7ccc5a0769625ed2cf3a747674dde35f3e",
+    "savedKey": "20551f7ccc5a0769625ed2cf3a747674dde35f3e",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=20551f7ccc5a0769625ed2cf3a747674dde35f3e",
+      "title": "axi-e2e advisory zero amazon devops guru",
+      "monthly": "0.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "0.00 USD",
+      "monthlyValue": 0,
+      "upfrontValue": 0,
+      "annualValue": 0,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 0,
+      "loadedEstimateId": "20551f7ccc5a0769625ed2cf3a747674dde35f3e",
+      "services": [
+        {
+          "name": "Amazon DevOps Guru",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "-",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T09:13:10.420Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 0,
+      "serviceRowsMonthly": 0,
+      "stateTotalMonthly": 0,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e advisory zero amazon devops guru",
+    "monthly": 0,
+    "upfront": 0,
+    "annual": 0,
+    "services": [
+      {
+        "name": "Amazon DevOps Guru",
+        "monthly": 0,
+        "region": "US East (N. Virginia)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

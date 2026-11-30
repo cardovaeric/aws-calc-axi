@@ -2,10 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   catalogEntryType,
+  locationDisplayName,
+  regionName,
   serviceSupportsRegion,
   visibleServices,
   type Catalog,
   type CatalogEntry,
+  type Locations,
   type RegionMap,
 } from "../src/data/catalog.ts";
 
@@ -81,4 +84,39 @@ test("catalog entry types distinguish selectors and TCO tools", () => {
   assert.equal(catalogEntryType(entry("x", { subType: "subServiceSelector" })), "selector");
   assert.equal(catalogEntryType(entry("x", { subType: "TCOCalculator" })), "tco");
   assert.equal(catalogEntryType(entry("x")), "service");
+});
+
+test("a region renders its location label, not its price-map name", () => {
+  // Live shows "AWS GovCloud (US-West)" for us-gov-west-1 while every price map
+  // buckets the same region as "AWS GovCloud (US)". The display name has to
+  // follow the page or the render diff fails on a label live never prints.
+  const locations: Locations = {
+    "US East (Ohio)": {
+      name: "US East (Ohio)",
+      code: "us-east-2",
+      type: "AWS Region",
+      label: "US East (Ohio)",
+    },
+    "AWS GovCloud (US)": {
+      name: "AWS GovCloud (US)",
+      code: "us-gov-west-1",
+      type: "AWS Region",
+      label: "AWS GovCloud (US-West)",
+    },
+    "No Label": {
+      name: "No Label",
+      code: "xx-nowhere-1",
+      type: "AWS Region",
+      label: "No Label",
+    },
+  };
+  assert.equal(regionName(locations, "us-gov-west-1"), "AWS GovCloud (US-West)");
+  assert.equal(regionName(locations, "us-east-2"), "US East (Ohio)");
+  const labelled = locations["AWS GovCloud (US)"];
+  assert.ok(labelled);
+  assert.equal(locationDisplayName(labelled), "AWS GovCloud (US-West)");
+  // A record without a label is defensive only: the type requires one, but the
+  // fallback keeps a future locations payload from rendering "undefined".
+  const unlabelled = { ...labelled, label: undefined } as unknown as typeof labelled;
+  assert.equal(locationDisplayName(unlabelled), "AWS GovCloud (US)");
 });

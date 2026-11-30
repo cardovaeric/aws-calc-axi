@@ -54,9 +54,22 @@ export async function loadLocations(options: CacheOptions = {}): Promise<Locatio
   return fetchCachedJson<Locations>(ENDPOINTS.locations, options);
 }
 
+/**
+ * The name the calculator renders for a location.
+ *
+ * The locations file carries both `name` and `label`, and they differ for
+ * GovCloud: `us-gov-west-1` is named "AWS GovCloud (US)" but the page renders
+ * its label "AWS GovCloud (US-West)". Price maps are keyed by `name`, so
+ * pricing must keep using it; display must use the label or every GovCloud row
+ * fails the render diff on a label the page never shows.
+ */
+export function locationDisplayName(record: LocationRecord): string {
+  return record.label ?? record.name;
+}
+
 export function regionName(locations: Locations, regionCode: string): string | undefined {
   for (const record of Object.values(locations)) {
-    if (record.code === regionCode) return record.name;
+    if (record.code === regionCode) return locationDisplayName(record);
   }
   return undefined;
 }

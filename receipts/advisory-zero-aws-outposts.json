@@ -1,0 +1,127 @@
+{
+  "estimate": "axi-e2e advisory zero aws outposts",
+  "specHash": "65fe70bffe936f6b",
+  "payloadHash": "b43dbb91c8e34209",
+  "url": "https://calculator.aws/#/estimate?id=ce03e4c434dd230a85f3728e46f89fb5a0fe1fac",
+  "savedKey": "ce03e4c434dd230a85f3728e46f89fb5a0fe1fac",
+  "origin": "existing-link",
+  "publishedAt": "2026-11-30T09:10:15.877Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 0,
+    "upfront": 0,
+    "total12m": 0,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsOutposts",
+        "template": "awsOutpostsTemplate",
+        "region": "us-east-1",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsOutposts",
+        "monthly": 0,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 0,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=ce03e4c434dd230a85f3728e46f89fb5a0fe1fac",
+    "title": "axi-e2e advisory zero aws outposts",
+    "monthly": "0.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "0.00 USD",
+    "monthlyValue": 0,
+    "upfrontValue": 0,
+    "annualValue": 0,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "ce03e4c434dd230a85f3728e46f89fb5a0fe1fac",
+    "services": [
+      {
+        "name": "AWS Outposts",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "-",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T09:13:14.424Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=ce03e4c434dd230a85f3728e46f89fb5a0fe1fac",
+    "savedKey": "ce03e4c434dd230a85f3728e46f89fb5a0fe1fac",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=ce03e4c434dd230a85f3728e46f89fb5a0fe1fac",
+      "title": "axi-e2e advisory zero aws outposts",
+      "monthly": "0.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "0.00 USD",
+      "monthlyValue": 0,
+      "upfrontValue": 0,
+      "annualValue": 0,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 0,
+      "loadedEstimateId": "ce03e4c434dd230a85f3728e46f89fb5a0fe1fac",
+      "services": [
+        {
+          "name": "AWS Outposts",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "-",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T09:13:15.224Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 0,
+      "serviceRowsMonthly": 0,
+      "stateTotalMonthly": 0,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e advisory zero aws outposts",
+    "monthly": 0,
+    "upfront": 0,
+    "annual": 0,
+    "services": [
+      {
+        "name": "AWS Outposts",
+        "monthly": 0,
+        "region": "US East (N. Virginia)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

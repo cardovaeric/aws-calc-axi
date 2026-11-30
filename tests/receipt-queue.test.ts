@@ -194,9 +194,13 @@ test("the two ec2Down rows say why a receipt is impossible and name their probe"
   // stay out of the receipt queue (analysis/FINDINGS.md section 27).
   const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
   const matrix = new Map(rows.map((entry) => [entry.service_code, entry]));
+  // The newest probe is the one cited: w46 re-probed both codes with live's own
+  // saved payloads and showed the wall is the bundle's serviceNotExist gate, not
+  // our save shape. Its evidence supersedes w29's alias-table reading, so the
+  // tracker must cite w46 - and `probeFor` now prefers the later filename.
   const probes: Record<string, string> = {
-    amazonEc2DedicatedHosts: "receipts/probes/w29-amazon-ec2-dedicated-hosts.json",
-    eC2Next: "receipts/probes/w29-ec2-next.json",
+    amazonEc2DedicatedHosts: "receipts/probes/w46-amazon-ec2-dedicated-hosts-live-writes.json",
+    eC2Next: "receipts/probes/w46-ec2-next-live-writes.json",
   };
   for (const [code, probe] of Object.entries(probes)) {
     const entry = matrix.get(code);

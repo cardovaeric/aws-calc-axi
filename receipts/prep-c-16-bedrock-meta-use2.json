@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e prep C meta models",
+  "specHash": "aa3de8f00a076861",
+  "payloadHash": "65746709f9b443e3",
+  "url": "https://calculator.aws/#/estimate?id=d600b9290d75de88e557d13a75a2c03c18d097e9",
+  "savedKey": "d600b9290d75de88e557d13a75a2c03c18d097e9",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:50.126Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 69.84,
+    "upfront": 0,
+    "total12m": 838.08,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "meta",
+        "template": "meta",
+        "region": "us-east-2",
+        "monthly": 69.84,
+        "upfront": 0,
+        "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "meta",
+        "monthly": 69.84,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 69.84,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=d600b9290d75de88e557d13a75a2c03c18d097e9",
+    "title": "axi-e2e prep C meta models",
+    "monthly": "69.84 USD",
+    "upfront": "0.00 USD",
+    "annual": "838.08 USD",
+    "monthlyValue": 69.84,
+    "upfrontValue": 0,
+    "annualValue": 838.08,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "d600b9290d75de88e557d13a75a2c03c18d097e9",
+    "services": [
+      {
+        "name": "Meta",
+        "upfront": "0.00 USD",
+        "monthly": "69.84 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:54.476Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=d600b9290d75de88e557d13a75a2c03c18d097e9",
+    "savedKey": "d600b9290d75de88e557d13a75a2c03c18d097e9",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=d600b9290d75de88e557d13a75a2c03c18d097e9",
+      "title": "axi-e2e prep C meta models",
+      "monthly": "69.84 USD",
+      "upfront": "0.00 USD",
+      "annual": "838.08 USD",
+      "monthlyValue": 69.84,
+      "upfrontValue": 0,
+      "annualValue": 838.08,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 69.84,
+      "loadedEstimateId": "d600b9290d75de88e557d13a75a2c03c18d097e9",
+      "services": [
+        {
+          "name": "Meta",
+          "upfront": "0.00 USD",
+          "monthly": "69.84 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:55.751Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 69.84,
+      "serviceRowsMonthly": 69.84,
+      "stateTotalMonthly": 69.84,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep C meta models",
+    "monthly": 69.84,
+    "upfront": 0,
+    "annual": 838.08,
+    "services": [
+      {
+        "name": "Meta",
+        "monthly": 69.84,
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

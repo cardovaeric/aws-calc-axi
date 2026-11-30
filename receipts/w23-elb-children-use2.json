@@ -1,0 +1,239 @@
+{
+  "estimate": "axi-e2e W23 elasticLoadBalancing children",
+  "specHash": "3d10a80b15855033",
+  "payloadHash": "1d57c78599206702",
+  "url": "https://calculator.aws/#/estimate?id=e5202b30cc0dfed8489e4c858ece27c908f8cf2f",
+  "savedKey": "e5202b30cc0dfed8489e4c858ece27c908f8cf2f",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:00.949Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 2498.44,
+    "upfront": 0,
+    "total12m": 29981.28,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "applicationLoadBalancer",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 746.43,
+        "upfront": 0,
+        "summary": "Number of Application Load Balancers (1)"
+      },
+      {
+        "code": "networkLoadBalancer",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 585.83,
+        "upfront": 0,
+        "summary": "Number of Network Load Balancers (1), Processed bytes per NLB for TCP (100 GB per hour), Average number of new TCP connections (100 per second), Average TCP connection duration (300 seconds), Processed bytes per NLB for UDP (10 GB per hour), Average number of new UDP Flows (10 per second), Average UDP Flow duration (300 seconds), Processed bytes per NLB for TLS (10 GB per hour), Average number of new TLS connections (10 per second), Average TLS connection duration (300 seconds), Processed bytes per NLB for Mutual TLS (10 GB per hour), Average number of new Mutual TLS connections (10 per second), Average Mutual TLS connection duration (300 seconds)"
+      },
+      {
+        "code": "gatewayLoadBalancer",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 563.93,
+        "upfront": 0,
+        "summary": "Number of Availability Zones that Gateway Load Balancer is deployed to (1), Total processed bytes (100 GB per hour), Average number of new connections/flows (100 per second), Average connection/flow duration (300 seconds), Number of Gateway Load Balancer Endpoints (1)"
+      },
+      {
+        "code": "classicLoadBalancer",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 602.25,
+        "upfront": 0,
+        "summary": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "applicationLoadBalancer",
+        "monthly": 746.43,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "networkLoadBalancer",
+        "monthly": 585.83,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "gatewayLoadBalancer",
+        "monthly": 563.93,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "classicLoadBalancer",
+        "monthly": 602.25,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 2498.44,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=e5202b30cc0dfed8489e4c858ece27c908f8cf2f",
+    "title": "axi-e2e W23 elasticLoadBalancing children",
+    "monthly": "2,498.44 USD",
+    "upfront": "0.00 USD",
+    "annual": "29,981.28 USD",
+    "monthlyValue": 2498.44,
+    "upfrontValue": 0,
+    "annualValue": 29981.28,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "e5202b30cc0dfed8489e4c858ece27c908f8cf2f",
+    "services": [
+      {
+        "name": "Application Load Balancer",
+        "upfront": "0.00 USD",
+        "monthly": "746.43 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Application Load Balancers (1)",
+        "status": null
+      },
+      {
+        "name": "Network Load Balancer",
+        "upfront": "0.00 USD",
+        "monthly": "585.83 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Network Load Balancers (1), Processed bytes per NLB for TCP (100 GB per hour), Average number of new TCP connections (100 per second), Average TCP connection duration (300 seconds), Processed bytes per NLB for UDP (10 GB per hour), Average number of new UDP Flows (10 per second), Average UDP Flow duration (300 seconds), Processed bytes per NLB for TLS (10 GB per hour), Average number of new TLS connections (10 per second), Average TLS connection duration (300 seconds), Processed bytes per NLB for Mutual TLS (10 GB per hour), Average number of new Mutual TLS connections (10 per second), Average Mutual TLS connection duration (300 seconds)",
+        "status": null
+      },
+      {
+        "name": "Gateway Load Balancer",
+        "upfront": "0.00 USD",
+        "monthly": "563.93 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Availability Zones that Gateway Load Balancer is deployed to (1), Total processed bytes (100 GB per hour), Average number of new connections/flows (100 per second), Average connection/flow duration (300 seconds), Number of Gateway Load Balancer Endpoints (1)",
+        "status": null
+      },
+      {
+        "name": "Classic Load Balancer",
+        "upfront": "0.00 USD",
+        "monthly": "602.25 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:04.940Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=e5202b30cc0dfed8489e4c858ece27c908f8cf2f",
+    "savedKey": "e5202b30cc0dfed8489e4c858ece27c908f8cf2f",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=e5202b30cc0dfed8489e4c858ece27c908f8cf2f",
+      "title": "axi-e2e W23 elasticLoadBalancing children",
+      "monthly": "2,498.44 USD",
+      "upfront": "0.00 USD",
+      "annual": "29,981.28 USD",
+      "monthlyValue": 2498.44,
+      "upfrontValue": 0,
+      "annualValue": 29981.28,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 2498.44,
+      "loadedEstimateId": "e5202b30cc0dfed8489e4c858ece27c908f8cf2f",
+      "services": [
+        {
+          "name": "Application Load Balancer",
+          "upfront": "0.00 USD",
+          "monthly": "746.43 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Application Load Balancers (1)",
+          "status": "-"
+        },
+        {
+          "name": "Network Load Balancer",
+          "upfront": "0.00 USD",
+          "monthly": "585.83 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Network Load Balancers (1), Processed bytes per NLB for TCP (100 GB per hour), Average number of new TCP connections (100 per second), Average TCP connection duration (300 seconds), Processed bytes per NLB for UDP (10 GB per hour), Average number of new UDP Flows (10 per second), Average UDP Flow duration (300 seconds), Processed bytes per NLB for TLS (10 GB per hour), Average number of new TLS connections (10 per second), Average TLS connection duration (300 seconds), Processed bytes per NLB for Mutual TLS (10 GB per hour), Average number of new Mutual TLS connections (10 per second), Average Mutual TLS connection duration (300 seconds)",
+          "status": "-"
+        },
+        {
+          "name": "Gateway Load Balancer",
+          "upfront": "0.00 USD",
+          "monthly": "563.93 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Availability Zones that Gateway Load Balancer is deployed to (1), Total processed bytes (100 GB per hour), Average number of new connections/flows (100 per second), Average connection/flow duration (300 seconds), Number of Gateway Load Balancer Endpoints (1)",
+          "status": "-"
+        },
+        {
+          "name": "Classic Load Balancer",
+          "upfront": "0.00 USD",
+          "monthly": "602.25 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:06.236Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 2498.44,
+      "serviceRowsMonthly": 2498.44,
+      "stateTotalMonthly": 2498.44,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 elasticLoadBalancing children",
+    "monthly": 2498.44,
+    "upfront": 0,
+    "annual": 29981.28,
+    "services": [
+      {
+        "name": "Application Load Balancer",
+        "monthly": 746.43,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Application Load Balancers (1)"
+      },
+      {
+        "name": "Network Load Balancer",
+        "monthly": 585.83,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Network Load Balancers (1), Processed bytes per NLB for TCP (100 GB per hour), Average number of new TCP connections (100 per second), Average TCP connection duration (300 seconds), Processed bytes per NLB for UDP (10 GB per hour), Average number of new UDP Flows (10 per second), Average UDP Flow duration (300 seconds), Processed bytes per NLB for TLS (10 GB per hour), Average number of new TLS connections (10 per second), Average TLS connection duration (300 seconds), Processed bytes per NLB for Mutual TLS (10 GB per hour), Average number of new Mutual TLS connections (10 per second), Average Mutual TLS connection duration (300 seconds)"
+      },
+      {
+        "name": "Gateway Load Balancer",
+        "monthly": 563.93,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Availability Zones that Gateway Load Balancer is deployed to (1), Total processed bytes (100 GB per hour), Average number of new connections/flows (100 per second), Average connection/flow duration (300 seconds), Number of Gateway Load Balancer Endpoints (1)"
+      },
+      {
+        "name": "Classic Load Balancer",
+        "monthly": 602.25,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

@@ -1,0 +1,522 @@
+{
+  "estimate": "axi-e2e Prep A 07",
+  "specHash": "76195d3f3e54fade",
+  "payloadHash": "2f76c8da66bf39f0",
+  "url": "https://calculator.aws/#/estimate?id=fbcec8734387217e54bd78081687ec28a8ae00b9",
+  "savedKey": "fbcec8734387217e54bd78081687ec28a8ae00b9",
+  "origin": "existing-link",
+  "publishedAt": "2026-11-30T07:38:52.438Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 125421.95,
+    "upfront": 0,
+    "total12m": 1505063.4,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsCertificateManager",
+        "template": "certificateManager",
+        "region": "us-east-2",
+        "monthly": 9002.39,
+        "upfront": 0,
+        "summary": "Number of Private CAs (20), Number of general purpose mode private certificates issued (20), Number of certificates used with ACM-integrated services (20), Number of Private CAs (20), Number of short lived certificate mode private certificates issued (20), Number of OCSP responses per Month (20), Number of OCSP Queries per hour (20)"
+      },
+      {
+        "code": "amazonKinesisDataAnalytics",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 73058,
+        "upfront": 0,
+        "summary": "Apache Flink applications (20), Apache Flink KPUs (20 per hour), Durable application backups maintained (20), Studio applications (20), Studio KPUs (20 per hour)"
+      },
+      {
+        "code": "amazonMacie",
+        "template": "template0",
+        "region": "us-east-2",
+        "monthly": 29.02,
+        "upfront": 0,
+        "summary": "Number of S3 buckets (20), Total bytes in S3 storage (20 GB), Total bytes scanned per month (20 GB per month), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0.2), Compression Ratio (3x), Number of objects monitored for automated data discovery (20)"
+      },
+      {
+        "code": "awsDeepRacer",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 35.07,
+        "upfront": 0,
+        "summary": "User type (Single-user), Training hours per month (10), Evaluation hours per month (0), Number of models stored on account (2), Average size per model (1.5 GB per month)"
+      },
+      {
+        "code": "amazonSageMakerGroundTruth",
+        "template": "sagemakerGT",
+        "region": "us-east-2",
+        "monthly": 0.08,
+        "upfront": 0,
+        "summary": "Dataset object type (Image classification), Number of dataset objects (1 per month)"
+      },
+      {
+        "code": "amazonInspector",
+        "template": "Inspectorv2",
+        "region": "us-east-2",
+        "monthly": 12.5,
+        "upfront": 0,
+        "summary": "Average* No. of EC2 instances scanned per month (10), Total number of newly pushed container images per month (0), Average number of Lambda functions scanned in a month (0), Total number of repositories (0), Number of SAST periodic scans per repository per month (0), Number of SCA periodc scans per repository per month (0), Number of IaC periodic scans per repository per month (0), Total Number of on-demand scans (across each scan-type including SAST, SCA and IaC) per repository per month (0), Total number of change-based scans (across each scan-type including SAST, SCA, IaC) per repository per month (including pull request/merge request or push) (0)"
+      },
+      {
+        "code": "amazonHealthlake",
+        "template": "healthlake",
+        "region": "us-east-2",
+        "monthly": 197.1,
+        "upfront": 0,
+        "summary": "Exported Data per GB (0)"
+      },
+      {
+        "code": "awsEntityResolution",
+        "template": "matchingWorkflows",
+        "region": "us-east-2",
+        "monthly": 216.5,
+        "upfront": 0,
+        "summary": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)"
+      },
+      {
+        "code": "awsFargate",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 17.68,
+        "upfront": 0,
+        "summary": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (100 per day), Average duration (100 seconds), Amount of memory allocated (30 GB), Amount of ephemeral storage allocated for Amazon ECS (200 GB)"
+      },
+      {
+        "code": "awsFinSpace",
+        "template": "FinSpace",
+        "region": "us-east-2",
+        "monthly": 150,
+        "upfront": 0,
+        "summary": "Number of users (1)"
+      },
+      {
+        "code": "amazonApiGateway",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 42342.47,
+        "upfront": 0,
+        "summary": "HTTP API requests units (millions), Requests (20 per month), Average size of each request (20 Bytes), REST API request units (millions), Requests (20 per month), Cache memory size (GB) (None), WebSocket message units (thousands), Messages (20 per second), Average message size (20 Bytes), Average connection duration (20 seconds), Average connection rate (20 per second)"
+      },
+      {
+        "code": "amazonManagedWorkflowsForApacheAirflow",
+        "template": "mwaa",
+        "region": "us-east-2",
+        "monthly": 361.14,
+        "upfront": 0,
+        "summary": "Select an environment (Small), Minimum workers (1), Maximum workers (2), Hours at maximum workers (1 per day), Minimum web servers (2), Maximum web servers (3), Hours at maximum web servers (1 per day), Number of schedulers (2), Data storage size (1 GB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsCertificateManager",
+        "monthly": 9002.39,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonKinesisDataAnalytics",
+        "monthly": 73058,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonMacie",
+        "monthly": 29.02,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsDeepRacer",
+        "monthly": 35.07,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonSageMakerGroundTruth",
+        "monthly": 0.08,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonInspector",
+        "monthly": 12.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonHealthlake",
+        "monthly": 197.1,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsEntityResolution",
+        "monthly": 216.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsFargate",
+        "monthly": 17.68,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsFinSpace",
+        "monthly": 150,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonApiGateway",
+        "monthly": 42342.47,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonManagedWorkflowsForApacheAirflow",
+        "monthly": 361.14,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 125421.95,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=fbcec8734387217e54bd78081687ec28a8ae00b9",
+    "title": "axi-e2e Prep A 07",
+    "monthly": "125,421.95 USD",
+    "upfront": "0.00 USD",
+    "annual": "1,505,063.40 USD",
+    "monthlyValue": 125421.95,
+    "upfrontValue": 0,
+    "annualValue": 1505063.4,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "fbcec8734387217e54bd78081687ec28a8ae00b9",
+    "services": [
+      {
+        "name": "AWS Private Certificate Authority",
+        "upfront": "0.00 USD",
+        "monthly": "9,002.39 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Private CAs (20), Number of general purpose mode private certificates issued (20), Number of certificates used with ACM-integrated services (20), Number of Private CAs (20), Number of short lived certificate mode private certificates issued (20), Number of OCSP responses per Month (20), Number of OCSP Queries per hour (20)",
+        "status": null
+      },
+      {
+        "name": "Amazon Managed Service for Apache Flink",
+        "upfront": "0.00 USD",
+        "monthly": "73,058.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Apache Flink applications (20), Apache Flink KPUs (20 per hour), Durable application backups maintained (20), Studio applications (20), Studio KPUs (20 per hour)",
+        "status": null
+      },
+      {
+        "name": "Amazon Macie",
+        "upfront": "0.00 USD",
+        "monthly": "29.02 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of S3 buckets (20), Total bytes in S3 storage (20 GB), Total bytes scanned per month (20 GB per month), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0.2), Compression Ratio (3x), Number of objects monitored for automated data discovery (20)",
+        "status": null
+      },
+      {
+        "name": "AWS DeepRacer",
+        "upfront": "0.00 USD",
+        "monthly": "35.07 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "User type (Single-user), Training hours per month (10), Evaluation hours per month (0), Number of models stored on account (2), Average size per model (1.5 GB per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon SageMaker Ground Truth",
+        "upfront": "0.00 USD",
+        "monthly": "0.08 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Dataset object type (Image classification), Number of dataset objects (1 per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon Inspector",
+        "upfront": "0.00 USD",
+        "monthly": "12.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Average* No. of EC2 instances scanned per month (10), Total number of newly pushed container images per month (0), Average number of Lambda functions scanned in a month (0), Total number of repositories (0), Number of SAST periodic scans per repository per month (0), Number of SCA periodc scans per repository per month (0), Number of IaC periodic scans per repository per month (0), Total Number of on-demand scans (across each scan-type including SAST, SCA and IaC) per repository per month (0), Total number of change-based scans (across each scan-type including SAST, SCA, IaC) per repository per month (including pull request/merge request or push) (0)",
+        "status": null
+      },
+      {
+        "name": "Amazon Healthlake",
+        "upfront": "0.00 USD",
+        "monthly": "197.10 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Exported Data per GB (0)",
+        "status": null
+      },
+      {
+        "name": "AWS Entity Resolution",
+        "upfront": "0.00 USD",
+        "monthly": "216.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)",
+        "status": null
+      },
+      {
+        "name": "AWS Fargate",
+        "upfront": "0.00 USD",
+        "monthly": "17.68 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (100 per day), Average duration (100 seconds), Amount of memory allocated (30 GB), Amount of ephemeral storage allocated for Amazon ECS (200 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon FinSpace Dataset Browser",
+        "upfront": "0.00 USD",
+        "monthly": "150.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of users (1)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:56:30.720Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=fbcec8734387217e54bd78081687ec28a8ae00b9",
+    "savedKey": "fbcec8734387217e54bd78081687ec28a8ae00b9",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=fbcec8734387217e54bd78081687ec28a8ae00b9",
+      "title": "axi-e2e Prep A 07",
+      "monthly": "125,421.95 USD",
+      "upfront": "0.00 USD",
+      "annual": "1,505,063.40 USD",
+      "monthlyValue": 125421.95,
+      "upfrontValue": 0,
+      "annualValue": 1505063.4,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 125421.95,
+      "loadedEstimateId": "fbcec8734387217e54bd78081687ec28a8ae00b9",
+      "services": [
+        {
+          "name": "AWS Private Certificate Authority",
+          "upfront": "0.00 USD",
+          "monthly": "9,002.39 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Private CAs (20), Number of general purpose mode private certificates issued (20), Number of certificates used with ACM-integrated services (20), Number of Private CAs (20), Number of short lived certificate mode private certificates issued (20), Number of OCSP responses per Month (20), Number of OCSP Queries per hour (20)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Managed Service for Apache Flink",
+          "upfront": "0.00 USD",
+          "monthly": "73,058.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Apache Flink applications (20), Apache Flink KPUs (20 per hour), Durable application backups maintained (20), Studio applications (20), Studio KPUs (20 per hour)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Macie",
+          "upfront": "0.00 USD",
+          "monthly": "29.02 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of S3 buckets (20), Total bytes in S3 storage (20 GB), Total bytes scanned per month (20 GB per month), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0.2), Compression Ratio (3x), Number of objects monitored for automated data discovery (20)",
+          "status": "-"
+        },
+        {
+          "name": "AWS DeepRacer",
+          "upfront": "0.00 USD",
+          "monthly": "35.07 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "User type (Single-user), Training hours per month (10), Number of models stored on account (2), Average size per model (1.5 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon SageMaker Ground Truth",
+          "upfront": "0.00 USD",
+          "monthly": "0.08 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Dataset object type (Image classification), Number of dataset objects (1 per month), Number of 3D point cloud frames (1 per month), Number of multi-frame sequences (1 per month), Number of 3D point cloud frames per multi-frame sequence (1)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Inspector",
+          "upfront": "0.00 USD",
+          "monthly": "12.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Average* No. of EC2 instances scanned per month (10)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Healthlake",
+          "upfront": "0.00 USD",
+          "monthly": "197.10 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "-"
+        },
+        {
+          "name": "AWS Entity Resolution",
+          "upfront": "0.00 USD",
+          "monthly": "216.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Fargate",
+          "upfront": "0.00 USD",
+          "monthly": "17.68 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (100 per day), Average duration (100 seconds), Amount of memory allocated (30 GB), Amount of ephemeral storage allocated for Amazon ECS (200 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon FinSpace Dataset Browser",
+          "upfront": "0.00 USD",
+          "monthly": "150.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of users (1)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:56:32.311Z"
+    },
+    "mismatches": [
+      {
+        "field": "service:Amazon API Gateway",
+        "expected": "present",
+        "actual": "missing"
+      },
+      {
+        "field": "service:Amazon Managed Workflows for Apache Airflow",
+        "expected": "present",
+        "actual": "missing"
+      }
+    ],
+    "verdict": "fail",
+    "banner": {
+      "bannerMonthly": 125421.95,
+      "serviceRowsMonthly": 82718.34,
+      "stateTotalMonthly": 125421.95,
+      "bannerMatchesServiceRows": false
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep A 07",
+    "monthly": 125421.95,
+    "upfront": 0,
+    "annual": 1505063.4,
+    "services": [
+      {
+        "name": "AWS Private Certificate Authority",
+        "monthly": 9002.39,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Private CAs (20), Number of general purpose mode private certificates issued (20), Number of certificates used with ACM-integrated services (20), Number of Private CAs (20), Number of short lived certificate mode private certificates issued (20), Number of OCSP responses per Month (20), Number of OCSP Queries per hour (20)"
+      },
+      {
+        "name": "Amazon Managed Service for Apache Flink",
+        "monthly": 73058,
+        "region": "US East (Ohio)",
+        "configSummary": "Apache Flink applications (20), Apache Flink KPUs (20 per hour), Durable application backups maintained (20), Studio applications (20), Studio KPUs (20 per hour)"
+      },
+      {
+        "name": "Amazon Macie",
+        "monthly": 29.02,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of S3 buckets (20), Total bytes in S3 storage (20 GB), Total bytes scanned per month (20 GB per month), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0.2), Compression Ratio (3x), Number of objects monitored for automated data discovery (20)"
+      },
+      {
+        "name": "AWS DeepRacer",
+        "monthly": 35.07,
+        "region": "US East (N. Virginia)",
+        "configSummary": "User type (Single-user), Training hours per month (10), Evaluation hours per month (0), Number of models stored on account (2), Average size per model (1.5 GB per month)"
+      },
+      {
+        "name": "Amazon SageMaker Ground Truth",
+        "monthly": 0.08,
+        "region": "US East (Ohio)",
+        "configSummary": "Dataset object type (Image classification), Number of dataset objects (1 per month)"
+      },
+      {
+        "name": "Amazon Inspector",
+        "monthly": 12.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Average* No. of EC2 instances scanned per month (10), Total number of newly pushed container images per month (0), Average number of Lambda functions scanned in a month (0), Total number of repositories (0), Number of SAST periodic scans per repository per month (0), Number of SCA periodc scans per repository per month (0), Number of IaC periodic scans per repository per month (0), Total Number of on-demand scans (across each scan-type including SAST, SCA and IaC) per repository per month (0), Total number of change-based scans (across each scan-type including SAST, SCA, IaC) per repository per month (including pull request/merge request or push) (0)"
+      },
+      {
+        "name": "Amazon Healthlake",
+        "monthly": 197.1,
+        "region": "US East (Ohio)",
+        "configSummary": "Exported Data per GB (0)"
+      },
+      {
+        "name": "AWS Entity Resolution",
+        "monthly": 216.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)"
+      },
+      {
+        "name": "AWS Fargate",
+        "monthly": 17.68,
+        "region": "US East (Ohio)",
+        "configSummary": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (100 per day), Average duration (100 seconds), Amount of memory allocated (30 GB), Amount of ephemeral storage allocated for Amazon ECS (200 GB)"
+      },
+      {
+        "name": "Amazon FinSpace Dataset Browser",
+        "monthly": 150,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of users (1)"
+      },
+      {
+        "name": "Amazon API Gateway",
+        "monthly": 42342.47,
+        "region": "US East (Ohio)",
+        "configSummary": "HTTP API requests units (millions), Requests (20 per month), Average size of each request (20 Bytes), REST API request units (millions), Requests (20 per month), Cache memory size (GB) (None), WebSocket message units (thousands), Messages (20 per second), Average message size (20 Bytes), Average connection duration (20 seconds), Average connection rate (20 per second)"
+      },
+      {
+        "name": "Amazon Managed Workflows for Apache Airflow",
+        "monthly": 361.14,
+        "region": "US East (Ohio)",
+        "configSummary": "Select an environment (Small), Minimum workers (1), Maximum workers (2), Hours at maximum workers (1 per day), Minimum web servers (2), Maximum web servers (3), Hours at maximum web servers (1 per day), Number of schedulers (2), Data storage size (1 GB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [
+    {
+      "field": "service:Amazon API Gateway",
+      "expected": "present",
+      "actual": "missing"
+    },
+    {
+      "field": "service:Amazon Managed Workflows for Apache Airflow",
+      "expected": "present",
+      "actual": "missing"
+    }
+  ],
+  "verdict": "fail",
+  "verdictReason": "render: service:Amazon API Gateway, service:Amazon Managed Workflows for Apache Airflow; oracle: service:Amazon API Gateway, service:Amazon Managed Workflows for Apache Airflow; oracle banner: 125421.95 vs service rows 82718.34 (state total 125421.95)"
+}

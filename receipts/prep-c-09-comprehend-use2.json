@@ -1,0 +1,224 @@
+{
+  "estimate": "axi-e2e prep C comprehend",
+  "specHash": "a290d442f4ced47d",
+  "payloadHash": "9536aa89de95b63f",
+  "url": "https://calculator.aws/#/estimate?id=438e37547f99039a66bfd74bd6209258d8ef02e5",
+  "savedKey": "438e37547f99039a66bfd74bd6209258d8ef02e5",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:11.126Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 403.8,
+    "upfront": 0,
+    "total12m": 4845.6,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "keyPhraseExtraction",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.5,
+        "upfront": 0,
+        "summary": "Number of documents asynchronous (1000), Average characters in a document asynchronous (500)"
+      },
+      {
+        "code": "comprehendCustomClassification",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 201.65,
+        "upfront": 0,
+        "summary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)"
+      },
+      {
+        "code": "comprehendCustomEntities",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 201.65,
+        "upfront": 0,
+        "summary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "keyPhraseExtraction",
+        "monthly": 0.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "comprehendCustomClassification",
+        "monthly": 201.65,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "comprehendCustomEntities",
+        "monthly": 201.65,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 403.8,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=438e37547f99039a66bfd74bd6209258d8ef02e5",
+    "title": "axi-e2e prep C comprehend",
+    "monthly": "403.80 USD",
+    "upfront": "0.00 USD",
+    "annual": "4,845.60 USD",
+    "monthlyValue": 403.8,
+    "upfrontValue": 0,
+    "annualValue": 4845.6,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "438e37547f99039a66bfd74bd6209258d8ef02e5",
+    "services": [
+      {
+        "name": "Keyphrase Extraction",
+        "upfront": "0.00 USD",
+        "monthly": "0.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents asynchronous (1000), Average characters in a document asynchronous (500)",
+        "status": null
+      },
+      {
+        "name": "Comprehend Custom Classification",
+        "upfront": "0.00 USD",
+        "monthly": "201.65 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)",
+        "status": null
+      },
+      {
+        "name": "Comprehend Custom Entities",
+        "upfront": "0.00 USD",
+        "monthly": "201.65 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:15.073Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=438e37547f99039a66bfd74bd6209258d8ef02e5",
+    "savedKey": "438e37547f99039a66bfd74bd6209258d8ef02e5",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=438e37547f99039a66bfd74bd6209258d8ef02e5",
+      "title": "axi-e2e prep C comprehend",
+      "monthly": "3.10 USD",
+      "upfront": "0.00 USD",
+      "annual": "37.20 USD",
+      "monthlyValue": 3.1,
+      "upfrontValue": 0,
+      "annualValue": 37.2,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 403.8,
+      "loadedEstimateId": "438e37547f99039a66bfd74bd6209258d8ef02e5",
+      "services": [
+        {
+          "name": "Keyphrase Extraction",
+          "upfront": "0.00 USD",
+          "monthly": "0.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of documents asynchronous (1000), Average characters in a document asynchronous (500)",
+          "status": "-"
+        },
+        {
+          "name": "Comprehend Custom Classification",
+          "upfront": "0.00 USD",
+          "monthly": "1.31 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Model training run time (1 undefined), Model retention (1), Documents (100), Characters (500), Model training run time (1 undefined), Model retention (1), Documents/min (100), Characters (500)",
+          "status": "Cost updated"
+        },
+        {
+          "name": "Comprehend Custom Entities",
+          "upfront": "0.00 USD",
+          "monthly": "1.31 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Model training run time (1 undefined), Model retention (1), Documents (100), Characters (500), Model training run time (1 undefined), Model retention (1), Documents/min (100), Characters (500)",
+          "status": "Cost updated"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:17.189Z"
+    },
+    "mismatches": [
+      {
+        "field": "monthly",
+        "expected": "403.80",
+        "actual": "3.10"
+      },
+      {
+        "field": "annual",
+        "expected": "4845.60",
+        "actual": "37.20"
+      },
+      {
+        "field": "service:Comprehend Custom Classification:monthly",
+        "expected": "201.65",
+        "actual": "1.31"
+      },
+      {
+        "field": "service:Comprehend Custom Entities:monthly",
+        "expected": "201.65",
+        "actual": "1.31"
+      }
+    ],
+    "verdict": "fail",
+    "banner": {
+      "bannerMonthly": 3.1,
+      "serviceRowsMonthly": 3.12,
+      "stateTotalMonthly": 403.8,
+      "bannerMatchesServiceRows": false
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep C comprehend",
+    "monthly": 403.8,
+    "upfront": 0,
+    "annual": 4845.6,
+    "services": [
+      {
+        "name": "Keyphrase Extraction",
+        "monthly": 0.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of documents asynchronous (1000), Average characters in a document asynchronous (500)"
+      },
+      {
+        "name": "Comprehend Custom Classification",
+        "monthly": 201.65,
+        "region": "US East (Ohio)",
+        "configSummary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)"
+      },
+      {
+        "name": "Comprehend Custom Entities",
+        "monthly": 201.65,
+        "region": "US East (Ohio)",
+        "configSummary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "fail",
+  "verdictReason": "oracle: monthly, annual, service:Comprehend Custom Classification:monthly, service:Comprehend Custom Entities:monthly; oracle banner: 3.1 vs service rows 3.12 (state total 403.8)"
+}

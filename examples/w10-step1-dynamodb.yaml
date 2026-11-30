@@ -1,0 +1,63 @@
+# Every declared child of Amazon DynamoDB except DAX, which already has a
+# render receipt (p3-dax). Column-form-free children use one nonzero meter.
+name: axi-e2e W10 DynamoDB children
+currency: USD
+locale: en_US
+services:
+  - code: dynamoDbOnDemand
+    region: us-east-2
+    set:
+      dataStorageSize:
+        value: 100
+        unit: gb
+      writeRateId:
+        value: 100
+        unit: perSecond
+      readRateId:
+        value: 100
+        unit: perSecond
+  - code: amazonDynamoDbProvisionedThroughputCapacity
+    region: us-east-2
+    set:
+      provisionedDataStorageSize:
+        value: 100
+        unit: gb
+      baselineWriteRateId:
+        value: 100
+        unit: perSecond
+      baselineReadRateId:
+        value: 100
+        unit: perSecond
+  - code: amazonDynamoDbStreams
+    region: us-east-2
+    set:
+      streamReadRequests:
+        value: 1
+        unit: millionPerMonth
+  - code: dynamoDbBackup
+    region: us-east-2
+    set:
+      onDemandDataStorage:
+        value: 100
+        unit: gb
+  - code: dynamoDbChangeDateCapture
+    region: us-east-2
+    set:
+      KDS_writesCaptured:
+        value: 100
+        unit: perSecond
+      KDS_AvgDataSize:
+        value: 1
+        unit: kb
+  - code: dynamoDbDataExportToAmazonS3
+    region: us-east-2
+    set:
+      exportS3_tableSize:
+        value: 100
+        unit: gb
+  - code: dynamoDbDataImportFromAmazonS3
+    region: us-east-2
+    set:
+      importS3_tableSize:
+        value: 100
+        unit: gb

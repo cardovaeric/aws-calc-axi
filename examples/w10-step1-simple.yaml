@@ -1,0 +1,70 @@
+# P1 services whose static surface is clean but had no render receipt.
+# Each row uses the live definition's default template and one nonzero
+# configuration, so the published page proves the offered configuration.
+name: axi-e2e W10 step1 simple services
+currency: USD
+locale: en_US
+services:
+  - code: amazonAppStream
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Instance Type: stream.compute.2xlarge
+        Operating System: Windows
+        Multi Session: "False"
+      appStream_numberOfUsers: 10
+  - code: amazonElasticGraphics
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Number of Nodes: 1
+        Elastic Graphics Type: eg1.2xlarge
+  - code: amazonElasticVMwareService
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Number of Nodes: 4
+  - code: amazonGameLift
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Instance Type: c6a.large
+        Operating System: Linux
+  - code: amazonGameLiftStreams
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Stream Class: gen5n_ultra
+      usersPerDay: 10
+      StreamedPerDay:
+        value: 1
+        unit: hours
+  - code: amazonManagedBlockchain
+    region: us-east-1
+    set:
+      columnFormIPM:
+        Framework Type: Starter
+        Instance Type: bc.t3.small
+      instanceCount: 1
+  - code: amazonMemoryDbForRedis
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Instance Type: db.r6g.large
+        Number of nodes: 2
+        TermType: OnDemand
+      columnFormIPMDT:
+        Number of Nodes: 2
+        Instance Type: db.r6gd.xlarge
+      Data_Written:
+        value: 100
+        unit: gb
+      Mdb_BackupStorage:
+        value: 100
+        unit: gb
+  - code: simSpaceWeaver
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Number of nodes: 1
+        SimInstanceType: sim.c5.24xlarge

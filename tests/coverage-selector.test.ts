@@ -274,7 +274,7 @@ test("Amazon EMR's three node children are clean now that utilization rows are n
   assert.equal(row["static_class"], "clean");
   assert.equal(row["selector_blockers"], "");
   assert.equal(row["hard_blockers"], "");
-  assert.equal(row["next_action"], "Verify all children with fixtures and a receipt");
+  assert.equal(row["next_action"], "Keep the rendered receipt and add regression coverage");
 });
 
 test("AWS Mainframe Modernization is clean now that utilization and remap.constant are native", async () => {
@@ -341,7 +341,8 @@ test("the two services the retired primary-remap rule blocked are clean and pric
   if (child["runtime_use1"] !== "not-run") assert.equal(child["runtime_use1"], "ok");
   const parent = rows.find((entry) => entry["service_code"] === "amazonTranslate")!;
   assert.equal(parent["static_class"], "clean");
-  assert.equal(parent["priority"], "P2");
+  // A rendered receipt moves a verified non-P0 row to the remaining work tier.
+  assert.equal(parent["priority"], "P3");
 });
 
 test("a regex-shaped remap key is not a gap the engine fails closed on", async () => {
@@ -372,13 +373,12 @@ test("a runtime label separates an engine gap from a cache gap and a crash", () 
 
 test("a parent row counts the children it has proved", async () => {
   const rows = await trackerRows();
-  // Three parents that read `ledger_receipt=no` with no way to tell "some
-  // evidence" from "nothing proved". The counts come from the receipts: Chime
-  // SDK proves PSTN Audio and SIP Trunking, Translate proves document
-  // translation, WorkSpaces proves Personal, Core, and Managed Instances.
+  // The counts come from the receipts: Chime SDK proves all five served
+  // children, Translate all four, WorkSpaces Personal, Core, and Managed
+  // Instances, and VPC every served child.
   const expected: Record<string, string> = {
-    amazonChimeSdk: "2 of 5",
-    amazonTranslate: "1 of 4",
+    amazonChimeSdk: "5 of 5",
+    amazonTranslate: "4 of 4",
     amazonWorkSpaces: "3 of 4",
     amazonVirtualPrivateCloud: "13 of 13",
   };
@@ -387,12 +387,12 @@ test("a parent row counts the children it has proved", async () => {
     assert.ok(row, `${code} is in the tracker`);
     assert.equal(row["selector_proved"], proved, `${code} reports its proved children`);
   }
-  // The all-children rule still decides the ledger column: the two parents with
-  // unproved children read no, and the VPC parent, whose every child is proved,
-  // reads yes.
+  // The all-children rule still decides the ledger column: WorkSpaces has one
+  // served child without a receipt and reads no, while Chime SDK, Translate,
+  // and VPC read yes now that every served child is proved.
   assert.equal(rows.find((entry) => entry["service_code"] === "amazonWorkSpaces")!["ledger_receipt"], "no");
-  assert.equal(rows.find((entry) => entry["service_code"] === "amazonChimeSdk")!["ledger_receipt"], "no");
-  assert.equal(rows.find((entry) => entry["service_code"] === "amazonTranslate")!["ledger_receipt"], "no");
+  assert.equal(rows.find((entry) => entry["service_code"] === "amazonChimeSdk")!["ledger_receipt"], "yes");
+  assert.equal(rows.find((entry) => entry["service_code"] === "amazonTranslate")!["ledger_receipt"], "yes");
   assert.equal(rows.find((entry) => entry["service_code"] === "amazonVirtualPrivateCloud")!["ledger_receipt"], "yes");
 });
 

@@ -1,0 +1,93 @@
+name: axi-e2e W10 RDS family without SQL Server
+currency: USD
+locale: en_US
+services:
+- code: amazonAuroraMySQLCompatible
+  region: us-east-2
+  set:
+    columnFormIPM:
+      Number of Nodes: 1
+      Instance Type: db.t3.medium
+      Instance Family: General purpose
+      TermType: OnDemand
+    storageAmount:
+      value: 100
+      unit: gb
+- code: amazonRDSAuroraPostgreSQLCompatibleDB
+  region: us-east-2
+  set:
+    columnFormIPM:
+      Number of Nodes: 1
+      Instance Type: db.t3.medium
+      TermType: OnDemand
+    storageAmount:
+      value: 100
+      unit: gb
+- code: amazonRDSMariaDB
+  region: us-east-2
+  set:
+    columnFormIPM:
+      Number of Nodes: 1
+      Instance Type: db.t3.micro
+      Deployment Option: Single-AZ
+      TermType: OnDemand
+    storageAmount:
+      value: 100
+      unit: gb
+- code: amazonRDSMySQLDB
+  region: us-east-2
+  set:
+    columnFormIPM:
+      Number of Nodes: 1
+      Instance Type: db.t3.micro
+      Deployment Option: Single-AZ
+      TermType: OnDemand
+    storageAmount:
+      value: 100
+      unit: gb
+- code: amazonRDSPostgreSQLDB
+  region: us-east-2
+  set:
+    columnFormIPM:
+      Number of Nodes: 1
+      Instance Type: db.t3.micro
+      Deployment Option: Single-AZ
+      TermType: OnDemand
+    storageAmount:
+      value: 100
+      unit: gb
+- code: amazonRdsCustomForSqlServer
+  region: us-east-2
+  set:
+    columnFormIPM:
+      Number of Nodes: 1
+      Instance Type: db.m5.large
+      Database Edition: Enterprise
+      Engine Media Type: Customer-provided
+      Deployment Option: Single-AZ
+      TermType: OnDemand
+    storageAmount:
+      value: 100
+      unit: gb
+- code: amazonRdsForDb2
+  region: us-east-2
+  set:
+    columnFormIPM:
+      Number of Nodes: 1
+      Instance Type: db.m6i.large
+      Deployment Option: Single-AZ
+      TermType: Reserved
+      LeaseContractLength: 1yr
+      PurchaseOption: All Upfront
+      License Model: Bring your own license
+      Database Edition: Standard
+    storageAmount:
+      value: 20
+      unit: gb
+- code: amazonRdsForOutposts
+  region: us-east-2
+  set:
+    columnFormIPM:
+      Number of Nodes: 1
+      Instance Type: db.m5.large
+      Database Engine: MySQL (on-premise for Outpost)

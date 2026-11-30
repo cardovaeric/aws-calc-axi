@@ -1,0 +1,15 @@
+name: axi-e2e windowsWorkloads dedicated hosts
+currency: USD
+locale: en_US
+services:
+  - code: windowsWorkloads
+    region: us-east-2
+    template: sharedTenancy
+    set:
+      bringSQLLicense: true
+      haveSoftwareAssurance: false
+      sqlLicensePurchaseDate: before
+      bulkUploadTable: |
+        Machine Specification,OS Edition,SQL Edition,VCPU,Memory (GB),Quantity
+        web tier,Windows Server Standard 2019,SQL Server Standard 2019,2,4,1
+        db tier,Windows Server Standard 2019,SQL Server Standard 2019,192,768,1

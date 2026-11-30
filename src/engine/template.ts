@@ -67,6 +67,17 @@ export interface TemplateContext {
   ec2?: Ec2Prefetch | undefined;
   /** Prefetched windowsWorkloads state (tenancy, machines, price sets). */
   windows?: WindowsPrefetch | undefined;
+  /**
+   * The ids of the dynamic cards this template expanded, in order.
+   *
+   * Live's dynamic card renderer keeps that list in state under the template
+   * id (`sharedTenancy: {value: [cardId, ...]}`, bundle 2846391/2892696) and
+   * its windows price generator walks it to find each machine
+   * (`e.sharedTenancy.value`, bundle 9285000). A payload without it throws
+   * inside that generator, which live catches and answers with no price sets,
+   * so the editor renders the row at 0.00.
+   */
+  dynamicCards?: string[] | undefined;
 }
 
 interface Runtime {
@@ -159,6 +170,15 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
 
   const monthly = sumSubtotals(runtime.subtotals, "Monthly");
   const upfront = sumSubtotals(runtime.subtotals, "Upfront");
+
+  // Live's card list is addressed by the template id, not by a component id:
+  // the renderer stores the expanded card ids there and the price generator
+  // reads them back (see `TemplateContext.dynamicCards`).
+  if (context.dynamicCards) {
+    runtime.saved[template.id] = {
+      value: context.dynamicCards,
+    } as unknown as CalculationComponents[string];
+  }
 
   return {
     calculationComponents: runtime.saved,

@@ -1,0 +1,147 @@
+{
+  "estimate": "axi-e2e windowsWorkloads shared tenancy",
+  "specHash": "c3580e48c96900a4",
+  "payloadHash": "a56c15cf7b0be9a0",
+  "payloadVersion": 2,
+  "url": "https://calculator.aws/#/estimate?id=6efa689d643d77dd838da8029e42f0f7e50e95c9",
+  "savedKey": "6efa689d643d77dd838da8029e42f0f7e50e95c9",
+  "origin": "published",
+  "publishedAt": "2026-11-30T13:26:31.111Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 980.32,
+    "upfront": 0,
+    "total12m": 11763.84,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "windowsWorkloads",
+        "template": "sharedTenancy",
+        "region": "us-east-2",
+        "monthly": 980.32,
+        "upfront": 0,
+        "summary": "Machine description (web tier), Operating system (Windows Server), SQL Server edition (SQL Server Standard), Volume #1 : General Purpose (gp3) with 500 GB, Number of vCPUs (8), Memory (GiB) (32), Optimize vCPUs (8), Quantity (2), Pricing strategy (Standard Reserved Instances (Save up to 75%))"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "windowsWorkloads",
+        "monthly": 980.32,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 980.32,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=6efa689d643d77dd838da8029e42f0f7e50e95c9",
+    "title": "axi-e2e windowsWorkloads shared tenancy",
+    "monthly": "980.32 USD",
+    "upfront": "0.00 USD",
+    "annual": "11,763.84 USD",
+    "monthlyValue": 980.32,
+    "upfrontValue": 0,
+    "annualValue": 11763.84,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "6efa689d643d77dd838da8029e42f0f7e50e95c9",
+    "services": [
+      {
+        "name": "Windows Server and SQL Server on Amazon EC2",
+        "upfront": "0.00 USD",
+        "monthly": "980.32 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Machine description (web tier), Operating system (Windows Server), SQL Server edition (SQL Server Standard), Volume #1 : General Purpose (gp3) with 500 GB, Number of vCPUs (8), Memory (GiB) (32), Optimize vCPUs (8), Quantity (2), Pricing strategy (Standard Reserved Instances (Save up to 75%))",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T13:26:36.623Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=6efa689d643d77dd838da8029e42f0f7e50e95c9",
+    "savedKey": "6efa689d643d77dd838da8029e42f0f7e50e95c9",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=6efa689d643d77dd838da8029e42f0f7e50e95c9",
+      "title": "axi-e2e windowsWorkloads shared tenancy",
+      "monthly": "0.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "0.00 USD",
+      "monthlyValue": 0,
+      "upfrontValue": 0,
+      "annualValue": 0,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 980.32,
+      "loadedEstimateId": "6efa689d643d77dd838da8029e42f0f7e50e95c9",
+      "services": [
+        {
+          "name": "Windows Server and SQL Server on Amazon EC2",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "EC2 Windows LI (m7i-flex.2xlarge x 2), EBS gp3 (2 volumes, 500 GiB)",
+          "status": "Required input Info"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T13:26:37.592Z"
+    },
+    "mismatches": [
+      {
+        "field": "monthly",
+        "expected": "980.32",
+        "actual": "0.00"
+      },
+      {
+        "field": "annual",
+        "expected": "11763.84",
+        "actual": "0.00"
+      },
+      {
+        "field": "service:Windows Server and SQL Server on Amazon EC2:monthly",
+        "expected": "980.32",
+        "actual": "0.00"
+      }
+    ],
+    "verdict": "fail",
+    "banner": {
+      "bannerMonthly": 0,
+      "serviceRowsMonthly": 0,
+      "stateTotalMonthly": 980.32,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e windowsWorkloads shared tenancy",
+    "monthly": 980.32,
+    "upfront": 0,
+    "annual": 11763.84,
+    "services": [
+      {
+        "name": "Windows Server and SQL Server on Amazon EC2",
+        "monthly": 980.32,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Machine description (web tier), Operating system (Windows Server), SQL Server edition (SQL Server Standard), Volume #1 : General Purpose (gp3) with 500 GB, Number of vCPUs (8), Memory (GiB) (32), Optimize vCPUs (8), Quantity (2), Pricing strategy (Standard Reserved Instances (Save up to 75%))"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "fail",
+  "verdictReason": "oracle: monthly, annual, service:Windows Server and SQL Server on Amazon EC2:monthly"
+}

@@ -30,64 +30,17 @@ P0,Done - ledger receipt,trafficMirroringVpc,Traffic Mirroring,service,no,no,1,1
 P0,Done - ledger receipt,transitGatewayVpc,Transit Gateway,service,no,no,1,2,16,16,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,yes,yes,Keep the rendered receipt and add regression coverage
 P0,Done - ledger receipt,vpcRouteServer,VPC Route Server,service,no,no,1,1,4,4,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,yes,yes,Keep the rendered receipt and add regression coverage
 P0,Done - ledger receipt,vpnConnectionVpc,VPN Connection,service,no,no,1,2,19,19,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,yes,yes,Keep the rendered receipt and add regression coverage
-P2,Phase 1 - receipts,amazonApiGateway,Amazon API Gateway,service,yes,yes,1,3,46,46,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonBraket,Amazon Braket,service,yes,no,1,5,99,99,100.0%,clean,,0,,,0,,,,,,needs-input,substituted:3,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonCloudFront,Amazon CloudFront,service,yes,yes,2,13,198,198,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonCodeGuru,Amazon CodeGuru Reviewer,service,yes,yes,1,2,19,19,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonEFS,Amazon Elastic File System (EFS),service,yes,yes,2,5,113,113,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonElasticContainerRegistry,Amazon Elastic Container Registry,service,yes,yes,1,3,16,16,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonElasticTranscoder,Amazon Elastic Transcoder,service,yes,no,1,2,21,21,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,amazonFraudDetector,Amazon Fraud Detector,service,yes,yes,1,4,31,31,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonFSx,Amazon FSx for Windows File Server,service,yes,yes,2,2,72,72,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonFSxForNetAppOntap,Amazon FSx for NetApp ONTAP,service,yes,yes,1,13,233,233,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonFSxForOpenZfs,Amazon FSx for OpenZFS,service,yes,yes,4,12,164,164,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonGuardDuty,Amazon GuardDuty,service,yes,yes,1,1,83,83,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,amazonHealthImaging,AWS HealthImaging,service,yes,no,1,2,34,34,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonHealthlake,Amazon Healthlake,service,yes,yes,1,5,40,40,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonInspector,Amazon Inspector,service,yes,yes,1,5,39,39,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonKendra,Amazon Kendra,service,yes,yes,1,4,61,61,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonKinesisDataAnalytics,Amazon Managed Service for Apache Flink,service,yes,yes,1,2,36,36,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonKinesisDataStreams,Amazon Kinesis Data Streams,service,yes,yes,3,3,125,125,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonKinesisFirehose,Amazon Data firehose,service,yes,yes,1,5,82,82,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonKinesisVideoStreams,Amazon Kinesis Video Streams,service,yes,yes,1,6,87,87,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,amazonLookoutForEquipment,Amazon Lookout for Equipment,service,yes,no,1,1,17,17,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonMacie,Amazon Macie,service,yes,yes,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonManagedServiceForPrometheus,Amazon Managed Service for Prometheus,service,yes,yes,2,7,80,80,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonManagedWorkflowsForApacheAirflow,Amazon Managed Workflows for Apache Airflow,service,yes,yes,1,1,48,48,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonMQ,Amazon MQ,service,yes,yes,2,10,62,62,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonPersonalize,Amazon Personalize,service,yes,yes,1,3,69,69,100.0%,clean,,0,,,0,,,,,,ok,substituted:1,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,amazonPinpoint,Amazon Pinpoint,service,yes,yes,1,2,33,33,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonQBusiness,Amazon Q Business,service,yes,no,1,1,20,20,100.0%,clean,,0,,,0,,,,,,ok,substituted:2,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonRoute53,Amazon Route 53,service,yes,yes,1,7,118,118,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonSageMakerGroundTruth,Amazon SageMaker Ground Truth,service,yes,yes,1,8,38,38,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,amazonSimpleEmailService,Amazon Simple Email Service (SES),service,yes,yes,5,16,365,365,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonSimpleStorageServiceGroup,Amazon Simple Storage Service (S3),selector,yes,yes,16,26,608,608,100.0%,clean,,0,,,16,6 of 16,yes,,,,needs-input,needs-input,no,no,no,Verify all children with fixtures and a receipt
-P2,Phase 1 - receipts,amazonTextract,Amazon Textract,service,yes,yes,1,1,123,123,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsAppRunner,AWS App Runner,service,yes,yes,1,3,63,63,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsAuditManager,AWS Audit Manager,service,yes,yes,1,1,18,18,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsCertificateManager,AWS Private Certificate Authority,service,yes,yes,1,3,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsCloudMap,AWS Cloud Map,service,yes,yes,1,3,32,32,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsCloudTrail,AWS CloudTrail,service,yes,yes,1,5,76,76,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsCodeArtifact,AWS CodeArtifact,service,yes,yes,1,3,18,18,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsConfig,AWS Config,service,yes,yes,1,4,20,20,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsDataPipeline,AWS Data Pipeline,service,yes,no,1,2,27,27,100.0%,clean,,0,,,0,,,,,,ok,missing-price,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,aWSDataTransfer,AWS Data Transfer,service,yes,yes,1,2,5,5,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsDeepRacer,AWS DeepRacer,service,yes,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsElementalMediaPackage,AWS Elemental MediaPackage,service,yes,yes,1,3,42,42,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsEntityResolution,AWS Entity Resolution,service,yes,yes,1,7,40,40,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsFargate,AWS Fargate,service,yes,yes,1,1,43,43,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsFaultINjectorSimulator,AWS Fault Injection Service (FIS),service,yes,yes,1,1,18,18,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsFinSpace,Amazon FinSpace Dataset Browser,service,yes,yes,1,3,43,43,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsIoTAnalytics,AWS IoT Analytics,service,yes,yes,1,3,32,32,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsIoTDeviceDefender,AWS IoT Device Defender,service,yes,yes,1,3,34,34,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsIoTDeviceManagement,AWS IoT Device Management,service,yes,yes,1,6,30,30,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsIoTThingsGraph,AWS IoT Things Graph,service,yes,no,1,2,18,18,100.0%,clean,,0,,,0,,,,,,needs-input,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsKeyManagementService,AWS Key Management Service,service,yes,yes,1,1,20,20,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsLakeFormation,AWS Lake Formation,service,yes,yes,1,3,32,32,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,aWSStorageGateway,AWS Storage Gateway,service,yes,yes,4,8,68,68,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsWebApplicationFirewall,AWS Web Application Firewall (WAF),service,yes,yes,1,1,17,17,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsWickr,AWS Wickr,service,yes,no,2,2,26,26,100.0%,clean,,0,,,0,,,,,,needs-input,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,migrationHubRefactorSpaces,AWS Migration Hub Refactor Spaces,service,yes,yes,1,4,85,85,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,activeCustomBatchTranslation,Active Custom Batch Translation,service,no,no,1,1,4,4,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,agentCoreBrowserTools,AgentCore Browser Tools,service,no,no,1,1,18,18,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,agentCoreCodeInterpreter,AgentCore Code Interpreter,service,no,no,1,1,18,18,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -98,6 +51,7 @@ P3,Done - ledger receipt,agentCoreObservability,AgentCore Observability,service,
 P3,Done - ledger receipt,agentCoreRuntime,AgentCore Runtime,service,no,no,1,1,16,16,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,ai21,AI21 Labs,service,no,no,1,5,26,26,100.0%,clean,,0,,,0,,,,,,substituted:2,substituted:4,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazon,Amazon,service,no,no,1,32,390,390,100.0%,clean,,0,,,0,,,,,,substituted:1,substituted:2,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonApiGateway,Amazon API Gateway,service,yes,yes,1,3,46,46,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonAppFlow,Amazon AppFlow,service,yes,yes,1,2,16,16,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonAppStream,Amazon WorkSpaces Applications,service,yes,yes,1,2,167,167,100.0%,clean,,2,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonAthena,Amazon Athena,service,yes,yes,1,2,27,27,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -105,12 +59,15 @@ P3,Done - ledger receipt,amazonAugmentedAi,Amazon Augmented AI,service,yes,yes,1
 P3,Done - ledger receipt,amazonAuroraBackup,Aurora,service,no,no,1,1,24,24,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonBedrock,Amazon Bedrock,selector,yes,yes,13,176,1773,1773,100.0%,clean,,0,,,13,13 of 13,no,,,,substituted:2,substituted:4,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonBedrockAgentCore,Amazon Bedrock AgentCore,selector,yes,yes,7,7,109,109,100.0%,clean,,0,,,7,7 of 7,no,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonBraket,Amazon Braket,service,yes,no,1,5,99,99,100.0%,clean,,0,,,0,,,,,,needs-input,substituted:3,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonCarrierIp,Amazon Carrier IP,service,no,no,1,1,20,20,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonCertificateManager,AWS Certificate Manager,service,yes,yes,1,2,19,19,100.0%,clean,,0,,,0,,,,,,substituted:1,substituted:1,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonChime,Amazon Chime,selector,no,no,2,2,51,51,100.0%,clean,,0,,,2,2 of 2,yes,,,,needs-input,unknown-region,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonChimeSdk,Amazon Chime SDK,selector,yes,no,5,12,188,188,100.0%,clean,,0,,,5,5 of 5,yes,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonChimeTCO,Amazon Chime cost comparison tool,service,no,no,1,3,76,76,100.0%,clean,,0,,,0,,,,,,ok,needs-input,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonChimeTCO,Amazon Chime cost comparison tool,service,no,no,1,3,76,76,100.0%,clean,,0,,,0,,,,,,ok,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonCloudFront,Amazon CloudFront,service,yes,yes,2,13,198,198,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonCloudWatch,Amazon CloudWatch,service,yes,yes,1,16,191,191,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonCodeGuru,Amazon CodeGuru Reviewer,service,yes,yes,1,2,19,19,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonCodeWhisperer,Amazon Q Developer,service,yes,no,1,1,5,5,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonCognito,Amazon Cognito,service,yes,yes,3,12,352,352,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonComprehend,Amazon Comprehend,selector,yes,yes,12,14,270,270,100.0%,clean,,0,,,12,12 of 12,no,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -118,18 +75,21 @@ P3,Done - ledger receipt,amazonComprehendMedical,Amazon Comprehend Medical,selec
 P3,Done - ledger receipt,amazonDetective,Amazon Detective,service,yes,yes,1,1,6,6,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,amazonDevOpsGuru,Amazon DevOps Guru,service,no,no,1,1,1,1,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,amazonDocumentDB,Amazon DocumentDB (with MongoDB compatibility),service,yes,yes,2,13,79,79,100.0%,clean,,2,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonDocumentDbBackup,DocumentDB,service,no,no,1,1,24,24,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonDocumentDbBackup,DocumentDB,service,no,no,1,1,24,24,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonDynamoDb,Amazon DynamoDB,selector,yes,yes,8,14,208,208,100.0%,clean,,0,,,8,8 of 8,no,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonDynamoDbBackup,DynamoDB,service,no,no,1,1,66,66,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonDynamoDbBackup,DynamoDB,service,no,no,1,1,66,66,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonDynamoDbDaxClusters,DynamoDB Accelerator (DAX) clusters,service,no,no,1,1,2,2,100.0%,clean,,1,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonDynamoDbProvisionedThroughputCapacity,DynamoDB provisioned capacity,service,no,no,1,4,118,118,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonDynamoDbStreams,DynamoDB Streams,service,no,no,1,1,6,6,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonEbsBackup,EBS,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonEbsBackup,EBS,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonEFS,Amazon Elastic File System (EFS),service,yes,yes,2,5,113,113,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonEfsBackup,EFS Backup,service,no,no,1,1,91,91,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonElastiCache,Amazon ElastiCache,service,yes,yes,1,4,50,50,100.0%,clean,,3,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonElasticContainerRegistry,Amazon Elastic Container Registry,service,yes,yes,1,3,16,16,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonElasticGraphics,Amazon Elastic Graphics,service,yes,yes,1,1,2,2,100.0%,clean,,1,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,amazonElasticIP,Amazon Elastic IP,service,no,no,1,1,20,20,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,amazonElasticsearchService,Amazon OpenSearch Service,service,yes,yes,3,7,87,87,100.0%,clean,,3,,,0,,,,,,not-cached,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonElasticTranscoder,Amazon Elastic Transcoder,service,yes,no,1,2,21,21,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonElasticVMwareService,Amazon Elastic VMware Service,service,yes,yes,1,1,3,3,100.0%,clean,,1,,,0,,,,,,not-cached,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonEMR,Amazon EMR,selector,yes,yes,5,6,46,46,100.0%,clean,,0,,,5,5 of 5,no,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonEmrCoreNode,Amazon EMR core node on EC2,service,no,no,1,1,2,2,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -140,59 +100,80 @@ P3,Done - ledger receipt,amazonEmrTaskNode,Amazon EMR task node on EC2,service,n
 P3,Done - ledger receipt,amazonEventBridge,Amazon EventBridge,service,yes,yes,1,8,91,91,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonFileCache,Amazon File Cache,service,yes,yes,1,1,6,6,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonForecast,Amazon Forecast,service,yes,yes,1,1,22,22,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonFSx,Amazon FSx for Windows File Server,service,yes,yes,2,2,72,72,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonFSxForLustre,Amazon FSx for Lustre,service,yes,yes,3,4,106,106,100.0%,clean,,1,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonFSxLustreBackup,FSx Lustre,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,amazonFSxNetAppOntapBackup,FSx NetApp ONTAP,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,amazonFSxOpenZfsBackup,FSx OpenZFS,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,amazonFSxWindowsBackup,FSx Windows,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonFSxForNetAppOntap,Amazon FSx for NetApp ONTAP,service,yes,yes,1,13,233,233,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonFSxForOpenZfs,Amazon FSx for OpenZFS,service,yes,yes,4,12,164,164,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonFSxLustreBackup,FSx Lustre,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonFSxNetAppOntapBackup,FSx NetApp ONTAP,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonFSxOpenZfsBackup,FSx OpenZFS,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonFSxWindowsBackup,FSx Windows,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonGameLift,Amazon GameLift Servers,service,yes,yes,1,2,29,29,100.0%,clean,,1,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonGameLiftStreams,Amazon GameLift Streams,service,yes,yes,1,1,11,11,100.0%,clean,,1,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonIVS,Amazon Interactive Video Service (IVS),service,no,no,2,20,333,333,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonGuardDuty,Amazon GuardDuty,service,yes,yes,1,1,83,83,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonHealthlake,Amazon Healthlake,service,yes,yes,1,5,40,40,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonInspector,Amazon Inspector,service,yes,yes,1,5,39,39,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonIVS,Amazon Interactive Video Service (IVS),service,no,no,2,20,333,333,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonIVSChat,Amazon IVS Chat,service,yes,no,1,1,9,9,100.0%,clean,,0,,,0,,,,,,ok,missing-price,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonKendra,Amazon Kendra,service,yes,yes,1,4,61,61,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonKeyspaces,Amazon Keyspaces,service,yes,yes,5,23,183,183,100.0%,clean,,4,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonKinesisDataAnalytics,Amazon Managed Service for Apache Flink,service,yes,yes,1,2,36,36,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonKinesisDataStreams,Amazon Kinesis Data Streams,service,yes,yes,3,3,125,125,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonKinesisFirehose,Amazon Data firehose,service,yes,yes,1,5,82,82,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonKinesisVideoStreams,Amazon Kinesis Video Streams,service,yes,yes,1,6,87,87,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonLex,Amazon Lex,service,yes,no,1,3,24,24,100.0%,clean,,0,,,0,,,,,,ok,missing-price,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonLightsail,Amazon Lightsail,selector,yes,yes,8,9,57,57,100.0%,clean,,0,,,8,8 of 8,no,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonLookoutForMetrics,Amazon Lookout for Metrics,service,yes,yes,1,1,9,9,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonLookoutForVision,Amazon Lookout for Vision,service,yes,yes,1,3,23,23,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonMacie,Amazon Macie,service,yes,yes,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonMainframeModernization,AWS Mainframe Modernization,selector,yes,yes,2,7,27,27,100.0%,clean,,0,,,2,2 of 2,yes,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonManagedBlockchain,Amazon Managed Blockchain,service,yes,no,2,4,31,31,100.0%,clean,,2,,,0,,,,,,ok,unknown-region,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonManagedGrafana,Amazon Managed Grafana,service,yes,yes,1,1,14,14,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonManagedServiceForPrometheus,Amazon Managed Service for Prometheus,service,yes,yes,2,7,80,80,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonManagedStreamingForApacheKafkaMsk,Amazon Managed Streaming for Apache Kafka (MSK),service,yes,yes,3,7,58,58,100.0%,clean,,1,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonManagedWorkflowsForApacheAirflow,Amazon Managed Workflows for Apache Airflow,service,yes,yes,1,1,48,48,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonMemoryDbForRedis,Amazon MemoryDB,service,yes,yes,1,4,17,17,100.0%,clean,,2,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonMQ,Amazon MQ,service,yes,yes,2,10,62,62,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonNeptune,Amazon Neptune,service,yes,yes,3,16,143,143,100.0%,clean,,5,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonNeptuneBackup,Neptune,service,no,no,1,1,24,24,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonNeptuneBackup,Neptune,service,no,no,1,1,24,24,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonNetworkFirewall,AWS Network Firewall,service,yes,yes,1,3,22,22,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonOmics,AWS HealthOmics,selector,yes,yes,4,4,44,44,100.0%,clean,,0,,,4,4 of 4,no,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonPersonalize,Amazon Personalize,service,yes,yes,1,3,69,69,100.0%,clean,,0,,,0,,,,,,ok,substituted:1,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonPolly,Amazon Polly,selector,yes,yes,4,4,28,28,100.0%,clean,,0,,,4,4 of 4,no,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonQBusiness,Amazon Q Business,service,yes,no,1,1,20,20,100.0%,clean,,0,,,0,,,,,,ok,substituted:2,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonQuantumLedgerDatabaseQldb,Amazon Quantum Ledger Database (QLDB),service,yes,yes,1,1,15,15,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonQuickSight,Amazon QuickSight,selector,yes,yes,2,10,186,186,100.0%,clean,,0,,,2,2 of 2,no,,,,ok,substituted:2,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonQuickSightAnomalyDetection,Amazon QuickSight Alerts & Anomaly Detection,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonQuickSightReadersAuthorsSpice,"Amazon QuickSight Readers, Authors, SPICE",service,no,no,2,9,179,179,100.0%,clean,,0,,,0,,,,,,ok,substituted:2,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonRdsBackup,RDS,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonRdsBackup,RDS,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonRedshift,Amazon Redshift,service,yes,yes,2,9,46,46,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonRekognition,Amazon Rekognition,selector,yes,yes,5,7,119,119,100.0%,clean,,0,,,5,5 of 5,no,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonRoute53,Amazon Route 53,service,yes,yes,1,7,118,118,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,amazonS3,Amazon S3,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,amazonS3Backup,S3,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,amazonS3Glacier,S3 Glacier Flexible Retrieval,service,no,no,1,1,52,52,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,amazonS3GlacierDeepArhive,S3 Glacier Deep Archive,service,no,no,1,1,42,42,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,amazonS3IntelligentTiering,S3 Intelligent - Tiering,service,no,no,1,1,80,80,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonS3Backup,S3,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonS3Glacier,S3 Glacier Flexible Retrieval,service,no,no,1,1,52,52,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonS3GlacierDeepArhive,S3 Glacier Deep Archive,service,no,no,1,1,42,42,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonS3IntelligentTiering,S3 Intelligent - Tiering,service,no,no,1,1,80,80,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonS3Standard,S3 Standard,service,no,no,1,1,25,25,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonS3StandardInfrequentAccess,S3 Standard - Infrequent Access,service,no,no,1,1,31,31,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,amazonS3StorageManagement,S3 Management and Insights,service,no,no,1,5,78,78,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonS3StandardInfrequentAccess,S3 Standard - Infrequent Access,service,no,no,1,1,31,31,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonS3StorageManagement,S3 Management and Insights,service,no,no,1,5,78,78,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonSageMaker,Amazon SageMaker,selector,yes,yes,15,39,311,311,100.0%,clean,,0,,,15,15 of 15,yes,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonSageMakerEdgeManager,SageMaker Edge Manager,service,no,no,1,1,9,9,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonSageMakerGroundTruth,Amazon SageMaker Ground Truth,service,yes,yes,1,8,38,38,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonSecurityLake,Amazon Security Lake,service,yes,yes,1,1,15,15,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonSimpleNotificationService,Amazon Simple Notification Service (SNS),selector,yes,yes,2,8,103,103,100.0%,clean,,0,,,2,2 of 2,yes,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonSimpleQueueService,Amazon Simple Queue Service (SQS),service,yes,yes,1,3,21,21,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonSimpleStorageServiceGroup,Amazon Simple Storage Service (S3),selector,yes,yes,16,26,608,608,100.0%,clean,,0,,,16,16 of 16,yes,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonSimpleWorkflowService,Amazon Simple Workflow Service (SWF),service,yes,yes,1,1,16,16,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonStorageGatewayBackup,Storage Gateway,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,amazonTechnic,AWS MDC Rack,service,no,no,1,1,21,21,100.0%,clean,,0,,,0,,,,,,substituted:5,missing-price,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonStorageGatewayBackup,Storage Gateway,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonTechnic,AWS MDC Rack,service,no,no,1,1,21,21,100.0%,clean,,0,,,0,,,,,,substituted:5,missing-price,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonTextract,Amazon Textract,service,yes,yes,1,1,123,123,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonTimestream,Amazon Timestream,service,yes,yes,1,2,23,23,100.0%,clean,,2,,,0,,,,,,not-cached,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonTranscribe,Amazon Transcribe,service,yes,yes,1,6,108,108,100.0%,clean,,0,,,0,,,,,,substituted:20,substituted:28,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonTranscribeMedical,Amazon Transcribe Medical,service,yes,yes,1,1,5,5,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonTranslate,Amazon Translate,selector,yes,yes,4,4,21,21,100.0%,clean,,0,,,4,4 of 4,yes,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonVerifiedPermissions,Amazon Verified Permissions,service,yes,yes,1,1,15,15,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,amazonVMwareBackup,VMware,service,no,no,1,1,77,77,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonVMwareBackup,VMware,service,no,no,1,1,77,77,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonWorkdocs,Amazon WorkDocs,service,yes,no,2,2,25,25,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonWorkmail,Amazon WorkMail,service,yes,no,1,1,6,6,100.0%,clean,,0,,,0,,,,,,ok,missing-price,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonWorkspaces,WorkSpaces Personal,service,no,no,1,2,60,60,100.0%,clean,,1,,,0,,,,,,ok,substituted:3,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -211,22 +192,31 @@ P3,Done - ledger receipt,awsAmplify,AWS Amplify,service,yes,yes,1,1,24,24,100.0%
 P3,Done - ledger receipt,awsAppConfig,AWS AppConfig,service,no,no,2,2,34,34,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsAppFabric,AWS AppFabric,service,yes,no,1,1,12,12,100.0%,clean,,0,,,0,,,,,,ok,missing-price,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsApplicationMigrationSvc,AWS Application Migration Service,service,yes,yes,1,1,11,11,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsAppRunner,AWS App Runner,service,yes,yes,1,3,63,63,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsAppSync,AWS AppSync,selector,yes,yes,5,5,58,58,100.0%,clean,,0,,,5,5 of 5,no,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsAuditManager,AWS Audit Manager,service,yes,yes,1,1,18,18,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsB2BDataInterchange,AWS B2B Data Interchange,service,yes,yes,1,1,14,14,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsBackup,AWS Backup,selector,yes,yes,15,15,953,953,100.0%,clean,,0,,,15,15 of 15,no,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsBillingConductor,AWS Billing Conductor,service,yes,no,1,1,15,15,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,awsBudgets,AWS Budgets,service,no,no,1,3,12,12,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,awsBudgets,AWS Budgets,service,no,no,1,3,12,12,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsCertificateManager,AWS Private Certificate Authority,service,yes,yes,1,3,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsCloudFormation,AWS CloudFormation,service,yes,yes,1,2,20,20,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsCloudHsm,AWS CloudHSM,service,yes,yes,1,1,9,9,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsCloudMap,AWS Cloud Map,service,yes,yes,1,3,32,32,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsCloudTrail,AWS CloudTrail,service,yes,yes,1,5,76,76,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsCodeArtifact,AWS CodeArtifact,service,yes,yes,1,3,18,18,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsCodeBuild,AWS CodeBuild,service,yes,yes,1,7,41,41,100.0%,clean,,6,,,0,,,,,,not-cached,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,awsCodeCommit,AWS CodeCommit,service,no,no,1,1,6,6,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,awsCodeCommit,AWS CodeCommit,service,no,no,1,1,6,6,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsCodeDeploy,AWS CodeDeploy,service,yes,yes,1,1,7,7,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsCodePipeline,AWS CodePipeline,service,yes,yes,1,1,12,12,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsConfig,AWS Config,service,yes,yes,1,4,20,20,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsCostExplorer,AWS Cost Explorer,service,yes,no,1,2,10,10,100.0%,clean,,0,,,0,,,,,,ok,missing-price,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsDatabaseMigrationService,AWS Database Migration Service,service,yes,yes,2,4,27,27,100.0%,clean,,2,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,aWSDataSync,AWS DataSync,service,yes,yes,1,1,13,13,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,aWSDataTransfer,AWS Data Transfer,service,yes,yes,1,2,5,5,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsDeadlineCloud,AWS Deadline Cloud,service,yes,yes,1,6,45,45,100.0%,clean,,2,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,awsDeviceFarm,AWS Device Farm,service,no,no,1,2,23,23,100.0%,clean,,0,,,0,,,,,,missing-price,missing-price,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,awsDeepRacer,AWS DeepRacer,service,yes,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsDeviceFarm,AWS Device Farm,service,no,no,1,2,23,23,100.0%,clean,,0,,,0,,,,,,missing-price,missing-price,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsDirectConnect,AWS Direct Connect,service,yes,yes,1,2,10,10,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,aWSDirectoryService,AWS Directory Service,service,yes,yes,3,3,16,16,100.0%,clean,,4,,,0,,,,,,not-cached,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsDrsDrill,AWS DRS - Drill/Recovery,service,no,no,1,1,8,8,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -234,9 +224,14 @@ P3,Done - ledger receipt,awsDrsRecoveryReplication,AWS DRS - Replication,service
 P3,Done - ledger receipt,awsElasticDisasterRecovery,AWS Elastic Disaster Recovery,selector,yes,yes,2,2,90,90,100.0%,clean,,0,,,2,2 of 2,no,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsElementalMediaConnect,AWS Elemental MediaConnect,service,yes,yes,1,6,97,97,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsElementalMediaLive,AWS Elemental MediaLive,selector,yes,yes,4,18,173,173,100.0%,clean,,0,,,4,4 of 4,no,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsElementalMediaPackage,AWS Elemental MediaPackage,service,yes,yes,1,3,42,42,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsElementalMediaTailor,AWS Elemental Media Tailor,service,yes,yes,1,3,17,17,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsEntityResolution,AWS Entity Resolution,service,yes,yes,1,7,40,40,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsEtlJobsAndDevelopmentEndpoints,AWS Glue ETL jobs and interactive sessions,service,no,no,1,3,35,35,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsEtlJobsFlexExecutionOption,AWS Glue ETL jobs with Flex execution option,service,no,no,1,1,9,9,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsFargate,AWS Fargate,service,yes,yes,1,1,43,43,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsFaultINjectorSimulator,AWS Fault Injection Service (FIS),service,yes,yes,1,1,18,18,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsFinSpace,Amazon FinSpace Dataset Browser,service,yes,yes,1,3,43,43,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsFirewallManager,AWS Firewall Manager,service,yes,yes,1,1,86,86,100.0%,clean,,0,,,0,,,,,,substituted:9,substituted:9,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsGlue,AWS Glue,selector,yes,yes,9,13,124,124,100.0%,clean,,0,,,9,9 of 9,no,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsGlueCrawlers,AWS Glue Crawlers,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -255,6 +250,8 @@ P3,Done - ledger receipt,awsIoTEvents,AWS IoT Events,service,yes,yes,1,1,16,16,1
 P3,Done - ledger receipt,awsIoTFleetWise,AWS IoT FleetWise,service,yes,no,1,2,13,13,100.0%,clean,,0,,,0,,,,,,ok,missing-price,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsIoTGreengrass,AWS IoT Greengrass,service,yes,yes,1,1,22,22,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsIoTSiteWise,AWS IoT SiteWise,service,yes,yes,1,10,104,104,100.0%,clean,,0,,,0,,,,,,ok,substituted:1,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsKeyManagementService,AWS Key Management Service,service,yes,yes,1,1,20,20,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsLakeFormation,AWS Lake Formation,service,yes,yes,1,3,32,32,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,aWSLambda,AWS Lambda,service,yes,yes,2,10,187,187,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,awsOutposts,AWS Outposts,service,no,no,1,1,1,1,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,awsPaymentCryptography,AWS Payment Cryptography,service,yes,yes,1,1,9,9,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -269,6 +266,7 @@ P3,Done - ledger receipt,awsShield,AWS Shield,service,yes,yes,1,1,22,22,100.0%,c
 P3,Done - ledger receipt,awsSnowball,AWS Snowball,selector,yes,yes,2,6,97,97,100.0%,clean,,0,,,2,2 of 2,no,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,awsSnowmobile,AWS Snowmobile,service,no,no,1,1,1,1,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,awsStepFunctions,AWS Step Functions,selector,yes,yes,2,2,31,31,100.0%,clean,,0,,,2,2 of 2,no,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,aWSStorageGateway,AWS Storage Gateway,service,yes,yes,4,8,68,68,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsSystemsManager,AWS Systems Manager,selector,yes,yes,8,11,144,144,100.0%,clean,,0,,,8,8 of 8,no,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsSystemsManagerAutomation,Automation,service,no,no,1,1,24,24,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsSystemsManagerDistributor,Distributor,service,no,no,1,1,15,15,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -278,11 +276,12 @@ P3,Done - ledger receipt,awsSystemsManagerOpsCenter,OpsCenter,service,no,no,1,1,
 P3,Done - ledger receipt,awsSystemsManagerParameterStore,Parameter Store,service,no,no,2,2,33,33,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsTelcoNetworkBuilder,AWS Telco Network Builder,service,yes,no,1,2,11,11,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,aWSTransferForSFTP,AWS Transfer Family,selector,yes,yes,5,6,86,86,100.0%,clean,,0,,,5,5 of 5,no,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsWebApplicationFirewall,AWS Web Application Firewall (WAF),service,yes,yes,1,1,17,17,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsXRay,AWS X-Ray,service,yes,yes,1,1,26,26,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,backupDynamoDb,DynamoDB Backup,service,no,no,1,1,79,79,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,chimeBusinessCallingAnalysis,Amazon Chime Business Calling analysis,service,no,no,1,1,15,15,100.0%,clean,,2,,,0,,,,,,ok,unknown-region,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,chimeCostAnalysis,Amazon Chime Meetings App,service,no,no,1,1,36,36,100.0%,clean,,2,,,0,,,,,,needs-input,unknown-region,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,chimeSdk,Chime SDK,service,no,no,1,4,80,80,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,chimeSdk,Chime SDK,service,no,no,1,4,80,80,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,chimeSdkCallAnalyticsAndRecording,Call Analytics and Recording,service,no,no,1,2,14,14,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,chimeSdkMessaging,Messaging,service,no,no,1,1,33,33,100.0%,clean,,0,,,0,,,,,,ok,missing-price,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,chimeVoiceConnectorAnalysis,Chime Voice Connector analysis,service,no,no,1,1,17,17,100.0%,clean,,0,,,0,,,,,,ok,missing-price,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -305,14 +304,14 @@ P3,Done - ledger receipt,elasticLoadBalancing,Elastic Load Balancing,selector,ye
 P3,Done - ledger receipt,elementalMediaConvert,AWS Elemental MediaConvert,selector,yes,yes,2,2,92,92,100.0%,clean,,0,,,2,2 of 2,no,,,,substituted:3,substituted:3,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,entityRecognition,Entity Recognition,service,no,no,1,1,22,22,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,eventDetectionPerEventType,Event Detection,service,no,no,1,1,13,13,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,express,Titan Express,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,express,Titan Express,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,fifoTopics,FIFO Topics,service,no,no,1,2,33,33,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,fsxBackup,FSX Backup,service,no,no,1,1,50,50,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,ftp,FTP,service,no,no,1,1,19,19,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,ftps,FTPS,service,no,no,1,1,19,19,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,gatewayLoadBalancer,Gateway Load Balancer,service,no,no,1,3,27,27,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,generativeTextToSpeech,Generative Text-to-Speech,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,imageGenerator,Titan Image Generator,service,no,no,1,5,66,66,100.0%,clean,,0,,,0,,,,,,needs-input,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,imageGenerator,Titan Image Generator,service,no,no,1,5,66,66,100.0%,clean,,0,,,0,,,,,,needs-input,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,justInTimeNodeAccess,Just-in-time node access,service,no,no,1,1,6,6,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,keyPhraseExtraction,Keyphrase Extraction,service,no,no,1,1,26,26,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,languageDetection,Language Detection,service,no,no,1,1,22,22,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -324,7 +323,7 @@ P3,Done - ledger receipt,lightsailLoadBalancer,Lightsail Load Balancer,service,n
 P3,Done - ledger receipt,lightsailManagedDatabases,Lightsail Managed Databases,service,no,no,1,1,3,3,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,lightsailObjectStorage,Lightsail Object Storage,service,no,no,1,2,12,12,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,lightsailVirtualServers,Lightsail Virtual Servers,service,no,no,1,1,3,3,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,lite,Titan Lite,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,lite,Titan Lite,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,locationService,Amazon Location Service,selector,yes,yes,6,8,178,178,100.0%,clean,,0,,,6,6 of 6,no,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,locationServiceGeofencing,Geofences,service,no,no,1,1,21,21,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,locationServiceMaps,Maps,service,no,no,1,1,15,15,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -346,16 +345,17 @@ P3,Done - ledger receipt,medicalProtectedHealthInformationDataExtractionAndIdent
 P3,Done - ledger receipt,medicalRxNormOntologyLinkingApi,Medical RxNORM Ontology Linking API,service,no,no,1,3,19,19,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi,Medical Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) API,service,no,no,1,3,19,19,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,meta,Meta,service,no,no,1,14,126,126,100.0%,clean,,0,,,0,,,,,,substituted:2,substituted:3,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,migrationHubRefactorSpaces,AWS Migration Hub Refactor Spaces,service,yes,yes,1,4,85,85,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,mistral,Mistral,service,no,no,1,5,35,35,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,modularDataCenter,AWS Modular Data Center (MDC),service,no,no,1,1,1,1,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,multimodalEmbeddings,Titan Multimodal Embeddings,service,no,no,1,4,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,multimodalEmbeddings,Titan Multimodal Embeddings,service,no,no,1,4,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,neptuneBackup,Neptune Backup,service,no,no,1,1,38,38,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,networkLoadBalancer,Network Load Balancer,service,no,no,1,2,53,53,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,neuralTextToSpeech,Neural Text-to-Speech,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,novaCanvas,Nova Canvas,service,no,no,1,1,14,14,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,novaLite,Nova Lite,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,novaMicro,Nova Micro,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,novaPro,Nova Pro,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,novaMicro,Nova Micro,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,novaPro,Nova Pro,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,novaReel,Nova Reel,service,no,no,1,1,5,5,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,omicsAnalytics,HealthOmics Analytics,service,no,no,1,1,9,9,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,omicsReady2RunWorkflows,HealthOmics Ready2Run Workflows,service,no,no,1,1,4,4,100.0%,clean,,1,,,0,,,,,,not-cached,unknown-region,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -382,22 +382,22 @@ P3,Done - ledger receipt,rekognitionImage,Rekognition Image,service,no,no,1,1,48
 P3,Done - ledger receipt,rekognitionStreamingVideoEvents,Rekognition Streaming Video Events,service,no,no,1,1,11,11,100.0%,clean,,0,,,0,,,,,,ok,substituted:1,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,rekognitionVideo,Rekognition Stored Video,service,no,no,1,1,25,25,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,s3AccessGrants,S3 Access Grants,service,no,no,1,1,5,5,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,s3Annotations,S3 Annotations,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,s3Annotations,S3 Annotations,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,s3Backup,S3 Backup,service,no,no,1,1,54,54,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,s3ExpressOneZone,S3 Express One Zone,service,no,no,1,1,22,22,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,s3Files,S3 Files,service,no,no,1,1,21,21,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,s3GlacierInstantRetrieval,S3 Glacier Instant Retrieval,service,no,no,1,1,30,30,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,s3GlacierInstantRetrieval,S3 Glacier Instant Retrieval,service,no,no,1,1,30,30,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,s3ObjectLambda,S3 Object Lambda,service,no,no,1,1,22,22,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,s3OneZoneInfrequentAccess,S3 One Zone - Infrequent Access,service,no,no,1,1,31,31,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,s3Tables,S3 Tables,service,no,no,1,7,70,70,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,s3Vector,S3 Vectors,service,no,no,1,1,59,59,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,s3OneZoneInfrequentAccess,S3 One Zone - Infrequent Access,service,no,no,1,1,31,31,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,s3Tables,S3 Tables,service,no,no,1,7,70,70,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,s3Vector,S3 Vectors,service,no,no,1,1,59,59,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,sageMakerAsynchronousInference,SageMaker Asynchronous Inference,service,no,no,1,3,27,27,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,sageMakerAutopilot,SageMaker Autopilot,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,sageMakerBatchTransform,SageMaker Batch Transform,service,no,no,1,1,7,7,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,sageMakerCodeEditor,SageMaker Code Editor,service,no,no,1,1,9,9,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,sageMakerDataWrangler,SageMaker Data Wrangler,service,no,no,1,3,20,20,100.0%,clean,,2,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,sageMakerFeatureStore,SageMaker Feature Store,service,no,no,1,9,60,60,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,sagemakerGeospatialCapabilities,Sagemaker Geospatial ML,service,no,no,1,4,28,28,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,sagemakerGeospatialCapabilities,Sagemaker Geospatial ML,service,no,no,1,4,28,28,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,sageMakerMLflow,SageMaker MLflow,service,no,no,1,2,21,21,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,sageMakerOnDemandNotebookInstances,SageMaker On-Demand Notebook Instances,service,no,no,1,3,23,23,100.0%,clean,,2,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,sageMakerProcessing,SageMaker Processing,service,no,no,1,2,13,13,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage

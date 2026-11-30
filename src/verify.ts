@@ -35,6 +35,14 @@ export interface RenderedEstimate {
    * no estimate object (for example on the read-only page).
    */
   stateTotalMonthly?: number | null;
+  /**
+   * The estimate id the running app says it has loaded, read from its own state
+   * (`rootGroup.metaData.estimateId`), not from the address bar. The address bar
+   * proves only what was typed: the calculator rewrites it to `#/estimate` after
+   * a load, and a fragment-only change can leave the previous estimate on screen.
+   * Null when the walk found no id, which is not proof of anything.
+   */
+  loadedEstimateId?: string | null;
   services: ServiceRow[];
   groups: RenderedGroup[];
   supportRow: ServiceRow | null;
@@ -51,6 +59,11 @@ export interface VerifyOptions {
    * service cost from `calculationComponents`. This is the live UI oracle.
    */
   recompute?: boolean;
+  /**
+   * The estimate the caller asked for. When set, a read only counts if the
+   * app's own loaded state reports this id; anything else is a hard failure.
+   */
+  expectedEstimateId?: string | undefined;
 }
 
 export class BrowserError extends Error {
@@ -146,48 +159,56 @@ function extractionScript(includeStateTotal: boolean): string {
     parent: el.hasAttribute("data-parent-group"),
   }));
   const supportRow = services.find((row) => /Support/i.test(row.name || "")) || null;
-  const stateTotalMonthly = (() => {
-    if (!INCLUDE_STATE_TOTAL) return null;
+  const appState = (() => {
     try {
       const container = Array.from(document.querySelectorAll("*")).find((el) =>
         Object.keys(el).some((key) => key.startsWith("__reactContainer$"))
       );
-      if (!container) return null;
+      if (!container) return { estimateId: null, totalCostMonthly: null };
       const rootKey = Object.keys(container).find((key) => key.startsWith("__reactContainer$"));
-      if (!rootKey) return null;
       const seen = new Set();
       const visited = new Set();
       const stack = [container[rootKey]];
+      const ESTIMATE_ID = /^[0-9a-f]{40}$/;
       let count = 0;
+      let estimateId = null;
+      let totalCostMonthly = null;
       const scan = (value, depth) => {
-        if (!value || typeof value !== "object" || depth > 5 || visited.has(value)) return null;
+        if (!value || typeof value !== "object" || depth > 5 || visited.has(value)) return;
         visited.add(value);
-        if (value.totalCost && typeof value.totalCost === "object" && value.services) {
-          return value.totalCost;
+        const meta = value.metaData;
+        if (!estimateId && meta && typeof meta.estimateId === "string" && ESTIMATE_ID.test(meta.estimateId)) {
+          estimateId = meta.estimateId;
+        }
+        if (
+          INCLUDE_STATE_TOTAL &&
+          totalCostMonthly === null &&
+          value.totalCost &&
+          typeof value.totalCost === "object" &&
+          value.services &&
+          typeof value.totalCost.monthly === "number"
+        ) {
+          totalCostMonthly = value.totalCost.monthly;
         }
         for (const key of Object.keys(value)) {
           if (key === "return" || key === "child" || key === "sibling" || key === "stateNode") continue;
-          const found = scan(value[key], depth + 1);
-          if (found) return found;
+          scan(value[key], depth + 1);
         }
-        return null;
       };
       while (stack.length > 0 && count < 5000) {
         const node = stack.pop();
         if (!node || seen.has(node)) continue;
         seen.add(node);
         count += 1;
-        for (const slot of [node.memoizedProps, node.memoizedState]) {
-          const total = scan(slot, 0);
-          if (total) return typeof total.monthly === "number" ? total.monthly : null;
-        }
+        scan(node.memoizedProps, 0);
+        scan(node.memoizedState, 0);
         if (node.child) stack.push(node.child);
         if (node.sibling) stack.push(node.sibling);
       }
+      return { estimateId, totalCostMonthly };
     } catch (error) {
-      return null;
+      return { estimateId: null, totalCostMonthly: null };
     }
-    return null;
   })();
   return JSON.stringify({
     title: text(document.querySelector("#current-group-label h1")) || text(document.querySelector("h1")),
@@ -200,7 +221,8 @@ function extractionScript(includeStateTotal: boolean): string {
     estimateDate: text(document.querySelector("#estimate-date")),
     banner: updatedMatch ? updatedMatch[0] : text(bannerEl),
     readOnlyNotice: /This is a read only document/.test(bodyText),
-    stateTotalMonthly,
+    stateTotalMonthly: appState.totalCostMonthly,
+    loadedEstimateId: appState.estimateId,
     services,
     groups,
     supportRow,
@@ -283,18 +305,98 @@ function isLostNavigation(error: unknown): boolean {
 }
 
 /**
+ * The page on screen is not the estimate that was asked for.
+ *
+ * This is the failure a receipt must never survive: a fragment-only change
+ * leaves the previous estimate rendered, so the numbers are real and belong to
+ * another estimate. `actual === null` means the app's state never named an
+ * estimate, which proves nothing either; that case is worth another open, a
+ * wrong id is not.
+ */
+export class IdentityError extends Error {
+  readonly url: string;
+  readonly expected: string;
+  readonly actual: string | null;
+
+  constructor(url: string, expected: string, actual: string | null) {
+    super(
+      actual === null
+        ? `the page at ${url} never showed which estimate it loaded; expected ${expected}`
+        : `the page at ${url} holds estimate ${actual}, not ${expected}`
+    );
+    this.name = "IdentityError";
+    this.url = url;
+    this.expected = expected;
+    this.actual = actual;
+  }
+}
+
+/**
+ * Prove the page that was read is the page that was asked for.
+ *
+ * Read from the app's own state, not from the address bar: the calculator
+ * rewrites its address to `#/estimate` after a load, so the URL cannot tell one
+ * estimate from another.
+ */
+function assertIdentity(
+  rendered: RenderedEstimate,
+  url: string,
+  options: VerifyOptions
+): void {
+  const expected = options.expectedEstimateId;
+  if (!expected) return;
+  const actual = rendered.loadedEstimateId ?? null;
+  if (actual === expected) return;
+  throw new IdentityError(url, expected, actual);
+}
+
+/**
  * Open a published estimate and wait for its rows to appear.
  *
  * A navigation that lands while `wait` is evaluating rejects the whole read even
  * though the page settled correctly a moment later, so a lost observation is
- * retried (bounded, and only that error class). The retry re-opens the same URL,
- * which the router reloads because it has already rewritten its own address; it
- * never relaxes what the read is allowed to report.
+ * retried (bounded, and only that error class). The retry never relaxes what the
+ * read is allowed to report.
+ *
+ * Every attempt blanks the tab first. The calculator addresses an estimate in
+ * the fragment, so opening one estimate over another is a same-document hash
+ * change: the previous estimate's rows stay on screen long enough for
+ * `[data-monthly-cost]` to match the old document, and a read with no
+ * `waitText` then reported the previous estimate's cost (measured: a re-read of
+ * the 11.80 lambda link answered 0.40, the SQS figure still on screen). Blanking
+ * makes each read a document load, so what comes back can only be the estimate
+ * that was asked for.
  */
-function openAndSettle(url: string, options: VerifyOptions): void {
+/** How long a read waits for a loaded payload before it gives up on the page. */
+const SETTLE_TIMEOUT_MS = 15_000;
+
+/**
+ * Wait until the estimate payload itself and a total are on the page, bounded.
+ *
+ * Visibility is not evidence. A page can show the new estimate's name while the
+ * app still holds the previous payload, and a partial load can show a name with
+ * no payload at all (measured: no `metaData.estimateId` and no `totalCost` four
+ * seconds in). Neither is a page to read, so the read waits for the payload's
+ * own identity and a monthly total before it returns anything.
+ */
+function settleSnapshot(url: string, options: VerifyOptions): RenderedEstimate {
+  const deadline = Date.now() + SETTLE_TIMEOUT_MS;
+  const needsIdentity = Boolean(options.expectedEstimateId);
+  const complete = (snapshot: RenderedEstimate): boolean =>
+    snapshot.monthlyValue !== null && (!needsIdentity || Boolean(snapshot.loadedEstimateId));
+  let snapshot = readSnapshot(url, options);
+  while (!complete(snapshot) && Date.now() < deadline) {
+    sleepSync(400);
+    snapshot = readSnapshot(url, options);
+  }
+  return snapshot;
+}
+
+function openAndSettle(url: string, options: VerifyOptions): RenderedEstimate {
   const attempts = 3;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
+      runBrowser(["open", "about:blank"], options);
       const open = runBrowser(["open", navigationUrl(url)], options);
       if (open.status !== 0) throw new BrowserError(`open ${url}`, open.stderr || open.stdout);
 
@@ -311,17 +413,22 @@ function openAndSettle(url: string, options: VerifyOptions): void {
       if (wait.status !== 0) {
         throw new BrowserError(`wait [data-monthly-cost] ${url}`, wait.stderr || wait.stdout);
       }
-      return;
+      const rendered = settleSnapshot(url, options);
+      assertIdentity(rendered, url, options);
+      return rendered;
     } catch (error) {
-      if (attempt === attempts || !isLostNavigation(error)) throw error;
+      const retryable =
+        isLostNavigation(error) || (error instanceof IdentityError && error.actual === null);
+      if (attempt === attempts || !retryable) throw error;
       sleepSync(500);
     }
   }
+  throw new BrowserError(`open ${url}`, "the page never settled");
 }
 
 /** Open a public estimate URL, wait for it to render, and read the visible DOM. */
 export function readRenderedEstimate(url: string, options: VerifyOptions = {}): RenderedEstimate {
-  openAndSettle(url, options);
+  const settled = openAndSettle(url, options);
 
   if (options.recompute) {
     const clicked = runBrowser(
@@ -330,11 +437,13 @@ export function readRenderedEstimate(url: string, options: VerifyOptions = {}): 
     );
     if (clicked.status === 0) {
       runBrowser(["wait", "--fn", "location.hash === '#/estimate'"], options);
-      return stableTotals(url, options);
+      const recomputed = stableTotals(url, options);
+      assertIdentity(recomputed, url, options);
+      return recomputed;
     }
   }
 
-  return readSnapshot(url, options);
+  return settled;
 }
 
 export interface RenderedExpectation {

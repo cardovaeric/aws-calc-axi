@@ -178,6 +178,7 @@ async function applyCommand(
     oracle: args.flags["oracle"] === true,
     oracleEditor: args.flags["oracle-editor"] === true,
     forcePublish: args.flags["force-publish"] === true,
+    reuseUrl: stringFlag(args.flags, "reuse"),
     flags: args.flags,
   });
   if (receipt.verdict !== "pass" || receipt.oracle?.verdict === "fail") process.exitCode = 1;

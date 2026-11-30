@@ -128,3 +128,69 @@ export function costMonthly(cost: Cost | undefined): number {
 export function costUpfront(cost: Cost | undefined): number {
   return cost?.upfront ?? 0;
 }
+
+/**
+ * The parts of an estimate payload that identify its configuration.
+ *
+ * A saved estimate is not byte-identical to the payload that produced it: the
+ * save assigns a random key to every service and group, and the stored copy
+ * carries a server `createdOn` and an `estimateId`. Two payloads that differ in
+ * none of those still describe the same configuration, so they are removed and
+ * every record of services and groups becomes a list ordered by its own
+ * identity. JSON key order is not significant either, so object keys are sorted
+ * as well.
+ *
+ * Link reuse compares this shape; it is not a rendering or cost comparison and
+ * it does not stand in for one.
+ */
+export function canonicalPayload(estimate: Estimate): unknown {
+  const service = (entry: EstimateService): unknown => ({
+    ...entry,
+    subServices: entry.subServices
+      ? [...entry.subServices]
+          .map((child) => service(child as EstimateService))
+          .sort((left, right) =>
+            stableText(left).localeCompare(stableText(right))
+          )
+      : undefined,
+  });
+  const group = (entry: EstimateGroup): unknown => ({
+    name: entry.name,
+    services: sortRecords(entry.services, (child) => stableText(service(child))).map(service),
+    groups: sortRecords(entry.groups, (child) => child.name).map(group),
+    groupSubtotal: { ...entry.groupSubtotal },
+    totalCost: { ...entry.totalCost },
+  });
+  const metaData = { ...estimate.metaData };
+  delete metaData.createdOn;
+  delete metaData.estimateId;
+  return {
+    name: estimate.name,
+    services: sortRecords(estimate.services, (entry) => stableText(service(entry))).map(service),
+    groups: sortRecords(estimate.groups, (entry) => entry.name).map(group),
+    groupSubtotal: { ...estimate.groupSubtotal },
+    totalCost: { ...estimate.totalCost },
+    support: estimate.support,
+    metaData,
+  };
+}
+
+function sortRecords<T>(record: Record<string, T>, key: (value: T) => string): T[] {
+  return Object.values(record).sort((left, right) => key(left).localeCompare(key(right)));
+}
+
+/** Deterministic text for an unknown value: object keys sorted, no whitespace. */
+function stableText(value: unknown): string {
+  const walk = (input: unknown): unknown => {
+    if (Array.isArray(input)) return input.map(walk);
+    if (input && typeof input === "object") {
+      const sorted: Record<string, unknown> = {};
+      for (const key of Object.keys(input as Record<string, unknown>).sort()) {
+        sorted[key] = walk((input as Record<string, unknown>)[key]);
+      }
+      return sorted;
+    }
+    return input;
+  };
+  return JSON.stringify(walk(value)) ?? "";
+}

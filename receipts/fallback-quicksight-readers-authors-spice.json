@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e fallback QuickSight readers authors SPICE",
+  "specHash": "1edc1d4fab59223e",
+  "payloadHash": "d5326d08b4a00201",
+  "url": "https://calculator.aws/#/estimate?id=b9a3f466779bf006103b7f82d63d12f705baebb0",
+  "savedKey": "b9a3f466779bf006103b7f82d63d12f705baebb0",
+  "origin": "existing-link",
+  "publishedAt": "2026-11-30T08:00:39.648Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 48,
+    "upfront": 0,
+    "total12m": 576,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonQuickSightReadersAuthorsSpice",
+        "template": "userPricing",
+        "region": "us-east-2",
+        "monthly": 48,
+        "upfront": 0,
+        "summary": "Number of Readers (10), Number of Authors (1), SPICE capacity in gigabytes (GB) (10)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonQuickSightReadersAuthorsSpice",
+        "monthly": 48,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 48,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=b9a3f466779bf006103b7f82d63d12f705baebb0",
+    "title": "axi-e2e fallback QuickSight readers authors SPICE",
+    "monthly": "48.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "576.00 USD",
+    "monthlyValue": 48,
+    "upfrontValue": 0,
+    "annualValue": 576,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "b9a3f466779bf006103b7f82d63d12f705baebb0",
+    "services": [
+      {
+        "name": "Amazon QuickSight Readers, Authors, SPICE",
+        "upfront": "0.00 USD",
+        "monthly": "48.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Readers (10), Number of Authors (1), SPICE capacity in gigabytes (GB) (10)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:01:26.049Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=b9a3f466779bf006103b7f82d63d12f705baebb0",
+    "savedKey": "b9a3f466779bf006103b7f82d63d12f705baebb0",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=b9a3f466779bf006103b7f82d63d12f705baebb0",
+      "title": "axi-e2e fallback QuickSight readers authors SPICE",
+      "monthly": "48.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "576.00 USD",
+      "monthlyValue": 48,
+      "upfrontValue": 0,
+      "annualValue": 576,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 48,
+      "loadedEstimateId": "b9a3f466779bf006103b7f82d63d12f705baebb0",
+      "services": [
+        {
+          "name": "Amazon QuickSight Readers, Authors, SPICE",
+          "upfront": "0.00 USD",
+          "monthly": "48.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Readers (10), Number of Authors (1), SPICE capacity in gigabytes (GB) (10)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:01:27.060Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 48,
+      "serviceRowsMonthly": 48,
+      "stateTotalMonthly": 48,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e fallback QuickSight readers authors SPICE",
+    "monthly": 48,
+    "upfront": 0,
+    "annual": 576,
+    "services": [
+      {
+        "name": "Amazon QuickSight Readers, Authors, SPICE",
+        "monthly": 48,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Readers (10), Number of Authors (1), SPICE capacity in gigabytes (GB) (10)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

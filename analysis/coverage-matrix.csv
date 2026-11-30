@@ -71,7 +71,7 @@ P2,Phase 1 - receipts,amazonPinpoint,Amazon Pinpoint,service,yes,yes,1,2,33,33,1
 P2,Phase 1 - receipts,amazonPolly,Amazon Polly,selector,yes,yes,4,4,28,28,100.0%,clean,,0,,,4,0 of 4,no,,,,ok,ok,no,no,no,Verify all children with fixtures and a receipt
 P2,Phase 1 - receipts,amazonQBusiness,Amazon Q Business,service,yes,no,1,1,20,20,100.0%,clean,,0,,,0,,,,,,ok,substituted:2,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,amazonQuantumLedgerDatabaseQldb,Amazon Quantum Ledger Database (QLDB),service,yes,yes,1,1,15,15,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonQuickSight,Amazon QuickSight,selector,yes,yes,2,10,186,186,100.0%,clean,,0,,,2,0 of 2,no,,,,ok,substituted:2,no,no,no,Verify all children with fixtures and a receipt
+P2,Phase 1 - receipts,amazonQuickSight,Amazon QuickSight,selector,yes,yes,2,10,186,186,100.0%,clean,,0,,,2,1 of 2,no,,,,ok,substituted:2,no,no,no,Verify all children with fixtures and a receipt
 P2,Phase 1 - receipts,amazonRekognition,Amazon Rekognition,selector,yes,yes,5,7,119,119,100.0%,clean,,0,,,5,0 of 5,no,,,,ok,ok,no,no,no,Verify all children with fixtures and a receipt
 P2,Phase 1 - receipts,amazonRoute53,Amazon Route 53,service,yes,yes,1,7,118,118,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,amazonSageMakerGroundTruth,Amazon SageMaker Ground Truth,service,yes,yes,1,8,38,38,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
@@ -80,7 +80,6 @@ P2,Phase 1 - receipts,amazonSimpleEmailService,Amazon Simple Email Service (SES)
 P2,Phase 1 - receipts,amazonSimpleStorageServiceGroup,Amazon Simple Storage Service (S3),selector,yes,yes,16,26,608,608,100.0%,clean,,0,,,16,2 of 16,yes,,,,needs-input,needs-input,no,no,no,Verify all children with fixtures and a receipt
 P2,Phase 1 - receipts,amazonSimpleWorkflowService,Amazon Simple Workflow Service (SWF),service,yes,yes,1,1,16,16,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,amazonTextract,Amazon Textract,service,yes,yes,1,1,123,123,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,amazonTranscribe,Amazon Transcribe,service,yes,yes,1,6,108,108,100.0%,clean,,0,,,0,,,,,,substituted:20,substituted:28,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,amazonVerifiedPermissions,Amazon Verified Permissions,service,yes,yes,1,1,15,15,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,amazonWorkdocs,Amazon WorkDocs,service,yes,no,2,2,25,25,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsAmplify,AWS Amplify,service,yes,yes,1,1,24,24,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
@@ -110,7 +109,6 @@ P2,Phase 1 - receipts,awsEntityResolution,AWS Entity Resolution,service,yes,yes,
 P2,Phase 1 - receipts,awsFargate,AWS Fargate,service,yes,yes,1,1,43,43,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsFaultINjectorSimulator,AWS Fault Injection Service (FIS),service,yes,yes,1,1,18,18,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsFinSpace,Amazon FinSpace Dataset Browser,service,yes,yes,1,3,43,43,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsFirewallManager,AWS Firewall Manager,service,yes,yes,1,1,86,86,100.0%,clean,,0,,,0,,,,,,substituted:9,substituted:9,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsGlue,AWS Glue,selector,yes,yes,9,13,124,124,100.0%,clean,,0,,,9,0 of 9,no,,,,needs-input,needs-input,no,no,no,Verify all children with fixtures and a receipt
 P2,Phase 1 - receipts,awsIamAccessAnalyzer,AWS IAM Access Analyzer,service,yes,yes,1,3,22,22,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsIoTAnalytics,AWS IoT Analytics,service,yes,yes,1,3,32,32,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
@@ -120,7 +118,6 @@ P2,Phase 1 - receipts,awsIoTDeviceManagement,AWS IoT Device Management,service,y
 P2,Phase 1 - receipts,awsIoTEvents,AWS IoT Events,service,yes,yes,1,1,16,16,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsIoTFleetWise,AWS IoT FleetWise,service,yes,no,1,2,13,13,100.0%,clean,,0,,,0,,,,,,ok,missing-price,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsIoTGreengrass,AWS IoT Greengrass,service,yes,yes,1,1,22,22,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsIoTSiteWise,AWS IoT SiteWise,service,yes,yes,1,10,104,104,100.0%,clean,,0,,,0,,,,,,ok,substituted:1,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsIoTThingsGraph,AWS IoT Things Graph,service,yes,no,1,2,18,18,100.0%,clean,,0,,,0,,,,,,needs-input,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsKeyManagementService,AWS Key Management Service,service,yes,yes,1,1,20,20,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsLakeFormation,AWS Lake Formation,service,yes,yes,1,3,32,32,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
@@ -204,7 +201,7 @@ P3,Done - ledger receipt,amazonNeptune,Amazon Neptune,service,yes,yes,3,16,143,1
 P3,Phase 1 - receipts,amazonNeptuneBackup,Neptune,service,no,no,1,1,24,24,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,amazonOmics,AWS HealthOmics,selector,yes,yes,4,4,44,44,100.0%,clean,,0,,,4,4 of 4,no,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,amazonQuickSightAnomalyDetection,Amazon QuickSight Alerts & Anomaly Detection,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,amazonQuickSightReadersAuthorsSpice,"Amazon QuickSight Readers, Authors, SPICE",service,no,no,2,9,179,179,100.0%,clean,,0,,,0,,,,,,ok,substituted:2,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,amazonQuickSightReadersAuthorsSpice,"Amazon QuickSight Readers, Authors, SPICE",service,no,no,2,9,179,179,100.0%,clean,,0,,,0,,,,,,ok,substituted:2,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,amazonRdsBackup,RDS,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,amazonRedshift,Amazon Redshift,service,yes,yes,2,9,46,46,100.0%,clean,,1,,,0,,,,,,not-cached,not-cached,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,amazonS3,Amazon S3,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
@@ -222,6 +219,7 @@ P3,Done - ledger receipt,amazonSimpleQueueService,Amazon Simple Queue Service (S
 P3,Phase 1 - receipts,amazonStorageGatewayBackup,Storage Gateway,service,no,no,1,1,35,35,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,amazonTechnic,AWS MDC Rack,service,no,no,1,1,21,21,100.0%,clean,,0,,,0,,,,,,substituted:5,missing-price,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,amazonTimestream,Amazon Timestream,service,yes,yes,1,2,23,23,100.0%,clean,,2,,,0,,,,,,not-cached,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,amazonTranscribe,Amazon Transcribe,service,yes,yes,1,6,108,108,100.0%,clean,,0,,,0,,,,,,substituted:20,substituted:28,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonTranscribeMedical,Amazon Transcribe Medical,service,yes,yes,1,1,5,5,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,amazonTranslate,Amazon Translate,selector,yes,yes,4,4,21,21,100.0%,clean,,0,,,4,4 of 4,yes,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,amazonVMwareBackup,VMware,service,no,no,1,1,77,77,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
@@ -256,6 +254,7 @@ P3,Done - ledger receipt,awsElementalMediaLive,AWS Elemental MediaLive,selector,
 P3,Done - ledger receipt,awsElementalMediaTailor,AWS Elemental Media Tailor,service,yes,yes,1,3,17,17,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,awsEtlJobsAndDevelopmentEndpoints,AWS Glue ETL jobs and interactive sessions,service,no,no,1,3,35,35,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,awsEtlJobsFlexExecutionOption,AWS Glue ETL jobs with Flex execution option,service,no,no,1,1,9,9,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,awsFirewallManager,AWS Firewall Manager,service,yes,yes,1,1,86,86,100.0%,clean,,0,,,0,,,,,,substituted:9,substituted:9,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,awsGlueCrawlers,AWS Glue Crawlers,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,awsGlueDataBrewInteractiveSessions,AWS Glue DataBrew interactive sessions,service,no,no,1,1,14,14,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,awsGlueDataCatalogOptimization,AWS Glue Data Catalog Optimization,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
@@ -266,6 +265,7 @@ P3,Phase 1 - receipts,awsGlueEtlJobsMemoryOptimizedWorkers,AWS Glue ETL jobs and
 P3,Phase 1 - receipts,awsIoTCoreHttp,HTTP,service,no,no,2,13,88,88,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,awsIoTCoreLoRaWan,LoRaWAN,service,no,no,1,6,45,45,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,awsIoTCoreMqtt,MQTT,service,no,no,2,15,105,105,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,awsIoTSiteWise,AWS IoT SiteWise,service,yes,yes,1,10,104,104,100.0%,clean,,0,,,0,,,,,,ok,substituted:1,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,aWSLambda,AWS Lambda,service,yes,yes,2,10,187,187,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,awsOutposts,AWS Outposts,service,no,no,1,1,1,1,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,awsPcs,AWS PCS,service,yes,yes,1,3,36,36,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -353,7 +353,7 @@ P3,Phase 1 - receipts,neptuneBackup,Neptune Backup,service,no,no,1,1,38,38,100.0
 P3,Phase 1 - receipts,networkLoadBalancer,Network Load Balancer,service,no,no,1,2,53,53,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,neuralTextToSpeech,Neural Text-to-Speech,service,no,no,1,1,7,7,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,novaCanvas,Nova Canvas,service,no,no,1,1,14,14,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,novaLite,Nova Lite,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,novaLite,Nova Lite,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,novaMicro,Nova Micro,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,novaPro,Nova Pro,service,no,no,1,4,37,37,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Phase 1 - receipts,novaReel,Nova Reel,service,no,no,1,1,5,5,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt

@@ -2,9 +2,10 @@
 # redaction and 100 CLM minutes. The absent tier meters price 0 through the
 # tier fallback and the standard batch line bills 0.60, matching live.
 # Four absent singlePricePoint meters also sit in this template (batch CLM,
-# batch redaction, streaming CLM, streaming redaction). On main they still
-# fail closed because no receipt proves live bills 0 for them; once a receipt
-# exists this fixture prices 0.60 unchanged. See analysis/PREPARED_FALLBACK.json.
+# batch redaction, streaming CLM, streaming redaction); they price 0 through the
+# uniform zero fallback and are recorded as substitutions. Live, in us-east-2,
+# renders 0.60 for these inputs (6,000 seconds x 0.0001) with no redaction or
+# CLM line. See analysis/W25_HASHED_METERS.md.
 name: axi-e2e fallback Transcribe 100 batch minutes
 currency: USD
 locale: en_US

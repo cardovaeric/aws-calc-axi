@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e fallback Firewall Manager full form",
+  "specHash": "690b90e379c5c15c",
+  "payloadHash": "4cf27391dca5ad8c",
+  "url": "https://calculator.aws/#/estimate?id=9879cfa446897e9af98696b7e9012e43b3a86a55",
+  "savedKey": "9879cfa446897e9af98696b7e9012e43b3a86a55",
+  "origin": "existing-link",
+  "publishedAt": "2026-11-30T08:00:29.890Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 19556.85,
+    "upfront": 0,
+    "total12m": 234682.2,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsFirewallManager",
+        "template": "template_firewallmanager",
+        "region": "us-east-2",
+        "monthly": 19556.85,
+        "upfront": 0,
+        "summary": "Number of protection policy (2), Number of aws account (5), Number of Configuration items recorded (1000), Number of Config rule evaluations (1000), Number of AWS Network Firewall endpoints (1), Usage per endpoint (730 hours), Data processed per month (100 GB), Number of Web Access Control Lists (Web ACLs) utilized (2 per month), Number of Rules added per Web ACL (5 per month), Number of domains stored (2), Elastic Load Balancing (ELB) Usage (200 TB per month), Elastic IP Usage (200 TB per month), Number of Security groups (5)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsFirewallManager",
+        "monthly": 19556.85,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 19556.85,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=9879cfa446897e9af98696b7e9012e43b3a86a55",
+    "title": "axi-e2e fallback Firewall Manager full form",
+    "monthly": "19,556.85 USD",
+    "upfront": "0.00 USD",
+    "annual": "234,682.20 USD",
+    "monthlyValue": 19556.85,
+    "upfrontValue": 0,
+    "annualValue": 234682.2,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "9879cfa446897e9af98696b7e9012e43b3a86a55",
+    "services": [
+      {
+        "name": "AWS Firewall Manager",
+        "upfront": "0.00 USD",
+        "monthly": "19,556.85 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of protection policy (2), Number of aws account (5), Number of Configuration items recorded (1000), Number of Config rule evaluations (1000), Number of AWS Network Firewall endpoints (1), Usage per endpoint (730 hours), Data processed per month (100 GB), Number of Web Access Control Lists (Web ACLs) utilized (2 per month), Number of Rules added per Web ACL (5 per month), Number of domains stored (2), Elastic Load Balancing (ELB) Usage (200 TB per month), Elastic IP Usage (200 TB per month), Number of Security groups (5)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:01:14.328Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=9879cfa446897e9af98696b7e9012e43b3a86a55",
+    "savedKey": "9879cfa446897e9af98696b7e9012e43b3a86a55",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=9879cfa446897e9af98696b7e9012e43b3a86a55",
+      "title": "axi-e2e fallback Firewall Manager full form",
+      "monthly": "19,556.85 USD",
+      "upfront": "0.00 USD",
+      "annual": "234,682.20 USD",
+      "monthlyValue": 19556.85,
+      "upfrontValue": 0,
+      "annualValue": 234682.2,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 19556.85,
+      "loadedEstimateId": "9879cfa446897e9af98696b7e9012e43b3a86a55",
+      "services": [
+        {
+          "name": "AWS Firewall Manager",
+          "upfront": "0.00 USD",
+          "monthly": "19,556.85 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of protection policy (2), Number of aws account (5), Number of Configuration items recorded (1000), Number of Config rule evaluations (1000), Number of AWS Network Firewall endpoints (1), Usage per endpoint (730 hours), Data processed per month (100 GB), Number of Web Access Control Lists (Web ACLs) utilized (2 per month), Number of Rules added per Web ACL (5 per month), Number of domains stored (2), Elastic Load Balancing (ELB) Usage (200 TB per month), Elastic IP Usage (200 TB per month), Number of Security groups (5)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:01:15.394Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 19556.85,
+      "serviceRowsMonthly": 19556.85,
+      "stateTotalMonthly": 19556.85,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e fallback Firewall Manager full form",
+    "monthly": 19556.85,
+    "upfront": 0,
+    "annual": 234682.2,
+    "services": [
+      {
+        "name": "AWS Firewall Manager",
+        "monthly": 19556.85,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of protection policy (2), Number of aws account (5), Number of Configuration items recorded (1000), Number of Config rule evaluations (1000), Number of AWS Network Firewall endpoints (1), Usage per endpoint (730 hours), Data processed per month (100 GB), Number of Web Access Control Lists (Web ACLs) utilized (2 per month), Number of Rules added per Web ACL (5 per month), Number of domains stored (2), Elastic Load Balancing (ELB) Usage (200 TB per month), Elastic IP Usage (200 TB per month), Number of Security groups (5)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

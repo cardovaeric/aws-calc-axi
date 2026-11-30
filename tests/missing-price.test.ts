@@ -21,7 +21,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { evaluateTemplate } from "../src/engine/template.ts";
-import { MissingPriceError } from "../src/data/pricing.ts";
+import type { MissingPriceError } from "../src/data/pricing.ts";
 import type { Component, ServiceDefinition } from "../src/data/definitions.ts";
 import { regionMaps, resolverFor } from "./helpers.ts";
 

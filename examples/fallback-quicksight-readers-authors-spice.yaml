@@ -1,0 +1,17 @@
+# Fallback-slice bundle 7: Amazon QuickSight Readers, Authors, SPICE in us-east-2.
+# `gTW3i2vNM59sbhcRULanvk27gYbnU-Y2B56O9WxJb2Y` (Reader Pro sessions) and
+# `u8TevJXrKYu8N2aQZp36SeenZ27ZLRTU4FNXulFc5Fw` (Author Pro) are published in 10
+# of the file's 27 buckets and not in Ohio, so `proReaderSession` and
+# `priceAuthorPro` bill 0 as substitutions; live hides the "Number of Reader
+# Pros" input for the same reason. Live, in us-east-2, renders 48.00 for these
+# inputs (10 readers x 3.00 + 1 annual author x 18.00).
+name: axi-e2e fallback QuickSight readers authors SPICE
+currency: USD
+locale: en_US
+services:
+  - code: amazonQuickSightReadersAuthorsSpice
+    region: us-east-2
+    set:
+      numberOfReaders: 10
+      numberOfAuthors: 1
+      spiceGBs: 10

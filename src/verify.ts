@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { resolve } from "node:path";
 
 export interface ServiceRow {
   name: string | null;
@@ -617,16 +618,24 @@ function moneyValue(text: string | null): number | null {
   return Number.isFinite(value) ? value : null;
 }
 
-/** Open an estimate page and save a screenshot of the rendered result. */
+/**
+ * Open an estimate page and save a screenshot of the rendered result.
+ *
+ * `agent-browser` resolves the output path against its daemon's working
+ * directory, not the caller's, so a relative path fails (or lands somewhere
+ * else) whenever the shared session was started from another checkout. The
+ * path is resolved here, before it crosses that boundary.
+ */
 export function captureScreenshot(
   url: string,
   path: string,
   options: VerifyOptions = {}
 ): string {
+  const target = resolve(path);
   openAndSettle(url, options);
-  const shot = runBrowser(["screenshot", path], options);
+  const shot = runBrowser(["screenshot", target], options);
   if (shot.status !== 0) throw new BrowserError(`screenshot ${url}`, shot.stderr || shot.stdout);
-  return path;
+  return target;
 }
 
 /** Close the named browser session. Safe to call when nothing is running. */

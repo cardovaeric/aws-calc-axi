@@ -1,0 +1,36 @@
+# Slice C native proof: the two RDS Oracle engines side by side.
+#
+# Reconstructed from receipts/rds-native2.json (published 2026-11-24, still a
+# pass) because the fixture that minted it was never committed: every value here
+# is the one that receipt's own config summary recorded, and the build has to
+# reproduce 354.24 + 165.90 = 520.14 in us-east-2 or this fixture is wrong.
+name: axi-e2e rds native2
+currency: USD
+locale: en_US
+services:
+  - code: amazonRdsForOracle
+    region: us-east-2
+    set:
+      columnFormIPM:
+        - Number of Nodes: 1
+          Instance Type: db.m5.large
+          Deployment Option: Single-AZ
+          TermType: OnDemand
+          License Model: License included
+          Database Edition: Standard Two
+      storageType: General Purpose-GP3
+      storageAmount: { value: 100, unit: gb }
+      DatabaseInsightsSelected: "1"
+      additionalBackupStorage: { value: 50, unit: gb }
+  - code: amazonRdsCustomForOracle
+    region: us-east-2
+    set:
+      columnFormIPM:
+        - Number of Nodes: 1
+          Instance Type: db.m5.large
+          Database Edition: Enterprise
+          Deployment Option: Single-AZ
+          TermType: OnDemand
+      storageType: General Purpose SSD
+      storageAmount: { value: 100, unit: gb }
+      additionalBackupStorage: { value: 50, unit: gb }

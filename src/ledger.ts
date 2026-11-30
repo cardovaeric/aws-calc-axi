@@ -246,6 +246,7 @@ export const LEDGER: LedgerEntry[] = [
     specPath: "examples/dependent-selectors.yaml",
     receiptPath: "receipts/p1-dependent-selectors.json",
     expectedMonthlyCents: 408070,
+    expectedUpfrontCents: 348200,
     path: "native",
     oracle: "editor",
     notes:
@@ -531,6 +532,7 @@ export const LEDGER: LedgerEntry[] = [
     specPath: "examples/w10-step1-dynamodb.yaml",
     receiptPath: "receipts/p1-w10-dynamodb.json",
     expectedMonthlyCents: 31830,
+    expectedUpfrontCents: 18000,
     path: "native",
     oracle: "editor",
     notes:
@@ -574,6 +576,7 @@ export const LEDGER: LedgerEntry[] = [
     specPath: "examples/w10-step1-sagemaker-parent.yaml",
     receiptPath: "receipts/p1-w10-sagemaker.json",
     expectedMonthlyCents: 70216,
+    expectedUpfrontCents: 100,
     path: "native",
     oracle: "editor",
     notes:
@@ -589,6 +592,7 @@ export const LEDGER: LedgerEntry[] = [
     specPath: "examples/ec2-advanced.yaml",
     receiptPath: "receipts/p0-ec2-advanced.json",
     expectedMonthlyCents: 1623,
+    expectedUpfrontCents: 2200,
     path: "native",
     oracle: "editor",
     notes:
@@ -604,6 +608,7 @@ export const LEDGER: LedgerEntry[] = [
     specPath: "examples/w10-step2-rds.yaml",
     receiptPath: "receipts/p0-w10-rds-family.json",
     expectedMonthlyCents: 75629,
+    expectedUpfrontCents: 113827,
     path: "native",
     oracle: "editor",
     notes:
@@ -827,6 +832,21 @@ export const LEDGER: LedgerEntry[] = [
     oracle: "editor",
     notes:
       "four absent singlePricePoint meters (batch CLM XC42fGFbdS2iKyuZuxRZ-FtqrCej3FW21HFWnKO5OoA, batch redaction, streaming CLM, streaming redaction) bill 0 with no line printed, as live does; the standard batch line bills 6,000 seconds x 0.0001",
+  },
+  {
+    id: "rds-native2-use2",
+    service: "amazonRdsForOracle + amazonRdsCustomForOracle",
+    template: "rdsForOracle + rdsForCustom",
+    region: "us-east-2",
+    fixture:
+      "One db.m5.large node per engine, Single-AZ On-Demand: Oracle Standard Two with the licence included on gp3, and RDS Custom for Oracle Enterprise on gp2, each with 100 GB of storage, 50 GB of additional backup storage, and Database Insights on the standard engine",
+    specPath: "examples/rds-native2.yaml",
+    receiptPath: "receipts/rds-native2.json",
+    expectedMonthlyCents: 52014,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "the two RDS Oracle services were proved by receipts/rds-native2.json and no ledger entry declared it, so the tracker's reverify column read unmapped for both. The fixture was reconstructed from that receipt's own config summaries and reproduces 354.24 + 165.90 = 520.14 exactly; the receipt predates payloadVersion 2, so its check compares native facts rather than the priced-configuration hash",
   },
   {
     id: "fallback-acm-api-calls-use2",

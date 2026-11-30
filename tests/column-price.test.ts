@@ -56,6 +56,53 @@ function pricingComponent(
   } as Component;
 }
 
+function concat(id: string, value: string): Component {
+  return {
+    type: "pricing",
+    subType: "concatenate",
+    id,
+    operands: [{ constant: value }],
+  } as unknown as Component;
+}
+
+function comboComponent(extra: Record<string, unknown> = {}): Component {
+  return {
+    type: "pricing",
+    subType: "pricingComboV2",
+    id: "jobFee",
+    mappingDefinitionName: "snowball",
+    refers: [
+      {
+        variableId: "snowBallDevice",
+        variableLabel: "Device type",
+        key: "Job Fee",
+        ...extra,
+      },
+    ],
+  } as unknown as Component;
+}
+
+const NAMED_ROW = "Snowball Edge Storage Optimized with EC2 Compute Instances";
+
+function comboFile(): {
+  regions: Record<string, Record<string, PriceRecord>>;
+} {
+  return {
+    regions: {
+      [OHIO]: {
+        [NAMED_ROW]: {
+          price: "1.0000000000",
+          "1-Year Price": "15330",
+          "3-Year Price": "38325",
+          "Extra Day Fee": "50",
+          "Job Fee": "500",
+          "Free Days": "10",
+        },
+      },
+    },
+  };
+}
+
 function definitionWith(components: Component[]): ServiceDefinition {
   return {
     version: "0",
@@ -230,4 +277,74 @@ test("variableKeyId wins over a literal key when both are declared", () => {
   });
   const result = evaluate(definition, prices);
   assert.equal(result.values.get("jobFee"), 60225);
+});
+
+test("a composed meter reads variableKeyId before the placeholder price", () => {
+  // Snowball's 1YrJobFee/3YrJobFee refer to `termSelect`; the selected option
+  // id is the record column (1-Year Price/3-Year Price). The row's `price` is
+  // the 1.0000000000 placeholder, so ignoring variableKeyId billed 1.00 where
+  // live bills 38,325.00.
+  const definition = definitionWith([
+    concat("snowBallDevice", NAMED_ROW),
+    concat("termSelect", "3-Year Price"),
+    comboComponent({ key: undefined, variableKeyId: "termSelect" }),
+  ]);
+  const result = evaluate(definition, resolverFor({ snowball: comboFile() }));
+  assert.equal(result.values.get("jobFee"), 38325);
+  assert.equal(result.serviceCost.upfront, 41397);
+});
+
+test("a composed meter selects the one-year column from variableKeyId", () => {
+  const definition = definitionWith([
+    concat("snowBallDevice", NAMED_ROW),
+    concat("termSelect", "1-Year Price"),
+    comboComponent({ key: undefined, variableKeyId: "termSelect" }),
+  ]);
+  const result = evaluate(definition, resolverFor({ snowball: comboFile() }));
+  assert.equal(result.values.get("jobFee"), 15330);
+  assert.equal(result.serviceCost.upfront, 18402);
+});
+
+test("a composed variableKeyId wins over its literal key", () => {
+  // Live's `d(key, variableKeyId)` starts from `key` and then overwrites it
+  // with the selected value, so the dynamic column must win over Job Fee 500.
+  const definition = definitionWith([
+    concat("snowBallDevice", NAMED_ROW),
+    concat("termSelect", "3-Year Price"),
+    comboComponent({ variableKeyId: "termSelect" }),
+  ]);
+  const result = evaluate(definition, resolverFor({ snowball: comboFile() }));
+  assert.equal(result.values.get("jobFee"), 38325);
+  assert.notEqual(result.values.get("jobFee"), 500);
+});
+
+test("a composed literal key still reads its column", () => {
+  const definition = definitionWith([
+    concat("snowBallDevice", NAMED_ROW),
+    comboComponent(),
+  ]);
+  const result = evaluate(definition, resolverFor({ snowball: comboFile() }));
+  assert.equal(result.values.get("jobFee"), 500);
+});
+
+test("a declared column absent from a composed row is zero, not a bad price", () => {
+  // Live's composed path is `record[column] || 0`; the editor's `price`
+  // fallback belongs to singlePricePoint only.
+  const definition = definitionWith([
+    concat("snowBallDevice", NAMED_ROW),
+    comboComponent({ key: "No Such Column" }),
+  ]);
+  const result = evaluate(definition, resolverFor({ snowball: comboFile() }));
+  assert.equal(result.values.get("jobFee"), 0);
+});
+
+test("a composed variableKeyId with no value bills zero, not price", () => {
+  // The composer has no `price` fallback: live drops an unresolved
+  // variableKeyId and reads `record[undefined] || 0`.
+  const definition = definitionWith([
+    concat("snowBallDevice", NAMED_ROW),
+    comboComponent({ key: undefined, variableKeyId: "termSelect" }),
+  ]);
+  const result = evaluate(definition, resolverFor({ snowball: comboFile() }));
+  assert.equal(result.values.get("jobFee"), 0);
 });

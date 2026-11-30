@@ -1,0 +1,258 @@
+{
+  "kind": "research-probe",
+  "subject": "Whether a payload the live UI wrote itself rehydrates for amazonEc2DedicatedHosts, what the UI actually writes for a dedicated-host estimate, and why no receipt is possible for this code",
+  "serviceCode": "amazonEc2DedicatedHosts",
+  "recordedAt": "2026-11-30",
+  "region": "us-east-2 (US East (Ohio))",
+  "branch": "cardovaeric/task-b2ddd835c0b0",
+  "baseCommit": "ad4fb01",
+  "twinProbe": "receipts/probes/w46-ec2-next-live-writes.json",
+  "earlierProbe": "receipts/probes/w29-amazon-ec2-dedicated-hosts.json",
+  "measurements": "Every figure and string below was read from the live calculator on 2026-11-30 with agent-browser 0.39.1, from the public retrieve endpoint (https://d3knqfixx3sbls.cloudfront.net/<savedKey>), and from the app's own running state (the redux root group walked out of the React tree) after Update estimate. Bundle offsets are byte offsets into https://calculator.aws/42c3e45d-da28-4f7f-9043-598b787291c1/static/js/bundle.js, sha256 adbd5f41de571332731f4900784216ad1e26b0473d17449e21e271d61f0ada9c, the same build analysis/FINDINGS.md section 21 and the w29 probes cite. This session posted no estimate: the three live links below were saved by the calculator's own Share flow (Agree and continue), and the isolation experiment served chosen payloads to the page from a local browser init script instead of the network. This session posted nothing, so it consumed no publish budget; the shared counter read 172 when the session started and 176 later on, so it is being drawn on by other work in parallel.",
+  "machineChecked": "tests/receipts.test.ts parses every receipts/**/*.json file. src/ledger.ts skips kind research-probe, so nothing here marks a tracker row proved. scripts/coverage.ts probeFor() names the alphabetically first probe whose filename contains the normalized code, so a regenerated tracker still cites receipts/probes/w29-amazon-ec2-dedicated-hosts.json ahead of this file: both are correct, this one is later and sharper.",
+  "answer": "Live's own payload does rehydrate and recompute, but live never writes this code. Driven from the front end, the calculator writes every dedicated-host estimate under serviceCode ec2Enhancement: the form route, the tenancy=Dedicated Hosts variant and the Bulk import EC2 Dedicated Hosts template all save ec2Enhancement rows, and those rows re-read with a real editor recompute (row status '-', editor state total present, and a deliberately wrong stored cost is corrected in the control). Presented under amazonEc2DedicatedHosts, the same live-written components are refused before any component is read: the app builds an empty definition stub for a code the catalog marks isActive false, raises 'service not service found', and sets status readOnly, so the editor keeps whatever serviceCost the payload carries. A receipt for this row is therefore still impossible, for a sharper reason than the w29 probe could show: it is not our save format that live rejects, it is the service code itself, so no payload we can produce will ever be recomputed under it.",
+  "uiCreatedEstimates": [
+    {
+      "what": "The requested legacy route, taken to the form and saved with dedicated-host tenancy",
+      "entered": "https://calculator.aws/#/addService/amazonEc2DedicatedHosts",
+      "redirect": "https://calculator.aws/#/createCalculator/ec2-enhancement (title 'Create estimate: Configure Amazon EC2')",
+      "configured": "Tenancy = Dedicated Hosts, Number of dedicated hosts = 1, instance a1 accepted as offered, pricing left at the form's default Compute Savings Plans 3yr Partial Upfront, region US East (Ohio)",
+      "formTotalBeforeSaving": "Total Monthly cost: 75.19 USD",
+      "savedRow": "Amazon EC2 | 2,706.84 USD upfront | 75.19 USD monthly | Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 1), Advance EC2 instance (a1), Pricing strategy (Compute Savings Plans 3yr Partial Upfront)",
+      "link": "https://calculator.aws/#/estimate?id=6575a8df5c32560b69db57418fa63cf582ef8846",
+      "savedKey": "6575a8df5c32560b69db57418fa63cf582ef8846",
+      "storedPayload": {
+        "name": "My Estimate",
+        "source": "calculator-platform",
+        "serviceCode": "ec2Enhancement",
+        "estimateFor": "template",
+        "version": "0.0.68",
+        "serviceName": "Amazon EC2",
+        "serviceCost": { "monthly": 75.19, "upfront": 2706.84 },
+        "totalCost": { "monthly": 75.19, "upfront": 2706.84 },
+        "configSummary": "Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 1), Advance EC2 instance (a1), Pricing strategy (Compute Savings Plans 3yr  Partial Upfront)",
+        "calculationComponents": {
+          "tenancy": { "value": "host" },
+          "workload": { "value": { "workloadType": "consistent", "data": "1" } },
+          "instanceType": { "value": "a1" },
+          "pricingStrategy": { "value": { "selectedOption": "compute-savings", "term": "3 Year", "upfrontPayment": "Partial", "model": "computeSavings" } },
+          "storageTypeDH": { "value": "Storage General Purpose GB Mo" }
+        }
+      },
+      "freshReReadThroughVerifyPath": {
+        "how": "node on src/verify.ts readRenderedEstimate(url, { recompute: true }), which opens the link in a fresh browser session, clicks Update estimate, and reads the DOM plus the app's own state",
+        "monthly": "75.19 USD",
+        "upfront": "2,706.84 USD",
+        "annual": "3,609.12 USD",
+        "stateTotalMonthly": 75.19,
+        "banner": null,
+        "readOnlyNotice": false,
+        "rowStatus": "-",
+        "configSummaryAfterRecompute": "Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 1), Advance EC2 instance (a1), Pricing strategy (Compute Savings Plans 3yr Partial Upfront)",
+        "meaning": "A real recompute: the editor rebuilds the service, normalises the summary, and puts the editor's own total in state. Nothing is read-only."
+      },
+      "screenshot": "receipts/screenshots/w46-live-dedicated-hosts-ui.png (read-only page) and receipts/screenshots/w46-live-dedicated-hosts-ui-recomputed.png (after Update estimate, row status '-')"
+    },
+    {
+      "what": "The Bulk import route the w29 probe identified, saved with live's own template",
+      "entered": "https://calculator.aws/#/bulk-import, Choose a service = EC2 Dedicated Hosts, Download Excel Template, upload the unmodified template",
+      "importResult": "Total Monthly cost: 5,402.20 USD; one notice that 1 of the uploaded rows could not be configured",
+      "savedRow": "group Bulk Import 1 -> group Beta -> one row: Amazon EC2 | 0.00 USD upfront | 5,402.20 USD monthly | Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 2), Advance EC2 instance (c5), Pricing strategy (On-Demand Utilization: undefined Hours/Week), EBS Storage amount (2924 GB)",
+      "link": "https://calculator.aws/#/estimate?id=8aa5d3f5b539ca3bc30ca632ff0946c1c243091f",
+      "savedKey": "8aa5d3f5b539ca3bc30ca632ff0946c1c243091f",
+      "storedPayload": {
+        "serviceCode": "ec2Enhancement",
+        "estimateFor": "template",
+        "serviceCost": { "monthly": 5402.2, "upfront": 0 },
+        "totalCost": { "monthly": 5402.2, "upfront": 0 },
+        "calculationComponents": {
+          "tenancy": { "value": "host" },
+          "workload": { "value": { "workloadType": "consistent", "data": "2" } },
+          "instanceType": { "value": "c5" },
+          "pricingStrategy": { "value": { "selectedOption": "on-demand", "term": "1 year", "utilizationUnit": "Hours/Week" } },
+          "storageTypeDH": { "value": "Storage General Purpose gp3 GB Mo" },
+          "gp3IopsDH": { "value": "5000" },
+          "gp3ThroughputDH": { "value": "undefined", "unit": "mbps" },
+          "storageAmountDH": { "value": "2924", "unit": "gb|NA" }
+        }
+      },
+      "freshReReadThroughVerifyPath": {
+        "monthly": "5,402.20 USD",
+        "stateTotalMonthly": 5402.2,
+        "banner": null,
+        "readOnlyNotice": false,
+        "rowStatus": "-",
+        "meaning": "Rehydrates and recomputes, again under ec2Enhancement, never under the legacy code."
+      },
+      "screenshot": "receipts/screenshots/w46-live-bulk-import-dedicated-hosts.png"
+    }
+  ],
+  "legacyReRead": {
+    "what": "The estimate this tool posted under the code on 2026-11-30 (w29 probe, link d6c52348), re-read today in a fresh session and then recomputed by the live editor",
+    "link": "https://calculator.aws/#/estimate?id=d6c52348af253007b216e36b8eee7306b833a93d",
+    "readOnlyPageMonthly": "3,703.37 USD",
+    "afterUpdateEstimateMonthly": "3,703.37 USD",
+    "banner": "One of more services in your estimate are not compatible with the latest calculator release(s) and are available as read-only. You can continue to modify or add services to your estimate.",
+    "rowStatus": "Read-only Info",
+    "appState": {
+      "serviceCode": "amazonEc2DedicatedHosts",
+      "status": "readOnly",
+      "estimateFor": "ec2dedicatedHost",
+      "ui": {},
+      "metaData.templateRegion": { "undefined": "us-east-2" },
+      "serviceCost": { "monthly": 3703.37, "upfront": 0 },
+      "oldServiceCost": { "monthly": 3703.37, "upfront": 0 },
+      "calculationComponents": ["columnFormIPM", "storageType", "storageAmount"]
+    },
+    "readingTheState": "status readOnly plus a templateRegion key that is literally the string 'undefined' and an empty ui object is the signature of live's empty definition stub: no template was loaded, so no card and no maths ran, and the stored serviceCost was kept. The components were not touched, so this is not a parse failure of our values.",
+    "cliReport": "node bin/aws-calc-axi.js verify <link> reports the same 3,703.37 and names stored.serviceCode amazonEc2DedicatedHosts, with verdict pass because no --expect was given; that pass is vacuous and is not evidence.",
+    "screenshot": "receipts/screenshots/w46-legacy-dh-editor-readonly.png"
+  },
+  "isolationExperiment": {
+    "question": "The w29 probe concluded Read-only on a payload this tool posted. Is the refusal caused by the service code, or by our calculationComponents (the windowsWorkloads failure mode, where live's own payload rehydrated once the components matched its save format)?",
+    "method": "agent-browser --init-script overrides window.fetch on calculator.aws for the retrieve URL only and answers it with a chosen estimate body. The page, the bundle and the loader are live's own; only the stored body differs, and nothing is posted publicly. Every run below was opened, then 'Update estimate' was clicked, then the DOM and the app's own state were read. A wrong stored cost of 1.00 is the discriminator: a real recompute overwrites it, an echo keeps it.",
+    "runs": [
+      {
+        "payload": "live's own saved body from 6575a8df (ec2Enhancement, components tenancy/workload/instanceType/pricingStrategy/storageTypeDH), serviceCost forced to 1.00",
+        "serviceCode": "ec2Enhancement",
+        "estimateFor": "template",
+        "beforeUpdate": "1.00 USD",
+        "afterUpdate": "75.19 USD",
+        "rowStatus": "priceUpdated (the 'Cost updated' status icon)",
+        "stateTotalMonthly": 75.19,
+        "verdict": "genuine recompute: the editor corrected the wrong cost from the components"
+      },
+      {
+        "payload": "the same live body unchanged (its own cost 75.19)",
+        "serviceCode": "ec2Enhancement",
+        "afterUpdate": "75.19 USD",
+        "rowStatus": "empty (rehydrated)",
+        "templateRegion": { "template": "us-east-2" },
+        "ui": { "templateId": "template" },
+        "verdict": "control: live's own payload under its own code is fully rehydrated"
+      },
+      {
+        "payload": "the same live body with only serviceCode changed to amazonEc2DedicatedHosts (estimateFor left 'template')",
+        "serviceCode": "amazonEc2DedicatedHosts",
+        "afterUpdate": "75.19 USD",
+        "rowStatus": "readOnly",
+        "templateRegion": { "undefined": "us-east-2" },
+        "ui": {},
+        "verdict": "refused although every component is one live itself just rehydrated"
+      },
+      {
+        "payload": "the same live body with serviceCode amazonEc2DedicatedHosts and estimateFor ec2dedicatedHost",
+        "serviceCode": "amazonEc2DedicatedHosts",
+        "afterUpdate": "75.19 USD",
+        "rowStatus": "readOnly",
+        "templateRegion": { "undefined": "us-east-2" },
+        "ui": {},
+        "verdict": "refused; the template id makes no difference"
+      },
+      {
+        "payload": "the same live body with serviceCode amazonEc2DedicatedHosts and serviceCost forced to 1.00",
+        "serviceCode": "amazonEc2DedicatedHosts",
+        "beforeUpdate": "1.00 USD",
+        "afterUpdate": "1.00 USD",
+        "rowStatus": "Read-only Info",
+        "banner": "the incompatible-release banner",
+        "verdict": "the echo test: no recompute, the posted cost stays"
+      },
+      {
+        "payload": "our own posted legacy body (columnFormIPM/1 host m5/OnDemand/30 GB) served the same way",
+        "serviceCode": "amazonEc2DedicatedHosts",
+        "afterUpdate": "3,703.37 USD",
+        "rowStatus": "readOnly",
+        "templateRegion": { "undefined": "us-east-2" },
+        "verdict": "the same refusal as live's own components, so the components are not what fails"
+      }
+    ],
+    "conclusion": "The only difference between the recomputing run and the echoing run is the serviceCode string. Under amazonEc2DedicatedHosts live refuses the payload before it reads a single component, and echoes the stored cost. No save shape can change that.",
+    "screenshots": [
+      "receipts/screenshots/w46-mock-active-code-recomputes.png (ec2Enhancement, wrong 1.00 corrected to 75.19, status 'Cost updated')",
+      "receipts/screenshots/w46-mock-legacy-code-echoes-1.png (amazonEc2DedicatedHosts, wrong 1.00 kept, banner, row 'Read-only')"
+    ]
+  },
+  "bundleMechanism": {
+    "why": "The isolation result is visible in the bundle, which is why it applies to every payload and not just to the ones above.",
+    "steps": [
+      {
+        "offset": 9289136,
+        "code": "if(\"true\"===t.isActive){ ... n.set(t.serviceCode, ...) }",
+        "meaning": "Only catalog entries flagged active are given a definition URL. amazonEc2DedicatedHosts is isActive 'false', so it never enters this map."
+      },
+      {
+        "offset": 9290106,
+        "code": "t.get(r)?e.push({url:t.get(r),serviceCode:r}):(i.push(r),n[r]={serviceCode:r,mappingDefinitions:[],templates:[],serviceNotExist:i})",
+        "meaning": "A saved code missing from that map becomes an empty stub with no templates, and its name is recorded in serviceNotExist."
+      },
+      {
+        "offset": 2975940,
+        "code": "if(y.has(O)||y.has(j)||u&&\"amazonFSxForNetAppOntap\"===j||...)",
+        "meaning": "In rehydration, y is the serviceNotExist set and j is the saved serviceCode, so a saved payload under this code takes this branch no matter what its components are."
+      },
+      {
+        "offset": 2976206,
+        "code": "const e=new Error(\"service not service found\"); c.add(e.message), g.push(e.message)",
+        "meaning": "The branch records an 'other error' for the service, and the card loop that follows has no templates to walk."
+      },
+      {
+        "offset": 2978994,
+        "code": "e[_].status=t&&!P.size?ie.i:ie.k",
+        "meaning": "Any other error turns the status into ie.k. Module 15 exports i -> c (\"inError\", the 'Required input' status) and k -> l (\"readOnly\"); the label table at 60668 is j={readOnly:\"Read-only\",inError:f} with f='Required input'. P is non-empty here, so the row is readOnly."
+      }
+    ],
+    "consequence": "A saved row under a code the catalog marks inactive can never reach a card, a maths section or a price. The editor's 'Update estimate' is an echo for that code by construction, and a passing editor oracle on this row would be vacuous."
+  },
+  "dataPlane": {
+    "catalog": "https://d1qsjq9pzbk1k6.cloudfront.net/manifest/en_US.json, read 2026-11-30: amazonEc2DedicatedHosts isActive 'false'; ec2Enhancement isActive 'true'.",
+    "definition": "https://d1qsjq9pzbk1k6.cloudfront.net/data/amazonEc2DedicatedHosts/en_US.json is still served (HTTP 200, 18,489 bytes, version 0.0.53, template ec2dedicatedHost titled 'EC2 Dedicated Host') and carries calculatorNotification 'ec2Down'. So this engine can still price the service from live's own data, and live's own data says the calculator is down.",
+    "consequence": "The engine's 100% component coverage for this code is real. What live will not do is rehydrate, render-edit or recompute it."
+  },
+  "engineComparison": {
+    "ours": {
+      "spec": "examples-style spec /tmp/w46/dh.yaml (1 host, m5, OnDemand, 30 GB gp2, us-east-2); node bin/aws-calc-axi.js cost prints 3,703.37 monthly, 44,440.44 over 12 months",
+      "math": "3,700.37 = m5 OnDemand 5.069/hour x 730 (ec2DedicatedHost_generated_0) plus 3.00 = 30 GB gp2 (EC2Dedicated_25)",
+      "calculationComponents": {
+        "columnFormIPM": { "value": [{ "Number of Hosts": { "value": "1" }, "Instance Type": { "value": "m5" }, "TermType": { "value": "OnDemand" } }] },
+        "storageType": { "value": "Storage General Purpose GB Mo" },
+        "storageAmount": { "value": 30, "unit": "gb|NA" }
+      },
+      "configSummary": "Number of dedicated hosts (1), Host type (m5), Pricing strategy (OnDemand), Storage amount (30 GB)",
+      "reproduces": "the payload posted on 2026-11-30 in d6c52348, field for field apart from ids and timestamps"
+    },
+    "live": {
+      "figure": "live's own dedicated-host estimate is 75.19 USD monthly / 2,706.84 USD upfront / 3,609.12 USD over 12 months for one a1 instance on one dedicated host with a 3yr partial-upfront Compute Savings Plan",
+      "components": "tenancy, workload, instanceType, pricingStrategy, storageTypeDH (names as saved)",
+      "product": "an EC2 instance hosted on a dedicated host, priced from the EC2 pricing maps"
+    },
+    "diff": "The two are not the same product and not a save-shape difference: ours prices a bare m5 host (3,703.37), live's reachable surface prices an a1 instance on a host (75.19), and the component names differ because the services differ. The isolation experiment shows the components are not what live rejects: live's own components, served under our code, are refused the same way. There is no fix on our side that would move this row out of Read-only.",
+    "reachableDedicatedHostSurface": "The live surface a customer can actually reach for dedicated hosts is ec2Enhancement with tenancy 'host'. This engine refuses it on purpose: src/engine/ec2-loader.ts raises EngineError 'EC2 dedicated hosts use the dedicatedhost-calc PLC_2.0 tree, which this engine does not price; choose shared or dedicated tenancy'. Measured today with the tenancy=host configuration above. If EC2 dedicated-host coverage is wanted, that is the row to build and receipt, not this retired code.",
+    "journey": "The isolation run that served our eC2Next payload under the ACTIVE code (ec2Enhancement) with its quickEstimate/advanceEstimate template ids did not read-only: status stayed empty, ui was {}, templateRegion was 'undefined', and the stored cost was kept. That is a third signature (no template matched, nothing computed, nothing flagged) and it shows the readOnly+banner signature really is the serviceNotExist gate, not any mismatch."
+  },
+  "proves": [
+    "The live UI writes every dedicated-host estimate under serviceCode ec2Enhancement: the form route (tenancy Dedicated Hosts, 75.19), the Bulk import EC2 Dedicated Hosts template (5,402.20) and the eC2Next-request twin (1.53) all saved ec2Enhancement payloads, and none of them carries the requested legacy code.",
+    "A payload live itself wrote rehydrates and recomputes for real: row status '-', no incompatible-release banner, the editor's own state total matches, and a wrongly stored 1.00 is corrected to 75.19.",
+    "Under amazonEc2DedicatedHosts live refuses any payload before reading its components: live's own components, our components, and live's own components with a wrong cost all end in status readOnly with a templateRegion key of 'undefined', and the editor echoes the stored cost.",
+    "The refusal is the bundle's serviceNotExist gate (offsets 9289136, 9290106, 2975940, 2976206, 2978994), so it is a property of the code and the catalog flag, not of the save format."
+  ],
+  "doesNotProve": [
+    "That live prices a dedicated host under this code today. It cannot build the service, so nobody can enter the configuration and no rehydration can compute it.",
+    "That a verdict: pass receipt on this row would mean anything. The editor oracle is an echo under this code; a pass would prove only that we posted the figure we predicted.",
+    "Anything about the ec2Enhancement dedicated-host product beyond the single a1 compute-savings configuration measured here, or about other host types, regions and terms.",
+    "That our save format for this code is right or wrong in live's eyes: live never parses it, so the format is untested against live either way."
+  ],
+  "whatWouldChangeThis": [
+    "A receipt for this row requires the calculator to serve the code again: an isActive 'true' catalog entry (or removal of the alias-table rewrite so the form is reachable) plus the code entering the definition map at offset 9289136. The cheap check is the one this session ran: open a saved estimate under the code and click Update estimate; if the row still reads 'Read-only Info' with templateRegion 'undefined', nothing has changed.",
+    "A cheap way to re-run the isolation experiment without a public link: agent-browser --init-script overriding window.fetch for the retrieve URL, as recorded in isolationExperiment.method.",
+    "If EC2 dedicated-host coverage is the real goal, build and receipt ec2Enhancement with tenancy 'host'; that surface rehydrates and recomputes (the 75.19 and 5,402.20 links above), and this engine currently refuses it at src/engine/ec2-loader.ts."
+  ],
+  "screenshots": [
+    "receipts/screenshots/w46-live-dedicated-hosts-ui.png",
+    "receipts/screenshots/w46-live-dedicated-hosts-ui-recomputed.png",
+    "receipts/screenshots/w46-live-bulk-import-dedicated-hosts.png",
+    "receipts/screenshots/w46-legacy-dh-editor-readonly.png",
+    "receipts/screenshots/w46-mock-active-code-recomputes.png",
+    "receipts/screenshots/w46-mock-legacy-code-echoes-1.png"
+  ]
+}

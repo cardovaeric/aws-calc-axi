@@ -1,0 +1,158 @@
+{
+  "kind": "research-probe",
+  "subject": "Whether a payload the live UI wrote itself rehydrates for eC2Next, what the UI writes when the request starts at #/addService/eC2Next, and why no receipt is possible for this code",
+  "serviceCode": "eC2Next",
+  "recordedAt": "2026-11-30",
+  "region": "us-east-2 (US East (Ohio))",
+  "branch": "cardovaeric/task-b2ddd835c0b0",
+  "baseCommit": "ad4fb01",
+  "twinProbe": "receipts/probes/w46-amazon-ec2-dedicated-hosts-live-writes.json",
+  "earlierProbe": "receipts/probes/w29-ec2-next.json",
+  "measurements": "Read live on 2026-11-30 with agent-browser 0.39.1, from the public retrieve endpoint (https://d3knqfixx3sbls.cloudfront.net/<savedKey>), and from the app's own running state after Update estimate. Bundle offsets are byte offsets into https://calculator.aws/42c3e45d-da28-4f7f-9043-598b787291c1/static/js/bundle.js, sha256 adbd5f41de571332731f4900784216ad1e26b0473d17449e21e271d61f0ada9c. No public link was posted by this tool in this session: the link below was saved by the calculator's own Share flow, and the isolation runs served chosen payloads from a local browser init script instead of the network. The shared publish budget counter was not touched by this session.",
+  "machineChecked": "tests/receipts.test.ts parses every receipts/**/*.json file. src/ledger.ts skips kind research-probe, so nothing here marks a tracker row proved. scripts/coverage.ts probeFor() names the alphabetically first probe whose filename contains the normalized code, so a regenerated tracker still cites receipts/probes/w29-ec2-next.json ahead of this file: both are correct, this one is later and sharper.",
+  "answer": "Live's own payload rehydrates and recomputes, but live never writes this code. Driven from #/addService/eC2Next the calculator lands on the EC2 form and saves an ec2Enhancement row (1.53 USD), which re-reads with a real editor recompute (row status '-', editor state total 1.53). A saved estimate posted under eC2Next is still served, and both its rows read 'Read-only Info' in the editor. Serving live's own components under eC2Next in the isolation harness reproduces exactly that: the app builds an empty definition stub for a code the catalog marks isActive false and sets status readOnly before any component is read, so the editor echoes the stored figures. A receipt for this row therefore remains impossible, and for a sharper reason than w29 could show: it is not the save format, it is the service code, and no payload we can produce will be recomputed under it.",
+  "uiCreatedEstimate": {
+    "what": "The legacy route taken to whatever the front end serves, saved with the form's defaults",
+    "entered": "https://calculator.aws/#/addService/eC2Next",
+    "redirect": "https://calculator.aws/#/createCalculator/ec2-enhancement (title 'Create estimate: Configure Amazon EC2')",
+    "configured": "form defaults: shared tenancy, Linux, consistent workload 1 instance, t4g.nano, Compute Savings Plans 3yr No Upfront, US East (Ohio), 0 GB storage",
+    "formTotalBeforeSaving": "Total Monthly cost: 1.53 USD",
+    "savedRow": "Amazon EC2 | 0.00 USD upfront | 1.53 USD monthly | Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr  No Upfront), Enable monitoring (disabled), DT Inbound/Outbound/Intra-Region not selected",
+    "link": "https://calculator.aws/#/estimate?id=1c5ea5fa5a60ea88ebf948ebdd876b8d1b00e174",
+    "savedKey": "1c5ea5fa5a60ea88ebf948ebdd876b8d1b00e174",
+    "storedPayload": {
+      "name": "My Estimate",
+      "source": "calculator-platform",
+      "serviceCode": "ec2Enhancement",
+      "estimateFor": "template",
+      "version": "0.0.68",
+      "serviceName": "Amazon EC2",
+      "serviceCost": { "monthly": 1.53, "upfront": 0 },
+      "totalCost": { "monthly": 1.53, "upfront": 0 },
+      "calculationComponents": {
+        "tenancy": { "value": "shared" },
+        "selectedOS": { "value": "linux" },
+        "workloadSelection": { "value": "consistent" },
+        "storageType": { "value": "Storage General Purpose gp3 GB Mo" },
+        "dataTransferForEC2": { "value": [{ "entryType": "INBOUND", "value": "", "unit": "tb_month", "fromRegion": "" }, { "entryType": "OUTBOUND", "value": "", "unit": "tb_month", "toRegion": "" }, { "entryType": "INTRA_REGION", "value": "", "unit": "tb_month" }] },
+        "workload": { "value": { "workloadType": "consistent", "data": "1" } },
+        "snapshotFrequency": { "value": "0" },
+        "detailedMonitoringCheckbox": { "value": false },
+        "ec2AdvancedPricingMetrics": { "value": 1 },
+        "instanceType": { "value": "t4g.nano" },
+        "pricingStrategy": { "value": { "selectedOption": "compute-savings", "term": "3 Year", "upfrontPayment": "None", "model": "computeSavings" } }
+      }
+    },
+    "freshReReadThroughVerifyPath": {
+      "how": "node on src/verify.ts readRenderedEstimate(url, { recompute: true }) in a fresh browser session: open, click Update estimate, read DOM plus app state",
+      "monthly": "1.53 USD",
+      "upfront": "0.00 USD",
+      "annual": "18.36 USD",
+      "stateTotalMonthly": 1.53,
+      "banner": null,
+      "readOnlyNotice": false,
+      "rowStatus": "-",
+      "meaning": "A real recompute under the active code: no banner, the editor rebuilds the row, and its own state total is present."
+    },
+    "screenshot": "receipts/screenshots/w46-live-ec2next-ui-recomputed.png"
+  },
+  "legacyReRead": {
+    "what": "The eC2Next estimate this tool posted (receipts/ec2-next-render-probe.json, link 3c809fb2), re-read today in a fresh session and then recomputed by the live editor",
+    "link": "https://calculator.aws/#/estimate?id=3c809fb2a95a9b0cbc3cda2f3660ba5b7a139621",
+    "rows": [
+      { "name": "quickEstimate", "monthly": "4.90 USD", "status": "Read-only Info" },
+      { "name": "advanceEstimate", "monthly": "10.89 USD", "status": "Read-only Info" }
+    ],
+    "totals": { "monthly": "15.79 USD", "annual": "189.48 USD" },
+    "stateTotalMonthly": 15.79,
+    "meaning": "Read-only rows; the state total is the sum of the stored row costs, so it is the echo, not a recomputation. Same signature as the dedicated-hosts row: each service keeps the serviceCost it was posted with."
+  },
+  "isolationExperiment": {
+    "question": "Is the eC2Next refusal caused by the code, or by our calculationComponents (the windowsWorkloads failure mode)?",
+    "method": "agent-browser --init-script overrides window.fetch on calculator.aws for the retrieve URL only, answering it with a chosen estimate body; live's own page, bundle and loader then rehydrate it. Nothing is posted publicly. A wrong stored cost of 1.00 is the discriminator between a recompute and an echo. The full table, including the positive control under ec2Enhancement, is in receipts/probes/w46-amazon-ec2-dedicated-hosts-live-writes.json (isolationExperiment); the runs repeated for this code are below.",
+    "runs": [
+      {
+        "payload": "live's own saved body from 1c5ea5fa (the components live wrote for this route), serviceCode changed to eC2Next, its own cost 1.53",
+        "serviceCode": "eC2Next",
+        "monthlyAfterUpdate": "1.53 USD",
+        "rowStatus": "readOnly",
+        "templateRegion": { "undefined": "us-east-2" },
+        "ui": {},
+        "verdict": "refused although every component is one live itself rehydrated under ec2Enhancement"
+      },
+      {
+        "payload": "our own posted eC2Next body (quickEstimate + advanceEstimate templates), serviceCode eC2Next",
+        "serviceCode": "eC2Next",
+        "monthlyAfterUpdate": "15.79 USD",
+        "rowStatus": "readOnly",
+        "templateRegion": { "undefined": "us-east-2" },
+        "verdict": "the same refusal, so the components are not what fails"
+      },
+      {
+        "payload": "our own eC2Next body with serviceCode changed to the ACTIVE ec2Enhancement",
+        "serviceCode": "ec2Enhancement",
+        "monthlyAfterUpdate": "15.79 USD (stored cost kept)",
+        "rowStatus": "empty",
+        "templateRegion": { "undefined": "us-east-2" },
+        "ui": {},
+        "verdict": "not read-only and not computed: quickEstimate/advanceEstimate are not template ids of ec2Enhancement, so no template matched and nothing ran. A third signature, and evidence that readOnly+banner really is the service-code gate rather than any mismatch."
+      }
+    ],
+    "conclusion": "Only the serviceCode decides. Under eC2Next live refuses the payload before it reads a component and echoes the stored cost; the same components under ec2Enhancement are rehydrated (or, for a foreign template id, silently kept)."
+  },
+  "bundleMechanism": {
+    "why": "The refusal is the same serviceNotExist gate recorded in the twin probe; eC2Next takes it for the same reason.",
+    "offsets": [
+      "9289136: only catalog entries with isActive 'true' are given a definition URL, and eC2Next is isActive 'false'",
+      "9290106: a saved code missing from that map becomes an empty stub with no templates and is named in serviceNotExist",
+      "2975940: rehydration branches on y.has(serviceCode), so the saved code alone triggers it",
+      "2976206: the branch raises 'service not service found' and records an 'other error'",
+      "2978994: an 'other error' sets status readOnly (module 15's k -> 'readOnly'; the display string is 'Read-only')"
+    ],
+    "consequence": "No card, maths section or price can run for a row saved under this code, so a passing editor oracle would only show that the tool posted its own figure."
+  },
+  "dataPlane": {
+    "catalog": "https://d1qsjq9pzbk1k6.cloudfront.net/manifest/en_US.json, read 2026-11-30: eC2Next isActive 'false'; ec2Enhancement isActive 'true'.",
+    "definition": "https://d1qsjq9pzbk1k6.cloudfront.net/data/eC2Next/en_US.json is still served (HTTP 200, 59,105 bytes, version 1.0.67, templates quickEstimate 'Quick estimate' and advanceEstimate 'Advanced estimate') and carries calculatorNotification 'ec2Down'.",
+    "consequence": "The engine can still price eC2Next from live's own definition and rates; live itself will not rehydrate, edit or recompute it."
+  },
+  "engineComparison": {
+    "ours": {
+      "spec": "examples/ec2-next.yaml; node bin/aws-calc-axi.js cost prints 15.79 monthly, 189.48 over 12 months",
+      "rows": [
+        { "template": "quickEstimate", "monthly": 4.9, "components": ["instanceType", "pricingStrategy", "quantity", "quickEstimate_generated_1..5", "selectedOS", "storageAmount", "storageType", "utilization"], "configSummary": "Operating system (Linux), Instance type (t4g.nano), Quantity (1), Pricing strategy (EC2 Instance Savings Plans), Storage amount (30 GB)" },
+        { "template": "advanceEstimate", "monthly": 10.89, "components": ["dataTransferForEC2", "instanceType", "pricingStrategy", "pricingStrategySelection", "selectedOS", "snapshotAmount", "snapshotFrequency", "storageAmount", "storageType", "workload", "workloadSelection"], "configSummary": "Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (EC2 Instance Savings Plans 1 Year  None upfront), Storage amount (30 GB), Snapshot Frequency (2x Daily), Amount changed per snapshot (3 GB), DT Inbound/Outbound/Intra-Region: Not selected (0 TB per month)" }
+      ],
+      "reproduces": "the payload posted on 2026-11-30 in 3c809fb2, and the recorded 4.90 + 10.89"
+    },
+    "live": {
+      "figure": "live's own estimate for the same request route is 1.53 USD monthly (0.00 upfront, 18.36 over 12 months), the EC2 form at its defaults",
+      "components": "tenancy, selectedOS, workloadSelection, storageType, dataTransferForEC2, workload, snapshotFrequency, detailedMonitoringCheckbox, ec2AdvancedPricingMetrics, instanceType, pricingStrategy (names as saved)",
+      "product": "the current ec2Enhancement service, not the retired quick/advanced eC2Next templates"
+    },
+    "diff": "The figures differ because the products differ: ours prices the retired eC2Next quick and advanced templates (4.90 + 10.89), live's reachable surface prices the current EC2 form at 1.53. The isolation experiment shows the component shapes are not the obstacle: live's own components under our code are refused the same way. Nothing on our side can turn this row into a receipt.",
+    "journey": "The same-route UI save proves the point directly: live wrote ec2Enhancement, not eC2Next, even though the request URL named eC2Next."
+  },
+  "proves": [
+    "The live UI saves an ec2Enhancement row (1.53) when the request starts at #/addService/eC2Next, and that row re-reads with a real editor recompute (row status '-', editor state total 1.53, no banner).",
+    "A saved estimate posted under eC2Next still renders (quickEstimate 4.90, advanceEstimate 10.89, 15.79 total) but both rows read 'Read-only Info' in the editor, so the figures are the posted ones.",
+    "Under eC2Next live refuses any payload before reading its components: live's own components and ours both end in status readOnly with templateRegion 'undefined'.",
+    "The refusal is the bundle's serviceNotExist gate for a code the catalog marks isActive false, so it is a property of the code, not of the save format."
+  ],
+  "doesNotProve": [
+    "That a user can build a quick or advanced EC2 estimate under eC2Next today: the route is rewritten and the save carries ec2Enhancement.",
+    "That a verdict: pass receipt on this row would prove live's maths; the editor oracle is an echo under this code.",
+    "Anything about eC2Next configurations beyond the two recorded templates, or about other regions and strategies.",
+    "That our save format for this code is right or wrong in live's eyes: live never parses it."
+  ],
+  "whatWouldChangeThis": [
+    "A receipt for this row requires the code to be served again: isActive 'true' in the catalog (or the alias-table rewrite removed) so the code enters the definition map at bundle offset 9289136. The cheap check is the one this session ran: open the saved link and click Update estimate; while the rows read 'Read-only Info' with templateRegion 'undefined', nothing has changed.",
+    "The isolation harness (a window.fetch override for the retrieve URL via agent-browser --init-script) re-tests any candidate payload without a public link; the method and the full table are in receipts/probes/w46-amazon-ec2-dedicated-hosts-live-writes.json.",
+    "If EC2 coverage for this retired service is wanted, the reachable surface is ec2Enhancement; the retired eC2Next templates have no live page and no live recompute at all."
+  ],
+  "screenshots": [
+    "receipts/screenshots/w46-live-ec2next-ui-recomputed.png",
+    "receipts/screenshots/w46-legacy-dh-editor-readonly.png",
+    "receipts/screenshots/w46-mock-legacy-code-echoes-1.png"
+  ]
+}

@@ -688,6 +688,20 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "proves the second elementalMediaConvert child; the Basic tier export needs its own usage input, without it both hidden usage rows stay empty and the row prices 0.00",
   },
+  {
+    id: "fallback-acm-api-calls-use2",
+    service: "amazonCertificateManager",
+    template: "Certificate_Manager",
+    region: "us-east-2",
+    fixture: "20,000 API calls per month",
+    specPath: "examples/fallback-acm-api-calls.yaml",
+    receiptPath: "receipts/fallback-acm-api-calls.json",
+    expectedMonthlyCents: 50,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "the pricing file's free-tier meter is keyed differently from the definition's input, so the tier fallback prices the call at 0.00 and the live page then renders 0.50 for 20,000 calls; the editor recompute confirms it",
+  },
 ];
 
 /**

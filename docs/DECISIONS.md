@@ -921,3 +921,24 @@ Evidence: `receipts/prep-d-02.json` now passes with `origin: existing-link`, `mi
 page still renders `923.12`/`11,077.44`. `tests/banner-allowance.test.ts` covers the pass and each
 refusal, and every refusal case was mutation-checked by loosening the rule and watching that test
 fail.
+
+The predictive model this replaced, and why it was rejected (2026-11-30). Two workers solved the
+same cent in the same hour. The other solution, `editorBannerRounding` with three tests in
+`tests/publish-verdict.test.ts`, predicted the banner from our own per-service subtotals and
+allowed a residue of up to five cents. It was removed when this rule landed (main `2080c4f`), for
+three reasons worth keeping:
+
+- It predicted the banner from our own arithmetic instead of reading what the page printed, so it
+  agreed with this bundle by construction. A banner produced by a different aggregation - or by a
+  different estimate - would have been predicted just as confidently.
+- It had no estimate-total anchor. This rule requires the page's own `totalCost.monthly` to equal
+  the native figure, which is what makes the banner the outlier rather than the answer; without
+  that, a bundle whose subtotals merely looked roundable could have passed any banner.
+- It had no support-plan exclusion. Support is added to the banner after the estimate total, so
+  with a plan attached the banner and the estimate total are different quantities and no cent
+  rule applies. A five-cent residue cap is also five times looser than the one cent this rule
+  accepts, and that cap was a budget where this rule has a measurement.
+
+A future reader should not reintroduce a residue budget: the cent here is observed on the page
+(banner versus the page's own total) and explained by where each path rounds, and both figures are
+recorded on the receipt as `oracle.allowance`.

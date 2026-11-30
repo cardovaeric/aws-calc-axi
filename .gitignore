@@ -1,3 +1,4 @@
+# Local runtime state and tool output.
 .lavish
 .session*
 node_modules/
@@ -11,3 +12,29 @@ analysis/*.json
 !analysis/PREPARED_*.json
 analysis/*.tsv
 analysis/bundle.js
+
+# Installed skills are vendor state, not authored content. `.agents/skills/axi` is
+# an installed copy of kunchenguid/axi; only our own skill is tracked. The pattern
+# is the re-include shape lavish uses for `.omc`: ignore the tree, re-admit the
+# directory that holds authored skills, ignore its children, re-admit ours.
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/aws-calc-axi/
+
+# Written by `npx skills add`; it pins vendor copies, so it is install state too.
+skills-lock.json
+
+# Rendered evidence: PNGs are written by `publish` and `scripts/screenshots.ts`
+# for every link that is opened. They are proof output, rebuildable from the
+# receipts, and ~19 MB of the checkout. Receipt JSON stays tracked because the
+# ledger names those paths and `scripts/ledger-audit.ts` reads them.
+receipts/**/*.png
+
+# The generated P0 conformance matrix (`scripts/conformance.ts generate`). 5 MB of
+# machine-written rows; the conclusions live in analysis/P0_CONFORMANCE.md.
+analysis/conformance/
+
+# Throwaway probes from the w3 selector work. No test, script, or src file reads
+# them; the findings they produced are in analysis/W3_DEPENDENT_SELECTORS_REPORT.md.
+w3-scratch/

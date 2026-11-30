@@ -919,6 +919,23 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "fallback-firewall-manager-full: the absent singlePricePoint meters now resolve (no substitution) and the live page and editor both render 19,556.85",
   },
+  {
+    id: "publish2-prep-b-06-use2",
+    service:
+      "as2 + ftp + ftps + chimeBusinessCallingAnalysis + chimeVoiceConnectorAnalysis + proxyPhoneSession + amazonCarrierIp + classicLoadBalancer",
+    template:
+      "awsTransferForAS2, awsTransferForFTP, awsTransferForFTPS, Template3, Template2, Template_proxyPhone, carrierIP, template_0",
+    region: "us-east-2",
+    fixture:
+      "Transfer Family AS2/FTP/FTPS at 100 messages and 100 GB, three Chime analyses, a Carrier IP in a Wavelength zone, and one Classic Load Balancer",
+    specPath: "examples/prep-b-06.yaml",
+    receiptPath: "receipts/prep-b-06.json",
+    expectedMonthlyCents: 142519,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "Chime prices in us-east-1 and Carrier IP needs us-east-1-wl1, so those rows carry their own region; column-form and per-region Chime inputs; fixture is examples/prep-b-06.yaml",
+  },
 ];
 
 /**

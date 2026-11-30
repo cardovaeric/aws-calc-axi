@@ -46,9 +46,11 @@ branch), us-east-1 and us-east-2 cells only:
 
 | Transition | Cells |
 | --- | --- |
-| `missing-price` -> `ok` | 41 |
+| `missing-price` -> `ok` | 33 |
 | `needs-input` -> `ok` | 6 |
-| `substituted:N` -> `ok` | 8 |
+| `substituted:3` -> `ok` | 5 |
+| `substituted:2` -> `ok` | 2 |
+| `substituted:6` -> `ok` | 1 |
 | any -> error / `missing-price` | 0 |
 
 36 of 441 service rows changed, and every change is a row that was failing or

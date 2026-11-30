@@ -47,7 +47,7 @@
    "fixture": "examples/prep-d-01.yaml",
    "estimate": "axi-e2e prep D 01 plainest single-input services",
    "rank": 1,
-   "note": "Rank 1. Smallest component counts and one plain input family per service: fileSize storage, counts, or one dropdown. Five of the ten price from live defaults plus a single fileSize or count. awsFaultINjectorSimulator and awsKeyManagementService price from the live defaults alone. amazonQBusiness (us-east-1) is not offered in us-east-2 by the calculator catalog. awsWebApplicationFirewall inputs are in MILLIONS per the live option labels (100 million requests); awsCodeArtifact requests are in thousands.",
+   "note": "Rank 1. Smallest component counts, one input card each. amazonElasticContainerRegistry and awsCodeArtifact take a fileSize plus optional transfer rows; amazonCodeGuru takes one repository count; awsFaultINjectorSimulator and awsKeyManagementService price from the live defaults alone; awsConfig, amazonQBusiness, awsAuditManager and awsCloudMap take two to four plain counts. amazonQBusiness (us-east-1) is not offered in us-east-2 by the calculator catalog. The million and thousand labels matter here: awsWebApplicationFirewall requests are millions (100 million) and awsCodeArtifact requests are thousands (100 thousand).",
    "serviceCount": 10,
    "monthly": 574.5,
    "upfront": 0,

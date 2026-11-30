@@ -1,7 +1,10 @@
-# W23 selector child proof: awsBackup.
-# One estimate carrying 15 of the selector's 15 served children as
-# their own rows, so each child's native monthly and upfront is read straight
-# from `cost --full`. Nothing here is published.
+# W23 selector child proof: awsBackup, unsplit (page-limit evidence).
+# One estimate carrying all 15 served children as their own rows. The public
+# page keeps only 10, so this estimate cannot render whole: its receipt shows
+# the banner at 3,863.33 against visible rows of 1,770.55, with the last five
+# rows (Aurora, Neptune, DocumentDB, SAP HANA, Aurora DSQL) missing. The proof
+# now lives in w23-awsBackup-children-1.yaml and -2.yaml; this file stays as
+# the evidence for the limit.
 name: axi-e2e W23 awsBackup children
 currency: USD
 locale: en_US

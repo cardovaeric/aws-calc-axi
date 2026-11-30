@@ -867,3 +867,57 @@ What would reopen it, checkable in a minute: `#/addService/<code>` landing anywh
 `Read-only Info`. Either would mean the service is served again, and a normal render receipt plus
 editor oracle would become possible. Bulk import switching to `amazonEc2DedicatedHosts` rows would
 do the same. Until then the two rows stay unproved by design, and the tracker says why.
+
+## D-041: A one-cent editor-banner difference is allowed only when the page proves it is the rounding point moving (2026-11-30)
+
+`examples/prep-d-02.yaml` (ten low-component services, `923.12` native) failed every editor
+oracle on one cent: the read-only page, the ten rows and the app's own estimate total all read
+`923.12`, and the recomputed banner read `923.11` with an annual of `11,077.32`. The earlier
+reading in D-035 treated the banner as authoritative for totals and assumed a truncation. Both
+halves of that were incomplete, and the bundle and a live probe say what actually happens.
+
+Measured on the receipted link (`35d0e596`, current payload, 2026-11-30) and again on the second
+current-payload link (`f7090045`, published four minutes later, identical payload hash), reading
+the banner's own React props: `monthlyCost: 923.1100000000001`, monthly text `923.11 USD`, annual
+text `11,077.32 USD`, estimate total `923.12`, rows sum `923.12`. So the banner is not a truncated rendering of
+`923.117176`; it is the app's own second aggregation, and it disagrees with the same page's own
+total by one cent.
+
+What the bundle does (`analysis/bundle.js`, offsets in characters):
+
+- The editor page initialises the banner total as a plain pair, `te={monthly:0,upfront:0}`
+  (9256023), accumulates every service into it at 9256088/9256110, adds support at 9256374, and
+  hands `monthlyCost: te.monthly` straight to the banner (9268471). The accumulation is raw
+  floating-point addition: no per-service rounding anywhere on that path.
+- The banner renders that number through `Intl.NumberFormat` with
+  `maximumFractionDigits:"2"` (module 1, export `b` at 6589-6640) - it rounds, it does not
+  truncate, so `923.117176` would print `923.12`. The annual is derived from the same value at
+  9188770 (`monthly x months + upfront`), which is why the annual follows the banner.
+- The stored total - the read-only page, the app's `totalCost`, and this engine - rounds each
+  service first (`Ze`, `Number(sum.toFixed(2))` at 215825) and only then sums
+  (`i.totalCost.monthly+=` at 217761).
+
+The two aggregations can only disagree when some service cost carries a sub-cent part: with
+exact-cent service costs, rounding once and rounding per row give the same cents. The difference
+is therefore measurable, not a tolerance, and the rule requires the page to show the evidence:
+
+- every per-service row must match to the cent;
+- the app's own estimate total (`totalCost.monthly`, read from its state) must equal the native
+  total to the cent - that is what makes the banner the outlier instead of the answer;
+- the banner may then differ by exactly one cent, in either direction, and no more;
+- the page's annual must be the figure its own banner derives (`banner x 12 + upfront`);
+- the upfront total must match exactly, and an estimate with a support plan gets no allowance at
+  all, because support is added to the banner after the estimate total and the two numbers are
+  then different quantities.
+
+Any of these failing keeps the plain total diff, so a two-cent difference, a row difference, a
+banner with no estimate-total agreement, a missing estimate total, an annual that follows our
+figure rather than its banner, and an upfront difference all still fail. The allowance is
+recorded on the receipt as `oracle.allowance` with both figures and the reason, and it is applied
+to the editor recompute only; the read-only render comparison is unchanged.
+
+Evidence: `receipts/prep-d-02.json` now passes with `origin: existing-link`, `mismatches: []`,
+`oracle.verdict: pass` and the allowance recorded, reproduced twice on the same link; the read-only
+page still renders `923.12`/`11,077.44`. `tests/banner-allowance.test.ts` covers the pass and each
+refusal, and every refusal case was mutation-checked by loosening the rule and watching that test
+fail.

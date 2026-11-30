@@ -107,9 +107,28 @@ Windows / SQL Std, recommendation `m7i-flex.xlarge` at `570.48` plus storage
 80 -> **650.48**. On-demand, convertible and 3yr / upfront plans were exercised
 against the same data plane (for example on-demand `267.41 + 80 = 347.41`).
 
+### Differential against the executed live functions
+
+The bundle modules were loaded in node (module 561 `b`/`y`, module 562 `v`/`b`
+with modules 224/563/564 as their real arithmetic, module 307 `_o`, and the live
+`instanceRecommendation` mapState extracted from module 140 with the real `Oo`
+helper) and compared field by field with the engine:
+
+| what | cases | mismatches |
+| --- | ---: | ---: |
+| instance rate/upfront maths (4 plans x quantities 1,3 x 7 fields) | 56 | 0 |
+| storage maths (11 volume shapes x machine quantity 1,2: gp3 free tier and over, io1, io2 tiers 1-3, gp2, st1) | 22 | 0 |
+| recommendation + optimize-vCPU selection (windows / windows-std, 4 CPU/memory shapes) | 8 | 0 |
+
+The live results for the shapes used in the tests, for example: reserved 1yr No
+Upfront quantity 2 -> `totalMonthlyCost "204.98"`, `unitMonthlyCost "102.49"`,
+`firstYearRateCost "2459.81"`, `totalHourlyCost 0.2808`; gp3 1000 GB @ 5000 IOPS
+/ 325 MiB/s on two machines -> `196.00` (`98.00` per machine); io2 200 GB /
+70000 IOPS on two machines -> `7504.20`.
+
 ### Tests
 
-`tests/windows-workloads.test.ts`, 29 tests: the tenancy matrix, the
+`tests/windows-workloads.test.ts`, 30 tests: the tenancy matrix, the
 radio defaults, the override contradictions that fail closed, `_o` and module
 330, the instance maths (reserved / on-demand / all-upfront / missing plan), the
 optimize-vCPU options, the recommendation filter (filtered prefixes, AMD,

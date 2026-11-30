@@ -26,7 +26,7 @@ import {
   type WindowsStrategy,
   type WindowsVolume,
 } from "../src/engine/windows-workloads.ts";
-import { prepareWindows, type WindowsPrefetch } from "../src/engine/windows-loader.ts";
+import { prepareWindows, validateVolume, type WindowsPrefetch } from "../src/engine/windows-loader.ts";
 import { evaluateTemplate } from "../src/engine/template.ts";
 import type { Component, ServiceDefinition, Template } from "../src/data/definitions.ts";
 import type { PricingFile } from "../src/data/pricing.ts";
@@ -1089,4 +1089,18 @@ test("a pricing strategy the radio does not offer fails closed", async () => {
     }),
     /model "standard" is not offered/
   );
+});
+
+
+test("storage volumes keep the live editor's validations", () => {
+  assert.doesNotThrow(() => validateVolume(volume({})));
+  assert.throws(
+    () =>
+      validateVolume(
+        volume({ volumeType: "Provisioned IOPS (io2)", volumeSize: 100, provisionedIops: 0 })
+      ),
+    /IOPS must be between 1 and 256000/
+  );
+  assert.throws(() => validateVolume(volume({ volumeSize: 0 })), /between 1 and 65536/);
+  assert.throws(() => validateVolume(volume({ volumeThroughput: 4001 })), /4000 MiB\/s/);
 });

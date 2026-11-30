@@ -1,16 +1,16 @@
 {
-  "estimate": "axi-e2e w23-awsGlue-children",
-  "specHash": "7aa0f33ad669dda9",
-  "payloadHash": "bd22abbf826e8402",
-  "url": "https://calculator.aws/#/estimate?id=56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
-  "savedKey": "56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+  "estimate": "axi-e2e W23 awsGlue children",
+  "specHash": "4e008530fea21158",
+  "payloadHash": "13c84a6e74d001a5",
+  "url": "https://calculator.aws/#/estimate?id=87dd3633999318b48fc62e13d81fae67e4f33270",
+  "savedKey": "87dd3633999318b48fc62e13d81fae67e4f33270",
   "origin": "published",
-  "publishedAt": "2026-11-30T07:58:13.478Z",
+  "publishedAt": "2026-11-30T09:16:35.168Z",
   "expires": "2027-11-30",
   "native": {
-    "monthly": 537.8,
+    "monthly": 514.21,
     "upfront": 0,
-    "total12m": 6453.6,
+    "total12m": 6170.52,
     "currency": "USD",
     "services": [
       {
@@ -35,7 +35,7 @@
         "region": "us-east-2",
         "monthly": 0.38,
         "upfront": 0,
-        "summary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (0 hours per month), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)"
+        "summary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (0 minutes per month), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)"
       },
       {
         "code": "awsGlueEtlForRayJobsAndInteractiveSessions",
@@ -43,7 +43,7 @@
         "region": "us-east-2",
         "monthly": 0.45,
         "upfront": 0,
-        "summary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (0 hour), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)"
+        "summary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (0 minutes), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)"
       },
       {
         "code": "awsGlueDataCatalogStorageRequests",
@@ -57,7 +57,7 @@
         "code": "awsGlueDataBrewInteractiveSessions",
         "template": "glueDataBrew",
         "region": "us-east-2",
-        "monthly": 25,
+        "monthly": 1.41,
         "upfront": 0,
         "summary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)"
       },
@@ -116,7 +116,7 @@
       },
       {
         "serviceCode": "awsGlueDataBrewInteractiveSessions",
-        "monthly": 25,
+        "monthly": 1.41,
         "upfront": 0
       },
       {
@@ -136,24 +136,24 @@
       }
     ],
     "totalCost": {
-      "monthly": 537.8,
+      "monthly": 514.21,
       "upfront": 0
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
-    "title": "axi-e2e w23-awsGlue-children",
-    "monthly": "537.80 USD",
+    "url": "https://calculator.aws/#/estimate?id=87dd3633999318b48fc62e13d81fae67e4f33270",
+    "title": "axi-e2e W23 awsGlue children",
+    "monthly": "514.21 USD",
     "upfront": "0.00 USD",
-    "annual": "6,453.60 USD",
-    "monthlyValue": 537.8,
+    "annual": "6,170.52 USD",
+    "monthlyValue": 514.21,
     "upfrontValue": 0,
-    "annualValue": 6453.6,
+    "annualValue": 6170.52,
     "estimateDate": "Estimate date: November 30, 2026",
     "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
     "stateTotalMonthly": null,
-    "loadedEstimateId": "56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+    "loadedEstimateId": "87dd3633999318b48fc62e13d81fae67e4f33270",
     "services": [
       {
         "name": "AWS Glue ETL jobs and interactive sessions",
@@ -179,7 +179,7 @@
         "monthly": "0.38 USD",
         "description": "-",
         "region": "US East (Ohio)",
-        "configSummary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (0 hours per month), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)",
+        "configSummary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (0 minutes per month), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)",
         "status": null
       },
       {
@@ -188,7 +188,7 @@
         "monthly": "0.45 USD",
         "description": "-",
         "region": "US East (Ohio)",
-        "configSummary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (0 hour), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)",
+        "configSummary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (0 minutes), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)",
         "status": null
       },
       {
@@ -203,7 +203,7 @@
       {
         "name": "AWS Glue DataBrew interactive sessions",
         "upfront": "0.00 USD",
-        "monthly": "25.00 USD",
+        "monthly": "1.41 USD",
         "description": "-",
         "region": "US East (Ohio)",
         "configSummary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)",
@@ -239,26 +239,26 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T07:58:15.865Z"
+    "capturedAt": "2026-11-30T09:16:37.555Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
-    "savedKey": "56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+    "url": "https://calculator.aws/#/estimate?id=87dd3633999318b48fc62e13d81fae67e4f33270",
+    "savedKey": "87dd3633999318b48fc62e13d81fae67e4f33270",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
-      "title": "axi-e2e w23-awsGlue-children",
-      "monthly": "537.80 USD",
+      "url": "https://calculator.aws/#/estimate?id=87dd3633999318b48fc62e13d81fae67e4f33270",
+      "title": "axi-e2e W23 awsGlue children",
+      "monthly": "514.21 USD",
       "upfront": "0.00 USD",
-      "annual": "6,453.60 USD",
-      "monthlyValue": 537.8,
+      "annual": "6,170.52 USD",
+      "monthlyValue": 514.21,
       "upfrontValue": 0,
-      "annualValue": 6453.6,
+      "annualValue": 6170.52,
       "estimateDate": "Estimate date: November 30, 2026",
       "banner": null,
       "readOnlyNotice": false,
-      "stateTotalMonthly": 537.8,
-      "loadedEstimateId": "56105a22dd8f8996dd5af1ee38dcbda2ca425e67",
+      "stateTotalMonthly": 514.21,
+      "loadedEstimateId": "87dd3633999318b48fc62e13d81fae67e4f33270",
       "services": [
         {
           "name": "AWS Glue ETL jobs and interactive sessions",
@@ -308,7 +308,7 @@
         {
           "name": "AWS Glue DataBrew interactive sessions",
           "upfront": "0.00 USD",
-          "monthly": "25.00 USD",
+          "monthly": "1.41 USD",
           "description": "-",
           "region": "US East (Ohio)",
           "configSummary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)",
@@ -344,22 +344,22 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T07:58:17.723Z"
+      "capturedAt": "2026-11-30T09:16:39.080Z"
     },
     "mismatches": [],
     "verdict": "pass",
     "banner": {
-      "bannerMonthly": 537.8,
-      "serviceRowsMonthly": 537.8,
-      "stateTotalMonthly": 537.8,
+      "bannerMonthly": 514.21,
+      "serviceRowsMonthly": 514.21,
+      "stateTotalMonthly": 514.21,
       "bannerMatchesServiceRows": true
     }
   },
   "expectation": {
-    "title": "axi-e2e w23-awsGlue-children",
-    "monthly": 537.8,
+    "title": "axi-e2e W23 awsGlue children",
+    "monthly": 514.21,
     "upfront": 0,
-    "annual": 6453.6,
+    "annual": 6170.52,
     "services": [
       {
         "name": "AWS Glue ETL jobs and interactive sessions",
@@ -377,13 +377,13 @@
         "name": "AWS Glue ETL jobs and interactive sessions on memory-optimized workers",
         "monthly": 0.38,
         "region": "US East (Ohio)",
-        "configSummary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (0 hours per month), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)"
+        "configSummary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (0 minutes per month), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)"
       },
       {
         "name": "AWS Glue ETL for Ray jobs and interactive sessions",
         "monthly": 0.45,
         "region": "US East (Ohio)",
-        "configSummary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (0 hour), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)"
+        "configSummary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (0 minutes), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)"
       },
       {
         "name": "AWS Glue Data Catalog storage requests",
@@ -393,7 +393,7 @@
       },
       {
         "name": "AWS Glue DataBrew interactive sessions",
-        "monthly": 25,
+        "monthly": 1.41,
         "region": "US East (Ohio)",
         "configSummary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)"
       },

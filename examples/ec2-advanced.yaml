@@ -1,0 +1,76 @@
+name: axi-e2e EC2 advanced pricing
+currency: USD
+locale: en_US
+services:
+  - code: ec2Enhancement
+    region: us-east-2
+    template: template
+    set:
+      tenancy: shared
+      selectedOS: linux
+      instanceType: t4g.nano
+      workload:
+        value:
+          workloadType: consistent
+          data: "1"
+      pricingStrategy:
+        value:
+          selectedOption: compute-savings
+          term: 3 Year
+          upfrontPayment: None
+          model: computeSavings
+  - code: ec2Enhancement
+    region: us-east-2
+    template: template
+    set:
+      tenancy: shared
+      selectedOS: linux
+      instanceType: t4g.nano
+      workload:
+        value:
+          workloadType: consistent
+          data: "1"
+      pricingStrategy:
+        value:
+          selectedOption: on-demand
+          term: 3 Year
+          upfrontPayment: None
+          model: onDemand
+  - code: ec2Enhancement
+    region: us-east-2
+    template: template
+    set:
+      tenancy: shared
+      selectedOS: linux
+      instanceType: t4g.nano
+      workload:
+        value:
+          workloadType: consistent
+          data: "1"
+      pricingStrategy:
+        value:
+          selectedOption: standard
+          term: 1 Year
+          upfrontPayment: All
+          model: standard
+  - code: ec2Enhancement
+    region: us-east-2
+    template: template
+    set:
+      tenancy: shared
+      selectedOS: linux
+      instanceType: t4g.nano
+      workload:
+        value:
+          workloadType: consistent
+          data: "1"
+      pricingStrategy:
+        value:
+          selectedOption: compute-savings
+          term: 3 Year
+          upfrontPayment: None
+          model: computeSavings
+      storageAmount:
+        value: 100
+        unit: gb|NA
+      detailedMonitoringCheckbox: true

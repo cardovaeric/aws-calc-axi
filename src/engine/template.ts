@@ -10,7 +10,7 @@ import { MissingPriceError, type PriceResolver } from "../data/pricing.ts";
 import type { ColumnFormPricingData } from "../data/column-form.ts";
 import type { CalculationComponents } from "../contract.ts";
 import { toCents } from "../contract.ts";
-import { evaluateDisplayIf, type ExprContext, type Operand } from "./expression.ts";
+import { evaluateDisplayIf, type EngineValue, type ExprContext, type Operand } from "./expression.ts";
 import { evaluateInput } from "./inputs.ts";
 import { evaluateMaths, applyMathsDecimals, resolveOperandValue } from "./maths.ts";
 import {
@@ -23,6 +23,13 @@ import {
 } from "./pricing-engine.ts";
 import { EngineError, UnsupportedComponentError } from "./errors.ts";
 import { componentLabel, type EvaluatedTemplate, type Subtotal } from "./types.ts";
+import {
+  advancePricingFromState,
+  ec2Tenancy,
+  strategyPathValue,
+  type Ec2StrategyState,
+} from "./ec2.ts";
+import type { Ec2Prefetch } from "./ec2-loader.ts";
 
 export interface TemplateContext {
   definition: ServiceDefinition;
@@ -37,6 +44,8 @@ export interface TemplateContext {
   regionCodeByName: Map<string, string>;
   /** Prefetched PLC_2.0 data for the template's columnFormIPM components. */
   columnForms: Map<string, ColumnFormPricingData>;
+  /** Prefetched EC2 instance index for the template's ec2PriceFetcher. */
+  ec2?: Ec2Prefetch | undefined;
 }
 
 interface Runtime {
@@ -155,9 +164,19 @@ function evaluateComponent(
     (DISPLAY_ONLY_SUBTYPES.has(subType) ? "display" : "unknown");
   component = { ...component, type };
 
+  // The live `ec2PriceDisplay` declares its own type, not `display`.
+  if (component.type === "ec2PriceDisplay") {
+    evaluatePathPriceDisplay(runtime, component);
+    return;
+  }
+
   if (component.type === "display" || component.type === "maths" || component.type === "variable") {
     if (component.subType === "priceDisplay") {
       evaluatePriceDisplay(runtime, component);
+      return;
+    }
+    if (component.subType === "ec2PriceDisplay") {
+      evaluatePathPriceDisplay(runtime, component);
       return;
     }
     if (DISPLAY_ONLY_SUBTYPES.has(component.subType ?? "")) {
@@ -177,10 +196,13 @@ function evaluateComponent(
       templateId: template.id,
       overrides: context.overrides,
       regionName: context.regionName,
+      regionCode: context.regionCode,
       prices: context.prices,
       regionNameByCode: context.regionNameByCode,
       regionCodeByName: context.regionCodeByName,
       columnForms: context.columnForms,
+      ...(context.ec2 ? { ec2: context.ec2 } : {}),
+      get: (id) => runtime.values.get(id) as EngineValue,
     });
     runtime.values.set(component.id, result.value);
     for (const [id, value] of Object.entries(result.extraValues ?? {})) {
@@ -192,6 +214,21 @@ function evaluateComponent(
   }
 
   if (component.type === "pricing") {
+    if (component.subType === "ec2PriceFetcher") {
+      // The fetcher is a data component: its value is the instance index the
+      // input components read. It contributes no subtotal (live renders a
+      // spinner and writes the price data into the estimate store).
+      if (!context.ec2 || context.ec2.fetcherId !== component.id) {
+        throw new EngineError(
+          `ec2PriceFetcher "${component.id}" has no prefetched instance index in ` +
+            `${definition.serviceCode}/${template.id}`,
+          "UNSUPPORTED_COMPONENT",
+          { componentId: component.id }
+        );
+      }
+      runtime.values.set(component.id, context.ec2.data);
+      return;
+    }
     evaluatePricingComponent(runtime, component, pricingContext);
     return;
   }
@@ -221,6 +258,26 @@ function evaluatePriceDisplay(runtime: Runtime, component: Component): void {
     label: componentLabel(component),
     costType,
     value: Number.isFinite(value) ? value : 0,
+  });
+  runtime.values.set(component.id, value);
+}
+
+/**
+ * `ec2PriceDisplay`: like `priceDisplay`, but it reads `value[path]` out of a
+ * refer that holds an object (the pricing-strategy result). Live `ye` in
+ * `analysis/bundle.js` offset 2081700.
+ */
+function evaluatePathPriceDisplay(runtime: Runtime, component: Component): void {
+  const refer = component["refer"];
+  const raw = typeof refer === "string" ? runtime.values.get(refer) : undefined;
+  const value = strategyPathValue(raw, component["path"]);
+  const costType = String(component["costType"] ?? "Monthly");
+  if (costType === "Upfront") runtime.hasUpfront = true;
+  runtime.subtotals.push({
+    componentId: component.id,
+    label: componentLabel(component),
+    costType,
+    value,
   });
   runtime.values.set(component.id, value);
 }
@@ -354,8 +411,20 @@ function evaluateMathsComponent(
         componentId: component.id,
       });
     }
-    const value = get(referenced);
-    runtime.values.set(component.id, value);
+    const raw = get(referenced);
+    // `ec2Variable` adds a `path`: the refer holds an object (the strategy
+    // result) and the variable is one numeric field of it.
+    const path = component["path"];
+    if (typeof path === "string" && path !== "") {
+      runtime.values.set(component.id, strategyPathValue(raw, path));
+      return;
+    }
+    runtime.values.set(component.id, raw);
+    return;
+  }
+
+  if (subType === "ec2AdvPricingStrategyMath") {
+    evaluateEc2AdvanceMaths(runtime, component, context);
     return;
   }
 
@@ -437,4 +506,32 @@ function evaluateMathsComponent(
     kind: component.type,
     subType,
   });
+}
+
+/**
+ * `ec2AdvPricingStrategyMath`: the live component dispatches on the strategy
+ * the user holds and returns the five cost fields its sibling `ec2PriceDisplay`
+ * rows read. The state comes from the strategy input (`operands[0]`), the
+ * tenancy from `operands[1]`.
+ */
+function evaluateEc2AdvanceMaths(
+  runtime: Runtime,
+  component: Component,
+  context: TemplateContext
+): void {
+  const operands = (component["operands"] as Operand[] | undefined) ?? [];
+  const strategyId = String(operands[0]?.["variableId"] ?? "");
+  const tenancyId = String(operands[1]?.["variableId"] ?? "");
+  const state = runtime.values.get(strategyId);
+  if (typeof state !== "object" || state === null) {
+    throw new EngineError(
+      `ec2AdvPricingStrategyMath "${component.id}" needs the strategy state of "${strategyId}" ` +
+        `(${context.definition.serviceCode}/${context.template.id})`,
+      "MISSING_INPUT",
+      { componentId: component.id, referencedId: strategyId }
+    );
+  }
+  const tenancy = ec2Tenancy(runtime.values.get(tenancyId));
+  const values = advancePricingFromState(state as Ec2StrategyState, tenancy);
+  runtime.values.set(component.id, values);
 }

@@ -1302,3 +1302,77 @@ proven - 141 P2 rows are statically clean and still need fixtures and receipts.
 No service became clean by relaxing a rule, and the two retired rules had no fail-closed path left
 behind them. The column-form surface that remains is `subComponentsList`, tiered PLC_2.0
 patterns, and multiple price sets, none of which a catalog definition uses.
+
+## 20. EC2 advanced pricing: the instance tree is PLC_2.0, not GraphQL (2026-11-30)
+
+The `ec2Enhancement` and `eC2Next` definitions declare `pricing:ec2PriceFetcher`,
+`input:ec2InstanceSearch`, `input:workload`, `input:radioTiles`,
+`input:ec2AdvPricingStrategyV2`, `maths:ec2AdvPricingStrategyMath`,
+`input:ec2AdvPricingMetrics`, `display:ec2PriceDisplay` and `variable:ec2Variable`.
+The bundle still carries an older GraphQL price query for the fetcher (offset 1358425,
+`query prices(from: {...})`), but that host is dead: `7bena91p37.execute-api.us-west-2.amazonaws.com`
+answers NXDOMAIN from the public DNS. The deployed page does not use it.
+
+A network capture of `#/addService/ec2Enhancement` (2026-11-30) lists the requests the page
+actually makes. Instance prices come from the calculator's own PLC_2.0 trees:
+
+```
+/ec2/{currency}/current/ec2-calc/{region}/OnDemand/{tenancy}/{os}/{preSw}/{license}/{currentGen}/index.json
+/ec2/{currency}/current/ec2-calc/{region}/Reserved/{tenancy}/{os}/{preSw}/{license}/{term}/{payment}/{class}/{currentGen}/index.json
+/computesavingsplan/{currency}/current/{compute-ec2-calc|instance-ec2-calc}/{region}/{tenancy}/{os}/{preSw}/{termYears}/{payment}/index.json
+/ec2/{currency}/current/ec2-calc/{region}/primary-selector-aggregations.json
+```
+
+A `Reserved` file holds two records per instance: `Unit: "Hrs"` (the hourly rate) and
+`Unit: "Quantity"` (the upfront cost). A savings plan file holds one rate per instance; the rate
+is the effective hourly commitment. Live derives the rest (offset 1358425, `T`):
+
+- savings plan: `upfront = fraction(payment) * rate * 365*24*years`,
+  `effectiveHourly = (rate*hours - upfront) / hours`, `monthly = effectiveHourly * 730`
+- reserved: `monthly = hourly * 730`, `upfront = quantity`,
+  `adjustedMonthly = upfront / (12*years) + monthly`
+- on demand: `price` of the `Hrs` record.
+
+`src/data/ec2-pricing.ts` builds the same index and `src/engine/ec2.ts` transcribes the maths
+(`generateAdvancePricingValues` at offset 145130 and the workload splitter at offset 861300).
+The five `ec2PriceDisplay` rows read one path of the maths result; `ec2Variable` does the same
+for `totalInstanceHours` (the EBS card divides it by 730 to get instance months).
+
+Live editor figures this reproduces exactly (us-east-2, shared, Linux, t4g.nano, 1 instance,
+no EBS, verified by opening the configure page and by the published editor recompute):
+
+| Configuration | Upfront | Monthly |
+| --- | ---: | ---: |
+| Compute Savings Plans 3yr No Upfront | 0.00 | 1.53 |
+| Compute Savings Plans 3yr Partial Upfront | 24.97 | 0.69 |
+| Compute Savings Plans 3yr All Upfront | 49.93 | 0.00 |
+| EC2 Instance Savings Plans 3yr No Upfront | 0.00 | 1.31 |
+| EC2 Instance Savings Plans 1yr No Upfront | 0.00 | 1.90 |
+| Standard Reserved 3yr No Upfront | 0.00 | 1.31 |
+| Standard Reserved 1yr All Upfront | 22.00 | 0.00 |
+| Convertible Reserved 3yr No Upfront | 0.00 | 1.53 |
+| On-Demand (100%) | 0.00 | 3.07 |
+| On-Demand, 2 instances | 0.00 | 6.13 |
+| Spot, 54% historical discount | 0.00 | 1.41 |
+| Compute Savings 3yr + 100 GB gp3 + detailed monitoring | 0.00 | 11.63 |
+| Dedicated Instances, t3.nano on-demand 100% | 0.00 | 1,463.80 |
+| Dedicated Instances, t3.nano on-demand 2 instances | 0.00 | 1,467.59 |
+| Dedicated Instances, t3.nano on-demand 50% | 0.00 | 731.90 |
+
+The dedicated cases show the regional fee is `$2 * per-instance hours`: the dedicated price file
+carries the same hourly rate as shared (`0.0052` for t3.nano), and the fee is added on top
+($2 * 730 = $1,460 for one full month; $2 * 365 = $730 at 50%; a second instance does not double
+the fee, because the fee is computed from per-instance hours).
+
+Receipt: `receipts/p0-ec2-advanced.json` (4 rows, monthly 16.23, upfront 22.00, render pass,
+editor recompute pass with no mismatches).
+
+`eC2Next` is not served any more: `#/addService/eC2Next` redirects to `ec2Enhancement`, and the
+public estimate page renders its rows under the template ids (`quickEstimate`, `advanceEstimate`)
+instead of the service name. `receipts/ec2-next-render-probe.json` records the probe: the page
+carries the engine's figures (4.90 + 10.89 = 15.79) but the row label mismatch makes a passing
+render receipt impossible, and there is no editor to be an oracle.
+
+One boundary is deliberately fail-closed: only the `consistent` workload pattern is implemented.
+`daily`, `weekly` and `monthly` are separate editors with their own baseline/peak/duration model;
+the engine refuses them rather than guess the hours they bill.

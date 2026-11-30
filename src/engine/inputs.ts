@@ -24,6 +24,22 @@ import type { PriceResolver } from "../data/pricing.ts";
 import type { ColumnFormPricingData } from "../data/column-form.ts";
 import { asColumnFormComponent, evaluateColumnForm } from "./column-form.ts";
 import type { Component } from "../data/definitions.ts";
+import type { Ec2Instance } from "../data/ec2-pricing.ts";
+import {
+  ec2Tenancy,
+  planOf,
+  rateFor,
+  resolvePricingStrategy,
+  splitWorkload,
+  strategyUtilization,
+  termOf,
+  type Ec2Model,
+  type Ec2PricingStrategy,
+  type Ec2StrategyState,
+  type Ec2Workload,
+} from "./ec2.ts";
+import type { Ec2Prefetch } from "./ec2-loader.ts";
+import { CURRENCY } from "../endpoints.ts";
 import type { CalculationComponentValue } from "../contract.ts";
 import type { EngineValue } from "./expression.ts";
 
@@ -211,6 +227,12 @@ interface InputContext {
   regionCodeByName: Map<string, string>;
   /** Prefetched PLC_2.0 data for the template's columnFormIPM components. */
   columnForms: Map<string, ColumnFormPricingData>;
+  /** Region code, needed for spot advisor lookups. */
+  regionCode?: string;
+  /** Runtime values already evaluated, for EC2 components that read the store. */
+  get?: (id: string) => EngineValue;
+  /** Prefetched EC2 instance index for the template's ec2PriceFetcher. */
+  ec2?: Ec2Prefetch;
 }
 
 /**
@@ -605,6 +627,283 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
       };
     }
 
+    case "radioTiles": {
+      const options = Array.isArray(component["radioOptions"])
+        ? (component["radioOptions"] as Array<Record<string, unknown>>)
+        : [];
+      const raw = override.value ?? component["defaultSelection"];
+      const selected = String(raw ?? options[0]?.["value"] ?? "");
+      const option = options.find((entry) => String(entry["value"]) === selected);
+      if (!option && options.length > 0) {
+        throw new InputValidationError({
+          serviceCode: context.serviceCode,
+          componentId: component.id,
+          label,
+          problem:
+            `"${selected}" is not one of ` + options.map((entry) => String(entry["value"])).join(", "),
+          value: selected,
+        });
+      }
+      return {
+        value: selected,
+        present: true,
+        saved: { value: selected },
+        ...(displayInSummary
+          ? { configSummary: `${label} (${String(option?.["label"] ?? selected)})` }
+          : {}),
+      };
+    }
+
+    case "workload": {
+      const record =
+        typeof override.value === "object" && override.value !== null
+          ? (override.value as Record<string, unknown>)
+          : {};
+      const selection = referenceValue(component, 0, context);
+      const workloadType = String(record["workloadType"] ?? selection ?? "consistent");
+      if (workloadType !== "consistent") {
+        throw new EngineError(
+          `the EC2 "${workloadType}" workload pattern is not implemented; only ` +
+            `"consistent" can be priced`,
+          "UNSUPPORTED_INPUT",
+          { componentId: component.id, workloadType }
+        );
+      }
+      const raw = record["data"] ?? override.value ?? "1";
+      if (typeof raw === "object" && raw !== null) {
+        throw new EngineError(
+          `the EC2 "${workloadType}" workload pattern needs a scalar instance count`,
+          "UNSUPPORTED_INPUT",
+          { componentId: component.id }
+        );
+      }
+      const data = String(raw);
+      const value = { workloadType, data };
+      return {
+        value,
+        present: true,
+        saved: { value },
+        ...(displayInSummary
+          ? {
+              configSummary: `Workload (${workloadType.charAt(0).toUpperCase()}${workloadType.slice(
+                1
+              )}, Number of instances: ${data})`,
+            }
+          : {}),
+      };
+    }
+
+    case "ec2InstanceSearch":
+    case "instanceFinder": {
+      const ec2 = requireEc2(context, component);
+      const requested = override.value;
+      const instance = selectInstance(ec2, requested, component.id);
+      return {
+        value: instanceRuntimeValue(instance, CURRENCY),
+        present: true,
+        saved: { value: instance.instanceType },
+        ...(displayInSummary ? { configSummary: `${label} (${instance.instanceType})` } : {}),
+      };
+    }
+
+    case "ec2AdvPricingStrategyV2": {
+      const ec2 = requireEc2(context, component);
+      const tenancyId = referenceValueById(component, "tenancy", context);
+      const tenancy = ec2Tenancy(tenancyId);
+      const strategyOverride =
+        typeof override.value === "object" && override.value !== null ? override.value : undefined;
+      const strategy = resolvePricingStrategy(component, strategyOverride, tenancy);
+      const instanceType = instanceTypeOf(referenceValueById(component, "instanceType", context));
+      const instance = ec2.data.instances.get(instanceType);
+      if (!instance) {
+        throw new EngineError(
+          `no EC2 price for instance "${instanceType}" in ${ec2.data.requested.regionName}`,
+          "MISSING_PRICE",
+          { componentId: component.id, instanceType }
+        );
+      }
+      const workload = asWorkload(referenceValueById(component, "workload", context), component.id);
+      const plan = planOf(strategy);
+      let rate;
+      if (plan) {
+        rate = rateFor(instance, plan.model, plan.term, plan.payment);
+        if (!rate) {
+          throw new EngineError(
+            `no ${plan.model} ${plan.term} ${plan.payment} rate for ${instanceType}`,
+            "MISSING_PRICE",
+            { componentId: component.id, instanceType, ...plan }
+          );
+        }
+      }
+      const split = splitWorkload(workload, strategy.model);
+      const onDemandHours =
+        strategy.model === "onDemand"
+          ? strategy.utilization.hours
+          : (split.onDemandHours || 0) + (split.reservedHours || 0);
+      const spotDiscount =
+        strategy.model === "spot"
+          ? strategy.spotDiscount >= 0
+            ? strategy.spotDiscount
+            : (ec2.spot[instanceType] ?? 0)
+          : -1;
+      const state: Ec2StrategyState = {
+        radioValue: strategy.selectedOption,
+        model: strategy.model,
+        term: strategy.term,
+        payment: strategy.upfrontPayment,
+        instanceType,
+        onDemandRate: instance.onDemandRate,
+        onDemandHours,
+        spotDiscount,
+        workload,
+        split,
+        selectedResOption: {
+          singleUpfrontCost: rate?.upfrontRate ?? 0,
+          singleMonthlyCost: rate?.monthlyRate ?? 0,
+        },
+      };
+      return {
+        value: state,
+        present: true,
+        saved: { value: savedStrategy(strategy, spotDiscount) },
+        // The live component always writes a summary string, even though the
+        // definition does not set `displayInConfigSummary`.
+        configSummary: strategySummary(component, strategy, spotDiscount),
+      };
+    }
+
+    case "ec2AdvPricingStrategy": {
+      const ec2 = requireEc2(context, component);
+      const selection = String(referenceValueById(component, "pricingStrategySelection", context) ?? "");
+      const strategy = v1Strategy(component, selection);
+      const instanceType = instanceTypeOf(referenceValueById(component, "instanceType", context));
+      const instance = ec2.data.instances.get(instanceType);
+      if (!instance) {
+        throw new EngineError(
+          `no EC2 price for instance "${instanceType}" in ${ec2.data.requested.regionName}`,
+          "MISSING_PRICE",
+          { componentId: component.id, instanceType }
+        );
+      }
+      const workload = asWorkload(referenceValueById(component, "workload", context), component.id);
+      const plan = planOf(strategy);
+      let rate;
+      if (plan) {
+        rate = rateFor(instance, plan.model, plan.term, plan.payment);
+        if (!rate) {
+          throw new EngineError(
+            `no ${plan.model} ${plan.term} ${plan.payment} rate for ${instanceType}`,
+            "MISSING_PRICE",
+            { componentId: component.id, instanceType, ...plan }
+          );
+        }
+      }
+      const split = splitWorkload(workload, strategy.model);
+      // The legacy component holds the split's total hours for every strategy.
+      const onDemandHours = (split.onDemandHours || 0) + (split.reservedHours || 0);
+      const spotDiscount = strategy.model === "spot" ? (ec2.spot[instanceType] ?? 0) : -1;
+      const state: Ec2StrategyState = {
+        radioValue: strategy.selectedOption,
+        model: strategy.model,
+        term: strategy.term,
+        payment: strategy.upfrontPayment,
+        instanceType,
+        onDemandRate: instance.onDemandRate,
+        onDemandHours,
+        spotDiscount,
+        workload,
+        split,
+        selectedResOption: {
+          singleUpfrontCost: rate?.upfrontRate ?? 0,
+          singleMonthlyCost: rate?.monthlyRate ?? 0,
+        },
+      };
+      return {
+        value: state,
+        present: true,
+        saved: { value: savedV1Strategy(strategy, spotDiscount) },
+        ...(displayInSummary
+          ? { configSummary: v1StrategySummary(component, strategy, spotDiscount) }
+          : {}),
+      };
+    }
+
+    case "ec2AdvPricingMetrics": {
+      const workload = asWorkload(referenceValueById(component, "workload", context), component.id);
+      const strategy = referenceValueById(component, "pricingStrategy", context);
+      const model = modelOfState(strategy);
+      const split = splitWorkload(workload, model);
+      const count = (split.reservedCount || 0) + (split.ondemandCount || 0);
+      return {
+        value: count,
+        present: true,
+        saved: { value: count },
+        ...(displayInSummary ? { configSummary: `${label} (${count})` } : {}),
+      };
+    }
+
+    case "pricingStrategy": {
+      const groups = Array.isArray(component["radioGroups"])
+        ? (component["radioGroups"] as Array<Record<string, unknown>>)
+        : [];
+      const record =
+        typeof override.value === "object" && override.value !== null
+          ? (override.value as Record<string, unknown>)
+          : {};
+      const chosen = groups.map((group) => {
+        const options = Array.isArray(group["options"])
+          ? (group["options"] as Array<Record<string, unknown>>)
+          : [];
+        const field = String(group["value"] ?? "");
+        const overrideValue = field === "model" ? record["model"] : field === "term" ? record["term"] : record["upfrontPayment"];
+        const selected = String(
+          overrideValue ?? group["defaultOption"] ?? options[0]?.["value"] ?? ""
+        );
+        return { field, selected, options };
+      });
+      const model = chosen[0]?.selected ?? "instanceSavings";
+      const term = chosen[1]?.selected ?? "1yr";
+      const payment = chosen[2]?.selected ?? "NoUpfront";
+      const attributeId = `${model}:${term}:${payment}`;
+      const value = { attributeId, model, term, payment, initialState: [model, term, payment] };
+      const modelLabel = chosen[0]?.options.find((entry) => String(entry["value"]) === model)?.["label"];
+      return {
+        value,
+        present: true,
+        saved: { value: { model, term, upfrontPayment: payment } },
+        ...(displayInSummary
+          ? { configSummary: `${label} (${String(modelLabel ?? model)})` }
+          : {}),
+      };
+    }
+
+    case "priceSelector": {
+      // A price row is only meaningful when the template's fetcher ran.
+      requireEc2(context, component);
+      const pricing = (component["pricing"] ?? {}) as Record<string, unknown>;
+      const refers = Array.isArray(pricing["refers"])
+        ? (pricing["refers"] as Array<Record<string, unknown>>)
+        : [];
+      const strategy = refers[0]
+        ? context.get?.(String(refers[0]["variableId"]))
+        : undefined;
+      const path = priceSelectorPath(pricing, { value: strategy });
+      if (!path) return { value: 0, present: true, saved: { value: 0 } };
+      const instanceRef = Array.isArray(component["refers"])
+        ? (component["refers"] as Array<Record<string, unknown>>)[0]
+        : undefined;
+      const instance = instanceRef
+        ? context.get?.(String(instanceRef["variableId"]))
+        : undefined;
+      const raw = resolvePath(instance, path);
+      const numeric = Number(raw);
+      return {
+        value: Number.isFinite(numeric) ? numeric : 0,
+        present: true,
+        saved: { value: Number.isFinite(numeric) ? numeric : 0 },
+      };
+    }
+
     case "columnFormIPM": {
       const data = context.columnForms.get(component.id);
       if (!data) {
@@ -682,4 +981,313 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
 
 function formatNumber(value: number): string {
   return String(Number(value.toFixed(6)));
+}
+
+function requireEc2(context: InputContext, component: Component): Ec2Prefetch {
+  if (!context.ec2) {
+    throw new EngineError(
+      `"${component.subType}" (${context.serviceCode}/${context.templateId}/${component.id}) ` +
+        `needs the template's ec2PriceFetcher data, which was not prefetched`,
+      "UNSUPPORTED_INPUT",
+      { componentId: component.id, subType: component.subType }
+    );
+  }
+  return context.ec2;
+}
+
+function referenceValue(
+  component: Component,
+  index: number,
+  context: InputContext
+): unknown {
+  const refers = Array.isArray(component["refers"])
+    ? (component["refers"] as Array<Record<string, unknown>>)
+    : [];
+  const entry = refers[index];
+  if (!entry) return undefined;
+  return context.get?.(String(entry["variableId"]));
+}
+
+function referenceValueById(
+  component: Component,
+  variableId: string,
+  context: InputContext
+): unknown {
+  const refers = Array.isArray(component["refers"])
+    ? (component["refers"] as Array<Record<string, unknown>>)
+    : [];
+  const entry =
+    refers.find((candidate) => candidate["variableId"] === variableId) ?? refers[0];
+  if (!entry) return undefined;
+  const value = context.get?.(String(entry["variableId"]));
+  // A refer with `path: "value"` reads the field out of a component value object.
+  const path = entry["path"];
+  if (typeof path === "string" && path === "value" && typeof value === "object" && value !== null) {
+    return (value as Record<string, unknown>)["value"] ?? value;
+  }
+  return value;
+}
+
+function instanceTypeOf(value: unknown): string {
+  if (typeof value === "string" && value !== "") return value;
+  if (typeof value === "object" && value !== null) {
+    const record = value as Record<string, unknown>;
+    const direct = record["instanceType"] ?? record["instanceName"] ?? record["value"];
+    if (typeof direct === "string" && direct !== "") return direct;
+    const attributes = record["attributes"];
+    if (typeof attributes === "object" && attributes !== null) {
+      const name = (attributes as Record<string, unknown>)["aws:ec2:instanceType"];
+      if (typeof name === "string" && name !== "") return name;
+    }
+  }
+  throw new EngineError("EC2 instance selection has no instance type", "MISSING_INPUT");
+}
+
+function selectInstance(
+  ec2: Ec2Prefetch,
+  requested: unknown,
+  componentId: string
+): Ec2Instance {
+  const name = requested === undefined ? "" : instanceTypeOf(requested);
+  if (name !== "") {
+    const instance = ec2.data.instances.get(name);
+    if (!instance) {
+      throw new EngineError(
+        `no EC2 price for instance "${name}" in ${ec2.data.requested.regionName} ` +
+          `(${ec2.data.requested.operatingSystem}, ${ec2.data.requested.tenancy})`,
+        "MISSING_PRICE",
+        { componentId, instanceType: name }
+      );
+    }
+    return instance;
+  }
+  const current = ec2.data.order.find(
+    (instanceType) =>
+      ec2.data.instances.get(instanceType)?.attributes["aws:ec2:currentGeneration"] === "Yes"
+  );
+  const chosen = current ?? ec2.data.order[0];
+  const instance = chosen ? ec2.data.instances.get(chosen) : undefined;
+  if (!instance) {
+    throw new EngineError(
+      `the EC2 price index for ${ec2.data.requested.regionName} has no instances`,
+      "MISSING_PRICE",
+      { componentId, regionName: ec2.data.requested.regionName }
+    );
+  }
+  return instance;
+}
+
+function instanceRuntimeValue(instance: Ec2Instance, currency: string): Record<string, unknown> {
+  const money = (rate: Record<string, number>): Record<string, number> => rate;
+  const price: Record<string, Record<string, Record<string, number>>> = {};
+  for (const [key, rate] of Object.entries(instance.price)) {
+    price[key] = {
+      adjustedMonthlyRate: money({ [currency]: rate.adjustedMonthlyRate }),
+      effectiveHourlyRate: money({ [currency]: rate.effectiveHourlyRate }),
+      monthlyRate: money({ [currency]: rate.monthlyRate }),
+      upfrontRate: money({ [currency]: rate.upfrontRate }),
+      ...(rate.savingsPlanRate === undefined
+        ? {}
+        : { savingsPlanRate: money({ [currency]: rate.savingsPlanRate }) }),
+    };
+  }
+  return {
+    instanceType: instance.instanceType,
+    attributes: instance.attributes,
+    onDemandRate: { [currency]: instance.onDemandRate },
+    price,
+    spotAvgDiscount: instance.spotAvgDiscount,
+  };
+}
+
+function asWorkload(value: unknown, componentId: string): Ec2Workload {
+  if (typeof value === "object" && value !== null) {
+    const record = value as Record<string, unknown>;
+    const workloadType = String(record["workloadType"] ?? "consistent");
+    if (workloadType !== "consistent") {
+      throw new EngineError(
+        `the EC2 "${workloadType}" workload pattern is not implemented; only ` +
+          `"consistent" can be priced`,
+        "UNSUPPORTED_INPUT",
+        { componentId, workloadType }
+      );
+    }
+    return { workloadType, data: record["data"] ?? "1" };
+  }
+  return { workloadType: "consistent", data: value ?? "1" };
+}
+
+function modelOfState(value: unknown): Ec2Model {
+  if (typeof value === "object" && value !== null) {
+    const model = (value as Record<string, unknown>)["model"];
+    if (typeof model === "string") {
+      if (model === "standard" || model === "convertible") return model;
+      if (model === "compute-savings") return "computeSavings";
+      if (model === "instance-savings") return "instanceSavings";
+      if (model === "on-demand") return "onDemand";
+      if (model === "spot") return "spot";
+      if (
+        model === "computeSavings" ||
+        model === "instanceSavings" ||
+        model === "onDemand"
+      ) {
+        return model;
+      }
+    }
+  }
+  return "computeSavings";
+}
+
+function savedStrategy(strategy: Ec2PricingStrategy, spotDiscount: number): Record<string, unknown> {
+  const base: Record<string, unknown> = {
+    selectedOption: strategy.selectedOption,
+    term: strategy.term,
+    upfrontPayment: strategy.upfrontPayment,
+    model: strategy.model,
+  };
+  if (strategy.model === "spot") {
+    base["spotDiscountPercentage"] = spotDiscount;
+  }
+  if (strategy.model === "onDemand") {
+    base["term"] = "1 year";
+    base["utilizationValue"] = strategy.utilization.value;
+    base["utilizationUnit"] = strategy.utilization.unit;
+  }
+  return base;
+}
+
+/** Plan label live prints in the summary for a chosen radio option. */
+function strategyOptionLabel(component: Component, selectedOption: string): string {
+  const options = Array.isArray(component["options"])
+    ? (component["options"] as Array<Record<string, unknown>>)
+    : [];
+  const option = options.find((entry) => String(entry["value"]) === selectedOption);
+  return String(option?.["label"] ?? selectedOption);
+}
+
+const PAYMENT_WORDS: Record<string, string> = {
+  None: "No Upfront",
+  Partial: "Partial Upfront",
+  All: "All Upfront",
+};
+
+function strategySummary(
+  component: Component,
+  strategy: Ec2PricingStrategy,
+  spotDiscount: number
+): string {
+  // Live writes `Pricing strategy (...)` from the component state; the label in
+  // the definition ("Advance pricing strategy") is not what reaches the summary.
+  const label = "Pricing strategy";
+  const option = strategyOptionLabel(component, strategy.selectedOption);
+  if (strategy.model === "onDemand") {
+    return `${label} (${option} Utilization: ${strategy.utilization.value} ${strategy.utilization.unit})`;
+  }
+  if (strategy.model === "spot") {
+    return `${label} (${option} Discount: ${spotDiscount}%)`;
+  }
+  const term = termOf(strategy.term);
+  const payment = PAYMENT_WORDS[strategy.upfrontPayment] ?? strategy.upfrontPayment;
+  return `${label} (${option} ${term ?? ""}  ${payment})`;
+}
+
+/** `ec2AdvPricingStrategy` (V1) always starts on 1 year / no upfront. */
+function v1Strategy(component: Component, selection: string): Ec2PricingStrategy {
+  const model: Ec2Model =
+    selection === "instance-savings"
+      ? "instanceSavings"
+      : selection === "compute-savings"
+        ? "computeSavings"
+        : selection === "reserved"
+          ? "standard"
+          : selection === "on-demand"
+            ? "onDemand"
+            : selection === "spot"
+              ? "spot"
+              : "computeSavings";
+  return {
+    selectedOption: selection === "" ? "instance-savings" : selection,
+    term: "1 Year",
+    upfrontPayment: "None",
+    model,
+    spotDiscount: -1,
+    utilization: strategyUtilization(undefined),
+  };
+}
+
+function savedV1Strategy(
+  strategy: Ec2PricingStrategy,
+  spotDiscount: number
+): Record<string, unknown> {
+  if (strategy.model === "spot") return { spotDiscountPercentage: spotDiscount };
+  if (strategy.model === "standard" || strategy.model === "convertible") {
+    return {
+      term: strategy.term,
+      model: strategy.model === "convertible" ? "convertible" : "standard",
+      upfrontPayment: strategy.upfrontPayment,
+    };
+  }
+  if (strategy.model === "onDemand") return { term: "1 year" };
+  return {
+    term: strategy.term,
+    model: strategy.model === "computeSavings" ? "computeSavings" : "instanceSavings",
+    upfrontPayment: strategy.upfrontPayment,
+  };
+}
+
+function v1StrategySummary(
+  component: Component,
+  strategy: Ec2PricingStrategy,
+  spotDiscount: number
+): string {
+  const label = String(component["label"] ?? "Pricing strategy");
+  if (strategy.model === "spot") return `${label} (Spot Instances Discount: ${spotDiscount}%)`;
+  if (strategy.model === "onDemand") return `${label} (On-Demand)`;
+  return `${label} (${strategy.term}  ${strategy.upfrontPayment} Upfront)`;
+}
+
+/** Build the live `h()` price path for a `priceSelector` component. */
+function priceSelectorPath(
+  pricing: Record<string, unknown>,
+  strategy: unknown
+): string | undefined {
+  const parts: string[] = [];
+  const path = pricing["path"];
+  if (typeof path === "string" && path !== "") parts.push(path);
+  const attributes = pricing["attributes"];
+  if (typeof attributes === "string" && strategy !== undefined) {
+    const resolved = resolvePath(strategy, attributes);
+    if (typeof resolved === "string") {
+      const generate = Array.isArray(pricing["generatePriceFor"])
+        ? (pricing["generatePriceFor"] as unknown[]).map(String)
+        : [];
+      if (
+        ["standard", "convertible", "instanceSavings", "computeSavings"].some((model) =>
+          generate.includes(model)
+        )
+      ) {
+        const segments = resolved.split(":");
+        if (segments[2] === "AllUpfront" || segments[2] === "FullUpfront") return undefined;
+      }
+      if (!generate.some((model) => resolved.includes(model))) return undefined;
+      if (generate[0] !== "ondemand") parts.push(resolved);
+    }
+  }
+  const suffix = pricing["pathSuffix"];
+  if (typeof suffix === "string" && suffix !== "") parts.push(suffix);
+  if (parts.length === 0) return undefined;
+  // `[currency]` is substituted with the estimate currency, live
+  // `replaceCurrencyPattern`.
+  return parts.join(".").replace(/\[currency\]/g, CURRENCY);
+}
+
+/** Resolve a dotted path against a value, live `Object(s.a)`. */
+function resolvePath(value: unknown, path: string): unknown {
+  let current: unknown = value;
+  for (const segment of path.split(".")) {
+    if (current === undefined || current === null) return undefined;
+    if (typeof current !== "object") return undefined;
+    current = (current as Record<string, unknown>)[segment];
+  }
+  return current;
 }

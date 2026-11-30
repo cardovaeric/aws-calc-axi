@@ -1,0 +1,232 @@
+{
+  "estimate": "axi-e2e EC2 advanced pricing",
+  "specHash": "fd1f689f4588148c",
+  "payloadHash": "71c280d49d71ddf5",
+  "url": "https://calculator.aws/#/estimate?id=bdcd135425a77feebf67230ac4c43c56a1aff682",
+  "savedKey": "bdcd135425a77feebf67230ac4c43c56a1aff682",
+  "publishedAt": "2026-11-30T04:17:36.043Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 16.23,
+    "upfront": 22,
+    "total12m": 216.76,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "ec2Enhancement",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 1.53,
+        "upfront": 0,
+        "summary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr  No Upfront), Snapshot Frequency (No snapshot storage), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "code": "ec2Enhancement",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 3.07,
+        "upfront": 0,
+        "summary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (On-Demand Utilization: 100 percentagePerMonth), Snapshot Frequency (No snapshot storage), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "code": "ec2Enhancement",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 22,
+        "summary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Standard Reserved Instances 1yr  All Upfront), Snapshot Frequency (No snapshot storage), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "code": "ec2Enhancement",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 11.63,
+        "upfront": 0,
+        "summary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr  No Upfront), Storage amount (100 GB), Snapshot Frequency (No snapshot storage), Enable monitoring (enabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "ec2Enhancement",
+        "monthly": 1.53,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "ec2Enhancement",
+        "monthly": 3.07,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "ec2Enhancement",
+        "monthly": 0,
+        "upfront": 22
+      },
+      {
+        "serviceCode": "ec2Enhancement",
+        "monthly": 11.63,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 16.23,
+      "upfront": 22
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=bdcd135425a77feebf67230ac4c43c56a1aff682",
+    "title": "axi-e2e EC2 advanced pricing",
+    "monthly": "16.23 USD",
+    "upfront": "22.00 USD",
+    "annual": "216.76 USD",
+    "monthlyValue": 16.23,
+    "upfrontValue": 22,
+    "annualValue": 216.76,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "Amazon EC2",
+        "upfront": "0.00 USD",
+        "monthly": "1.53 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr  No Upfront), Snapshot Frequency (No snapshot storage), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon EC2",
+        "upfront": "0.00 USD",
+        "monthly": "3.07 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (On-Demand Utilization: 100 percentagePerMonth), Snapshot Frequency (No snapshot storage), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon EC2",
+        "upfront": "22.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Standard Reserved Instances 1yr  All Upfront), Snapshot Frequency (No snapshot storage), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon EC2",
+        "upfront": "0.00 USD",
+        "monthly": "11.63 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr  No Upfront), Storage amount (100 GB), Snapshot Frequency (No snapshot storage), Enable monitoring (enabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:17:38.472Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=bdcd135425a77feebf67230ac4c43c56a1aff682",
+    "savedKey": "bdcd135425a77feebf67230ac4c43c56a1aff682",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=bdcd135425a77feebf67230ac4c43c56a1aff682",
+      "title": "axi-e2e EC2 advanced pricing",
+      "monthly": "16.23 USD",
+      "upfront": "22.00 USD",
+      "annual": "216.76 USD",
+      "monthlyValue": 16.23,
+      "upfrontValue": 22,
+      "annualValue": 216.76,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "Amazon EC2",
+          "upfront": "0.00 USD",
+          "monthly": "1.53 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr No Upfront), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon EC2",
+          "upfront": "0.00 USD",
+          "monthly": "3.07 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (On-Demand Utilization: 100 percentagePerMonth), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon EC2",
+          "upfront": "22.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Standard Reserved Instances 1yr All Upfront), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon EC2",
+          "upfront": "0.00 USD",
+          "monthly": "11.63 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr No Upfront), Enable monitoring (enabled), EBS Storage amount (100 GB), DT Inbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:18:04.927Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e EC2 advanced pricing",
+    "monthly": 16.23,
+    "upfront": 22,
+    "annual": 216.76,
+    "services": [
+      {
+        "name": "Amazon EC2",
+        "monthly": 1.53,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr  No Upfront), Snapshot Frequency (No snapshot storage), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "name": "Amazon EC2",
+        "monthly": 3.07,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (On-Demand Utilization: 100 percentagePerMonth), Snapshot Frequency (No snapshot storage), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "name": "Amazon EC2",
+        "monthly": 0,
+        "upfront": 22,
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Standard Reserved Instances 1yr  All Upfront), Snapshot Frequency (No snapshot storage), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "name": "Amazon EC2",
+        "monthly": 11.63,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr  No Upfront), Storage amount (100 GB), Snapshot Frequency (No snapshot storage), Enable monitoring (enabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

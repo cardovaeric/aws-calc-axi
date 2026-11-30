@@ -770,3 +770,47 @@ Decisions:
 
 Evidence: `analysis/W20_PRICE_DATA_GAPS.md`, `analysis/FINDINGS.md` section 21, and
 `tests/live-zero-meters.test.ts` / `tests/zero-substitutions.test.ts`.
+
+## D-039: Read a component's declared price column before `price`, and never bill the placeholder (2026-11-30)
+
+Snowball's job-fee rows carry `price: "1.0000000000"` as a placeholder and put 3,200/1,800 in a
+`Job Fee` column. The two `singlePricePoint` components declare `"key": "Job Fee"`, and the engine
+ignored it, so it billed 1.00 and was short by 3,199.00. This is the free-tier/zero-fallback class:
+a plausible number that is wrong by orders of magnitude.
+
+Live resolves a column key and reads it before `price`: the editor recompute is
+`n[resolveKey(key, variableKeyId)] || n.price` (`analysis/bundle.js` offset 498506, helper at
+498512), and the maths path is the same resolution followed by `map[meter][column] || 0` (offset
+2991348, helper at 2991007). The key defaults to `price`, and `variableKeyId` substitutes the
+selected value of another component.
+
+Decisions:
+
+- **The column rule lives in `src/data/pricing.ts`.** `priceFromRecord(record, column)` implements
+  live's `column || price`, and `PriceResolver.price`/`requirePrice` take an optional column.
+  `priceColumn` in `src/engine/pricing-engine.ts` resolves `key`/`variableKeyId` from the
+  component with live's precedence. A future definition that declares a column needs no code
+  change.
+- **`price` is a fallback, not the default answer, when a column is declared.** A present but
+  empty column falls back to `price`; the string `"0"` is a real zero and does not. A mapping or
+  region bucket that never loaded still fails closed; this change only affects present meters.
+- **The shape is Snowball-only in the published data today, so the fix is proved there.** The
+  scan of 439 published maps and 1,486,246 rows found 41 services with a literal 1.0000 price row
+  but only Snowball pairs it with a monetary column. `rds`, `appstream`, `gamelift` and `es` carry
+  instance-shape attributes. Across 441 definitions the only declared columns are Snowball's two
+  `singlePricePoint` `key`s, twelve combo keys and four combo `variableKeyId`s.
+- **`pricingComboV2` still ignores `variableKeyId`.** A 3-year Snowball storage-with-EC2 estimate
+  bills 1.00 for the job fee instead of `3-Year Price` 38,325.00. The fix belongs in
+  `src/engine/template.ts`, which the W26 worker changed on `main`; this branch leaves it alone and
+  records it as a known gap. The same live helper covers both subtypes.
+- **The prep-c-10 row is a non-discriminating fixture, not a payload-shape defect.** The editor
+  recompute 6,272.00 is exactly 3,072 data transfer + 3,200 job fee + 0 extra day fee for the saved
+  15 days/1 device/1 over-100TB device, all in the shape live's rehydrator reads. Because those
+  values equal the definition defaults, the row cannot prove rehydration. A future receipt must
+  use a non-default day count and threshold; 20 days with 0 over-100TB devices separates the
+  stored-bug 4,323, the correct 6,122 and the defaults-only 6,272.
+
+Before/after: the 210TB child 3,073.00 -> 6,272.00 (live 6,272.00), the <=100TB case 3,073.00 ->
+4,872.00, `prep-c-10` 50,749.00 -> 53,948.00 (live editor 53,948.00). Evidence:
+`analysis/W27_COLUMN_PRICES.md`, `analysis/FINDINGS.md` section 24, and
+`tests/column-price.test.ts`.

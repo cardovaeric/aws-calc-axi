@@ -1,0 +1,125 @@
+{
+  "estimate": "axi-e2e fallback MediaTailor channel hours",
+  "specHash": "b158406f6ee0a8f8",
+  "payloadHash": "c18abc9f3d30447c",
+  "url": "https://calculator.aws/#/estimate?id=fa89be6821cc9239046a168b53d7a4f753fa20be",
+  "savedKey": "fa89be6821cc9239046a168b53d7a4f753fa20be",
+  "publishedAt": "2026-11-30T07:39:47.984Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 328.5,
+    "upfront": 0,
+    "total12m": 3942,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsElementalMediaTailor",
+        "template": "mediaTailor",
+        "region": "us-east-2",
+        "monthly": 328.5,
+        "upfront": 0,
+        "summary": "Average number of viewers (100), Number of ads (28 per hour), Basic tier channel hours per month (730), Standard tier channel hours per month (730)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsElementalMediaTailor",
+        "monthly": 328.5,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 328.5,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=fa89be6821cc9239046a168b53d7a4f753fa20be",
+    "title": "axi-e2e fallback MediaTailor channel hours",
+    "monthly": "328.50 USD",
+    "upfront": "0.00 USD",
+    "annual": "3,942.00 USD",
+    "monthlyValue": 328.5,
+    "upfrontValue": 0,
+    "annualValue": 3942,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "services": [
+      {
+        "name": "AWS Elemental Media Tailor",
+        "upfront": "0.00 USD",
+        "monthly": "328.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Average number of viewers (100), Number of ads (28 per hour), Basic tier channel hours per month (730), Standard tier channel hours per month (730)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:39:51.781Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=fa89be6821cc9239046a168b53d7a4f753fa20be",
+    "savedKey": "fa89be6821cc9239046a168b53d7a4f753fa20be",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=fa89be6821cc9239046a168b53d7a4f753fa20be",
+      "title": "axi-e2e fallback MediaTailor channel hours",
+      "monthly": "328.50 USD",
+      "upfront": "0.00 USD",
+      "annual": "3,942.00 USD",
+      "monthlyValue": 328.5,
+      "upfrontValue": 0,
+      "annualValue": 3942,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 328.5,
+      "services": [
+        {
+          "name": "AWS Elemental Media Tailor",
+          "upfront": "0.00 USD",
+          "monthly": "328.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Average number of viewers (100), Number of ads (28 per hour), Basic tier channel hours per month (730), Standard tier channel hours per month (730)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:40:17.865Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 328.5,
+      "serviceRowsMonthly": 328.5,
+      "stateTotalMonthly": 328.5,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e fallback MediaTailor channel hours",
+    "monthly": 328.5,
+    "upfront": 0,
+    "annual": 3942,
+    "services": [
+      {
+        "name": "AWS Elemental Media Tailor",
+        "monthly": 328.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Average number of viewers (100), Number of ads (28 per hour), Basic tier channel hours per month (730), Standard tier channel hours per month (730)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

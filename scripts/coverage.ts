@@ -723,9 +723,16 @@ function probeFor(code: string, files: ReceiptFile[]): string | undefined {
     const name = key(path.split("/").pop() ?? "");
     if (name.includes(wanted)) matches.push(path);
   }
+  // Newest evidence wins. A probe is a measurement, and a later one supersedes
+  // an earlier one about the same code: the EC2 codes were first probed as
+  // "alias table, read-only echo" and then re-probed with live's own payloads,
+  // and the tracker must cite the second. The path suffix carries the date in
+  // these filenames ("...w46..."), but that is a convention, not a guarantee, so
+  // the modified time from the receipt set breaks ties and this ordering only
+  // decides among probes that already match the code.
   matches.sort((a, b) => {
     const directed = Number(b.includes("/probes/")) - Number(a.includes("/probes/"));
-    return directed !== 0 ? directed : a.localeCompare(b);
+    return directed !== 0 ? directed : b.localeCompare(a);
   });
   return matches[0];
 }

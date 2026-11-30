@@ -708,6 +708,8 @@ export const LEDGER: LedgerEntry[] = [
     oracle: "editor",
     notes:
       "fallback MediaTailor channel hours fixture: the two ad-insertion tiers are labels no price file carries and price 0 through the tier fallback, so the 1,460 channel hours bill 328.50 and the editor recompute agrees",
+  },
+  {
     id: "publish2-fallback-cognito-lite-use2",
     service: "amazonCognito (Lite tier)",
     template: "Cognito",
@@ -734,6 +736,8 @@ export const LEDGER: LedgerEntry[] = [
     oracle: "editor",
     notes:
       "w23 selector child proof: both served children of amazonSimpleNotificationService are their own rows; fixture is examples/w23-amazonSimpleNotificationService-children.yaml",
+  },
+  {
     id: "prep-a-01-slice-a-use1-use2",
     service:
       "amazonCodeWhisperer + amazonTranscribeMedical + amazonDetective + amazonFileCache + amazonWorkmail + awsResilienceHub + awsServiceCatalog + awsCodeDeploy + amazonIVSChat + amazonLookoutForMetrics",

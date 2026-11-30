@@ -1,6 +1,5 @@
 import type { Card, Component } from "../data/definitions.ts";
 import type { PriceResolver } from "../data/pricing.ts";
-import { liveZeroMeter } from "./live-zero-meters.ts";
 import { magicPrice } from "./pricing-engine.ts";
 
 /**
@@ -44,10 +43,9 @@ import { magicPrice } from "./pricing-engine.ts";
  *   card visible. Treating "any missing meter" as "hide the card" hid a card
  *   live prices.
  *
- * One exception to the strategy chain: `src/engine/live-zero-meters.ts` records
- * meters live was *observed* billing at 0 with a passing receipt. That is
- * stronger evidence than this rule's inference, so an exempted meter counts as
- * present for the visibility decision and its card stays open.
+ * No exception list applies any more: since D-039 every price lookup matches
+ * live's own zero fallback, so "the meter has no price" and "live bills it at
+ * zero" are the same fact and the strategy chain above is the whole rule.
  *
  * Known remaining difference: live also folds in metered units from a
  * `pricingComboV2` dependency trace when that trace resolves statically. A card
@@ -128,9 +126,6 @@ function meteredUnits(components: Component[], regionCode: string): Map<string, 
  */
 function hasPrice(meter: GatedMeter, mappings: Set<string>, prices: PriceResolver): boolean {
   if (magicPrice(meter.unit) !== undefined) return true;
-  // A receipt-backed live zero means live rendered this card and billed the
-  // meter at 0, so the card is not hidden for it.
-  if (liveZeroMeter(meter.mapping, meter.unit) !== undefined) return true;
   for (const mapping of mappings) {
     if (prices.has(mapping, meter.unit)) return true;
   }

@@ -73,6 +73,21 @@ test("a one-cent banner difference passes when the page explains it", () => {
   assert.equal(allowance.expectedAnnual, 11077.44);
 });
 
+test("the rounding point may move one cent in either direction", () => {
+  const { mismatches, allowance } = diffOracleRecompute(
+    recompute({
+      monthly: "923.13 USD",
+      monthlyValue: 923.13,
+      annual: "11,077.56 USD",
+      annualValue: 11077.56,
+    }),
+    expectation()
+  );
+  assert.deepEqual(mismatches, []);
+  assert.equal(allowance?.bannerMonthly, 923.13);
+  assert.equal(allowance?.bannerAnnual, 11077.56);
+});
+
 test("a two-cent banner difference fails", () => {
   const { mismatches, allowance } = diffOracleRecompute(
     recompute({

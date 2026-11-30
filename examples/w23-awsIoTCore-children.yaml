@@ -1,0 +1,30 @@
+# W23 selector child proof: awsIoTCore.
+# One estimate carrying 3 of the selector's 3 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 awsIoTCore children
+currency: USD
+locale: en_US
+services:
+  - code: awsIoTCoreMqtt
+    region: us-east-1
+    set:
+      numberOfDevices: 100
+      numberOfMessages: 1000
+      numberOfShadowOperations: 100
+      numberOfRegRequests: 100
+      numberOfRules: 10
+  - code: awsIoTCoreHttp
+    region: us-east-1
+    set:
+      numberOfDevices: 100
+      numberOfMessages: 1000
+      numberOfShadowOperations: 100
+      numberOfRegRequests: 100
+      numberOfRules: 10
+  - code: awsIoTCoreLoRaWan
+    region: us-east-2
+    set:
+      averageNumberOfLocationUpdates_lora:
+        value: 1000
+        unit: perMonth

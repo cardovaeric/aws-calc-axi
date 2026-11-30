@@ -1,0 +1,67 @@
+# W23 selector child proof: awsGlue.
+# One estimate carrying 9 of the selector's 9 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 awsGlue children
+currency: USD
+locale: en_US
+services:
+  - code: awsEtlJobsAndDevelopmentEndpoints
+    region: us-east-2
+    set:
+      numberOfDPUsForApacheSpark: 10
+      durationForApacheSparkJob:
+        value: 100
+        unit: hr
+      durationForPythonShellJob:
+        value: 10
+        unit: hr
+      durationForInteractiveSession:
+        value: 10
+        unit: hr
+      durationForDevelopmentEndpoint:
+        value: 10
+        unit: hr
+  - code: awsEtlJobsFlexExecutionOption
+    region: us-east-2
+  - code: awsGlueEtlJobsMemoryOptimizedWorkers
+    region: us-east-2
+    set:
+      durationForMemoryOptimizedInteractiveSession:
+        value: 10
+        unit: min
+  - code: awsGlueEtlForRayJobsAndInteractiveSessions
+    region: us-east-2
+    set:
+      durationForRayInteractiveSession:
+        value: 10
+        unit: min
+  - code: awsGlueDataCatalogStorageRequests
+    region: us-east-2
+    set:
+      numberOfObjectsStored:
+        value: 1
+        unit: perMonth
+      numberOfAccessRequests:
+        value: 10
+        unit: perMonth
+  - code: awsGlueDataBrewInteractiveSessions
+    region: us-east-2
+  - code: awsGlueCrawlers
+    region: us-east-2
+    set:
+      durationForCrawl:
+        value: 1000
+        unit: min
+  - code: awsGlueDataCatalogOptimization
+    region: us-east-2
+    set:
+      durationForWorker:
+        value: 10
+        unit: min
+  - code: awsGlueDataCatalogStatistics
+    region: us-east-2
+    set:
+      durationForWorker:
+        value: 10
+        unit: min

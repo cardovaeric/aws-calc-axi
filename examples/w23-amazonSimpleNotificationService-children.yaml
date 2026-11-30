@@ -1,0 +1,42 @@
+# W23 selector child proof: amazonSimpleNotificationService.
+# One estimate carrying 2 of the selector's 2 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 amazonSimpleNotificationService children
+currency: USD
+locale: en_US
+services:
+  - code: standardTopics
+    region: us-east-2
+    set:
+      numberOfRequests:
+        value: 10
+        unit: millionPerMonth
+      numberOfHTTPNotifications:
+        value: 1
+        unit: millionPerMonth
+      numberOfEmailNotifications:
+        value: 1
+        unit: millionPerMonth
+      numberOfSQSNotifications:
+        value: 1
+        unit: millionPerMonth
+      aws_Lambda:
+        value: 1
+        unit: millionPerMonth
+  - code: fifoTopics
+    region: us-east-2
+    set:
+      numberOfRequests:
+        value: 10
+        unit: millionPerMonth
+      Average_message_size:
+        value: 4
+        unit: kb|NA
+      Number_of_subscriptions: 10
+      retentionperiod:
+        value: 4
+        unit: day
+      The_amount_of_outbound_payload_data_scanned_per_month:
+        value: 10
+        unit: gb|NA

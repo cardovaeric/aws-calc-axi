@@ -1,0 +1,61 @@
+# W23 selector child proof: amazonBedrockAgentCore.
+# One estimate carrying 7 of the selector's 7 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 amazonBedrockAgentCore children
+currency: USD
+locale: en_US
+services:
+  - code: agentCoreRuntime
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 10000
+      Average_session_duration_seconds: 300
+      IO_wait_time_percentage: 10
+      Average_vCPU_excluding_IO_wait: 2
+      Average_session_memory_GB: 8
+  - code: agentCoreGateway
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 100
+      Total_number_of_tools: 100
+      Average_search_API_requests_per_session: 100
+      Average_tool_invocations_per_session: 100
+  - code: agentCoreIdentity
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 100
+      Average_tool_invocations_per_session: 100
+      Average_tokens_per_tool: 100
+      Average_tokens_per_user: 100
+  - code: agentCoreBrowserTools
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 10000
+      Average_session_duration_seconds: 300
+      IO_wait_time_percentage: 10
+      vCPU_per_browser_session: 2
+      Memory_per_browser_session_GB: 8
+  - code: agentCoreCodeInterpreter
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 10000
+      Average_session_duration_seconds: 300
+      IO_wait_time_percentage: 10
+      vCPU_per_code_interpreter_session: 2
+      Memory_per_code_interpreter_session_GB: 8
+  - code: agentCoreMemory
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 10000
+      Average_turns_per_session: 5
+      Average_session_duration_seconds: 300
+  - code: agentCoreObservability
+    region: us-east-2
+    set:
+      sizeOfVendedLogsDataIngested:
+        value: 100
+        unit: gb|NA
+      Number_of_spans_per_month:
+        value: 100
+        unit: gb|NA

@@ -1,0 +1,20 @@
+# W23 blocked child: amazonS3StandardInfrequentAccess (selector amazonSimpleStorageServiceGroup).
+# The engine refuses this child today. Reproduce with:
+#   node bin/aws-calc-axi.js cost examples/w23-blocked-amazonS3StandardInfrequentAccess.yaml --full
+# The reason is recorded in analysis/PREPARED_CHILDREN.json.
+name: axi-e2e W23 blocked amazonS3StandardInfrequentAccess
+currency: USD
+locale: en_US
+services:
+  - code: amazonS3StandardInfrequentAccess
+    region: us-east-2
+    set:
+      s3IaStorageSize:
+        value: 100
+        unit: gb|month
+      s3IaPutRequests: 1000
+      s3IaGetRequests: 10000
+      s3IaLifecycleTransitionRequests: 100
+      s3IaDataRetrievalsSize:
+        value: 10
+        unit: gb|month

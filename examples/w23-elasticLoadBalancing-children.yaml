@@ -1,0 +1,86 @@
+# W23 selector child proof: elasticLoadBalancing.
+# One estimate carrying 4 of the selector's 4 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 elasticLoadBalancing children
+currency: USD
+locale: en_US
+services:
+  - code: applicationLoadBalancer
+    region: us-east-2
+    set:
+      numberOfApplicationLoadBalancers: 1
+      sizeOfBytesProcessedForLambdaFunctionTargets:
+        value: 10
+        unit: gb
+      sizeOfDataProcessedForEC2InstanceAndIPAddressTargets:
+        value: 100
+        unit: gb
+      averageNumberOfNewConnectionsPerALB:
+        value: 100
+        unit: perSecond
+      averageConnectionDuration:
+        value: 300
+        unit: sec
+      averageNumberOfRequestsPerALBPerSecond: 100
+      averageNumberOfRuleEvaluationsPerRequest: 2
+  - code: networkLoadBalancer
+    region: us-east-2
+    set:
+      numberOfNetworkLoadBalancers: 1
+      sizeOfProcessedDataPerNLBForTCP:
+        value: 100
+        unit: gb
+      averageNumberOfNewTCPConnections:
+        value: 100
+        unit: perSecond
+      averageTCPConnectionDuration:
+        value: 300
+        unit: sec
+      sizeOfDataProcessedPerNLBForUDP:
+        value: 10
+        unit: gb
+      averageNumberOfNewUDPFlows:
+        value: 10
+        unit: perSecond
+      averageUDPFlowduration:
+        value: 300
+        unit: sec
+      sizeOfDataProcessedPerNLBForTLS:
+        value: 10
+        unit: gb
+      averageNumberOfNewTLSConnections:
+        value: 10
+        unit: perSecond
+      averageDurationForTLSConnection:
+        value: 300
+        unit: sec
+      sizeOfDataProcessedPerNLBForMTLS:
+        value: 10
+        unit: gb
+      averageNumberOfNewMTLSConnections:
+        value: 10
+        unit: perSecond
+      averageDurationForMTLSConnection:
+        value: 300
+        unit: sec
+  - code: gatewayLoadBalancer
+    region: us-east-2
+    set:
+      numberOfGatewayAZs: 1
+      sizeOfProcessedDataPerGLB:
+        value: 100
+        unit: gb
+      averageNumberOfNewGLBConnections:
+        value: 100
+        unit: perSecond
+      averageGLBConnectionDuration:
+        value: 300
+        unit: sec
+      numberOfGatewayLoadBalancerEndpoints: 1
+  - code: classicLoadBalancer
+    region: us-east-2
+    set:
+      sizeOfDataProcessedPerCLB:
+        value: 100
+        unit: gb|hour

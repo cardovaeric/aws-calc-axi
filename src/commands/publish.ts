@@ -18,7 +18,7 @@ import {
 } from "../verify.ts";
 import type { BuildResult } from "../estimate/builder.ts";
 import type { EstimateSpec } from "../estimate/spec.ts";
-import { canonicalPayload } from "../contract.ts";
+import { pricedConfigurationHash, PRICED_CONFIGURATION_VERSION } from "../contract.ts";
 import type { Estimate } from "../contract.ts";
 import { withLiveEncodingUndone } from "../live-text.ts";
 import { savedKeyFromUrl } from "../endpoints.ts";
@@ -100,18 +100,25 @@ export interface PublicationReceipt {
   estimate: string;
   specHash: string;
   /**
-   * Hash of the exact estimate payload that was published. Link reuse needs
-   * both hashes: a spec-only hash cannot tell that the engine's wire format
-   * changed (for example a component's saved value), so it would silently
-   * re-verify a stale link.
+   * Hash of the priced configuration that was published (see
+   * `pricedConfiguration`). Link reuse needs both hashes: a spec-only hash
+   * cannot tell that the engine's wire format changed (for example a
+   * component's saved value), so it would silently re-verify a stale link.
    */
   payloadHash?: string;
+  /**
+   * Which projection `payloadHash` covers. Absent means version 1, the whole
+   * saved payload including display text, which no current build can match:
+   * a reader that compares hashes must check this first.
+   */
+  payloadVersion?: number;
   url: string;
   savedKey: string;
   /**
    * Where this link came from. `published` is a fresh POST; `reused-receipt` is
-   * the link already recorded at this receipt path with matching hashes;
-   * `existing-link` is a link named with `--reuse` or re-read by
+   * the link already recorded at this receipt path, either because both hashes
+   * still match or because the link's own payload still holds this priced
+   * configuration; `existing-link` is a link named with `--reuse` or re-read by
    * `verify --receipt`. Absent on receipts written before this field existed;
    * the honest default for those is "we posted it".
    */
@@ -241,23 +248,6 @@ export interface PublishOptions {
 function specHashOf(spec: EstimateSpec): string {
   const canonical = JSON.stringify(spec, Object.keys(spec).sort());
   return createHash("sha256").update(canonical).digest("hex").slice(0, 16);
-}
-
-/**
- * Hash of the payload's configuration.
- *
- * `canonicalPayload` drops the parts that change between a local build and the
- * stored copy of the same estimate (the build timestamp, the server estimate id,
- * and the random key the save assigns to every service and group), so two
- * builds of one spec hash the same and a link can be matched to the spec it
- * really holds. A spec-only hash cannot tell that the engine's wire format
- * changed, which is why both hashes are recorded.
- */
-function payloadHashOf(estimate: Estimate): string {
-  return createHash("sha256")
-    .update(JSON.stringify(canonicalPayload(estimate)))
-    .digest("hex")
-    .slice(0, 16);
 }
 
 async function previousReceipt(path: string): Promise<PublicationReceipt | undefined> {
@@ -438,7 +428,8 @@ async function assembleReceipt(options: {
   const draft: Omit<PublicationReceipt, "verdict"> = {
     estimate: spec.name,
     specHash: options.specHash,
-    payloadHash: payloadHashOf(result.estimate),
+    payloadHash: pricedConfigurationHash(result.estimate),
+    payloadVersion: PRICED_CONFIGURATION_VERSION,
     url: evidence.url,
     savedKey: evidence.savedKey,
     origin: evidence.origin,
@@ -465,30 +456,50 @@ async function assembleReceipt(options: {
 }
 
 /**
- * Refuse a link whose stored payload is not the payload this spec builds.
+ * Refuse a link whose stored payload does not hold the priced configuration this
+ * spec builds.
  *
  * A receipt is evidence about one configuration. Without this check a link from
  * any estimate could be re-read, diffed against an unrelated spec, and written
  * up as coverage it never had.
  *
- * The stored copy is hashed with live's HTML encoding of `configSummary` undone
- * (`&` arrives as `&amp;`, see analysis/FINDINGS.md section 27). The local
- * payload is hashed exactly as built. Without this the SES link - the payload
- * here is byte-identical otherwise - would be refused as a different
- * configuration and could never be re-read.
+ * The comparison is `pricedConfiguration`: the components, the money they
+ * produce, and the currency. It is not the display text, so a renamed fixture or
+ * a relabelled service can still be re-read - and the re-read still diffs every
+ * rendered label, so nothing about presentation goes unchecked.
+ *
+ * The stored copy is hashed with live's HTML encoding undone (`&` arrives as
+ * `&amp;`, see analysis/FINDINGS.md section 27). The local payload is hashed
+ * exactly as built.
  */
-function assertSameConfiguration(
+export function assertSameConfiguration(
   savedKey: string,
   local: Estimate,
   stored: Estimate
 ): void {
-  const remoteHash = payloadHashOf(withLiveEncodingUndone(stored));
-  const localHash = payloadHashOf(local);
+  const remoteHash = pricedConfigurationHash(withLiveEncodingUndone(stored));
+  const localHash = pricedConfigurationHash(local);
   if (remoteHash !== localHash) {
     throw new Error(
-      `refusing link ${savedKey}: its payload is ${remoteHash} but this spec builds ${localHash}. ` +
+      `refusing link ${savedKey}: its priced configuration is ${remoteHash} but this spec builds ${localHash}. ` +
         `Reuse only covers one configuration; publish a new link instead`
     );
+  }
+}
+
+/**
+ * Whether the link still holds this configuration, without throwing.
+ *
+ * Used only to decide whether a publish can reuse the link its receipt already
+ * records. A network failure means "cannot confirm", and the caller posts a new
+ * link rather than inventing evidence.
+ */
+async function linkHoldsConfiguration(url: string, local: Estimate): Promise<boolean> {
+  try {
+    await evidenceForExistingLink(url, local);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -524,7 +535,7 @@ export async function runPublish(options: PublishOptions): Promise<{
   });
   const result = await buildFromSpec(spec, options.flags);
   const specHash = specHashOf(spec);
-  const payloadHash = payloadHashOf(result.estimate);
+  const payloadHash = pricedConfigurationHash(result.estimate);
   if (options.oracle && options.oracleEditor) {
     throw new Error("use either --oracle or --oracle-editor, not both");
   }
@@ -533,14 +544,27 @@ export async function runPublish(options: PublishOptions): Promise<{
     options.receiptPath && !options.forcePublish
       ? await previousReceipt(options.receiptPath)
       : undefined;
-  const receiptReuse =
-    !options.reuseUrl &&
-    previous &&
+  // Two ways to reuse the link a receipt already records, and both are about the
+  // priced configuration rather than the fixture text:
+  //
+  // - both hashes still match: nothing to check, no read needed;
+  // - they do not (a rename moves `specHash`, and a receipt minted before
+  //   `payloadVersion` 2 cannot be compared at all): ask the link itself. The
+  //   same `assertSameConfiguration` that guards `--reuse` decides, so a fixture
+  //   rename re-reads its own link instead of spending a new one, and a changed
+  //   component or price still posts.
+  const hashesMatch =
+    previous !== undefined &&
     previous.specHash === specHash &&
-    previous.payloadHash === payloadHash &&
-    previous.url
+    previous.payloadVersion === PRICED_CONFIGURATION_VERSION &&
+    previous.payloadHash === payloadHash;
+  const receiptReuse = !options.reuseUrl && previous?.url
+    ? hashesMatch
       ? previous
-      : undefined;
+      : (await linkHoldsConfiguration(previous.url, result.estimate))
+        ? previous
+        : undefined
+    : undefined;
 
   const publication: PublicationEvidence = options.reuseUrl
     ? await evidenceForExistingLink(options.reuseUrl, result.estimate)

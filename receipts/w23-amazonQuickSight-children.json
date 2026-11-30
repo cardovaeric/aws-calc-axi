@@ -1,10 +1,11 @@
 {
   "estimate": "axi-e2e W23 amazonQuickSight children",
   "specHash": "1564ef2f7a69d61b",
-  "payloadHash": "a0bc57dc70ec6ef0",
+  "payloadHash": "e667bb49c57f284c",
+  "payloadVersion": 2,
   "url": "https://calculator.aws/#/estimate?id=9d133844638e4f33e512e453d7a8d36c44c2092a",
   "savedKey": "9d133844638e4f33e512e453d7a8d36c44c2092a",
-  "origin": "published",
+  "origin": "reused-receipt",
   "publishedAt": "2026-11-30T08:18:31.367Z",
   "expires": "2027-11-30",
   "native": {
@@ -85,7 +86,7 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T08:18:34.525Z"
+    "capturedAt": "2026-11-30T09:37:10.276Z"
   },
   "oracle": {
     "kind": "editor-recompute",
@@ -127,7 +128,7 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T08:18:35.479Z"
+      "capturedAt": "2026-11-30T09:37:11.146Z"
     },
     "mismatches": [],
     "verdict": "pass",

@@ -570,6 +570,21 @@ export const LEDGER: LedgerEntry[] = [
       "the parent form carries all 15 children in one estimate; a 15-service top-level estimate is truncated by the live page at 10 rows, so the parent shape is what makes the full set renderable",
   },
   {
+    id: "p0-ec2-advanced-use2",
+    service: "ec2Enhancement (4 rows: compute savings, on-demand, standard reserved, and compute savings with EBS and detailed monitoring)",
+    template: "template",
+    region: "us-east-2",
+    fixture:
+      "t4g.nano at the live defaults: compute savings 3yr no upfront, on-demand, standard reserved 1yr all upfront, and compute savings with 100 GB gp3 and detailed monitoring",
+    specPath: "examples/ec2-advanced.yaml",
+    receiptPath: "receipts/p0-ec2-advanced.json",
+    expectedMonthlyCents: 1623,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "four EC2 advanced-pricing strategies in one estimate; the editor recompute agrees row by row (1.53, 3.07, 22.00 upfront, 11.63). eC2Next shares the same maths but has no live page; its native figures and the reason are in receipts/ec2-next-render-probe.json",
+  },
+  {
     id: "w10-step2-rds-family-use2",
     service:
       "amazonAuroraMySQLCompatible + amazonRDSAuroraPostgreSQLCompatibleDB + amazonRDSMariaDB + amazonRDSMySQLDB + amazonRDSPostgreSQLDB + amazonRdsCustomForSqlServer + amazonRdsForDb2 + amazonRdsForOutposts",

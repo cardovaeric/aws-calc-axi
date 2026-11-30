@@ -37,7 +37,7 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 
 | # | Priority | Service | Kind | Components | Selector proved | Next action |
 | ---: | --- | --- | --- | ---: | --- | --- |
-| 1 | P0 | amazonEc2DedicatedHosts | service | 30 | - | Add fixtures and a rendered receipt |
+| 1 | P0 | amazonEc2DedicatedHosts | service | 30 | - | Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form); a research probe is the only possible evidence |
 | 2 | P2 | amazonCodeWhisperer | service | 5 | - | Add fixtures and a rendered receipt |
 | 3 | P2 | amazonTranscribeMedical | service | 5 | - | Add fixtures and a rendered receipt |
 | 4 | P2 | aWSDataTransfer | service | 5 | - | Add fixtures and a rendered receipt |

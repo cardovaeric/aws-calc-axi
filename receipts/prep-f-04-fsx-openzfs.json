@@ -1,0 +1,239 @@
+{
+  "estimate": "axi-e2e Prep F 04 FSx OpenZFS",
+  "specHash": "87712f34b8984497",
+  "payloadHash": "4aed1b38690d54bb",
+  "url": "https://calculator.aws/#/estimate?id=8d93511190c91dc3badfec2167bb6a39865b5981",
+  "savedKey": "8d93511190c91dc3badfec2167bb6a39865b5981",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:52:35.409Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 1024.06,
+    "upfront": 0,
+    "total12m": 12288.72,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonFSxForOpenZfs",
+        "template": "SingleAZ2",
+        "region": "us-east-2",
+        "monthly": 131.78,
+        "upfront": 0,
+        "summary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)"
+      },
+      {
+        "code": "amazonFSxForOpenZfs",
+        "template": "SSD Storage",
+        "region": "us-east-2",
+        "monthly": 214.98,
+        "upfront": 0,
+        "summary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)"
+      },
+      {
+        "code": "amazonFSxForOpenZfs",
+        "template": "Multi-AZ",
+        "region": "us-east-2",
+        "monthly": 373.06,
+        "upfront": 0,
+        "summary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)"
+      },
+      {
+        "code": "amazonFSxForOpenZfs",
+        "template": "Multi-AZ_IntelligentTiering",
+        "region": "us-east-2",
+        "monthly": 304.24,
+        "upfront": 0,
+        "summary": "Intelligent-Tiering Storage used (1024 GB), Desired aggregate throughput (320 MB/s), SSD Read Cache (User-provisioned), User-Provisioned SSD Read Cache (100 GB per month), Average read requests (1000 per day), Average write requests (1000 per day), Backup storage (100 GB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonFSxForOpenZfs",
+        "monthly": 131.78,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSxForOpenZfs",
+        "monthly": 214.98,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSxForOpenZfs",
+        "monthly": 373.06,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSxForOpenZfs",
+        "monthly": 304.24,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 1024.06,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=8d93511190c91dc3badfec2167bb6a39865b5981",
+    "title": "axi-e2e Prep F 04 FSx OpenZFS",
+    "monthly": "1,024.06 USD",
+    "upfront": "0.00 USD",
+    "annual": "12,288.72 USD",
+    "monthlyValue": 1024.06,
+    "upfrontValue": 0,
+    "annualValue": 12288.72,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "8d93511190c91dc3badfec2167bb6a39865b5981",
+    "services": [
+      {
+        "name": "Amazon FSx for OpenZFS",
+        "upfront": "0.00 USD",
+        "monthly": "131.78 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon FSx for OpenZFS",
+        "upfront": "0.00 USD",
+        "monthly": "214.98 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon FSx for OpenZFS",
+        "upfront": "0.00 USD",
+        "monthly": "373.06 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon FSx for OpenZFS",
+        "upfront": "0.00 USD",
+        "monthly": "304.24 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Intelligent-Tiering Storage used (1024 GB), Desired aggregate throughput (320 MB/s), SSD Read Cache (User-provisioned), User-Provisioned SSD Read Cache (100 GB per month), Average read requests (1000 per day), Average write requests (1000 per day), Backup storage (100 GB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:52:38.727Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=8d93511190c91dc3badfec2167bb6a39865b5981",
+    "savedKey": "8d93511190c91dc3badfec2167bb6a39865b5981",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=8d93511190c91dc3badfec2167bb6a39865b5981",
+      "title": "axi-e2e Prep F 04 FSx OpenZFS",
+      "monthly": "1,024.06 USD",
+      "upfront": "0.00 USD",
+      "annual": "12,288.72 USD",
+      "monthlyValue": 1024.06,
+      "upfrontValue": 0,
+      "annualValue": 12288.72,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 1024.06,
+      "loadedEstimateId": "8d93511190c91dc3badfec2167bb6a39865b5981",
+      "services": [
+        {
+          "name": "Amazon FSx for OpenZFS",
+          "upfront": "0.00 USD",
+          "monthly": "131.78 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon FSx for OpenZFS",
+          "upfront": "0.00 USD",
+          "monthly": "214.98 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon FSx for OpenZFS",
+          "upfront": "0.00 USD",
+          "monthly": "373.06 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon FSx for OpenZFS",
+          "upfront": "0.00 USD",
+          "monthly": "304.24 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Intelligent-Tiering Storage used (1024 GB), Desired aggregate throughput (320 MB/s), SSD Read Cache (User-provisioned), User-Provisioned SSD Read Cache (100 GB per month), Average read requests (1000 per day), Average write requests (1000 per day), Backup storage (100 GB)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:52:39.575Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 1024.06,
+      "serviceRowsMonthly": 1024.06,
+      "stateTotalMonthly": 1024.06,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep F 04 FSx OpenZFS",
+    "monthly": 1024.06,
+    "upfront": 0,
+    "annual": 12288.72,
+    "services": [
+      {
+        "name": "Amazon FSx for OpenZFS",
+        "monthly": 131.78,
+        "region": "US East (Ohio)",
+        "configSummary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)"
+      },
+      {
+        "name": "Amazon FSx for OpenZFS",
+        "monthly": 214.98,
+        "region": "US East (Ohio)",
+        "configSummary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)"
+      },
+      {
+        "name": "Amazon FSx for OpenZFS",
+        "monthly": 373.06,
+        "region": "US East (Ohio)",
+        "configSummary": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)"
+      },
+      {
+        "name": "Amazon FSx for OpenZFS",
+        "monthly": 304.24,
+        "region": "US East (Ohio)",
+        "configSummary": "Intelligent-Tiering Storage used (1024 GB), Desired aggregate throughput (320 MB/s), SSD Read Cache (User-provisioned), User-Provisioned SSD Read Cache (100 GB per month), Average read requests (1000 per day), Average write requests (1000 per day), Backup storage (100 GB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

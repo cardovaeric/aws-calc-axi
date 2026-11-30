@@ -1792,6 +1792,37 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "slice F bundle 03: four single-AZ ONTAP cards so each storage and throughput capacity reading shows as its own row",
   },
+  {
+    id: "prep-f-04-fsx-openzfs-use2",
+    service: "amazonFSxForOpenZfs",
+    template: "SingleAZ2 + SSD Storage + Multi-AZ + Multi-AZ_IntelligentTiering",
+    region: "us-east-2",
+    fixture:
+      "prep F 04: four OpenZFS cards, single-AZ, SSD storage, multi-AZ and multi-AZ intelligent tiering, 1,024.06 monthly",
+    specPath: "examples/prep-f-04-fsx-openzfs.yaml",
+    receiptPath: "receipts/prep-f-04-fsx-openzfs.json",
+    expectedMonthlyCents: 102406,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 04: four OpenZFS deployment shapes so storage capacity and throughput capacity pricing are separated per shape",
+  },
+  {
+    id: "prep-f-05-kinesis-use2",
+    service: "amazonKinesisDataStreams (On-Demand, On-Demand Advantage, provisioned)",
+    template:
+      "amazonKinesisDataStreamsOnDemand + amazonKinesisDataStreamsOnDemandAdvantage + amazonKinesisDataStreams",
+    region: "us-east-2",
+    fixture:
+      "prep F 05: three Kinesis Data Streams modes, the Advantage row at 215,580.96 driven by the definition 64,161 GB/month 25 MB/s ingest minimum and seven-day retention; 222,005.41 monthly",
+    specPath: "examples/prep-f-05-kinesis.yaml",
+    receiptPath: "receipts/prep-f-05-kinesis.json",
+    expectedMonthlyCents: 22200541,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 05: the preparer flagged the Advantage figure as worth checking rather than assuming; the read-only page and the editor recompute both return 215,580.96 on that row, so the number is live's own and not a maths artefact of ours",
+  },
 ];
 
 /**

@@ -1,0 +1,15 @@
+# Fallback-slice bundle 4: AWS Elemental MediaTailor channel assembly, 730
+# basic plus 730 standard channel hours. The two ad-insertion tiers are labels
+# no price file carries and price 0 through the tier fallback, so channel
+# assembly bills 328.50, matching live. Live also hides the ad-insertion card;
+# this repo still lists its defaults (100 viewers, 28 ads) in the summary, a
+# known adjacent divergence that does not change the cost.
+name: axi-e2e fallback MediaTailor 730 channel hours
+currency: USD
+locale: en_US
+services:
+  - code: awsElementalMediaTailor
+    region: us-east-2
+    set:
+      channelAssembly: 730
+      channelAssemblyStandard: 730

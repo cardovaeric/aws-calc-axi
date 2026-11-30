@@ -22,7 +22,13 @@
     "unbundledRows": 12,
     "noLivePageRows": 0,
     "bundles": 8,
-    "rowsWithZeroNativeCost": 6
+    "rowsWithZeroNativeCost": 7,
+    "fixtures": 8,
+    "bundlesPriced": 5,
+    "bundlesRefused": 3,
+    "entries": 78,
+    "entriesPriced": 75,
+    "entriesRefused": 3
   },
   "bundles": [
     {
@@ -49,16 +55,17 @@
         "awsSystemsManagerIncidentManager"
       ],
       "whyThisPosition": "Plainest rows in slice B: one card, one to four scalar inputs, one price meter each. All native figures are nonzero and were recomputed from the live definition data. Publish first.",
-      "index": 1
+      "index": 1,
+      "status": "priced",
+      "substitutions": 0,
+      "entriesPricedIndividually": 10,
+      "entriesRefusedIndividually": 0
     },
     {
       "fixture": "examples/prep-b-02.yaml",
       "estimate": "axi-e2e Prep B 02",
       "entries": 10,
-      "servicesPriced": 10,
-      "monthly": 9.7,
-      "upfront": 0,
-      "total12m": 116.4,
+      "servicesPriced": 0,
       "currency": "USD",
       "publishOracle": "--oracle",
       "oracleReason": "No data transfer table in this bundle.",
@@ -75,16 +82,25 @@
         "rekognitionStreamingVideoEvents"
       ],
       "whyThisPosition": "Amazon Comprehend children plus topic modeling and Rekognition streaming video. Same tiered-per-unit shape; the sync/async document pairs and the event-type multiplier are the only moving parts.",
-      "index": 2
+      "index": 2,
+      "status": "refused",
+      "refusal": {
+        "message": "no price for metered unit \"Live Streams per Minutes Processed\" in US East (Ohio) (mapping definition \"rekognition\"); component \"StreamingFaceSearchRate\" in rekognitionStreamingVideoEvents/amazonRekognitionVideo requires it",
+        "meter": "Live Streams per Minutes Processed",
+        "regionName": "US East (Ohio)",
+        "mapping": "rekognition",
+        "component": "StreamingFaceSearchRate",
+        "service": "rekognitionStreamingVideoEvents",
+        "template": "amazonRekognitionVideo"
+      },
+      "entriesPricedIndividually": 9,
+      "entriesRefusedIndividually": 1
     },
     {
       "fixture": "examples/prep-b-03.yaml",
       "estimate": "axi-e2e Prep B 03",
       "entries": 11,
-      "servicesPriced": 11,
-      "monthly": 276.03,
-      "upfront": 0,
-      "total12m": 3312.36,
+      "servicesPriced": 0,
       "currency": "USD",
       "publishOracle": "--oracle",
       "oracleReason": "No data transfer table in this bundle.",
@@ -102,7 +118,19 @@
         "awsDeviceFarm"
       ],
       "whyThisPosition": "Frequency inputs with per-month and thousand/million units, plus two duration-shaped Step Functions workflows and one Device Farm desktop card.",
-      "index": 3
+      "index": 3,
+      "status": "refused",
+      "refusal": {
+        "message": "no price for metered unit \"androidPayAsYouGo\" in US West (Oregon) (mapping definition \"devicefarm\"); component \"DeviceSlotPrice\" in awsDeviceFarm/template_0 requires it",
+        "meter": "androidPayAsYouGo",
+        "regionName": "US West (Oregon)",
+        "mapping": "devicefarm",
+        "component": "DeviceSlotPrice",
+        "service": "awsDeviceFarm",
+        "template": "template_0"
+      },
+      "entriesPricedIndividually": 10,
+      "entriesRefusedIndividually": 1
     },
     {
       "fixture": "examples/prep-b-04.yaml",
@@ -128,13 +156,17 @@
         "awsSystemsManagerDistributor"
       ],
       "whyThisPosition": "Duration and million-unit inputs. Glue version dropdowns use hashed metered unit ids, so those two rows are the ones to check first if the page disagrees.",
-      "index": 4
+      "index": 4,
+      "status": "priced",
+      "substitutions": 0,
+      "entriesPricedIndividually": 10,
+      "entriesRefusedIndividually": 0
     },
     {
       "fixture": "examples/prep-b-05.yaml",
       "estimate": "axi-e2e Prep B 05",
       "entries": 10,
-      "servicesPriced": 9,
+      "servicesPriced": 10,
       "monthly": 267.17,
       "upfront": 0,
       "total12m": 3206.04,
@@ -154,7 +186,17 @@
         "amazonAuroraBackup"
       ],
       "whyThisPosition": "Session-shaped inputs with percent and decimal vCPU/memory values, plus Stability AI's pricing combo and Nova Canvas dropdowns.",
-      "index": 5
+      "index": 5,
+      "status": "priced",
+      "substitutions": 1,
+      "substitutionsByReason": {
+        "exempt-live-zero": 0,
+        "variant-mapping": 1,
+        "hidden-operand": 0,
+        "tier-fallback": 0
+      },
+      "entriesPricedIndividually": 10,
+      "entriesRefusedIndividually": 0
     },
     {
       "fixture": "examples/prep-b-06.yaml",
@@ -178,7 +220,11 @@
         "classicLoadBalancer"
       ],
       "whyThisPosition": "Column-form inputs (Chime outbound/text), per-region Chime pricing limited to us-east-1, Carrier IP in a Wavelength zone, and the Classic Load Balancer two-card form.",
-      "index": 6
+      "index": 6,
+      "status": "priced",
+      "substitutions": 0,
+      "entriesPricedIndividually": 8,
+      "entriesRefusedIndividually": 0
     },
     {
       "fixture": "examples/prep-b-07.yaml",
@@ -203,16 +249,17 @@
         "snowballEdgeStorageOptimizedDataTransferOnly"
       ],
       "whyThisPosition": "S3 Express One Zone byte-sized inputs, S3 Object Lambda Lambda duration and memory, and the five medical APIs whose card 0 selects sync/async before the document cards render.",
-      "index": 7
+      "index": 7,
+      "status": "priced",
+      "substitutions": 0,
+      "entriesPricedIndividually": 9,
+      "entriesRefusedIndividually": 0
     },
     {
       "fixture": "examples/prep-b-08.yaml",
       "estimate": "axi-e2e Prep B 08",
       "entries": 10,
-      "servicesPriced": 5,
-      "monthly": 97752.04,
-      "upfront": 0,
-      "total12m": 1173024.48,
+      "servicesPriced": 0,
       "currency": "USD",
       "publishOracle": "--oracle-editor",
       "oracleReason": "The bundle carries dataTransferV2 rows, which the read-only share page drops; the editor recompute is the oracle.",
@@ -229,7 +276,19 @@
         "appSyncRealTime"
       ],
       "whyThisPosition": "Lowest-confidence bundle. ProServe prices 0 because the live priceDisplay uses costType Year 1, AppSync caching/data transfer/real time use pricingCombos and four frequency inputs, MDC only prices through its renewal meter (the first-year meters are absent from the live map), and the DRS drill definition carries a fixed placeholder price.",
-      "index": 8
+      "index": 8,
+      "status": "refused",
+      "refusal": {
+        "message": "no price for metered unit \"Compute 1 Year T1\" in US East (N. Virginia) (mapping definition \"mdc\"); component \"racks_price_t1\" in amazonTechnic/Technic requires it",
+        "meter": "Compute 1 Year T1",
+        "regionName": "US East (N. Virginia)",
+        "mapping": "mdc",
+        "component": "racks_price_t1",
+        "service": "amazonTechnic",
+        "template": "Technic"
+      },
+      "entriesPricedIndividually": 9,
+      "entriesRefusedIndividually": 1
     }
   ],
   "services": [
@@ -252,7 +311,9 @@
         }
       },
       "configuration": "Number of API Requests (1000000 exact number)",
-      "note": "Frequency unit perMonth means an exact count, which is the live exact-number option."
+      "note": "Frequency unit perMonth means an exact count, which is the live exact-number option.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "novaReel",
@@ -269,7 +330,9 @@
       "set": {
         "Number_of_videos_generated_in_a_month": 10
       },
-      "configuration": "Number of videos generated in a month (10)"
+      "configuration": "Number of videos generated in a month (10)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "rekognitionFaceLiveness",
@@ -286,7 +349,9 @@
       "set": {
         "Numberoffacelivenesscheckspermonth": 1000
       },
-      "configuration": "Number of face liveness checks per month (1000)"
+      "configuration": "Number of face liveness checks per month (1000)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "s3AccessGrants",
@@ -303,7 +368,9 @@
       "set": {
         "numberofrequests_S3": 100000
       },
-      "configuration": "Number of AccessGrants Requests (100000)"
+      "configuration": "Number of AccessGrants Requests (100000)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "justInTimeNodeAccess",
@@ -320,7 +387,9 @@
       "set": {
         "justInTime_numberOfhours": 100
       },
-      "configuration": "Number of System Manager managed node hours (100)"
+      "configuration": "Number of System Manager managed node hours (100)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "textEmbeddings",
@@ -340,7 +409,9 @@
           "unit": "millionPerMonth"
         }
       },
-      "configuration": "Number of Input tokens (1 million per month)"
+      "configuration": "Number of Input tokens (1 million per month)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "titanTextEmbeddingsV2",
@@ -360,7 +431,9 @@
           "unit": "millionPerMonth"
         }
       },
-      "configuration": "Number of Input tokens (1 million per month)"
+      "configuration": "Number of Input tokens (1 million per month)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "amazonQuickSightAnomalyDetection",
@@ -380,7 +453,9 @@
           "unit": "perMonth"
         }
       },
-      "configuration": "Number of Metrics (1000 per month)"
+      "configuration": "Number of Metrics (1000 per month)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "webApps",
@@ -398,7 +473,9 @@
         "numberOfWebApps": 2
       },
       "configuration": "Total number of web app units (2)",
-      "note": "365.00 per web app unit per month, so 2 units is 730.00."
+      "note": "365.00 per web app unit per month, so 2 units is 730.00.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsSystemsManagerIncidentManager",
@@ -415,7 +492,9 @@
       "set": {
         "numberOfResponsePlans": 1
       },
-      "configuration": "Response plans (1), Hours per response plan (730 per month)"
+      "configuration": "Response plans (1), Hours per response plan (730 per month)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "targetedSentiment",
@@ -433,7 +512,9 @@
         "CustomerComments_async_targeted": 100,
         "CustomerChars_async_targeted": 500
       },
-      "configuration": "Number of documents asynchronous (100), Average characters in a document asynchronous (500)"
+      "configuration": "Number of documents asynchronous (100), Average characters in a document asynchronous (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "containsPii",
@@ -452,7 +533,9 @@
         "CustomerChars_sync_PII_cp": 500
       },
       "configuration": "Number of documents (10000), Average characters in a document (500)",
-      "note": "0.10 for 10,000 documents of 500 characters. The same definition prices 0.00 at 100 documents, so keep the larger count when publishing."
+      "note": "0.10 for 10,000 documents of 500 characters. The same definition prices 0.00 at 100 documents, so keep the larger count when publishing.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "entityRecognition",
@@ -471,7 +554,9 @@
         "CustomerComments_sync_entity": 100,
         "CustomerChars_sync_entity": 500
       },
-      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)"
+      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "languageDetection",
@@ -490,7 +575,9 @@
         "CustomerComments_sync_language": 100,
         "CustomerChars_sync_language": 500
       },
-      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)"
+      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "piiDetection",
@@ -509,7 +596,9 @@
         "CustomerComments_sync_PII": 100,
         "CustomerChars_sync_PII": 500
       },
-      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)"
+      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "sentimentAnalysis",
@@ -528,7 +617,9 @@
         "CustomerComments_sync_senti": 100,
         "CustomerChars_sync_senti": 500
       },
-      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)"
+      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "syntaxAnalysis",
@@ -547,7 +638,9 @@
         "CustomerComments_sync_synt": 100,
         "CustomerChars_sync_synt": 500
       },
-      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)"
+      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "eventDetectionPerEventType",
@@ -566,7 +659,9 @@
         "Chars_Event": 500,
         "eventTypes": 5
       },
-      "configuration": "Number of documents (100), Average characters in a document (500), Number of event types (5)"
+      "configuration": "Number of documents (100), Average characters in a document (500), Number of event types (5)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "comprehendTopicModeling",
@@ -587,7 +682,9 @@
         },
         "jobsPerMonth": 10
       },
-      "configuration": "Documents size per job (1 MB), Jobs per month (10)"
+      "configuration": "Documents size per job (1 MB), Jobs per month (10)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "rekognitionStreamingVideoEvents",
@@ -599,13 +696,22 @@
       "estimate": "axi-e2e Prep B 02",
       "region": "us-east-2",
       "template": "amazonRekognitionVideo",
-      "monthly": 0.82,
-      "upfront": 0,
       "set": {
         "StreaminglabelDetectionMin": 100,
         "StreamingFaceSearchMin": 100
       },
-      "configuration": "Minutes of streaming video processed with label detection API per month (100)"
+      "configuration": "Minutes of streaming video processed with label detection API per month (100)",
+      "status": "refused",
+      "refusal": {
+        "message": "no price for metered unit \"Live Streams per Minutes Processed\" in US East (Ohio) (mapping definition \"rekognition\"); component \"StreamingFaceSearchRate\" in rekognitionStreamingVideoEvents/amazonRekognitionVideo requires it",
+        "meter": "Live Streams per Minutes Processed",
+        "regionName": "US East (Ohio)",
+        "mapping": "rekognition",
+        "component": "StreamingFaceSearchRate",
+        "service": "rekognitionStreamingVideoEvents",
+        "template": "amazonRekognitionVideo"
+      },
+      "substitutions": 0
     },
     {
       "code": "generativeTextToSpeech",
@@ -626,7 +732,9 @@
         },
         "Number_of_characters_per_request": 500
       },
-      "configuration": "Number of requests (Generative Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)"
+      "configuration": "Number of requests (Generative Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "longFormTextToSpeech",
@@ -647,7 +755,9 @@
         },
         "Number_of_characters_per_request": 500
       },
-      "configuration": "Number of requests (Long-form Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)"
+      "configuration": "Number of requests (Long-form Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "neuralTextToSpeech",
@@ -668,7 +778,9 @@
         },
         "Number_of_characters_per_request_ntts": 500
       },
-      "configuration": "Number of requests (Neural Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)"
+      "configuration": "Number of requests (Neural Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "standardTextToSpeechTts",
@@ -689,7 +801,9 @@
         },
         "Number_of_characters_per_request": 500
       },
-      "configuration": "Number of requests (Standard Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)"
+      "configuration": "Number of requests (Standard Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "locationServiceServiceResources",
@@ -709,7 +823,9 @@
           "unit": "perMonth"
         }
       },
-      "configuration": "Resource create, read, update, delete, or list requests (1000 per month)"
+      "configuration": "Resource create, read, update, delete, or list requests (1000 per month)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "locationServiceMaps",
@@ -737,7 +853,9 @@
           "unit": "perMonth"
         }
       },
-      "configuration": "Dynamic Maps (1000 per month), Static Maps (1000 per month), Open Data Dynamic Maps (1000 per month)"
+      "configuration": "Dynamic Maps (1000 per month), Static Maps (1000 per month), Open Data Dynamic Maps (1000 per month)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "locationServiceTracking",
@@ -769,7 +887,9 @@
           "unit": "perMonth"
         }
       },
-      "configuration": "Positions written (1000 per month), Positions read (1000 per month), Devices deleted (10 per month), Position integrity evaluated (100 per month)"
+      "configuration": "Positions written (1000 per month), Positions read (1000 per month), Devices deleted (10 per month), Position integrity evaluated (100 per month)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "locationServiceGeofencing",
@@ -805,7 +925,9 @@
           "unit": "perMonth"
         }
       },
-      "configuration": "Positions evaluated* (1000 per month), Geofences created, deleted or described (10 per month), Geofence list requests (100 per month), Geofence-months stored (10 per month), Geofence event forecast requested (10 per month)"
+      "configuration": "Positions evaluated* (1000 per month), Geofences created, deleted or described (10 per month), Geofence list requests (100 per month), Geofence-months stored (10 per month), Geofence event forecast requested (10 per month)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "stepFunctionStandard",
@@ -826,7 +948,9 @@
         },
         "stateTransition": 10
       },
-      "configuration": "Workflow requests (100000 per month), State transitions per workflow (10)"
+      "configuration": "Workflow requests (100000 per month), State transitions per workflow (10)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "stepFunctionExpress",
@@ -851,7 +975,9 @@
           "unit": "mb"
         }
       },
-      "configuration": "Workflow requests (100000 per month), Duration of each workflow (500), Memory consumed by each workflow (64 MB)"
+      "configuration": "Workflow requests (100000 per month), Duration of each workflow (500), Memory consumed by each workflow (64 MB)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsDeviceFarm",
@@ -863,8 +989,6 @@
       "estimate": "axi-e2e Prep B 03",
       "region": "us-west-2",
       "template": "template_0",
-      "monthly": 175,
-      "upfront": 0,
       "set": {
         "DeviceOS": "android",
         "usageType": "PayAsYouGo",
@@ -872,7 +996,18 @@
         "browsers": "automated testing minutes on Windows OS and Chrome per minutes",
         "browserMinutes": 1000
       },
-      "configuration": "Device OS (Android), Usage type (Pay as you go), Number of devices minutes per month (1000), Browser type (Chrome), Number of browser instance minutes per month (Pay as you go) (1000)"
+      "configuration": "Device OS (Android), Usage type (Pay as you go), Number of devices minutes per month (1000), Browser type (Chrome), Number of browser instance minutes per month (Pay as you go) (1000)",
+      "status": "refused",
+      "refusal": {
+        "message": "no price for metered unit \"androidPayAsYouGo\" in US West (Oregon) (mapping definition \"devicefarm\"); component \"DeviceSlotPrice\" in awsDeviceFarm/template_0 requires it",
+        "meter": "androidPayAsYouGo",
+        "regionName": "US West (Oregon)",
+        "mapping": "devicefarm",
+        "component": "DeviceSlotPrice",
+        "service": "awsDeviceFarm",
+        "template": "template_0"
+      },
+      "substitutions": 0
     },
     {
       "code": "awsGlueCrawlers",
@@ -893,7 +1028,9 @@
           "unit": "min"
         }
       },
-      "configuration": "Number of crawlers (1)"
+      "configuration": "Number of crawlers (1)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsGlueDataCatalogOptimization",
@@ -914,7 +1051,9 @@
           "unit": "min"
         }
       },
-      "configuration": "Number of Workers (2)"
+      "configuration": "Number of Workers (2)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsGlueDataCatalogStatistics",
@@ -935,7 +1074,9 @@
           "unit": "min"
         }
       },
-      "configuration": "Number of Workers (2)"
+      "configuration": "Number of Workers (2)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsGlueDataCatalogStorageRequests",
@@ -960,7 +1101,9 @@
         }
       },
       "configuration": "Number of Objects stored (10 million per month), Number of access requests (10 million per month)",
-      "note": "The live unit for both frequency inputs is millions per month, so 10 means 10,000,000 objects and 10,000,000 requests. The definition multiplies by 1,000,000 to match."
+      "note": "The live unit for both frequency inputs is millions per month, so 10 means 10,000,000 objects and 10,000,000 requests. The definition multiplies by 1,000,000 to match.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsGlueDataBrewInteractiveSessions",
@@ -982,7 +1125,9 @@
           "unit": "min"
         }
       },
-      "configuration": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)"
+      "configuration": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsGlueEtlForRayJobsAndInteractiveSessions",
@@ -1008,7 +1153,9 @@
           "unit": "min"
         }
       },
-      "configuration": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (10 minutes), Number of M-DPUs for each provisioned Ray interactive session (5), Duration for provisioned Ray interactive sessions (10 minutes)"
+      "configuration": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (10 minutes), Number of M-DPUs for each provisioned Ray interactive session (5), Duration for provisioned Ray interactive sessions (10 minutes)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsGlueEtlJobsMemoryOptimizedWorkers",
@@ -1039,7 +1186,9 @@
         }
       },
       "configuration": "Glue version (Glue version 5.1 and below), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (10 minutes per month), Glue version (Glue version 5.1 and below), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)",
-      "note": "Both Glue version dropdowns use 48-character hashed metered unit ids; the 5.1-and-below id is the one used."
+      "note": "Both Glue version dropdowns use 48-character hashed metered unit ids; the 5.1-and-below id is the one used.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsEtlJobsFlexExecutionOption",
@@ -1062,7 +1211,9 @@
         }
       },
       "configuration": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)",
-      "note": "The Glue version dropdown uses the literal metered unit id ETL Job run Flex for 5.1 and below."
+      "note": "The Glue version dropdown uses the literal metered unit id ETL Job run Flex for 5.1 and below.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsSystemsManagerOpsCenter",
@@ -1086,7 +1237,9 @@
           "unit": "perMonth"
         }
       },
-      "configuration": "Frequency of OpsItems (operational work items) (100 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (1000 per month)"
+      "configuration": "Frequency of OpsItems (operational work items) (100 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (1000 per month)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "awsSystemsManagerDistributor",
@@ -1116,7 +1269,9 @@
         }
       },
       "configuration": "Non-AWS/third-party software packages stored (10), Average size of non-AWS/third-party software packages (1 GB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per month), Frequency of out of region or on-premises installs (1 per month)",
-      "note": "Storage 10 x 1 GB x 0.046 plus 10 GB of out-of-region transfer at 0.90 plus 1,000 API requests."
+      "note": "Storage 10 x 1 GB x 0.046 plus 10 GB of out-of-region transfer at 0.90 plus 1,000 API requests.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "agentCoreObservability",
@@ -1141,7 +1296,9 @@
         }
       },
       "configuration": "Observability vended logs ingested (GB/month) (10 GB per month), Observability spans ingested (GB/month) (10 GB per month)",
-      "note": "Both inputs are GB per month file sizes with no frequency selector."
+      "note": "Both inputs are GB per month file sizes with no frequency selector.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "agentCoreIdentity",
@@ -1161,7 +1318,9 @@
         "Average_tokens_per_tool": 100,
         "Average_tokens_per_user": 100
       },
-      "configuration": "Number of agent sessions per month (1000), Average number of tool invocations per session (5), Average tokens requested per Tool use (100), Average tokens per user (100)"
+      "configuration": "Number of agent sessions per month (1000), Average number of tool invocations per session (5), Average tokens requested per Tool use (100), Average tokens per user (100)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "agentCoreGateway",
@@ -1181,7 +1340,9 @@
         "Average_search_API_requests_per_session": 5,
         "Average_tool_invocations_per_session": 10
       },
-      "configuration": "Number of agent sessions per month (1000), Total Number of tools defined (10), Average number of Search API requests invoked per session (5), Average number of tool invocations per session (10)"
+      "configuration": "Number of agent sessions per month (1000), Total Number of tools defined (10), Average number of Search API requests invoked per session (5), Average number of tool invocations per session (10)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "agentCoreRuntime",
@@ -1202,7 +1363,9 @@
         "Average_vCPU_excluding_IO_wait": 1,
         "Average_session_memory_GB": 2
       },
-      "configuration": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), Average vCPU excluding I/O wait time (1), Average Session Memory (in GB) (2)"
+      "configuration": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), Average vCPU excluding I/O wait time (1), Average Session Memory (in GB) (2)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "agentCoreBrowserTools",
@@ -1223,7 +1386,9 @@
         "vCPU_per_browser_session": 1,
         "Memory_per_browser_session_GB": 2
       },
-      "configuration": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Browser Session (1), Memory per Browser Session (GB) (2)"
+      "configuration": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Browser Session (1), Memory per Browser Session (GB) (2)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "agentCoreCodeInterpreter",
@@ -1244,7 +1409,9 @@
         "vCPU_per_code_interpreter_session": 1,
         "Memory_per_code_interpreter_session_GB": 2
       },
-      "configuration": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Code Interpreter Session (1), Memory per Code Interpreter Session (GB) (2)"
+      "configuration": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Code Interpreter Session (1), Memory per Code Interpreter Session (GB) (2)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "agentCoreMemory",
@@ -1264,7 +1431,9 @@
         "Average_session_duration_seconds": 60
       },
       "configuration": "Number of agent sessions per month (1000000), Average number of turns per session (real time) (10), Average Session Duration (seconds) (60)",
-      "note": "Native is 0.00 for 1,000,000 sessions: the live short-term memory meter is 0 and a required 0 operand suppresses the whole basicMaths chain. The live page should also render 0.00, so a match proves almost nothing. See defects D-PREP-B-4."
+      "note": "Native is 0.00 for 1,000,000 sessions: the live short-term memory meter is 0 and a required 0 operand suppresses the whole basicMaths chain. The live page should also render 0.00, so a match proves almost nothing. See defects D-PREP-B-4.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "stabilityAi",
@@ -1287,7 +1456,15 @@
         "batchFrequency": "30"
       },
       "configuration": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)",
-      "note": "The selected model must exist in the bedrockfoundationmodels map. Stable Diffusion 3.5 Large (0.08 per request) does; the SDXL 1.0 and Stable Image Core options also do but were not chosen. Luma AI is the same shape with no live meters, which is why it is unbundled."
+      "note": "The selected model must exist in the bedrockfoundationmodels map. Stable Diffusion 3.5 Large (0.08 per request) does; the SDXL 1.0 and Stable Image Core options also do but were not chosen. Luma AI is the same shape with no live meters, which is why it is unbundled.",
+      "status": "priced",
+      "substitutions": 1,
+      "substitutionsByReason": {
+        "exempt-live-zero": 0,
+        "variant-mapping": 1,
+        "hidden-operand": 0,
+        "tier-fallback": 0
+      }
     },
     {
       "code": "novaCanvas",
@@ -1306,7 +1483,9 @@
         "model_1": "1",
         "model_2": "Standard_Quality"
       },
-      "configuration": "Number of images edited/ generated in a month (100)"
+      "configuration": "Number of images edited/ generated in a month (100)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "amazonAuroraBackup",
@@ -1343,7 +1522,9 @@
         }
       },
       "configuration": "Total Aurora storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
-      "note": "Hourly is 1 day, daily 7 days, weekly 4 weeks and monthly 1 month; weekly and monthly retention are capped by total storage in the definition."
+      "note": "Hourly is 1 day, daily 7 days, weekly 4 weeks and monthly 1 month; weekly and monthly retention are capped by total storage in the definition.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "as2",
@@ -1362,7 +1543,9 @@
         "msgSentUnder": 100,
         "msgReceivedUnder": 100
       },
-      "configuration": "Total number of endpoints with AS2 enabled (1), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)"
+      "configuration": "Total number of endpoints with AS2 enabled (1), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "ftp",
@@ -1387,7 +1570,9 @@
           "unit": "gb"
         }
       },
-      "configuration": "Total number of endpoints with FTP enabled (1), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB)"
+      "configuration": "Total number of endpoints with FTP enabled (1), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "ftps",
@@ -1412,7 +1597,9 @@
           "unit": "gb"
         }
       },
-      "configuration": "Total number of endpoints with FTPS enabled (1), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB)"
+      "configuration": "Total number of endpoints with FTPS enabled (1), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "chimeBusinessCallingAnalysis",
@@ -1432,7 +1619,9 @@
         "numberOfOutboundUSAudioMinsForBusinessCalling": 100,
         "NumberOfUSTextMessagesSent": 100
       },
-      "configuration": "Number of phone numbers required (for Business Calling) (1), Number of inbound audio minutes (for Business Calling) (100), Select country For outbound Calling (Argentina), Number of outbound audio minutes (for Business Calling) (100), Select country for sending text (Armenia), Number of US text messages sent (for Business Calling) (100)"
+      "configuration": "Number of phone numbers required (for Business Calling) (1), Number of inbound audio minutes (for Business Calling) (100), Select country For outbound Calling (Argentina), Number of outbound audio minutes (for Business Calling) (100), Select country for sending text (Armenia), Number of US text messages sent (for Business Calling) (100)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "chimeVoiceConnectorAnalysis",
@@ -1453,7 +1642,9 @@
         "numberOfOutboundUSAudioMinsForVoiceConnector": 100,
         "numberOfaudiorecordingMins": 100
       },
-      "configuration": "Number of DIDs or toll-free numbers (1), Number of toll inbound calling minutes to US numbers (for Voice Connector) (100), Number of toll-free inbound calling minutes to US numbers (for Voice Connector) (100), Number of outbound US audio minutes (for Voice Connector) (100), Number of audio streaming minutes (for SIPREC streaming) (100)"
+      "configuration": "Number of DIDs or toll-free numbers (1), Number of toll inbound calling minutes to US numbers (for Voice Connector) (100), Number of toll-free inbound calling minutes to US numbers (for Voice Connector) (100), Number of outbound US audio minutes (for Voice Connector) (100), Number of audio streaming minutes (for SIPREC streaming) (100)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "proxyPhoneSession",
@@ -1479,7 +1670,9 @@
         },
         "numberOfOutboundSMS": 100
       },
-      "configuration": "Number of Sessions (100), Select country (Outbound) (Andorra), Select country (Outbound Text) (Armenia)"
+      "configuration": "Number of Sessions (100), Select country (Outbound) (Andorra), Select country (Outbound Text) (Armenia)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "amazonCarrierIp",
@@ -1503,7 +1696,9 @@
         "numberOfCIPRemaps": 10
       },
       "configuration": "Number of EC2 instances (10), Number of CIPs per instance (2), Number of CIP remaps (10)",
-      "note": "Region is a Wavelength zone (us-east-1-wl1); the duration unit is hours, the only unit the live form offers."
+      "note": "Region is a Wavelength zone (us-east-1-wl1); the duration unit is hours, the only unit the live form offers.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "classicLoadBalancer",
@@ -1525,7 +1720,9 @@
         }
       },
       "configuration": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)",
-      "note": "Data processing is priced per GB per hour (100 GB x 730 hours), so it dominates the 602.25 total; the hourly charge is 18.25."
+      "note": "Data processing is priced per GB per hour (100 GB x 730 hours), so it dominates the 602.25 total; the hourly charge is 18.25.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "s3Files",
@@ -1551,7 +1748,9 @@
           "unit": "gb"
         }
       },
-      "configuration": "Your S3 bucket (or prefix) size (1000 GB), % of bucket read (total read throughput) (0.1), % objects read smaller than 128 KiB (0.2), Total Write Throughput in month (10 GB)"
+      "configuration": "Your S3 bucket (or prefix) size (1000 GB), % of bucket read (total read throughput) (0.1), % objects read smaller than 128 KiB (0.2), Total Write Throughput in month (10 GB)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "s3ExpressOneZone",
@@ -1582,7 +1781,9 @@
         }
       },
       "configuration": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (10000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (1 KB), GET request size (1 KB)",
-      "note": "PUT and GET request sizes are 1 KB, so request cost is negligible against storage; the PUT/GET request counts still exercise both price meters."
+      "note": "PUT and GET request sizes are 1 KB, so request cost is negligible against storage; the PUT/GET request counts still exercise both price meters.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "s3ObjectLambda",
@@ -1609,7 +1810,9 @@
         }
       },
       "configuration": "GET requests from S3 (10000), Duration that the Lambda function is set to execute per request (in ms) (100), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (100 MB)",
-      "note": "512 MB of Lambda memory for 100 ms per request; the returned-data meter is exercised with 100 MB."
+      "note": "512 MB of Lambda memory for 100 ms per request; the returned-data meter is exercised with 100 MB.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "medicalIcd10CmOntologyLinkingApi",
@@ -1630,7 +1833,9 @@
         "Number_of_text_(utf-8)_documents_a": 100,
         "Average_characters_in_a_document_a": 500
       },
-      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (500)"
+      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "medicalNamedEntityAndRelationshipExtractionNeReApi",
@@ -1651,7 +1856,9 @@
         "Number_of_text_(utf-8)_documents_a": 100,
         "Average_characters_in_a_document_a": 500
       },
-      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (500)"
+      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi",
@@ -1672,7 +1879,9 @@
         "Number_of_text_(utf-8)_documents_a": 100,
         "Average_characters_in_a_document_a": 500
       },
-      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (500)"
+      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "medicalRxNormOntologyLinkingApi",
@@ -1693,7 +1902,9 @@
         "Number_of_text_(utf-8)_documents_a": 100,
         "Average_characters_in_a_document_a": 500
       },
-      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (500)"
+      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi",
@@ -1714,7 +1925,9 @@
         "Number_of_text_(utf-8)_documents_a": 100,
         "Average_characters_in_a_document_a": 500
       },
-      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (500)"
+      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (500)",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "snowballEdgeStorageOptimizedDataTransferOnly",
@@ -1738,7 +1951,9 @@
         }
       },
       "configuration": "Device type (Snowball Edge Storage Optimized Data Transfer Only), Number of days device is required (10), Number of devices (1), Export storage amount (100 GB)",
-      "note": "Both priceDisplays carry costType Upfront, so the total is 303.00 upfront and 0.00 monthly: 300 for the device days and 3 for 100 GB of outbound data transfer. Compare both totals on the page."
+      "note": "Both priceDisplays carry costType Upfront, so the total is 303.00 upfront and 0.00 monthly: 300 for the device days and 3 for 100 GB of outbound data transfer. Compare both totals on the page.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "proServeYear1Cost",
@@ -1757,7 +1972,9 @@
         "proServeY1_numberOfUnits": 10
       },
       "configuration": "Service year (August 1 2025 to Jul 31 2026 (17,152 [currency]/Unit)), ProServe units (10)",
-      "note": "Native monthly is 0.00: the only priceDisplay uses costType Year 1 and the engine sums only Monthly/Upfront. 10 units at the live 17,152 unit price is 171,520.00 of dropped cost. See defects D-PREP-B-2 before publishing."
+      "note": "Native monthly is 0.00: the only priceDisplay uses costType Year 1 and the engine sums only Monthly/Upfront. 10 units at the live 17,152 unit price is 171,520.00 of dropped cost. See defects D-PREP-B-2 before publishing.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "proServeYear2Cost",
@@ -1776,7 +1993,9 @@
         "proServeY2_numberOfUnits": 10
       },
       "configuration": "Service year (August 1 2025 to Jul 31 2026 (17,152 [currency]/Unit)), ProServe units (10)",
-      "note": "Same costType Year 1 drop as proServeYear1Cost."
+      "note": "Same costType Year 1 drop as proServeYear1Cost.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "proServeYear3Cost",
@@ -1795,7 +2014,9 @@
         "proServeY3_numberOfUnits": 10
       },
       "configuration": "Service year (August 1 2025 to Jul 31 2026 (17,152 [currency]/Unit)), ProServe units (10)",
-      "note": "Same costType Year 1 drop as proServeYear1Cost."
+      "note": "Same costType Year 1 drop as proServeYear1Cost.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "proServeYear4Cost",
@@ -1814,7 +2035,9 @@
         "proServeY4_numberOfUnits": 10
       },
       "configuration": "Service year (August 1 2025 to Jul 31 2026 (17,152 [currency]/Unit)), ProServe units (10)",
-      "note": "Same costType Year 1 drop as proServeYear1Cost."
+      "note": "Same costType Year 1 drop as proServeYear1Cost.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "proServeYear5Cost",
@@ -1833,7 +2056,9 @@
         "proServeY5_numberOfUnits": 10
       },
       "configuration": "Service year (August 1 2025 to Jul 31 2026 (17,152 [currency]/Unit)), ProServe units (10)",
-      "note": "Same costType Year 1 drop as proServeYear1Cost."
+      "note": "Same costType Year 1 drop as proServeYear1Cost.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "amazonTechnic",
@@ -1845,8 +2070,6 @@
       "estimate": "axi-e2e Prep B 08",
       "region": "us-east-1",
       "template": "Technic",
-      "monthly": 97676,
-      "upfront": 0,
       "set": {
         "termSelect": "1Year Price",
         "deliveryLocation": "t1Region",
@@ -1854,7 +2077,18 @@
         "additionalCost": "yes"
       },
       "configuration": "Payment duration (1 Year Commit Upfront Pricing), Delivery Location (Tier 1 Region), Number of racks (1), Would you like to renew for an additional year for a lower price? (Yes)",
-      "note": "Only the renewal meter Compute 1 Year T1ContUse (97,676) exists in the live mdc map; Compute 1 Year T1/T2/US are absent. The config answers yes to the additional-year question to reach a priced meter."
+      "note": "Only the renewal meter Compute 1 Year T1ContUse (97,676) exists in the live mdc map; Compute 1 Year T1/T2/US are absent. The config answers yes to the additional-year question to reach a priced meter.",
+      "status": "refused",
+      "refusal": {
+        "message": "no price for metered unit \"Compute 1 Year T1\" in US East (N. Virginia) (mapping definition \"mdc\"); component \"racks_price_t1\" in amazonTechnic/Technic requires it",
+        "meter": "Compute 1 Year T1",
+        "regionName": "US East (N. Virginia)",
+        "mapping": "mdc",
+        "component": "racks_price_t1",
+        "service": "amazonTechnic",
+        "template": "Technic"
+      },
+      "substitutions": 0
     },
     {
       "code": "awsDrsDrill",
@@ -1870,7 +2104,9 @@
       "upfront": 0,
       "set": {},
       "configuration": "",
-      "note": "The definition prices a fixed placeholder from two hidden inputs (1 + 1 = 2.00) for any configuration. The receipt proves the wiring, not the service."
+      "note": "The definition prices a fixed placeholder from two hidden inputs (1 + 1 = 2.00) for any configuration. The receipt proves the wiring, not the service.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "appSyncCaching",
@@ -1888,7 +2124,9 @@
         "cacheSize": "API Calls CacheMemorySize 3 22 per Hrs"
       },
       "configuration": "Cache memory size (GB) (cache.medium (vCPU: 2, Memory: 3.22 GB))",
-      "note": "Option ids are the live cache-size labels; cache.medium (vCPU 2, 3.22 GB) is the smallest offered."
+      "note": "Option ids are the live cache-size labels; cache.medium (vCPU 2, 3.22 GB) is the smallest offered.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "appsyncDataTransfer",
@@ -1915,7 +2153,9 @@
         }
       },
       "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (100 GB per month), DT Intra-Region: (0 TB per month)",
-      "note": "Data transfer rows use the live wire shape; 100 GB outbound to External. This bundle needs the editor oracle because the read-only page drops data transfer rows."
+      "note": "Data transfer rows use the live wire shape; 100 GB outbound to External. This bundle needs the editor oracle because the read-only page drops data transfer rows.",
+      "status": "priced",
+      "substitutions": 0
     },
     {
       "code": "appSyncRealTime",
@@ -1945,7 +2185,9 @@
         }
       },
       "configuration": "Number Of Subscribed Clients (100), Average Active Duration per Subscribed Clients (5 per day), Number of Inbound Messages (i.e. GraphQL Mutations) (100 per day), Number of Outbound Messages (1000 per day)",
-      "note": "Four frequency inputs; the 1,000 per day outbound message rate is the dominant driver of 0.07."
+      "note": "Four frequency inputs; the 1,000 per day outbound message rate is the dominant driver of 0.07.",
+      "status": "priced",
+      "substitutions": 0
     }
   ],
   "unbundled": [
@@ -2027,8 +2269,8 @@
       "priority": "P3",
       "trackerComponents": 14,
       "region": "us-east-2",
-      "reason": "The Advanced Instance Tier template references the meter 'Instance advanced per Hrs', which is absent from the loaded systemsmanager map (285 meters, none for on-premises instance registration), so the configuration prices 0.00. The only other template, Standard Instance Tier, computes a fixed placeholder from hidden inputs (2.00) and proves nothing.",
-      "defect": "Engine defect D-PREP-B-3: a missing meter inside a loaded map makes singlePricePoint return 0 silently."
+      "reason": "The Advanced Instance Tier template references the meter \"Instance advanced per Hrs\", which is absent from the loaded systemsmanager map (285 meters, none for on-premises instance registration). On a79ca78 that absent meter fails closed instead of pricing 0.00. The only other template, Standard Instance Tier, computes a fixed placeholder from hidden inputs (2.00) and proves nothing.",
+      "defect": "Engine behaviour changed by the no-silent-zero rule: missing-price now, not a silent 0.00 (D-PREP-B-3)."
     },
     {
       "code": "codeGuruReviewer",
@@ -2036,8 +2278,8 @@
       "priority": "P3",
       "trackerComponents": 15,
       "region": "us-east-2",
-      "reason": "The meter 'CodeGuru per 100LinesOfCode' is absent from the loaded codeguru map (14 meters, only build-model meters remain), so the configuration prices 0.00. The definition is named 'Amazon CodeGuru Reviewer Test' and the catalog entry is isActive=false.",
-      "defect": "Same silent-zero engine defect as the SSM on-prem row (D-PREP-B-3)."
+      "reason": "The meter \"CodeGuru per 100LinesOfCode\" is absent from the loaded codeguru map (14 meters, only build-model meters remain), so the configuration now fails closed as missing-price. The definition is named \"Amazon CodeGuru Reviewer Test\" and the catalog entry is isActive=false.",
+      "defect": "Engine behaviour changed by the no-silent-zero rule: missing-price now, not a silent 0.00 (D-PREP-B-3)."
     },
     {
       "code": "lumaAi",
@@ -2045,8 +2287,8 @@
       "priority": "P3",
       "trackerComponents": 16,
       "region": "us-east-1",
-      "reason": "Neither offered model (Luma Ray2 540p and 720p) exists in the bedrockfoundationmodels map, so both modelSelection options are hidden by their exists displayIf and the pricingComboV2 resolves no price. Monthly is 0.00.",
-      "defect": "Live data gap (both model meters were retired) plus the same silent-zero path (D-PREP-B-3). Stability AI is the same shape but still has live meters, so it prices from bundle 05."
+      "reason": "Neither offered model (Luma Ray2 540p and 720p) exists in the bedrockfoundationmodels map, so both modelSelection options are hidden by their exists displayIf and pricingComboV2 cannot resolve a price. On a79ca78 that is missing-price, not a silent 0.00. Stability AI is the same shape but still has live meters, so it prices from bundle 05.",
+      "defect": "Live data gap (both model meters were retired) plus the no-silent-zero rule: missing-price now (D-PREP-B-3)."
     },
     {
       "code": "amazonElasticIP",
@@ -2086,7 +2328,7 @@
         "awsSystemsManagerOnPremisesInstanceManagement",
         "lumaAi"
       ],
-      "effect": "singlePricePoint and pricingComboV2 resolve 0 silently, so the engine reports a clean 0.00 instead of failing closed. See defects D-PREP-B-3."
+      "effect": "On a79ca78 singlePricePoint and pricingComboV2 fail closed for an absent meter unless a receipt, a variant line or a hidden operand proves live bills 0. These three rows are missing-price, not a clean 0.00. See defects D-PREP-B-3."
     },
     {
       "kind": "meter missing for part of a definition",
@@ -2114,8 +2356,8 @@
     {
       "id": "D-PREP-B-3",
       "service": "codeGuruReviewer, awsSystemsManagerOnPremisesInstanceManagement, lumaAi",
-      "kind": "engine",
-      "detail": "pricing-engine.ts singlePricePoint returns 0 when the mapping loaded but the meter is absent, and pricingComboV2 resolves 0 the same way, while tieredPricing throws MissingPriceError for the same condition. A missing meter therefore looks like a clean live zero. Those rows must stay unproved until the meter returns, otherwise a 0.00 receipt would mark them proved on no evidence."
+      "kind": "engine (resolved on a79ca78)",
+      "detail": "singlePricePoint and pricingComboV2 no longer return 0 silently. On a79ca78 an absent meter fails closed with MissingMeterPriceError unless it is a receipt-backed live zero, a variant line another map serves, or a name composed from a hidden operand; those three cases bill 0 and are reported as substituted:N. These rows are therefore missing-price now, not clean zeros: the SSM on-prem Advanced tier, CodeGuru Reviewer and Luma AI all refuse until their meters return or a receipt proves live bills 0."
     },
     {
       "id": "D-PREP-B-4",
@@ -2134,6 +2376,27 @@
       "service": "amazonS3, awsCodeCommit, codeGuruReviewer, amazonElasticIP",
       "kind": "tracker",
       "detail": "These catalog entries are isActive=false, so Add service no longer offers them even if their pricing data returns. They should leave the receipt queue or be proved only through their live replacement service (amazonSimpleStorageServiceGroup for S3, amazonVirtualPrivateCloud/publicIpv4Address for Elastic IPs)."
+    },
+    {
+      "id": "D-PREP-B-7",
+      "service": "prep-b-02.yaml, prep-b-03.yaml, prep-b-08.yaml",
+      "kind": "engine refusal after the no-silent-zero rule",
+      "detail": "3 prepared fixture(s) that priced before the no-silent-zero change now fail closed because a singlePricePoint or pricingComboV2 meter is absent from the regional map and no receipt proves live bills it at 0. Each bundle still reports its individually priceable entries; the refusing entries are marked status \"refused\" with the exact meter. Refused fixtures: prep-b-02.yaml (undefined: undefined); prep-b-03.yaml (undefined: undefined); prep-b-08.yaml (undefined: undefined)."
     }
-  ]
+  ],
+  "rebaselinedAt": "2026-11-30T07:27:28.544Z",
+  "rebaseline": {
+    "baseCommit": "a79ca78",
+    "engine": "no-silent-zero rule (bfe4d79/63fcb2d): absent singlePricePoint/pricingComboV2 meters fail closed unless a receipt-backed live zero, a variant line, or a hidden operand proves live bills 0; absent tieredPricing meters price 0 and are recorded as substituted:N.",
+    "method": "Every bundle ran `node bin/aws-calc-axi.js cost <fixture> --full`; every manifest entry also ran as a one-service estimate so a refused bundle still reports which entry refused and which entries price on their own.",
+    "semantics": {
+      "status": "priced = current engine produced a figure; refused = current engine fails closed on an absent meter no evidence proves.",
+      "substitutions": "count of meters priced at 0 through a recorded fallback (tier-fallback, exempt-live-zero, variant-mapping, hidden-operand).",
+      "figuresFollowEngine": "Numbers here are the engine's output on a79ca78. A refused entry carries no figure; the pre-change figure stays in git history and is not a current value."
+    },
+    "bundlesPriced": 5,
+    "bundlesRefused": 3,
+    "entriesPriced": 75,
+    "entriesRefused": 3
+  }
 }

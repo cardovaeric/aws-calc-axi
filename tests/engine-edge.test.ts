@@ -347,6 +347,35 @@ test("a frequency override on an NA-frequency fileSize fails closed", () => {
   );
 });
 
+test("a fileSize default naming an unoffered frequency resolves like live", () => {
+  // amazonLookoutForEquipment declares `defaultOption {size: "gb", frequency:
+  // "month"}` with no dropDownFrequency and `outputFrequency: "NA"`. Live
+  // builds the option list first (only `gb|NA` exists), looks the default up in
+  // it, and falls back to the first option (`analysis/bundle.js` 2177350 and
+  // `_getDefaultOption` 2177602). Reading the declared default straight into
+  // the selection threw on the service's own definition.
+  const result = evaluateInput(
+    input({
+      subType: "fileSize",
+      label: "Average amount of data to be ingested per month per asset",
+      dropDownSize: [{ label: "GB", id: "gb" }],
+      defaultOption: { size: "gb", frequency: "month" },
+      outputSize: "gb",
+      outputFrequency: "NA",
+      displayInConfigSummary: true,
+      defaultValue: 2,
+      validations: { required: true, allowDecimals: true, minValue: 1e-12, maxValue: 50 },
+    }),
+    { ...context, overrides: {} }
+  );
+  assert.equal(result.value, 2);
+  assert.deepEqual(result.saved, { value: 2, unit: "gb|NA" });
+  assert.equal(
+    result.configSummary,
+    "Average amount of data to be ingested per month per asset (2 GB)"
+  );
+});
+
 test("snapShotMaths matches the live first-snapshot plus half-month changed storage formula", () => {
   const definition = {
     serviceCode: "test",
@@ -611,6 +640,128 @@ test("replace substitutes every occurrence of the original string", () => {
     ],
   });
   assert.equal(evaluate(definition).values.get("replaced"), "z-a");
+});
+
+test("an empty declared dropdown default selects the first option, like live", () => {
+  // awsSnowball's hidden `dimensionMeasures` declares `defaultDropDownItem: ""`.
+  // Live tests that field for truthiness (`_getDefaultOption`, bundle 487319), so
+  // the empty string falls through to `options[0]` exactly like a missing key.
+  const result = evaluateInput(
+    input({
+      subType: "dropdown",
+      label: "Select Dimension",
+      defaultDropDownItem: "",
+      displayInConfigSummary: true,
+      options: [{ label: "Up to 104 vCPUs", id: "vcpu104" }],
+    }),
+    { ...context, overrides: {} }
+  );
+  assert.equal(result.value, "vcpu104");
+  assert.deepEqual(result.saved, { value: "vcpu104" });
+  assert.equal(result.configSummary, "Select Dimension (Up to 104 vCPUs)");
+});
+
+test("the Snowball device meter composes from the hidden dimension default", () => {
+  // The upstream Upfront card builds its meter as
+  // `concatenate(snowBallDevice, typeSelect, termSelect, dimensionMeasures)` and
+  // rewrites it to `Yearly_104`. Dropping the empty-default dropdown from that
+  // concatenation missed the meter, so `pricingComboV2` billed the device line
+  // at 0.00 instead of the live 37,960.
+  const snowball = resolverFor({
+    "ingestionservicesnowball-snowball": {
+      regions: {
+        "US East (Ohio)": { Yearly_104: { price: "37960.0000000000" } },
+      },
+    },
+  });
+  const device = "Snowball Edge Compute Optimized with EC2 Compute Instances";
+  const definition = templateFor({
+    inputs: [
+      input({
+        id: "snowBallDevice",
+        subType: "dropdown",
+        defaultDropDownItem: device,
+        options: [{ label: device, id: device }],
+      }),
+      input({
+        id: "typeSelect",
+        subType: "dropdown",
+        defaultDropDownItem: "1",
+        options: [
+          { label: "Monthly", id: "2" },
+          { label: "Upfront", id: "1" },
+        ],
+      }),
+      input({
+        id: "termSelect",
+        subType: "dropdown",
+        defaultDropDownItem: "1Year Price",
+        options: [{ label: "1 Year Commit Upfront Pricing", id: "1Year Price" }],
+      }),
+      input({
+        id: "dimensionMeasures",
+        subType: "dropdown",
+        defaultDropDownItem: "",
+        options: [{ label: "Up to 104 vCPUs", id: "vcpu104" }],
+      }),
+      input({ id: "numberOfDevices_upFront", subType: "numericInput", defaultValue: 1 }),
+    ],
+    maths: [
+      {
+        type: "pricing",
+        subType: "concatenate",
+        id: "termDimSelection",
+        operands: [
+          { variableId: "snowBallDevice" },
+          { variableId: "typeSelect" },
+          { variableId: "termSelect" },
+          { variableId: "dimensionMeasures" },
+        ],
+      } as unknown as Component,
+      {
+        type: "pricing",
+        subType: "replace",
+        id: "vcpuMeteredUnitName_yearly",
+        originalId: "termDimSelection",
+        replacements: [
+          { originalString: `${device}11Year Pricevcpu104`, replaceString: "Yearly_104" },
+        ],
+      } as unknown as Component,
+      {
+        type: "pricing",
+        subType: "pricingComboV2",
+        id: "upfrontPriceyearly",
+        mappingDefinitionName: "ingestionservicesnowball-snowball",
+        refers: [{ variableId: "vcpuMeteredUnitName_yearly" }],
+      } as unknown as Component,
+      {
+        type: "maths",
+        subType: "basicMaths",
+        id: "priceYearly",
+        operation: "multiplication",
+        decimalPlaces: 2,
+        operands: [
+          { variableId: "numberOfDevices_upFront", required: true },
+          { variableId: "upfrontPriceyearly", required: false },
+        ],
+      } as unknown as Component,
+      {
+        type: "display",
+        subType: "priceDisplay",
+        id: "DisplayPrice",
+        label: "Upfront",
+        costType: "Upfront",
+        decimalPlaces: 2,
+        subTotalRefer: "priceYearly",
+        refer: ["upfrontPriceyearly", "priceYearly"],
+      } as unknown as Component,
+    ],
+  });
+  const result = evaluate(definition, snowball);
+  assert.equal(result.values.get("vcpuMeteredUnitName_yearly"), "Yearly_104");
+  assert.equal(result.values.get("upfrontPriceyearly"), 37960);
+  assert.equal(result.values.get("priceYearly"), "37960.00");
+  assert.deepEqual(result.serviceCost, { monthly: 0, upfront: 37960 });
 });
 
 test("pricingComboV2 bills a derived meter that the region lacks as zero, like the live engine", () => {

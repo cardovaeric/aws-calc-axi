@@ -132,3 +132,49 @@ amazonElasticVMwareService, simSpaceWeaver). No regression: none of those rows g
 - Plans not selected at fetch time have no rate and fail closed (`MISSING_PRICE`).
 - `scripts/coverage.ts`, `src/ledger.ts`, `receipts/*.json` (existing), and the
   column-form/remap/additionalPricingData paths were not edited.
+
+## Follow-up: the tracker now records the proof
+
+Branch `cardovaeric/w9-ec2-tracker` off `cfe734e`. `scripts/coverage.ts` and `src/ledger.ts`
+were edited only where this needed it.
+
+Allowlisted (each has a handler, unit tests, and a live receipt): `radioTiles`,
+`ec2InstanceSearch`, `ec2AdvPricingStrategyV2`, `ec2AdvPricingMetrics`, `priceSelector`,
+`instanceFinder`, `pricingStrategy` (input); `ec2PriceFetcher` (pricing); `ec2PriceDisplay`,
+`ec2Variable`, `ec2AdvPricingStrategyMath` (maths).
+
+Deliberately **not** allowlisted:
+
+- `workload`: the live editor offers four graphs and only `consistent` runs (daily, weekly and
+  monthly fail closed), so the component is only partly implemented.
+- `ec2AdvPricingStrategy` (eC2Next legacy): five of its six plans run, the `cost-optimized`
+  Reserved/On-Demand mix fails closed.
+
+Both rows therefore stay `blocked:subtype`, but on exactly that surface:
+
+| Row | Before | After |
+| --- | --- | --- |
+| ec2Enhancement | 80/94, 85.1%, 9 missing subtypes | 93/94, 98.9%, `input:workload:1` |
+| eC2Next | 85/106, 80.2%, 11 missing subtypes | 104/106, 98.1%, `input:workload:1;input:ec2AdvPricingStrategy:1` |
+| classes | blocked:subtype 3, clean 438 | unchanged |
+| priorities | P0 31, P2 126, P3 284 | unchanged |
+| ledger | p0-ec2-advanced absent | `p0-ec2-advanced-use2` pass, editor oracle |
+
+`next_action` names what remains instead of listing implemented components as "to implement":
+ec2Enhancement reads `Implement input:workload:1; fails closed: the daily, weekly, monthly
+workload patterns (only consistent is implemented)`. eC2Next adds the cost-optimized note and
+`no live page (ec2Down: #/addService redirects to the EC2 form); the native figures are evidenced
+by receipts/ec2-next-render-probe.json`. The proof lives in `analysis/COVERAGE_TABLE.md`; the
+`ec2Down` rule is data-driven (`calculatorNotification === "ec2Down"`, which also covers
+`amazonEc2DedicatedHosts`, whose queue action previously asked for an impossible render).
+
+The alternative, if the allowlist should mean "has a handler and fails closed on unimplemented
+options at runtime" rather than "declared option surface implemented": adding `workload` and
+`ec2AdvPricingStrategy` to `SUPPORTED_INPUT` gives `clean 440, blocked:subtype 1` (windowsWorkloads
+only), P0 unchanged, with the same fail-closed notes kept in `next_action`. Measured, then
+reverted: the rows stay blocked here because an allowlist that claims a component the engine
+refuses for 3 of 4 options is the same defect as before, only smaller.
+
+Incidental but honest: `windowsWorkloads` moves 14/48 (29.2%) to 17/48 (35.4%) because it declares
+`radioTiles` and a three-radio-group `pricingStrategy`, both now implemented. Its class, priority
+and runtime are unchanged, so it is not a regression and not claimed as progress.

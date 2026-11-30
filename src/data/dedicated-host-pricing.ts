@@ -379,19 +379,6 @@ async function hostRecords(
   };
 }
 
-/** A `dedicatedhost-calc` record's price, or a named refusal. */
-function hostPrice(record: PriceRecord, url: string, what: string): number {
-  const price = Number(record.price);
-  if (!Number.isFinite(price)) {
-    throw new EngineError(
-      `the dedicatedhost-calc record for ${what} has no numeric price (${url})`,
-      "MISSING_PRICE",
-      { mappingDefinitionName: "dedicatedhost-calc", url, price: record.price }
-    );
-  }
-  return price;
-}
-
 /**
  * The EC2 form's instance index for `tenancy=host`.
  *
@@ -458,7 +445,7 @@ export async function loadEc2HostPriceData(
     const instance: Ec2Instance = {
       instanceType: family,
       attributes: hostRecordAttributes(shape, onDemand),
-      onDemandRate: hostPrice(onDemand, onDemandFile.url, `On-Demand ${family}`),
+      onDemandRate: recordPrice(onDemand, onDemandFile.url, `On-Demand ${family}`),
       price: {},
       spotAvgDiscount: 0,
     };
@@ -509,10 +496,10 @@ export async function loadEc2HostPriceData(
       }
       const rate = reservedRate(
         hourlyRecord
-          ? hostPrice(hourlyRecord, reserved.url, `${family} ${plan.term} ${plan.payment}`)
+          ? recordPrice(hourlyRecord, reserved.url, `${family} ${plan.term} ${plan.payment}`)
           : 0,
         upfrontRecord
-          ? hostPrice(
+          ? recordPrice(
               upfrontRecord,
               reserved.url,
               `${family} ${plan.term} ${plan.payment} upfront`

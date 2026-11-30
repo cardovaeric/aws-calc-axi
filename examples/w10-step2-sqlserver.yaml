@@ -1,0 +1,25 @@
+# RDS for SQL Server Standard with the optional proxy, Database Insights, and
+# extended support off. The first attempt with the live defaults rendered the
+# native 694.86 but the editor recomputed 724.71, so this row removes the
+# optional add-ons that could differ on rehydration.
+name: axi-e2e W10 RDS for SQL Server Standard
+currency: USD
+locale: en_US
+services:
+  - code: amazonRDSForSQLServer
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Number of Nodes: 1
+        Instance Type: db.m5.large
+        TermType: OnDemand
+        Deployment Option: Single-AZ
+        License Model: License included
+        Database Edition: Standard
+        Unbundled Licensing: "FALSE"
+      createRDSProxy: "0"
+      DatabaseInsightsSelected: "0"
+      addRDSExtendedSupport: "0"
+      storageAmount:
+        value: 20
+        unit: gb

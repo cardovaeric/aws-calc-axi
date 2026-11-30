@@ -1,0 +1,340 @@
+{
+  "estimate": "axi-e2e W10 DynamoDB children",
+  "specHash": "5650c0b20fd7c47d",
+  "payloadHash": "f2a683e5e1c0438f",
+  "url": "https://calculator.aws/#/estimate?id=a5a69b4a3d391311484710035e58d2e591e7c034",
+  "savedKey": "a5a69b4a3d391311484710035e58d2e591e7c034",
+  "publishedAt": "2026-11-30T04:02:05.634Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 318.3,
+    "upfront": 180,
+    "total12m": 3999.6,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "dynamoDbOnDemand",
+        "template": "dynamoDBOnDemand",
+        "region": "us-east-2",
+        "monthly": 205.68,
+        "upfront": 0,
+        "summary": "Table class (Standard), Data storage size (100 GB), Average item size (all attributes) (1 KB)"
+      },
+      {
+        "code": "amazonDynamoDbProvisionedThroughputCapacity",
+        "template": "dynamoDBProvisioned",
+        "region": "us-east-2",
+        "monthly": 51.14,
+        "upfront": 180,
+        "summary": "Table class (Standard), Data storage size (100 GB), Average item size (all attributes) (1 KB), Write reserved capacity term (1 year), Read reserved capacity term (1 year)"
+      },
+      {
+        "code": "amazonDynamoDbStreams",
+        "template": "dynamoDBOnDemandStreams",
+        "region": "us-east-2",
+        "monthly": 0.2,
+        "upfront": 0,
+        "summary": "Number of DynamoDB Streams GetRecord API requests (1 million per month)"
+      },
+      {
+        "code": "dynamoDbBackup",
+        "template": "dynamoDBOnBackup",
+        "region": "us-east-2",
+        "monthly": 10,
+        "upfront": 0,
+        "summary": "On-demand backup data storage (100 GB)"
+      },
+      {
+        "code": "dynamoDbChangeDateCapture",
+        "template": "dynamoDBChangeDataCapture",
+        "region": "us-east-2",
+        "monthly": 26.28,
+        "upfront": 0,
+        "summary": "Number of writes captured (100 per second), Average write size (1 KB)"
+      },
+      {
+        "code": "dynamoDbDataExportToAmazonS3",
+        "template": "dynamoDBDataExportS3",
+        "region": "us-east-2",
+        "monthly": 10,
+        "upfront": 0,
+        "summary": "Full export to Amazon S3 (100 GB)"
+      },
+      {
+        "code": "dynamoDbDataImportFromAmazonS3",
+        "template": "dynamoDBDataImportS3",
+        "region": "us-east-2",
+        "monthly": 15,
+        "upfront": 0,
+        "summary": "Uncompressed source file size for Import from Amazon S3 (100 GB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "dynamoDbOnDemand",
+        "monthly": 205.68,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonDynamoDbProvisionedThroughputCapacity",
+        "monthly": 51.14,
+        "upfront": 180
+      },
+      {
+        "serviceCode": "amazonDynamoDbStreams",
+        "monthly": 0.2,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "dynamoDbBackup",
+        "monthly": 10,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "dynamoDbChangeDateCapture",
+        "monthly": 26.28,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "dynamoDbDataExportToAmazonS3",
+        "monthly": 10,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "dynamoDbDataImportFromAmazonS3",
+        "monthly": 15,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 318.3,
+      "upfront": 180
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=a5a69b4a3d391311484710035e58d2e591e7c034",
+    "title": "axi-e2e W10 DynamoDB children",
+    "monthly": "318.30 USD",
+    "upfront": "180.00 USD",
+    "annual": "3,999.60 USD",
+    "monthlyValue": 318.3,
+    "upfrontValue": 180,
+    "annualValue": 3999.6,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "DynamoDB on-demand capacity",
+        "upfront": "0.00 USD",
+        "monthly": "205.68 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Table class (Standard), Data storage size (100 GB), Average item size (all attributes) (1 KB)",
+        "status": null
+      },
+      {
+        "name": "DynamoDB provisioned capacity",
+        "upfront": "180.00 USD",
+        "monthly": "51.14 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Table class (Standard), Data storage size (100 GB), Average item size (all attributes) (1 KB), Write reserved capacity term (1 year), Read reserved capacity term (1 year)",
+        "status": null
+      },
+      {
+        "name": "DynamoDB Streams",
+        "upfront": "0.00 USD",
+        "monthly": "0.20 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of DynamoDB Streams GetRecord API requests (1 million per month)",
+        "status": null
+      },
+      {
+        "name": "DynamoDB Backup and restore",
+        "upfront": "0.00 USD",
+        "monthly": "10.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "On-demand backup data storage (100 GB)",
+        "status": null
+      },
+      {
+        "name": "DynamoDB change data capture",
+        "upfront": "0.00 USD",
+        "monthly": "26.28 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of writes captured (100 per second), Average write size (1 KB)",
+        "status": null
+      },
+      {
+        "name": "DynamoDB Data export to Amazon S3",
+        "upfront": "0.00 USD",
+        "monthly": "10.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Full export to Amazon S3 (100 GB)",
+        "status": null
+      },
+      {
+        "name": "DynamoDB Data Import from Amazon S3",
+        "upfront": "0.00 USD",
+        "monthly": "15.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Uncompressed source file size for Import from Amazon S3 (100 GB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:02:08.240Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=a5a69b4a3d391311484710035e58d2e591e7c034",
+    "savedKey": "a5a69b4a3d391311484710035e58d2e591e7c034",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=a5a69b4a3d391311484710035e58d2e591e7c034",
+      "title": "axi-e2e W10 DynamoDB children",
+      "monthly": "318.30 USD",
+      "upfront": "180.00 USD",
+      "annual": "3,999.60 USD",
+      "monthlyValue": 318.3,
+      "upfrontValue": 180,
+      "annualValue": 3999.6,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "DynamoDB on-demand capacity",
+          "upfront": "0.00 USD",
+          "monthly": "205.68 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Table class (Standard), Data storage size (100 GB), Average item size (all attributes) (1 KB)",
+          "status": "-"
+        },
+        {
+          "name": "DynamoDB provisioned capacity",
+          "upfront": "180.00 USD",
+          "monthly": "51.14 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Table class (Standard), Data storage size (100 GB), Average item size (all attributes) (1 KB), Write reserved capacity term (1 year), Read reserved capacity term (1 year)",
+          "status": "-"
+        },
+        {
+          "name": "DynamoDB Streams",
+          "upfront": "0.00 USD",
+          "monthly": "0.20 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of DynamoDB Streams GetRecord API requests (1 million per month)",
+          "status": "-"
+        },
+        {
+          "name": "DynamoDB Backup and restore",
+          "upfront": "0.00 USD",
+          "monthly": "10.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "On-demand backup data storage (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "DynamoDB change data capture",
+          "upfront": "0.00 USD",
+          "monthly": "26.28 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of writes captured (100 per second), Average write size (1 KB)",
+          "status": "-"
+        },
+        {
+          "name": "DynamoDB Data export to Amazon S3",
+          "upfront": "0.00 USD",
+          "monthly": "10.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Full export to Amazon S3 (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "DynamoDB Data Import from Amazon S3",
+          "upfront": "0.00 USD",
+          "monthly": "15.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Uncompressed source file size for Import from Amazon S3 (100 GB)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:02:34.723Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W10 DynamoDB children",
+    "monthly": 318.3,
+    "upfront": 180,
+    "annual": 3999.6,
+    "services": [
+      {
+        "name": "DynamoDB on-demand capacity",
+        "monthly": 205.68,
+        "region": "US East (Ohio)",
+        "configSummary": "Table class (Standard), Data storage size (100 GB), Average item size (all attributes) (1 KB)"
+      },
+      {
+        "name": "DynamoDB provisioned capacity",
+        "monthly": 51.14,
+        "upfront": 180,
+        "region": "US East (Ohio)",
+        "configSummary": "Table class (Standard), Data storage size (100 GB), Average item size (all attributes) (1 KB), Write reserved capacity term (1 year), Read reserved capacity term (1 year)"
+      },
+      {
+        "name": "DynamoDB Streams",
+        "monthly": 0.2,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of DynamoDB Streams GetRecord API requests (1 million per month)"
+      },
+      {
+        "name": "DynamoDB Backup and restore",
+        "monthly": 10,
+        "region": "US East (Ohio)",
+        "configSummary": "On-demand backup data storage (100 GB)"
+      },
+      {
+        "name": "DynamoDB change data capture",
+        "monthly": 26.28,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of writes captured (100 per second), Average write size (1 KB)"
+      },
+      {
+        "name": "DynamoDB Data export to Amazon S3",
+        "monthly": 10,
+        "region": "US East (Ohio)",
+        "configSummary": "Full export to Amazon S3 (100 GB)"
+      },
+      {
+        "name": "DynamoDB Data Import from Amazon S3",
+        "monthly": 15,
+        "region": "US East (Ohio)",
+        "configSummary": "Uncompressed source file size for Import from Amazon S3 (100 GB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

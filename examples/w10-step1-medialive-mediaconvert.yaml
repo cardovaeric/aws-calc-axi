@@ -1,0 +1,54 @@
+# Every declared child of AWS Elemental MediaLive and MediaConvert. The
+# column-form rows carry the live defaults explicitly so the editor rehydrates
+# the same dependent selector tree.
+name: axi-e2e W10 MediaLive and MediaConvert children
+currency: USD
+locale: en_US
+services:
+  - code: mediaLiveInput1
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Reserve Type: On Demand
+        Pipeline: Standard
+        Input: AVC
+        Resolution: SD
+        Bit Rate: <10mbps
+  - code: mediaLiveOutput1
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Reserve Type: On Demand
+        Pipeline: Standard
+        Output: AVC
+        Video Quality: Standard
+        Resolution: SD
+        Bit Rate: <10mbps
+        Frame Rate: <=30fps
+  - code: mediaLiveAudioAddOns
+    region: us-east-2
+    set:
+      emlAddOn1_numberOfChannels: 1
+      columnFormIPM:
+        Pipeline: Standard
+        Output: Advanced Audio
+        Reserve Type: On Demand
+  - code: mediaLiveAnywhereChannel
+    region: us-east-2
+    set:
+      numberOfChannels_1:
+        value: 2
+        unit: perHour
+      emlAnywhereChannelActiveHours_1: 730
+  - code: outputConfiguration1
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Video Codec: AVC
+        Tier: Basic
+  - code: outputConfiguration2
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Video Codec: AVC
+        Tier: Basic

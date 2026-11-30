@@ -481,6 +481,109 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "the declared default FileType=Basic is the remap price token, so the primary selector resolves to the offered label Basic - Text, HTML and the token builder maps it back to Basic: 1 x 15.00",
   },
+  {
+    id: "w10-step1-simple-services-use2",
+    service:
+      "amazonAppStream + amazonElasticGraphics + amazonElasticVMwareService + amazonGameLift + amazonGameLiftStreams + amazonManagedBlockchain + amazonMemoryDbForRedis + simSpaceWeaver",
+    template: "one live default template per service",
+    region: "us-east-2 (amazonManagedBlockchain in us-east-1)",
+    fixture: "one nonzero configuration per service; column forms use the live aggregation labels",
+    specPath: "examples/w10-step1-simple.yaml",
+    receiptPath: "receipts/p1-w10-simple.json",
+    expectedMonthlyCents: 1005823,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "first rendered proof for the eight simple P1 services; EVS takes the live i4i.metal and BYO-VCF defaults, MemoryDB exercises both the cluster and data-tiering column forms",
+  },
+  {
+    id: "w10-step1-selector-children-use2",
+    service:
+      "amazonEmrOnEks + amazonEmrServerless + webRtcMedia + chimeSdkMessaging + chimeSdkCallAnalyticsAndRecording + standardRealTimeTranslation + standardBatchTranslation + activeCustomBatchTranslation",
+    template: "one live default template per child",
+    region: "us-east-2 (Chime SDK and Active Custom Translation in us-east-1)",
+    fixture: "one nonzero configuration per child; completes the EMR, Chime SDK, and Translate declared-child sets",
+    specPath: "examples/w10-step1-selector-children.yaml",
+    receiptPath: "receipts/p1-w10-selector-children.json",
+    expectedMonthlyCents: 21730,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "EMR master/core/task, Chime PSTN/SIP, and Translate document children already had receipts; this closes the remaining served children so each parent rollup can clear",
+  },
+  {
+    id: "w10-step1-dynamodb-children-use2",
+    service:
+      "dynamoDbOnDemand + amazonDynamoDbProvisionedThroughputCapacity + amazonDynamoDbStreams + dynamoDbBackup + dynamoDbChangeDateCapture + dynamoDbDataExportToAmazonS3 + dynamoDbDataImportFromAmazonS3",
+    template: "one live default template per child",
+    region: "us-east-2",
+    fixture: "100 GB storage and 100 reads/writes per second, 1M stream reads, 100 GB backup/export/import",
+    specPath: "examples/w10-step1-dynamodb.yaml",
+    receiptPath: "receipts/p1-w10-dynamodb.json",
+    expectedMonthlyCents: 31830,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "completes the DynamoDB served-child set around the existing DAX receipt; provisioned capacity keeps the live default reserved-capacity terms",
+  },
+  {
+    id: "w10-step1-lightsail-children-use2",
+    service:
+      "lightsailVirtualServers + lightsailManagedDatabases + lightsailContainers + lightsailObjectStorage + lightsailCdn + lightsailLoadBalancer + lightsailBlockStorage + lightsailDataTransfer",
+    template: "one live default template per child",
+    region: "us-east-2",
+    fixture: "one server, one database, one container, one object bundle, CDN bundle, load balancer hours, block storage, 1 TB outbound",
+    specPath: "examples/w10-step1-lightsail.yaml",
+    receiptPath: "receipts/p1-w10-lightsail.json",
+    expectedMonthlyCents: 14381,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "the CDN child renders 0.00 because its definition carries no priced meter; every other child is nonzero",
+  },
+  {
+    id: "w10-step1-omics-children-us2-use1",
+    service: "omicsWorkflows + omicsReady2RunWorkflows + omicsStorage + omicsAnalytics",
+    template: "one live default template per child",
+    region: "us-east-2 (Ready2Run, Storage, and Analytics in us-east-1)",
+    fixture: "10 tasks x 1 hour, one Ready2Run AlphaFold run, 30 gigabases, 100 GB variant and annotation stores",
+    specPath: "examples/w10-step1-omics.yaml",
+    receiptPath: "receipts/p1-w10-omics.json",
+    expectedMonthlyCents: 1576,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "Ready2Run, Storage, and Analytics have no us-east-2 meters, so those children use us-east-1; the private workflow stays in us-east-2",
+  },
+  {
+    id: "w10-step1-sagemaker-children-use2",
+    service: "amazonSageMaker and its 15 served children",
+    template: "amazonSageMakerClassesGroup",
+    region: "us-east-2",
+    fixture: "one nonzero configuration for every served SageMaker child, rendered as one parent service",
+    specPath: "examples/w10-step1-sagemaker-parent.yaml",
+    receiptPath: "receipts/p1-w10-sagemaker.json",
+    expectedMonthlyCents: 70216,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "the parent form carries all 15 children in one estimate; a 15-service top-level estimate is truncated by the live page at 10 rows, so the parent shape is what makes the full set renderable",
+  },
+  {
+    id: "w10-step2-rds-family-use2",
+    service:
+      "amazonAuroraMySQLCompatible + amazonRDSAuroraPostgreSQLCompatibleDB + amazonRDSMariaDB + amazonRDSMySQLDB + amazonRDSPostgreSQLDB + amazonRdsCustomForSqlServer + amazonRdsForDb2 + amazonRdsForOutposts",
+    template: "one live default template per service",
+    region: "us-east-2",
+    fixture: "one editor recompute per RDS family row; db.t3.medium Aurora, db.t3.micro engines, db.m5.large Custom SQL Server, db.m6i.large Db2, db.m5.large Outposts",
+    specPath: "examples/w10-step2-rds.yaml",
+    receiptPath: "receipts/p0-w10-rds-family.json",
+    expectedMonthlyCents: 75629,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "replaces the shared sim-top-services evidence for seven RDS rows and adds RDS on Outposts; RDS for SQL Server is not in this receipt because its editor recompute mismatches the native license line",
+  },
 ];
 
 /**

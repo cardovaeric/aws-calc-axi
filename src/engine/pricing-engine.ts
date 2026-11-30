@@ -171,16 +171,18 @@ function meteredUnitFor(component: Component, context: PricingContext): string {
  *
  * `key` is a literal column name (`Job Fee`), `variableKeyId` is the id of a
  * component whose selected value names the column, and neither means the
- * ordinary `price` field. When `variableKeyId` is declared but has no value,
- * live drops the literal `key` too (`field` becomes undefined) and falls back
- * to `price`; this returns undefined for that case, which the resolver reads
- * the same way.
+ * ordinary `price` field (so this returns `"price"`). When `variableKeyId` is
+ * declared but has no value, live drops the literal `key` too and reads
+ * `record[undefined]`: the editor falls back to `price`, while the composed
+ * path reads 0. Returning undefined marks that unresolved case; the
+ * singlePricePoint resolver turns it into `price`, and pricingComboV2 turns it
+ * into 0.
  */
 export function priceColumn(
-  component: Component,
+  source: { [field: string]: unknown },
   get: (componentId: string) => unknown
 ): string | undefined {
-  const variableKeyId = component["variableKeyId"];
+  const variableKeyId = source["variableKeyId"];
   if (
     typeof variableKeyId === "string" &&
     variableKeyId !== "" &&
@@ -189,8 +191,8 @@ export function priceColumn(
     const selected = get(variableKeyId);
     return typeof selected === "string" && selected !== "" ? selected : undefined;
   }
-  const key = component["key"];
-  return typeof key === "string" && key !== "" ? key : undefined;
+  const key = source["key"];
+  return typeof key === "string" && key !== "" ? key : "price";
 }
 
 /**

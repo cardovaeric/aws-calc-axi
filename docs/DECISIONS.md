@@ -789,28 +789,37 @@ Decisions:
 - **The column rule lives in `src/data/pricing.ts`.** `priceFromRecord(record, column)` implements
   live's `column || price`, and `PriceResolver.price`/`requirePrice` take an optional column.
   `priceColumn` in `src/engine/pricing-engine.ts` resolves `key`/`variableKeyId` from the
-  component with live's precedence. A future definition that declares a column needs no code
-  change.
-- **`price` is a fallback, not the default answer, when a column is declared.** A present but
-  empty column falls back to `price`; the string `"0"` is a real zero and does not. A mapping or
-  region bucket that never loaded still fails closed; this change only affects present meters.
+  component with live's precedence: `"price"` when neither is declared, the literal/dynamic
+  column when one is, and undefined when `variableKeyId` is declared but unresolved. A future
+  definition that declares a column needs no code change.
+- **`price` is a fallback in the editor path, but not in the composed path.** A present but empty
+  column falls back to `price` for `singlePricePoint`; the string `"0"` is a real zero and does
+  not. `pricingComboV2` follows live's `record[column] || 0`, so an absent or unresolved column is
+  0. A mapping or region bucket that never loaded still fails closed; this change only affects
+  present meters.
 - **The shape is Snowball-only in the published data today, so the fix is proved there.** The
   scan of 439 published maps and 1,486,246 rows found 41 services with a literal 1.0000 price row
   but only Snowball pairs it with a monetary column. `rds`, `appstream`, `gamelift` and `es` carry
   instance-shape attributes. Across 441 definitions the only declared columns are Snowball's two
-  `singlePricePoint` `key`s, twelve combo keys and four combo `variableKeyId`s.
-- **`pricingComboV2` still ignores `variableKeyId`.** A 3-year Snowball storage-with-EC2 estimate
-  bills 1.00 for the job fee instead of `3-Year Price` 38,325.00. The fix belongs in
-  `src/engine/template.ts`, which the W26 worker changed on `main`; this branch leaves it alone and
-  records it as a known gap. The same live helper covers both subtypes.
-- **The prep-c-10 row is a non-discriminating fixture, not a payload-shape defect.** The editor
-  recompute 6,272.00 is exactly 3,072 data transfer + 3,200 job fee + 0 extra day fee for the saved
-  15 days/1 device/1 over-100TB device, all in the shape live's rehydrator reads. Because those
-  values equal the definition defaults, the row cannot prove rehydration. A future receipt must
-  use a non-default day count and threshold; 20 days with 0 over-100TB devices separates the
-  stored-bug 4,323, the correct 6,122 and the defaults-only 6,272.
+  `singlePricePoint` `key`s, twelve combo keys and four combo `variableKeyId`s; the composed
+  variant is equally narrow.
+- **The composed path uses the same helper.** `pricingComboV2` now resolves
+  `refers[0].variableKeyId` as well as `refers[0].key`. A 3-year Snowball storage-with-EC2
+  estimate bills the job fee at 38,325.00 (was 1.00), total 41,397.00. Five composed-path tests
+  fail on `e4e620e` and pass on the fix.
+- **A fixture that cannot distinguish the hypotheses proves nothing.** The prep-c-10 row's
+  6,272.00 is exactly 3,072 data transfer + 3,200 job fee + 0 extra day fee for the saved 15
+  days/1 device/1 over-100TB device, but those values equal the definition defaults, so it cannot
+  prove rehydration. `examples/w27-snowball-rehydration.yaml` saves 20 days and 0 over-100TB
+  devices; the three hypotheses are 4,323.00 (placeholder), 6,122.00 (fixed column with saved
+  values) and 6,272.00 (defaults). Published on 2026-11-30
+  (<https://calculator.aws/#/estimate?id=ae19e1d17ba0746acf4b165eb803a283dd301387>), the
+  read-only render and `--oracle-editor` recompute both read 6,122.00, oracle pass. That proves
+  the saved values reached live and the column was read; it is the same lesson as the silent-zero
+  rule, one layer up.
 
 Before/after: the 210TB child 3,073.00 -> 6,272.00 (live 6,272.00), the <=100TB case 3,073.00 ->
-4,872.00, `prep-c-10` 50,749.00 -> 53,948.00 (live editor 53,948.00). Evidence:
-`analysis/W27_COLUMN_PRICES.md`, `analysis/FINDINGS.md` section 24, and
+4,872.00, `prep-c-10` 50,749.00 -> 53,948.00 (live editor 53,948.00), the 3-year job fee 1.00 ->
+38,325.00 (total 41,397.00). Evidence: `analysis/W27_COLUMN_PRICES.md`,
+`analysis/FINDINGS.md` section 24, `receipts/w27-snowball-rehydration.json`, and
 `tests/column-price.test.ts`.

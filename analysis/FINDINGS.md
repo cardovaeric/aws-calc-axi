@@ -1494,3 +1494,51 @@ dedicated-host subtypes stay fail-closed with the reason above, and the two savi
 refused at the pricing-strategy input with the 404 evidence. Receipts are still missing because
 the publish budget is spent; `analysis/W14_WINDOWS_WORKLOADS_REPORT.md` carries the engine-level
 differential (56 instance-maths, 22 storage and 8 recommendation cases, zero mismatches).
+## 22. An absent meter is a zero in live, and the engine now says so (2026-11-30)
+
+Every price lookup live performs falls back to 0 when the regional map lacks the meter, and that is
+not an edge case: it is the reason five services never failed on the live page but did fail here.
+
+The three lookups, from `analysis/bundle.js` (sha256 `adbd5f41...`):
+
+| Subtype | Bundle offset | Live |
+| --- | --- | --- |
+| `singlePricePoint` | 497900 | `n = a[o] ? a[o] : 0; if (!n) return {value: 0}` |
+| `pricingComboV2` | 497900 family | composed name looked up in the same map, 0 when absent |
+| `tieredPricing` | 2823503 | `f.pricingData[e.meteredUnit] ? .price : 0`, tier kept, no existence check |
+
+`analysis/W20_PRICE_DATA_GAPS.md` measured the tier fallback against five live pages: ACM 20,000 API
+calls 0.50, Cognito Lite 200,000 MAU 7,205.01, Transcribe 100 batch minutes 0.60, MediaTailor
+730+730 channel hours 328.50, Firewall Manager full form 19,556.85. With `resolveTiers` matching that
+lookup, this repo produces ACM 0.50, Cognito 7,205.00 (the 1-cent federation divergence W20
+documents), MediaTailor 328.50. Transcribe (0.60) and Firewall Manager (19,556.85) stop one lookup
+earlier, on a `singlePricePoint` meter no receipt covers: Transcribe's CLM rate line
+`XC42fGFbdS2iKyuZuxRZ-FtqrCej3FW21HFWnKO5OoA`, and the Shield Advanced subscription
+`1US4UFGAZu80jiSAQZ4GlAqvMRPp_PUzac9A01CbjNI`, which exists only as a `"<id> V1"` key live itself
+ignores.
+
+The six live-verified rows that proved the fallback from the receipt side, rebuilt with the new
+engine on 2026-11-30 (every total still equals the frozen ledger value):
+
+| Ledger row | Total | Substitutions |
+| --- | --- | --- |
+| `utilization-mediaconnect-use2` | 16,425.00 | 9 (1 `exempt-live-zero`, 8 `hidden-operand`) |
+| `utilization-selector-workspaces-use2` | 2,297.58 | 9 (`exempt-live-zero`) |
+| `w11-workspaces-pools-use2-use1` | 4,065.08 | 9 (`exempt-live-zero`) |
+| `w10-step1-lightsail-children-use2` | 143.81 | 2 (`exempt-live-zero`) |
+| `w10-step2-rds-family-use2` | 756.29 | 1 (`exempt-live-zero`) |
+| `w11-rds-sqlserver-pricing-use2` | 1,474.64 | 3 (`exempt-live-zero`) |
+
+The receipt-backed exemptions are enumerated in `src/engine/live-zero-meters.ts` with the receipt
+path, the exact meter string, and the price-map evidence for each: the MediaConnect "None" reserved
+bandwidth and its empty Source-type default, the WorkSpaces 2019/2013 licence strings plus the BYOL
+line and the Core bundle line, the Lightsail CDN bundle, the RDS Custom IOPS composite name, and the
+SQL Server Express licence token. A present price always wins, and a neighbouring licence string does
+not match, so the list can only ever cover what a receipt observed.
+
+Catalog-wide effect of the rule, in the two tracker regions: 86 runtime cells on 58 rows move - 53 to
+`substituted:N` and 33 to `missing-price`. The substituted families are the Bedrock model lines
+(`variant-mapping`, 14 rows), the tier fallback (ACM, MediaTailor, IoT Core and its LoRaWAN/HTTP/MQTT
+children, Rekognition Face Liveness), the hidden-operand composites (MediaConvert and its two output
+configurations, Snowball and its EC2 variant), and the four `exempt-live-zero` rows. Every remaining
+`missing-price` row is an unexempted absent meter and stays loud on purpose.

@@ -1,0 +1,348 @@
+{
+  "kind": "research-probe",
+  "subject": "Whether amazonElasticIP can have a receipt at all: what live does with the code, which live surface still sells the product, and the payload live itself saved for that surface",
+  "serviceCode": "amazonElasticIP",
+  "recordedAt": "2026-11-30",
+  "region": "us-east-2 (US East (Ohio))",
+  "branch": "cardovaeric/w44-elastic-ip",
+  "baseCommit": "ad4fb01",
+  "machineChecked": "tests/receipts.test.ts parses every receipts/**/*.json file; scripts/coverage.ts picks up a receipts/probes/ file through probeFor() and src/ledger.ts skips kind research-probe, so nothing here marks a tracker row proved.",
+  "measurements": "Every catalogue field, route result, page string and figure below was read from the live calculator on 2026-11-30 (14:01-14:15 UTC) with agent-browser. Bundle offsets are byte offsets into https://calculator.aws/42c3e45d-da28-4f7f-9043-598b787291c1/static/js/bundle.js, 9,867,148 bytes, sha256 adbd5f41de571332731f4900784216ad1e26b0473d17449e21e271d61f0ada9c - the same build the w29 and w42 probes cite - and live served that same hash this session. The price-data scan covered all 343 distinct mappingDefinitionURLs referenced by the 442 definitions (active and inactive) and searched every key under regions and sets.",
+  "verdict": "No receipt is possible for amazonElasticIP, and none should be recorded. Live has no configure route for the code, no live price map carries any of the three meters the definition names, and live own app declares estimates from this calculator inaccurate from 2024-02-01 and points users at the VPC calculator. The engine therefore refuses to price it, which matches live. An amazonElasticIP receipt could only be produced by hand-writing a payload that bypasses the engine, which the method forbids and which would certify an estimate live itself calls inaccurate. The provable surface for the same product is publicIpv4Address, which the engine prices identically to live (10.95 USD for 1 in-use + 2 idle) and which already holds a passing editor-recompute receipt inside the VPC conformance batch.",
+  "catalogue": {
+    "source": "https://d1qsjq9pzbk1k6.cloudfront.net/manifest/en_US.json",
+    "entries": 442,
+    "active": 436,
+    "inactive": 6,
+    "inactiveCodes": [
+      "amazonChime",
+      "codeGuruReviewer",
+      "eC2Next",
+      "amazonEc2DedicatedHosts",
+      "amazonElasticIP",
+      "amazonS3"
+    ],
+    "amazonElasticIP": {
+      "name": "Amazon Elastic IP",
+      "serviceCode": "amazonElasticIP",
+      "isActive": "false",
+      "regions": 20,
+      "regionsInclude": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-1",
+        "us-west-2",
+        "us-gov-west-1",
+        "us-gov-east-1"
+      ],
+      "linkUrl": "https://aws.amazon.com/ec2/pricing/on-demand/",
+      "slug": "ElasticIP",
+      "templatesField": "absent",
+      "disableConfigure": "absent",
+      "serviceDefinitionLocation": "https://d1qsjq9pzbk1k6.cloudfront.net/data/amazonElasticIP/en_US.json"
+    },
+    "reading": "The catalogue keeps the entry and still serves its definition, but isActive is false: one of only six such entries out of 442. The Add service list is a narrower curated set (190 entries in Search all services, 160 for US East (Ohio)) and Amazon Elastic IP is in neither. Names of other inactive codes still appear under different live codes (Amazon CodeGuru Reviewer is the active amazonCodeGuru, Amazon EC2 is ec2Enhancement), so only the code-level check is decisive here."
+  },
+  "routes": {
+    "addService": {
+      "requested": "https://calculator.aws/#/addService/amazonElasticIP",
+      "howMeasured": "agent-browser open about:blank, then open the URL, so the document loads cold with that fragment",
+      "addressAfterLoad": "https://calculator.aws/#/addService",
+      "pageAfterLoad": "Sorry, something went wrong. Return to the AWS Pricing Calculator. (robot illustration, button Return to estimate)",
+      "console": [
+        "Minified React error #152 (a component returned nothing) from .../static/js/bundle.js"
+      ],
+      "screenshot": "receipts/screenshots/w44-elastic-ip-cold-addservice.png",
+      "warmBehaviour": "A later in-app fragment navigation to the same hash renders the Add service list instead; the error page is the cold-load result, so the tracker note that the route answers Sorry, something went wrong is right."
+    },
+    "createCalculatorSlug": {
+      "requested": "https://calculator.aws/#/createCalculator/ElasticIP",
+      "note": "The live route for a normal service is #/createCalculator/<slug>; #/createCalculator/ElasticGraphics renders Create estimate: Configure Amazon Elastic Graphics.",
+      "addressAfterLoad": "https://calculator.aws/#/addService",
+      "pageAfterLoad": "the same Sorry, something went wrong page, byte-identical screenshot",
+      "screenshotSha256": "13f4e91ef3e7a09a462ebf749a3e5f52551c1eee5a63bc15630571685aca8e06 (same file as the addService cold error)"
+    },
+    "searchAllServices": {
+      "mode": "Add service > Search all services",
+      "listed": 190,
+      "query": "Elastic IP",
+      "results": [
+        "Amazon Carrier IP",
+        "Amazon Elastic Graphics",
+        "Amazon Virtual Private Cloud (VPC)"
+      ],
+      "hitsAreKeywordMatches": "Carrier IP and VPC carry Elastic IP in their searchKeywords; Elastic Graphics is a name match. Amazon Elastic IP is not an entry.",
+      "screenshot": "receipts/screenshots/w44-elastic-ip-search-all.png"
+    },
+    "searchByLocation": {
+      "mode": "Add service > Search by location type > Region > US East (Ohio)",
+      "listed": 160,
+      "query": "Elastic IP",
+      "results": [
+        "Amazon Elastic Graphics",
+        "Amazon Virtual Private Cloud (VPC)"
+      ],
+      "screenshot": "receipts/screenshots/w44-elastic-ip-search-location.png"
+    },
+    "fullNameScan": "The rendered text of the 190-service list names Elastic Graphics, Elastic Transcoder, Elastic VMware Service, ElastiCache, EBS, ECR, EFS, EKS and Elastic Disaster Recovery. Amazon Elastic IP appears nowhere on the page.",
+    "bulkImport": {
+      "route": "https://calculator.aws/#/bulk-import",
+      "control": "Choose a service to estimate in bulk (listbox)",
+      "options": [
+        "EC2 Instances",
+        "EC2 Dedicated Hosts",
+        "Elastic Block Store (EBS)"
+      ],
+      "reading": "Bulk import is not a back door: its allowlist is three services and Elastic IP is not one of them."
+    }
+  },
+  "bundleEvidence": {
+    "savedRowWouldBeKept": {
+      "offset": 9293233,
+      "code": "v.includes(qA)?(m[v]=e[v],i=!0)",
+      "reading": "In the rehydration reducer a saved service whose key contains amazonElasticIP (qA, declared at offset 9280944 alongside the DynamoDB and CodeGuru codes) is copied into the estimate and flag isElasticIpServiceDown is set. Unlike amazonDynamoDbCombined and codeGuruReviewer, which the same function deletes, the Elastic IP row is not dropped. This is why the flag is not a wall for the share page."
+    },
+    "banner": {
+      "offsets": {
+        "start": 8990275,
+        "end": 8990436,
+        "vpcLink": 8987904,
+        "vpcLinkLabel": 8987953
+      },
+      "text": "Elastic IP address charge shows under Public IPv4 address charge starting Feb 1, 2024. Please use {0} to get accurate pricing estimates for Public IPv4 address. Estimates created using Amazon Elastic IP calculator are inaccurate.",
+      "link": "https://calculator.aws/#/createCalculator/VPC, labelled Amazon VPC calculator",
+      "reading": "Live own deprecation notice names the replacement surface (VPC > Public IPv4 Address) and says the old numbers are inaccurate. It is rendered whenever an estimate holds a row for the code."
+    }
+  },
+  "definition": {
+    "url": "https://d1qsjq9pzbk1k6.cloudfront.net/data/amazonElasticIP/en_US.json",
+    "http": "200, 9,571 bytes",
+    "sha256": "0e38af71a307616683ce4329f0c9c39d2b706f4e386a707908436e6c32648d72",
+    "version": "0.0.12",
+    "template": "elasticIP",
+    "layout": "simple",
+    "cards": 1,
+    "inputs": [
+      "numberOfEC2Instances (required numeric)",
+      "numberOfEIPsPerInstance (required numeric, min 1)",
+      "numbefOfHoursEachEIPAttached (duration, default 730)",
+      "numbefOfHoursEachEIPUnattached (duration, default 0)",
+      "numberOfEIPRemaps (numeric, default empty)"
+    ],
+    "mappingDefinition": "elasticip -> pricing/2.0/meteredUnitMaps/ec2/[currency]/current/elasticip.json",
+    "meters": [
+      "Additional Elastic IP address attached to a running instance",
+      "Elastic IP address attached to a running instance",
+      "Elastic IP address remap"
+    ],
+    "maths": "first EIP per instance is free (subtraction then Maximum with 0), billable EIPs x instances x attached hours x meter 1, plus instances x EIPs per instance x unattached hours x meter 2, plus remaps x meter 3; one Monthly priceDisplay subtotal"
+  },
+  "priceData": {
+    "declaredFile": {
+      "url": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/elasticip.json",
+      "http": "200, 211 bytes gzipped",
+      "decompressedBytes": 275,
+      "sha256": "8f6c628e4e4608dc50df52b976844ec67d3e43e981997f5c2f07f333b8d38a7c",
+      "body": "{\"manifest\":{\"serviceId\":\"ec2\",\"accessType\":\"publish\",\"esIndex\":\"plc-ec2-usd-20261124231417\",\"hawkFilePublicationDate\":\"2026-11-24T23:14:17Z\",\"ETLIngestionTriggerDate\":\"2026-11-24T23:14:17Z\",\"currencyCode\":\"USD\",\"source\":\"elasticip\",\"isMapped\":\"true\"},\"sets\":{},\"regions\":{}}",
+      "reading": "A manifest and no prices: no region bucket at all, so every region fails, not just us-east-2."
+    },
+    "fullScan": {
+      "method": "Collected every mappingDefinitionURL from all 442 definitions (436 active plus the 6 inactive, since an inactive definition could point at a map the active set does not). That is 343 distinct maps. 342 were fetched at [currency]=USD, parsed, and every key under regions and sets walked; the remaining one is ec2/elasticip.json itself, inspected directly above.",
+      "mapsFetched": 343,
+      "fetchedOk": "343 (342 in the bulk scan, elasticip.json by hand)",
+      "failed": 0,
+      "hitsForTheThreeElasticIpMeters": [],
+      "controlsThatDoExist": [
+        "pricing/2.0/meteredUnitMaps/vpc/USD/current/vpc.json carries Hourly charge for In use Public IPv4 Addresses per Hrs, Hourly charge for Idle Public IPv4 Addresses per Hrs and Hourly charge for IPv4 address in a contiguous block of IPv4 address per Hrs",
+        "pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2.json carries 2,274 meter names and none of them matches /elastic/i"
+      ],
+      "reading": "The three meters are not hiding in another map. Live has no price at all for the retired definition, so this is not a file-path bug on our side. The meter live actually bills the product through today is in vpc.json: Hourly charge for In use Public IPv4 Addresses per Hrs (0.005 in us-east-2), which the engine already loads and prices."
+    }
+  },
+  "liveReplacement": {
+    "what": "Live still sells the same product as VPC > Public IPv4 Address. The estimate below was built in the live UI (no payload was posted), saved, and read back through the retrieve endpoint.",
+    "route": "#/createCalculator/VPC, Public IPv4 Address checkbox, US East (Ohio)",
+    "configuration": "Public IPv4 Address checked, 1 in-use + 2 idle; VPN Connection kept its default checked state with empty inputs, so the payload also holds a vpnConnectionVpc sub-service that prices 0.00. Every other VPC sub-service is unchecked.",
+    "formTotals": {
+      "upfront": "0.00 USD",
+      "monthly": "10.95 USD"
+    },
+    "url": "https://calculator.aws/#/estimate?id=37c60d06196f24369eafccabc52adcbec63f8b4c",
+    "savedKey": "37c60d06196f24369eafccabc52adcbec63f8b4c",
+    "retrieveUrl": "https://d3knqfixx3sbls.cloudfront.net/37c60d06196f24369eafccabc52adcbec63f8b4c",
+    "rendered": {
+      "readOnlyNotice": true,
+      "monthly": "10.95 USD",
+      "annual": "131.40 USD",
+      "rows": [
+        {
+          "name": "Amazon Virtual Private Cloud (VPC)",
+          "status": null,
+          "monthly": "10.95 USD",
+          "configSummary": "Working days per month (22) Number of In-use public IPv4 addresses (1), Number of Idle public IPv4 addresses (2)"
+        }
+      ],
+      "note": "The table shows the selector parent as one row; both sub-services are inside the saved service object, and the parent configSummary begins with the VPN row default Working days per month (22)."
+    },
+    "editorRecompute": {
+      "action": "Update estimate on the read-only page",
+      "monthly": "10.95 USD",
+      "rowStatus": "-",
+      "banner": null,
+      "reading": "The editor recomputes this surface (row status - rather than Read-only Info), so publicIpv4Address is a usable oracle."
+    },
+    "storedPayload": {
+      "name": "My Estimate",
+      "services": {
+        "amazonVirtualPrivateCloud-85271f80-0a86-4f22-a728-0a28317e5661": {
+          "version": "0.0.101",
+          "serviceCode": "amazonVirtualPrivateCloud",
+          "estimateFor": "virtualPrivateCloudSubServiceSelector",
+          "region": "us-east-2",
+          "description": null,
+          "subServices": [
+            {
+              "calculationComponents": {
+                "averageDurationForEachConnection": {
+                  "value": "24",
+                  "unit": "perDay"
+                },
+                "vpnConnection_numberOfWorkDays": {
+                  "value": "22"
+                },
+                "vpnConnection_clientAvgDuration": {
+                  "value": "10",
+                  "unit": "perDay"
+                }
+              },
+              "serviceCode": "vpnConnectionVpc",
+              "region": "us-east-2",
+              "estimateFor": "VPNConnection",
+              "version": "0.0.19",
+              "description": null,
+              "serviceCost": {
+                "monthly": 0
+              }
+            },
+            {
+              "calculationComponents": {
+                "numberOfInusepublicipv4address": {
+                  "value": "1"
+                },
+                "numberOfIdlepublicipv4address": {
+                  "value": "2"
+                }
+              },
+              "serviceCode": "publicIpv4Address",
+              "region": "us-east-2",
+              "estimateFor": "ipv4publicaddress",
+              "version": "0.0.17",
+              "description": null,
+              "serviceCost": {
+                "monthly": 10.95
+              }
+            }
+          ],
+          "serviceCost": {
+            "monthly": 10.95
+          },
+          "serviceName": "Amazon Virtual Private Cloud (VPC)",
+          "regionName": "US East (Ohio)",
+          "configSummary": "Working days per month (22) Number of In-use public IPv4 addresses (1), Number of Idle public IPv4 addresses (2)"
+        }
+      },
+      "groups": {},
+      "groupSubtotal": {
+        "monthly": 10.95
+      },
+      "totalCost": {
+        "monthly": 10.95,
+        "upfront": 0
+      },
+      "support": {},
+      "metaData": {
+        "locale": "en_US",
+        "currency": "USD",
+        "createdOn": "2026-11-30T14:04:10.110Z",
+        "source": "calculator-platform",
+        "estimateId": "37c60d06196f24369eafccabc52adcbec63f8b4c"
+      }
+    },
+    "storedPayloadReading": "Live own save shape: one service keyed amazonVirtualPrivateCloud-<uuid>, estimateFor virtualPrivateCloudSubServiceSelector, version 0.0.101, and a subServices[] array with vpnConnectionVpc (all inputs empty, serviceCost 0) plus publicIpv4Address (estimateFor ipv4publicaddress, version 0.0.17). Sub-service calculationComponents values are strings (\"1\", \"2\", \"24\"), description is null, and serviceCost carries monthly only. serviceName, regionName and configSummary sit on the parent, and the parent summary aggregates the selected sub-service inputs."
+  },
+  "ourEngine": {
+    "schema": {
+      "command": "node bin/aws-calc-axi.js schema amazonElasticIP --region us-east-2",
+      "result": "works: service version 0.0.12, template elasticIP, 5 inputs; the definition is still served and parsed"
+    },
+    "prices": {
+      "command": "node bin/aws-calc-axi.js pricing amazonElasticIP --region us-east-2",
+      "result": "3 metered units, 3 missing: Additional Elastic IP address attached to a running instance, Elastic IP address attached to a running instance, Elastic IP address remap"
+    },
+    "cost": {
+      "command": "node bin/aws-calc-axi.js cost <1 instance, 2 EIPs per instance, 730 attached hours>",
+      "result": "error: no price for metered unit \"Additional Elastic IP address attached to a running instance\" in US East (Ohio) (mapping definition \"elasticip\"); component \"_generated_1\" in amazonElasticIP/elasticIP requires it; the printed code is UNKNOWN, because axi-sdk-js only maps AxiError and the engine MissingPriceError is not wrapped (a general CLI error-code gap, not specific to this service)",
+      "exitCode": 1
+    },
+    "services": "node bin/aws-calc-axi.js services --region us-east-2 --query elastic lists 12 services and amazonElasticIP is not one of them, matching the catalogue flag."
+  },
+  "diffAgainstLive": {
+    "amazonElasticIP": {
+      "ours": "refuses (MissingPriceError)",
+      "live": "no configure page, no price for any of the three meters in any live map",
+      "loaderGap": "no. There is no live file to read: the declared elasticip map exists but is an empty shell, and the 343-map scan finds the meters nowhere else. The engine already reports the missing meter by name.",
+      "mathsGap": "no. Live never runs this maths: it has no page for the code.",
+      "conclusion": "The difference is policy, not arithmetic. Our refusal is the correct mirror of a service live retired."
+    },
+    "publicIpv4Address": {
+      "ours": {
+        "monthly": 10.95,
+        "total12m": 131.4,
+        "perUnit": "0.005 USD/hour in-use, 0.005 USD/hour idle",
+        "summary": "Number of In-use public IPv4 addresses (1), Number of Idle public IPv4 addresses (2)"
+      },
+      "live": {
+        "monthly": "10.95 USD",
+        "total12m": "131.40 USD",
+        "summary": "same numbers after the parent prefix"
+      },
+      "arithmetic": "identical",
+      "saveShape": "ours saves a flat publicIpv4Address-<uuid> row with numeric values; live nests the row under the VPC selector with string values. The flat shape is accepted: receipts/conformance-p0-2.json posted exactly that shape, the stored payload kept it, and the editor recomputed the row at 10.95 USD with status -, so the shape difference is not a blocker for this service."
+    }
+  },
+  "receiptPossible": {
+    "answer": "No, not for amazonElasticIP.",
+    "why": [
+      "Live has no route that configures the code: both #/addService/amazonElasticIP and #/createCalculator/ElasticIP cold-load to the Sorry, something went wrong page with the address rewritten to #/addService, and the service is absent from the 190-service Add service list and the bulk-import allowlist.",
+      "Live has no price for the three meters the definition declares: the declared map is an empty shell and none of the 343 live maps carries the names.",
+      "Live own app says not to use it: the deprecation alert says estimates created using the Amazon Elastic IP calculator are inaccurate and links to the VPC calculator."
+    ],
+    "onlyPathToAReceipt": "Hand-writing an amazonElasticIP payload with a chosen serviceCost and posting it. That bypasses the engine, which the method forbids, and the result would be a page carrying live own inaccurate-estimate banner. It was not attempted.",
+    "bundleCaveat": "The bundle shows a saved row for the code would be kept on rehydration and banner-flagged, not dropped. That is a code reading, not a measurement: no engine payload can produce such a row, so no re-read was possible.",
+    "whatTheRowShouldSay": "Keep the row unproved and describe it as retired-and-superseded, not as blocked on a price-file fix. The provable live surface for the same product is publicIpv4Address, which already holds a passing editor-recompute receipt in receipts/conformance-p0-2.json. The tracker boilerplate also says Keep the native fixture, but no examples/ file exists for this code and none was added: a fixture that cannot price cannot be built or verified, so the row should not claim one."
+  },
+  "screenshots": [
+    "receipts/screenshots/w44-elastic-ip-cold-addservice.png",
+    "receipts/screenshots/w44-elastic-ip-search-all.png",
+    "receipts/screenshots/w44-elastic-ip-search-location.png",
+    "receipts/screenshots/w44-public-ipv4-live.png",
+    "receipts/screenshots/w44-public-ipv4-editor-recompute.png"
+  ],
+  "proves": [
+    "Live retired amazonElasticIP: the catalogue keeps the entry at isActive false, the configure routes cold-load to Sorry, something went wrong, and the code is absent from both Add service search modes and from bulk import.",
+    "The retirement is deliberate and official: live own deprecation alert names the replacement (VPC > Public IPv4 Address) and states that estimates from this calculator are inaccurate from 2024-02-01.",
+    "The engine refusal is correct: no live price map carries the definition three meters, so there is nothing to load, and live never runs the maths.",
+    "The live successor is provably priced by this engine: 10.95 USD for 1 in-use + 2 idle public IPv4 addresses matches live own saved estimate and its editor recompute to the cent.",
+    "Live own save shape for the successor: the sub-service is nested under the VPC selector, values are strings, and the parent owns serviceName/regionName/configSummary."
+  ],
+  "doesNotProve": [
+    "That a saved amazonElasticIP row renders or recomputes. No live-created payload for the code exists, and the engine cannot build one, so the bundle reading that the row is kept is unverified.",
+    "That amazonElasticIP is free. Elastic IP is charged, now as Public IPv4 Address; 0.00 is the retired calculator zero, not a price.",
+    "Anything about amazonElasticIP save shape: with no payload from live and none from the engine, the shape is unknown and untested."
+  ],
+  "whatWouldChangeThis": [
+    "A live-created amazonElasticIP payload (an old shared link) would settle the rehydration question; it would still not create a receipt, because the values in it predate the 2024-02-01 charge move and live flags the estimate as inaccurate.",
+    "If AWS republished the elasticip map with the three meters and restored an active page, the engine would load it with no code change and a normal receipt would become possible.",
+    "For the tracker: point the row at publicIpv4Address as the live successor, and do not spend publishes trying to prove amazonElasticIP."
+  ]
+}

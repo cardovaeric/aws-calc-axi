@@ -1,0 +1,275 @@
+{
+  "estimate": "axi-e2e W23 amazonRekognition children",
+  "specHash": "b6d845ce54c2bf34",
+  "payloadHash": "961aee2f2dac2741",
+  "url": "https://calculator.aws/#/estimate?id=7a0e52001eda10d01255a74123fbe56764f3af37",
+  "savedKey": "7a0e52001eda10d01255a74123fbe56764f3af37",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:06:34.287Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 818.83,
+    "upfront": 0,
+    "total12m": 9825.96,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "rekognitionImage",
+        "template": "amazonRekognitionCustom",
+        "region": "us-east-2",
+        "monthly": 12.01,
+        "upfront": 0,
+        "summary": "Number of images processed with labels API calls per month (1000 per month), Number of images processed with content moderation API calls per month (1000 per month), Number of images processed with detect text API calls per month (1000 per month), Number of images processed with celebrity API calls per month (1000 per month), Number of images processed with PPE detection API calls per month (1000 per month), Number of images processed with Image Properties API calls per month (0 per month), Number of DetectFaces API calls per month (1000 per month), Number of CompareFaces API calls per month (1000 per month), Number of IndexFaces API calls per month (1000 per month), Number of AssociateFaces API calls per month (0 per month), Number of SearchUsers API calls per month (0 per month), Number of SearchUsersByImage API calls per month (0 per month), Number of SearchFaces API calls per month (1000 per month), Number of SearchFacesByImage API calls per month (0 per month), Number of faces stored in a collection (1000 per month), Number of users stored in a collection (0 per month)"
+      },
+      {
+        "code": "rekognitionVideo",
+        "template": "amazonRekognitionVideo",
+        "region": "us-east-2",
+        "monthly": 80,
+        "upfront": 0,
+        "summary": "Minutes of video processed with label detection API per month (100), Minutes of video processed with content moderation API per month (100), Minutes of video processed with text detection API per month (100), Minutes of video processed with face detection API per month (100), Minutes of video processed with celebrity recognition API per month (100), Minutes of video processed with face search API per month (100), Minutes of video processed with person pathing API per month (100), Minutes of video processed with shot detection API per month (100), Minutes of video processed with technical cues detection API per month (100)"
+      },
+      {
+        "code": "rekognitionStreamingVideoEvents",
+        "template": "amazonRekognitionVideo",
+        "region": "us-east-1",
+        "monthly": 12.82,
+        "upfront": 0,
+        "summary": "Minutes of streaming video processed with label detection API per month (100), Minutes of streaming video processed with face search API per month (100)"
+      },
+      {
+        "code": "rekognitionCustomLabels",
+        "template": "amazonRekognitionCustom",
+        "region": "us-east-2",
+        "monthly": 714,
+        "upfront": 0,
+        "summary": "Estimate based on (Number of inference hours per month), Number of model training hours (one-time) (10), Number of inference hours per day (8), Number of inference units (1), Inference processed for number of days  per month (22)"
+      },
+      {
+        "code": "rekognitionFaceLiveness",
+        "template": "amazonFaceLiveness",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "rekognitionImage",
+        "monthly": 12.01,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "rekognitionVideo",
+        "monthly": 80,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "rekognitionStreamingVideoEvents",
+        "monthly": 12.82,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "rekognitionCustomLabels",
+        "monthly": 714,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "rekognitionFaceLiveness",
+        "monthly": 0,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 818.83,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=7a0e52001eda10d01255a74123fbe56764f3af37",
+    "title": "axi-e2e W23 amazonRekognition children",
+    "monthly": "818.83 USD",
+    "upfront": "0.00 USD",
+    "annual": "9,825.96 USD",
+    "monthlyValue": 818.83,
+    "upfrontValue": 0,
+    "annualValue": 9825.96,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "7a0e52001eda10d01255a74123fbe56764f3af37",
+    "services": [
+      {
+        "name": "Rekognition Image",
+        "upfront": "0.00 USD",
+        "monthly": "12.01 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of images processed with labels API calls per month (1000 per month), Number of images processed with content moderation API calls per month (1000 per month), Number of images processed with detect text API calls per month (1000 per month), Number of images processed with celebrity API calls per month (1000 per month), Number of images processed with PPE detection API calls per month (1000 per month), Number of images processed with Image Properties API calls per month (0 per month), Number of DetectFaces API calls per month (1000 per month), Number of CompareFaces API calls per month (1000 per month), Number of IndexFaces API calls per month (1000 per month), Number of AssociateFaces API calls per month (0 per month), Number of SearchUsers API calls per month (0 per month), Number of SearchUsersByImage API calls per month (0 per month), Number of SearchFaces API calls per month (1000 per month), Number of SearchFacesByImage API calls per month (0 per month), Number of faces stored in a collection (1000 per month), Number of users stored in a collection (0 per month)",
+        "status": null
+      },
+      {
+        "name": "Rekognition Stored Video",
+        "upfront": "0.00 USD",
+        "monthly": "80.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Minutes of video processed with label detection API per month (100), Minutes of video processed with content moderation API per month (100), Minutes of video processed with text detection API per month (100), Minutes of video processed with face detection API per month (100), Minutes of video processed with celebrity recognition API per month (100), Minutes of video processed with face search API per month (100), Minutes of video processed with person pathing API per month (100), Minutes of video processed with shot detection API per month (100), Minutes of video processed with technical cues detection API per month (100)",
+        "status": null
+      },
+      {
+        "name": "Rekognition Streaming Video Events",
+        "upfront": "0.00 USD",
+        "monthly": "12.82 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Minutes of streaming video processed with label detection API per month (100), Minutes of streaming video processed with face search API per month (100)",
+        "status": null
+      },
+      {
+        "name": "Rekognition Custom Labels",
+        "upfront": "0.00 USD",
+        "monthly": "714.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Estimate based on (Number of inference hours per month), Number of model training hours (one-time) (10), Number of inference hours per day (8), Number of inference units (1), Inference processed for number of days  per month (22)",
+        "status": null
+      },
+      {
+        "name": "Rekognition Face Liveness",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "-",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:06:36.007Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=7a0e52001eda10d01255a74123fbe56764f3af37",
+    "savedKey": "7a0e52001eda10d01255a74123fbe56764f3af37",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=7a0e52001eda10d01255a74123fbe56764f3af37",
+      "title": "axi-e2e W23 amazonRekognition children",
+      "monthly": "818.83 USD",
+      "upfront": "0.00 USD",
+      "annual": "9,825.96 USD",
+      "monthlyValue": 818.83,
+      "upfrontValue": 0,
+      "annualValue": 9825.96,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 818.83,
+      "loadedEstimateId": "7a0e52001eda10d01255a74123fbe56764f3af37",
+      "services": [
+        {
+          "name": "Rekognition Image",
+          "upfront": "0.00 USD",
+          "monthly": "12.01 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of images processed with labels API calls per month (1000 per month), Number of images processed with content moderation API calls per month (1000 per month), Number of images processed with detect text API calls per month (1000 per month), Number of images processed with celebrity API calls per month (1000 per month), Number of images processed with PPE detection API calls per month (1000 per month), Number of DetectFaces API calls per month (1000 per month), Number of CompareFaces API calls per month (1000 per month), Number of IndexFaces API calls per month (1000 per month), Number of SearchFaces API calls per month (1000 per month), Number of faces stored in a collection (1000 per month)",
+          "status": "-"
+        },
+        {
+          "name": "Rekognition Stored Video",
+          "upfront": "0.00 USD",
+          "monthly": "80.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Minutes of video processed with label detection API per month (100), Minutes of video processed with content moderation API per month (100), Minutes of video processed with text detection API per month (100), Minutes of video processed with face detection API per month (100), Minutes of video processed with celebrity recognition API per month (100), Minutes of video processed with face search API per month (100), Minutes of video processed with person pathing API per month (100), Minutes of video processed with shot detection API per month (100), Minutes of video processed with technical cues detection API per month (100)",
+          "status": "-"
+        },
+        {
+          "name": "Rekognition Streaming Video Events",
+          "upfront": "0.00 USD",
+          "monthly": "12.82 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Minutes of streaming video processed with label detection API per month (100), Minutes of streaming video processed with face search API per month (100)",
+          "status": "-"
+        },
+        {
+          "name": "Rekognition Custom Labels",
+          "upfront": "0.00 USD",
+          "monthly": "714.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Estimate based on (Number of inference hours per month), Number of model training hours (one-time) (10), Number of inference hours per day (8), Number of inference units (1), Inference processed for number of days  per month (22), Number of model training hours (one-time) (2.5), Estimated number of transactions per second (10), Number of images processed per month (1000)",
+          "status": "-"
+        },
+        {
+          "name": "Rekognition Face Liveness",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:06:37.234Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 818.83,
+      "serviceRowsMonthly": 818.83,
+      "stateTotalMonthly": 818.83,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 amazonRekognition children",
+    "monthly": 818.83,
+    "upfront": 0,
+    "annual": 9825.96,
+    "services": [
+      {
+        "name": "Rekognition Image",
+        "monthly": 12.01,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of images processed with labels API calls per month (1000 per month), Number of images processed with content moderation API calls per month (1000 per month), Number of images processed with detect text API calls per month (1000 per month), Number of images processed with celebrity API calls per month (1000 per month), Number of images processed with PPE detection API calls per month (1000 per month), Number of images processed with Image Properties API calls per month (0 per month), Number of DetectFaces API calls per month (1000 per month), Number of CompareFaces API calls per month (1000 per month), Number of IndexFaces API calls per month (1000 per month), Number of AssociateFaces API calls per month (0 per month), Number of SearchUsers API calls per month (0 per month), Number of SearchUsersByImage API calls per month (0 per month), Number of SearchFaces API calls per month (1000 per month), Number of SearchFacesByImage API calls per month (0 per month), Number of faces stored in a collection (1000 per month), Number of users stored in a collection (0 per month)"
+      },
+      {
+        "name": "Rekognition Stored Video",
+        "monthly": 80,
+        "region": "US East (Ohio)",
+        "configSummary": "Minutes of video processed with label detection API per month (100), Minutes of video processed with content moderation API per month (100), Minutes of video processed with text detection API per month (100), Minutes of video processed with face detection API per month (100), Minutes of video processed with celebrity recognition API per month (100), Minutes of video processed with face search API per month (100), Minutes of video processed with person pathing API per month (100), Minutes of video processed with shot detection API per month (100), Minutes of video processed with technical cues detection API per month (100)"
+      },
+      {
+        "name": "Rekognition Streaming Video Events",
+        "monthly": 12.82,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Minutes of streaming video processed with label detection API per month (100), Minutes of streaming video processed with face search API per month (100)"
+      },
+      {
+        "name": "Rekognition Custom Labels",
+        "monthly": 714,
+        "region": "US East (Ohio)",
+        "configSummary": "Estimate based on (Number of inference hours per month), Number of model training hours (one-time) (10), Number of inference hours per day (8), Number of inference units (1), Inference processed for number of days  per month (22)"
+      },
+      {
+        "name": "Rekognition Face Liveness",
+        "monthly": 0,
+        "region": "US East (Ohio)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

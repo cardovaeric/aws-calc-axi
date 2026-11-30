@@ -1,0 +1,164 @@
+{
+  "estimate": "axi-e2e W23 awsElasticDisasterRecovery children",
+  "specHash": "5aa5b2d1d785ddd0",
+  "payloadHash": "13f2d0a3ac11059b",
+  "url": "https://calculator.aws/#/estimate?id=82537f62fde0bbdd9c1e773538300201a0758382",
+  "savedKey": "82537f62fde0bbdd9c1e773538300201a0758382",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:06:41.981Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 219.65,
+    "upfront": 0,
+    "total12m": 2635.8,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsDrsRecoveryReplication",
+        "template": "template1",
+        "region": "us-east-2",
+        "monthly": 217.65,
+        "upfront": 0,
+        "summary": "Number of source servers replicated per month (10), Number of disks (20), Average change rate on disks per day (0.05), Storage on all disks and all servers (100 GB), EBS volume type (Faster, general purpose SSD (gp3)), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)"
+      },
+      {
+        "code": "awsDrsDrill",
+        "template": "template2",
+        "region": "us-east-2",
+        "monthly": 2,
+        "upfront": 0,
+        "summary": ""
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsDrsRecoveryReplication",
+        "monthly": 217.65,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsDrsDrill",
+        "monthly": 2,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 219.65,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=82537f62fde0bbdd9c1e773538300201a0758382",
+    "title": "axi-e2e W23 awsElasticDisasterRecovery children",
+    "monthly": "219.65 USD",
+    "upfront": "0.00 USD",
+    "annual": "2,635.80 USD",
+    "monthlyValue": 219.65,
+    "upfrontValue": 0,
+    "annualValue": 2635.8,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "82537f62fde0bbdd9c1e773538300201a0758382",
+    "services": [
+      {
+        "name": "AWS DRS - Replication",
+        "upfront": "0.00 USD",
+        "monthly": "217.65 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of source servers replicated per month (10), Number of disks (20), Average change rate on disks per day (0.05), Storage on all disks and all servers (100 GB), EBS volume type (Faster, general purpose SSD (gp3)), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)",
+        "status": null
+      },
+      {
+        "name": "AWS DRS - Drill/Recovery",
+        "upfront": "0.00 USD",
+        "monthly": "2.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "-",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:06:43.960Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=82537f62fde0bbdd9c1e773538300201a0758382",
+    "savedKey": "82537f62fde0bbdd9c1e773538300201a0758382",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=82537f62fde0bbdd9c1e773538300201a0758382",
+      "title": "axi-e2e W23 awsElasticDisasterRecovery children",
+      "monthly": "219.65 USD",
+      "upfront": "0.00 USD",
+      "annual": "2,635.80 USD",
+      "monthlyValue": 219.65,
+      "upfrontValue": 0,
+      "annualValue": 2635.8,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 219.65,
+      "loadedEstimateId": "82537f62fde0bbdd9c1e773538300201a0758382",
+      "services": [
+        {
+          "name": "AWS DRS - Replication",
+          "upfront": "0.00 USD",
+          "monthly": "217.65 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of source servers replicated per month (10), Number of disks (20), Average change rate on disks per day (0.05), Storage on all disks and all servers (100 GB), EBS volume type (Faster, general purpose SSD (gp3)), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)",
+          "status": "-"
+        },
+        {
+          "name": "AWS DRS - Drill/Recovery",
+          "upfront": "0.00 USD",
+          "monthly": "2.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:06:44.916Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 219.65,
+      "serviceRowsMonthly": 219.65,
+      "stateTotalMonthly": 219.65,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 awsElasticDisasterRecovery children",
+    "monthly": 219.65,
+    "upfront": 0,
+    "annual": 2635.8,
+    "services": [
+      {
+        "name": "AWS DRS - Replication",
+        "monthly": 217.65,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of source servers replicated per month (10), Number of disks (20), Average change rate on disks per day (0.05), Storage on all disks and all servers (100 GB), EBS volume type (Faster, general purpose SSD (gp3)), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)"
+      },
+      {
+        "name": "AWS DRS - Drill/Recovery",
+        "monthly": 2,
+        "region": "US East (Ohio)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

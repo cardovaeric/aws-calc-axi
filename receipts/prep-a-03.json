@@ -1,0 +1,461 @@
+{
+  "estimate": "axi-e2e Prep A 03",
+  "specHash": "c39b9c97eb54b62a",
+  "payloadHash": "0e087926685fd7f1",
+  "url": "https://calculator.aws/#/estimate?id=396e72804d69c7ec4bb78e801070d10bcdcd3c0a",
+  "savedKey": "396e72804d69c7ec4bb78e801070d10bcdcd3c0a",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:05:02.071Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 3399.46,
+    "upfront": 0,
+    "total12m": 40793.52,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonManagedGrafana",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 9,
+        "upfront": 0,
+        "summary": "Number of active editors/administrators (1 per workspace per month)"
+      },
+      {
+        "code": "awsB2BDataInterchange",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 160.2,
+        "upfront": 0,
+        "summary": "Number of partnerships (20), Number of transformation steps per month (20)"
+      },
+      {
+        "code": "amazonAugmentedAi",
+        "template": "amazona2i",
+        "region": "us-east-2",
+        "monthly": 2.8,
+        "upfront": 0,
+        "summary": "Number of reviewed images per month with Amazon Rekognition and Amazon Augmented AI (20 per month), Number of reviewed pages per month with Amazon Textract and Amazon Augmented AI (20 per month), Number of reviewed objects per month with a Custom Model and Amazon Augmented AI (20 per month)"
+      },
+      {
+        "code": "amazonQuantumLedgerDatabaseQldb",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 22.32,
+        "upfront": 0,
+        "summary": "Number of Write I/Os (20 million per month), Number of Read I/Os (20 million per month), Journal Storage (20 GB per month), Indexed Storage (20 GB per month)"
+      },
+      {
+        "code": "amazonSecurityLake",
+        "template": "template_securitylake",
+        "region": "us-east-2",
+        "monthly": 21.4,
+        "upfront": 0,
+        "summary": "CloudTrail events (20 GB), Other AWS Logs (20 GB)"
+      },
+      {
+        "code": "amazonVerifiedPermissions",
+        "template": "template_verifiedPermissions",
+        "region": "us-east-2",
+        "monthly": 3100.8,
+        "upfront": 0,
+        "summary": "Number of Single Authorization Requests (20 million per month), Number of Batch Authorization Requests (20 million per month), Number of Policy Management Requests (20 thousand per month)"
+      },
+      {
+        "code": "awsBillingConductor",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 82.5,
+        "upfront": 0,
+        "summary": "Number of accounts (10 per month), Calculate percentage of total AWS cost? (No)"
+      },
+      {
+        "code": "amazonAppFlow",
+        "template": "Appflow",
+        "region": "us-east-2",
+        "monthly": 0.3,
+        "upfront": 0,
+        "summary": "Number of flows (10 per day), Volume of data per flow (10 KB)"
+      },
+      {
+        "code": "amazonSimpleWorkflowService",
+        "template": "simpleWorkflow",
+        "region": "us-east-2",
+        "monthly": 0.02,
+        "upfront": 0,
+        "summary": "Workflow Executions (20 per month), Total Tasks, Markers, Timers and Signals (20), Workflow lifetime (20 Days), Workflow retention (20 Days)"
+      },
+      {
+        "code": "awsIoTEvents",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.12,
+        "upfront": 0,
+        "summary": "Number of devices (20), Number of messages for a device including timer expiry messages (20), Number of event detector models per device (20), Average size of each message (10 Bytes), Number of actions triggered per message (20)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonManagedGrafana",
+        "monthly": 9,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsB2BDataInterchange",
+        "monthly": 160.2,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonAugmentedAi",
+        "monthly": 2.8,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonQuantumLedgerDatabaseQldb",
+        "monthly": 22.32,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonSecurityLake",
+        "monthly": 21.4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonVerifiedPermissions",
+        "monthly": 3100.8,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsBillingConductor",
+        "monthly": 82.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonAppFlow",
+        "monthly": 0.3,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonSimpleWorkflowService",
+        "monthly": 0.02,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIoTEvents",
+        "monthly": 0.12,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 3399.46,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=396e72804d69c7ec4bb78e801070d10bcdcd3c0a",
+    "title": "axi-e2e Prep A 03",
+    "monthly": "3,399.46 USD",
+    "upfront": "0.00 USD",
+    "annual": "40,793.52 USD",
+    "monthlyValue": 3399.46,
+    "upfrontValue": 0,
+    "annualValue": 40793.52,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "396e72804d69c7ec4bb78e801070d10bcdcd3c0a",
+    "services": [
+      {
+        "name": "Amazon Managed Grafana",
+        "upfront": "0.00 USD",
+        "monthly": "9.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of active editors/administrators (1 per workspace per month)",
+        "status": null
+      },
+      {
+        "name": "AWS B2B Data Interchange",
+        "upfront": "0.00 USD",
+        "monthly": "160.20 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of partnerships (20), Number of transformation steps per month (20)",
+        "status": null
+      },
+      {
+        "name": "Amazon Augmented AI",
+        "upfront": "0.00 USD",
+        "monthly": "2.80 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of reviewed images per month with Amazon Rekognition and Amazon Augmented AI (20 per month), Number of reviewed pages per month with Amazon Textract and Amazon Augmented AI (20 per month), Number of reviewed objects per month with a Custom Model and Amazon Augmented AI (20 per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon Quantum Ledger Database (QLDB)",
+        "upfront": "0.00 USD",
+        "monthly": "22.32 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Write I/Os (20 million per month), Number of Read I/Os (20 million per month), Journal Storage (20 GB per month), Indexed Storage (20 GB per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon Security Lake",
+        "upfront": "0.00 USD",
+        "monthly": "21.40 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "CloudTrail events (20 GB), Other AWS Logs (20 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon Verified Permissions",
+        "upfront": "0.00 USD",
+        "monthly": "3,100.80 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Single Authorization Requests (20 million per month), Number of Batch Authorization Requests (20 million per month), Number of Policy Management Requests (20 thousand per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Billing Conductor",
+        "upfront": "0.00 USD",
+        "monthly": "82.50 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of accounts (10 per month), Calculate percentage of total AWS cost? (No)",
+        "status": null
+      },
+      {
+        "name": "Amazon AppFlow",
+        "upfront": "0.00 USD",
+        "monthly": "0.30 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of flows (10 per day), Volume of data per flow (10 KB)",
+        "status": null
+      },
+      {
+        "name": "Amazon Simple Workflow Service (SWF)",
+        "upfront": "0.00 USD",
+        "monthly": "0.02 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Workflow Executions (20 per month), Total Tasks, Markers, Timers and Signals (20), Workflow lifetime (20 Days), Workflow retention (20 Days)",
+        "status": null
+      },
+      {
+        "name": "AWS IoT Events",
+        "upfront": "0.00 USD",
+        "monthly": "0.12 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of devices (20), Number of messages for a device including timer expiry messages (20), Number of event detector models per device (20), Average size of each message (10 Bytes), Number of actions triggered per message (20)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:05:09.678Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=396e72804d69c7ec4bb78e801070d10bcdcd3c0a",
+    "savedKey": "396e72804d69c7ec4bb78e801070d10bcdcd3c0a",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=396e72804d69c7ec4bb78e801070d10bcdcd3c0a",
+      "title": "axi-e2e Prep A 03",
+      "monthly": "3,399.46 USD",
+      "upfront": "0.00 USD",
+      "annual": "40,793.52 USD",
+      "monthlyValue": 3399.46,
+      "upfrontValue": 0,
+      "annualValue": 40793.52,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 3399.46,
+      "loadedEstimateId": "396e72804d69c7ec4bb78e801070d10bcdcd3c0a",
+      "services": [
+        {
+          "name": "Amazon Managed Grafana",
+          "upfront": "0.00 USD",
+          "monthly": "9.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of active editors/administrators (1 per workspace per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS B2B Data Interchange",
+          "upfront": "0.00 USD",
+          "monthly": "160.20 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of partnerships (20), Number of transformation steps per month (20)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Augmented AI",
+          "upfront": "0.00 USD",
+          "monthly": "2.80 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of reviewed images per month with Amazon Rekognition and Amazon Augmented AI (20 per month), Number of reviewed pages per month with Amazon Textract and Amazon Augmented AI (20 per month), Number of reviewed objects per month with a Custom Model and Amazon Augmented AI (20 per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Quantum Ledger Database (QLDB)",
+          "upfront": "0.00 USD",
+          "monthly": "22.32 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Write I/Os (20 million per month), Number of Read I/Os (20 million per month), Journal Storage (20 GB per month), Indexed Storage (20 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Security Lake",
+          "upfront": "0.00 USD",
+          "monthly": "21.40 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "CloudTrail events (20 GB), Other AWS Logs (20 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Verified Permissions",
+          "upfront": "0.00 USD",
+          "monthly": "3,100.80 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Single Authorization Requests (20 million per month), Number of Batch Authorization Requests (20 million per month), Number of Policy Management Requests (20 thousand per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Billing Conductor",
+          "upfront": "0.00 USD",
+          "monthly": "82.50 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of accounts (10 per month), Calculate percentage of total AWS cost? (No)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon AppFlow",
+          "upfront": "0.00 USD",
+          "monthly": "0.30 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of flows (10 per day), Volume of data per flow (10 KB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Simple Workflow Service (SWF)",
+          "upfront": "0.00 USD",
+          "monthly": "0.02 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Workflow Executions (20 per month), Total Tasks, Markers, Timers and Signals (20), Workflow lifetime (20 Days), Workflow retention (20 Days)",
+          "status": "-"
+        },
+        {
+          "name": "AWS IoT Events",
+          "upfront": "0.00 USD",
+          "monthly": "0.12 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of devices (20), Number of messages for a device including timer expiry messages (20), Number of event detector models per device (20), Average size of each message (10 Bytes), Number of actions triggered per message (20)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:05:11.040Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 3399.46,
+      "serviceRowsMonthly": 3399.46,
+      "stateTotalMonthly": 3399.46,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep A 03",
+    "monthly": 3399.46,
+    "upfront": 0,
+    "annual": 40793.52,
+    "services": [
+      {
+        "name": "Amazon Managed Grafana",
+        "monthly": 9,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of active editors/administrators (1 per workspace per month)"
+      },
+      {
+        "name": "AWS B2B Data Interchange",
+        "monthly": 160.2,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of partnerships (20), Number of transformation steps per month (20)"
+      },
+      {
+        "name": "Amazon Augmented AI",
+        "monthly": 2.8,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of reviewed images per month with Amazon Rekognition and Amazon Augmented AI (20 per month), Number of reviewed pages per month with Amazon Textract and Amazon Augmented AI (20 per month), Number of reviewed objects per month with a Custom Model and Amazon Augmented AI (20 per month)"
+      },
+      {
+        "name": "Amazon Quantum Ledger Database (QLDB)",
+        "monthly": 22.32,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Write I/Os (20 million per month), Number of Read I/Os (20 million per month), Journal Storage (20 GB per month), Indexed Storage (20 GB per month)"
+      },
+      {
+        "name": "Amazon Security Lake",
+        "monthly": 21.4,
+        "region": "US East (Ohio)",
+        "configSummary": "CloudTrail events (20 GB), Other AWS Logs (20 GB)"
+      },
+      {
+        "name": "Amazon Verified Permissions",
+        "monthly": 3100.8,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Single Authorization Requests (20 million per month), Number of Batch Authorization Requests (20 million per month), Number of Policy Management Requests (20 thousand per month)"
+      },
+      {
+        "name": "AWS Billing Conductor",
+        "monthly": 82.5,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of accounts (10 per month), Calculate percentage of total AWS cost? (No)"
+      },
+      {
+        "name": "Amazon AppFlow",
+        "monthly": 0.3,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of flows (10 per day), Volume of data per flow (10 KB)"
+      },
+      {
+        "name": "Amazon Simple Workflow Service (SWF)",
+        "monthly": 0.02,
+        "region": "US East (Ohio)",
+        "configSummary": "Workflow Executions (20 per month), Total Tasks, Markers, Timers and Signals (20), Workflow lifetime (20 Days), Workflow retention (20 Days)"
+      },
+      {
+        "name": "AWS IoT Events",
+        "monthly": 0.12,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of devices (20), Number of messages for a device including timer expiry messages (20), Number of event detector models per device (20), Average size of each message (10 Bytes), Number of actions triggered per message (20)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

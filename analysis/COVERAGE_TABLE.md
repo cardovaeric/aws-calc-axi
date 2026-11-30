@@ -32,30 +32,11 @@ no calculator surface.
 
 | Blocker | Services |
 | --- | ---: |
-| workloadsConditionalComponent | 1 |
-| workloadDropdown | 1 |
-| conditionalCheckboxes | 1 |
-| workloadPriceSetFetcher | 1 |
-| workloadStoragePricing | 1 |
-| workflowInstruction | 1 |
-| uploadTable | 1 |
 | dedicatedHostsReviewTable | 1 |
 | dedicatedHostsCostTable | 1 |
 | dedicatedHostsMath | 1 |
 | sqlSummary | 1 |
 | windowsSummary | 1 |
-| inputField | 1 |
-| windowsWorkloadStorage | 1 |
-| instanceRecommendation | 1 |
-| workloadsInstanceSearch | 1 |
-| sqlPassiveNode | 1 |
-| workloadInstanceMath | 1 |
-| instanceCostSummary | 1 |
-| workloadStorageMath | 1 |
-| storageCostSummary | 1 |
-| instanceCostSummaryTable | 1 |
-| storageCostSummaryTable | 1 |
-| sqlLicenseSummary | 1 |
 
 Priority rules:
 
@@ -87,6 +68,15 @@ listed: its row keeps the subtype and `next_action` names the remaining
 surface. The EC2 advanced-pricing rows cleared that bar once `workload` and
 `ec2AdvPricingStrategy` were implemented (all four graphs and all six legacy
 plans, proven in `tests/ec2.test.ts`), so they no longer hold a subtype back.
+The same rule now covers the Windows Server and SQL Server workload editor: its
+twenty-four subtype names occur in no other definition, nineteen of them are
+implemented and proven in `tests/windows-workloads.test.ts`, and the five that
+stay listed (`dedicatedHostsReviewTable`, `dedicatedHostsCostTable`,
+`dedicatedHostsMath`, `sqlSummary`, `windowsSummary`) are the dedicated-host
+cards, which need the server-side `WSPCDedicatedHost` recommendation job that
+is not in the bundle. The service therefore reads `blocked:subtype` with exactly
+those five named, which is the honest state rather than a clean row built on an
+unreproducible job.
 A service the calculator has shut down (`calculatorNotification: "ec2Down"`)
 has no page to render; its action says so and points at the research probe that
 carries the native figures.
@@ -128,7 +118,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 
 | priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | conformance_receipt | plan_phase | next_action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 35.4% | blocked:subtype | - | - | ok | ok | no | no | Phase 3 - EC2 module | Implement input:workloadsConditionalComponent:5;input:workloadDropdown:3;input:conditionalCheckboxes:2;input:workloadPriceSetFetcher:1;pricing:workloadStoragePricing:1;input:workflowInstruction:1;input:uploadTable:1;input:dedicatedHostsReviewTable:1;input:dedicatedHostsCostTable:1;maths:dedicatedHostsMath:1;input:sqlSummary:1;input:windowsSummary:1;input:inputField:1;input:windowsWorkloadStorage:1;maths:instanceRecommendation:1;input:workloadsInstanceSearch:1;input:sqlPassiveNode:1;maths:workloadInstanceMath:1;maths:instanceCostSummary:1;maths:workloadStorageMath:1;maths:storageCostSummary:1;maths:instanceCostSummaryTable:1;maths:storageCostSummaryTable:1;maths:sqlLicenseSummary:1 |
+| P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 89.6% | blocked:subtype | - | - | ok | ok | no | no | Phase 3 - EC2 module | Blocked on the server-side WSPCDedicatedHost recommendation job: the five remaining subtypes are the dedicated-host cards (review table, host cost table, their maths, sqlSummary, windowsSummary) and live only fills them from that job, whose host grouping is not in the bundle; the two savings plans are refused because live never fetches a Windows savings rate (analysis/FINDINGS.md section 21) |
 | P0 | amazonAuroraMySQLCompatible | Amazon Aurora MySQL-Compatible | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonEc2DedicatedHosts | Amazon EC2 Dedicated Hosts | no | 100.0% | clean | - | - | not-cached | not-cached | no | no | Phase 1 - certify | Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form); a research probe is the only possible evidence |
 | P0 | amazonElasticBlockStore | Amazon Elastic Block Store (EBS) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |

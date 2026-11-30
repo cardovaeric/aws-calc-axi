@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import {
   reservedRate,
   type Ec2Instance,
@@ -19,6 +21,7 @@ import {
   resolveWorkflow,
   sqlLicenseCores,
   storageMath,
+  sumDedicatedHostCosts,
   type StorageLimits,
   type StoragePriceSet,
   type WindowsMachine,
@@ -28,6 +31,7 @@ import {
 } from "../src/engine/windows-workloads.ts";
 import { prepareWindows, validateVolume, type WindowsPrefetch } from "../src/engine/windows-loader.ts";
 import { evaluateTemplate } from "../src/engine/template.ts";
+import { evaluateInput } from "../src/engine/inputs.ts";
 import type { Component, ServiceDefinition, Template } from "../src/data/definitions.ts";
 import type { PricingFile } from "../src/data/pricing.ts";
 import { regionMaps, resolverFor } from "./helpers.ts";
@@ -810,6 +814,13 @@ function windowsTemplate(): Template {
                 },
               },
               {
+                type: "display",
+                subType: "instanceCostSummary",
+                id: "instanceCostSummary",
+                refer: ["workloadInstanceMath"],
+                subTotalRefer: "workloadInstanceMath",
+              },
+              {
                 type: "maths",
                 subType: "workloadStorageMath",
                 id: "workloadStorageMath",
@@ -817,6 +828,14 @@ function windowsTemplate(): Template {
                 storageTypes: Object.keys(EBS_PRICES),
                 storageParametersLimit: LIMITS,
                 subTotalId: "totalStorageCost",
+              },
+              {
+                // Live's `storageCostSummary` shares the storage subtotal id.
+                type: "display",
+                subType: "storageCostSummary",
+                id: "totalStorageCost",
+                refer: ["workloadStorageMath"],
+                subTotalRefer: "workloadStorageMath",
               },
               {
                 type: "display",
@@ -843,6 +862,37 @@ function windowsTemplate(): Template {
         inputSection: {
           components: [{ type: "display", subType: "sqlLicenseSummary", id: "sqlLicenseSummary" }],
         },
+      },
+      {
+        title: "Cost details",
+        cardType: "costDetails",
+        inputSection: { components: [] },
+        mathsSection: [
+          {
+            components: [
+              {
+                type: "display",
+                subType: "instanceCostSummaryTable",
+                id: "instanceCostSummaryTable",
+                subTotalRefer: "workloadStorageMath",
+                columnDefinitions: [
+                  { id: "machineSpecification", header: "Machine specification" },
+                  { id: "monthlyCost", header: "Monthly cost" },
+                ],
+              },
+              {
+                type: "display",
+                subType: "storageCostSummaryTable",
+                id: "storageCostSummaryTable",
+                subTotalRefer: "workloadStorageMath",
+                columnDefinitions: [
+                  { id: "storageType", header: "Storage volume type" },
+                  { id: "totalMonthlyCost", header: "Monthly cost" },
+                ],
+              },
+            ],
+          },
+        ],
       },
     ],
   };
@@ -1103,4 +1153,439 @@ test("storage volumes keep the live editor's validations", () => {
   );
   assert.throws(() => validateVolume(volume({ volumeSize: 0 })), /between 1 and 65536/);
   assert.throws(() => validateVolume(volume({ volumeThroughput: 4001 })), /4000 MiB\/s/);
+});
+
+/* ------------------------------------------------------------------ *
+ * component handlers: one proof per allowlisted subtype
+ * ------------------------------------------------------------------ */
+
+function inputContext(
+  overrides: Record<string, unknown> = {},
+  resolved: WindowsMachine = machine(),
+  extra: Partial<WindowsPrefetch> = {}
+): Parameters<typeof evaluateInput>[1] {
+  return {
+    serviceCode: "windowsWorkloads",
+    templateId: "sharedTenancy",
+    overrides,
+    regionName: "US East (Ohio)",
+    prices: resolverFor({ ebs: EBS_FILE }),
+    ...regionMaps(),
+    columnForms: new Map(),
+    windows: { ...prefetch(resolved), ...extra },
+  };
+}
+
+test("conditionalCheckboxes stores each option as its own component", () => {
+  const result = evaluateInput(
+    {
+      type: "input",
+      subType: "conditionalCheckboxes",
+      id: "sqlLicenseCheckboxes",
+      options: [{ id: "bringSQLLicense" }, { id: "haveSoftwareAssurance" }],
+    },
+    inputContext()
+  );
+  assert.deepEqual(result.value, {
+    checkedStates: { bringSQLLicense: true, haveSoftwareAssurance: true },
+  });
+  assert.equal(result.extraValues?.["bringSQLLicense"], true);
+  assert.deepEqual(result.extraSaved?.["haveSoftwareAssurance"], { value: true });
+});
+
+test("workloadsConditionalComponent stores the resolved workflow and date", () => {
+  const workflow = evaluateInput(
+    { type: "input", subType: "workloadsConditionalComponent", id: "tenancyWorkflow", storeVariable: "workflow" },
+    inputContext()
+  );
+  assert.equal(workflow.value, "shared");
+  assert.deepEqual(workflow.extraSaved, { workflow: { value: "shared" } });
+
+  const date = evaluateInput(
+    {
+      type: "input",
+      subType: "workloadsConditionalComponent",
+      id: "sqlLicensePurchaseDate",
+      storeVariable: "sqlLicensePurchaseDate",
+    },
+    inputContext()
+  );
+  assert.equal(date.value, null);
+
+  // An alert/text option carries no `storeVariable`, so it writes nothing.
+  const alert = evaluateInput(
+    { type: "input", subType: "workloadsConditionalComponent", id: "sqlLicenseAlert" },
+    inputContext()
+  );
+  assert.equal(alert.present, false);
+});
+
+test("inputField saves the machine description and its summary", () => {
+  const result = evaluateInput(
+    {
+      type: "input",
+      subType: "inputField",
+      id: "machineSpecificationDescription_m1",
+      label: "Machine description",
+      value: "Server",
+      displayInConfigSummary: true,
+    },
+    inputContext()
+  );
+  assert.equal(result.value, "Server 1");
+  assert.deepEqual(result.saved, { value: "Server 1" });
+  assert.equal(result.configSummary, "Machine description (Server 1)");
+});
+
+test("workloadDropdown writes the selected id, label and attribute for each role", () => {
+  const os = evaluateInput(
+    {
+      type: "input",
+      subType: "workloadDropdown",
+      id: "machineSpecificationOperatingSystem_m1",
+      label: "Operating system",
+      attributeId: "machineSpecificationOperatingSystem",
+      options: [
+        { id: "windows-li", label: "Windows Server" },
+        { id: "linux", label: "Linux" },
+      ],
+    },
+    inputContext()
+  );
+  assert.deepEqual(os.value, {
+    selectedId: "windows-li",
+    selectedLabel: "Windows Server",
+    attributeId: "machineSpecificationOperatingSystem",
+  });
+
+  const sql = evaluateInput(
+    {
+      type: "input",
+      subType: "workloadDropdown",
+      id: "machineSpecificationSQLServerVersion_m1",
+      label: "SQL Server edition",
+      options: [
+        { id: "no-sql", label: "Don't include SQL Server" },
+        { id: "std-byol", label: "SQL Server Standard" },
+      ],
+    },
+    inputContext()
+  );
+  assert.equal((sql.value as Record<string, unknown>)["selectedId"], "std-byol");
+
+  // Optimize vCPUs is dynamic: the offered list is the instance's vCPU count
+  // plus every cores x threads product, and the summary uses the number.
+  const optimize = evaluateInput(
+    {
+      type: "input",
+      subType: "workloadDropdown",
+      id: "optimizeCpus_m1",
+      label: "Optimize vCPUs",
+      displayInConfigSummary: true,
+      dynamicOptions: true,
+    },
+    inputContext({}, machine({ optimizeCpus: 8 }), {
+      navigator: new Map([
+        ["m5.large", { arch: ["x86_64"], cores: [1, 2], threads: [1, 2] }],
+      ]),
+    })
+  );
+  const value = optimize.value as Record<string, unknown>;
+  assert.equal(value["selectedId"], "8");
+  assert.deepEqual(
+    (value["newOptions"] as Array<{ id: string }>).map((option) => option.id),
+    ["1", "2", "4"]
+  );
+  assert.equal(optimize.configSummary, "Optimize vCPUs (8)");
+});
+
+test("windowsWorkloadStorage saves the repeater entries and summarises them", () => {
+  const result = evaluateInput(
+    {
+      type: "input",
+      subType: "windowsWorkloadStorage",
+      id: "machineSpecificationStorage_m1",
+      label: "Storage volumes per specification",
+      displayInConfigSummary: true,
+      volumeTypes: [{ id: "General Purpose (gp3)", label: "General Purpose SSD (gp3)" }],
+    },
+    inputContext({}, machine({
+      storage: [
+        volume({ id: "v1", volumeSize: 500, provisionedIops: 4000, volumeThroughput: 250 }),
+        volume({ id: "v2", volumeType: "Provisioned IOPS (io2)", volumeSize: 200, provisionedIops: 40000 }),
+      ],
+    }))
+  );
+  assert.deepEqual(result.saved, {
+    value: {
+      v1: {
+        volumeType: { value: "General Purpose (gp3)" },
+        provisionedIops: { value: 4000 },
+        volumeSize: { value: 500 },
+        volumeThroughput: { value: 250 },
+      },
+      v2: {
+        volumeType: { value: "Provisioned IOPS (io2)" },
+        provisionedIops: { value: 40000 },
+        volumeSize: { value: 200 },
+        volumeThroughput: { value: 0 },
+      },
+    },
+  });
+  assert.equal(
+    result.configSummary,
+    "Volume #1 : General Purpose (gp3) with 500 GB, Volume #2 : Provisioned IOPS (io2) with 40000 provisioned iops and 200 GB"
+  );
+});
+
+test("sqlPassiveNode writes the count but only summarises a non-zero one", () => {
+  const zero = evaluateInput(
+    {
+      type: "input",
+      subType: "sqlPassiveNode",
+      id: "machineSpecificationSqlPassiveNode_m1",
+      label: "Number of passive instances",
+      displayInConfigSummary: true,
+    },
+    inputContext()
+  );
+  assert.equal(zero.value, 0);
+  assert.equal(zero.configSummary, undefined);
+
+  const two = evaluateInput(
+    {
+      type: "input",
+      subType: "sqlPassiveNode",
+      id: "machineSpecificationSqlPassiveNode_m1",
+      label: "Number of passive instances",
+      displayInConfigSummary: true,
+    },
+    inputContext({}, machine({ passiveNodes: 2 }))
+  );
+  assert.equal(two.value, 2);
+  assert.equal(two.configSummary, "Number of passive instances (2)");
+});
+
+test("workloadsInstanceSearch saves the selected instance type", () => {
+  const result = evaluateInput(
+    {
+      type: "input",
+      subType: "workloadsInstanceSearch",
+      id: "instanceTypeSearch_m1",
+      label: "Advance Amazon EC2 instance",
+    },
+    inputContext({}, machine({ selectionChoice: "advancedView" }))
+  );
+  assert.deepEqual(result.saved, { instanceType: "m5.large" });
+  assert.equal(result.configSummary, "Advance Amazon EC2 instance (m5.large)");
+
+  // Quick view is the recommendation's job, so the search writes no summary.
+  const quick = evaluateInput(
+    { type: "input", subType: "workloadsInstanceSearch", id: "instanceTypeSearch_m1" },
+    inputContext()
+  );
+  assert.equal(quick.configSummary, undefined);
+});
+
+test("the fetcher and the two presentational cards write no component value", () => {
+  const fetcher = evaluateInput(
+    { type: "input", subType: "workloadPriceSetFetcher", id: "workloadPriceSetFetcher" },
+    inputContext()
+  );
+  assert.equal(fetcher.present, false);
+
+  for (const subType of ["workflowInstruction", "uploadTable"]) {
+    const result = evaluateInput(
+      { type: "input", subType, id: subType },
+      inputContext()
+    );
+    assert.equal(result.present, false);
+    assert.equal(result.saved, undefined);
+  }
+});
+
+test("workloadStoragePricing writes one price per EBS storage type", () => {
+  // The pricing component lives in the template pass, not the input pass.
+  const evaluated = evaluate(machine());
+  assert.equal(evaluated.values.get("General Purpose (gp3)"), 0.08);
+  assert.equal(evaluated.values.get("Provisioned IOPS (io2)"), 0.125);
+  assert.equal(evaluated.values.get("Throughput (gp3)"), 40.96);
+  const written = evaluated.values.get("_generated_0") as Record<string, number>;
+  assert.equal(written["General Purpose"], 0.1);
+});
+
+test("the four cost summaries and the licence summary derive their rows", () => {
+  const evaluated = evaluate(machine({ quantity: 2 }));
+  const instanceSummary = evaluated.values.get("instanceCostSummary") as Array<
+    Record<string, unknown>
+  >;
+  assert.equal(instanceSummary.length, 1);
+  assert.equal(instanceSummary[0]!["machineId"], "m1");
+  assert.equal(
+    (instanceSummary[0]!["rateCosts"] as Record<string, unknown>)["totalMonthlyCost"],
+    204.98
+  );
+  // storageCostSummary shares the subtotal id and must keep the number.
+  assert.equal(evaluated.values.get("totalStorageCost"), 160);
+
+  const instanceRows = evaluated.values.get("instanceCostSummaryTable") as Array<
+    Record<string, unknown>
+  >;
+  assert.equal(instanceRows.length, 1);
+  assert.equal(instanceRows[0]!["instanceType"], "m5.large");
+  assert.equal(instanceRows[0]!["monthlyCost"], 204.98);
+  assert.equal(instanceRows[0]!["quantity"], 2);
+  assert.equal(instanceRows[0]!["firstYearCost"], "2459.81");
+
+  const storageRows = evaluated.values.get("storageCostSummaryTable") as Array<
+    Record<string, unknown>
+  >;
+  assert.equal(storageRows.length, 1);
+  assert.equal(storageRows[0]!["storageType"], "General Purpose (gp3)");
+  assert.equal(storageRows[0]!["totalMonthlyCost"], 160);
+  assert.equal(storageRows[0]!["quantity"], 2);
+});
+
+/* ------------------------------------------------------------------ *
+ * the five refused subtypes fail closed
+ * ------------------------------------------------------------------ */
+
+test("the dedicated-host tables fail closed naming the missing job", () => {
+  for (const subType of ["dedicatedHostsReviewTable", "dedicatedHostsCostTable"]) {
+    assert.throws(
+      () => evaluateInput({ type: "input", subType, id: subType }, inputContext()),
+      /dedicated-host recommendation job \(WSPCDedicatedHost/
+    );
+  }
+});
+
+test("sqlSummary and windowsSummary fail closed instead of reporting zeros", () => {
+  for (const subType of ["sqlSummary", "windowsSummary"]) {
+    assert.throws(
+      () => evaluateInput({ type: "input", subType, id: subType }, inputContext()),
+      /no handler for input subtype/
+    );
+  }
+});
+
+test("dedicatedHostsMath fails closed without the cost table", () => {
+  const definition = {
+    serviceCode: "windowsWorkloads",
+    version: "1.0.35",
+    templates: [],
+    mappingDefinitions: [],
+  } as unknown as ServiceDefinition;
+  const template: Template = {
+    id: "sharedTenancy",
+    cards: [
+      {
+        title: "Dedicated Hosts",
+        inputSection: { components: [] },
+        mathsSection: [
+          {
+            components: [
+              { type: "maths", subType: "dedicatedHostsMath", id: "dedicatedHostsMath" },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  assert.throws(
+    () =>
+      evaluateTemplate({
+        definition,
+        template,
+        regionCode: "us-east-2",
+        regionName: "US East (Ohio)",
+        prices: resolverFor({ ebs: EBS_FILE }),
+        overrides: {},
+        ...regionMaps(),
+        columnForms: new Map(),
+        windows: prefetch(machine()),
+      }),
+    /dedicated-host cost table/
+  );
+});
+
+test("the dedicated-host totals sum the table at two decimals", () => {
+  assert.deepEqual(
+    sumDedicatedHostCosts([
+      { MonthlyCost: 3200, UpfrontCost: 0 },
+      { MonthlyCost: 2900.005, UpfrontCost: 12.345 },
+    ]),
+    { totalCostMonthly: 6100.01, totalCostUpfront: 12.35 }
+  );
+  assert.deepEqual(sumDedicatedHostCosts(undefined), {
+    totalCostMonthly: 0,
+    totalCostUpfront: 0,
+  });
+});
+
+/* ------------------------------------------------------------------ *
+ * tracker truth for this service
+ * ------------------------------------------------------------------ */
+
+/** Split one CSV line, honouring double-quoted fields with "" escapes. */
+function csvFields(line: string): string[] {
+  const fields: string[] = [];
+  let field = "";
+  let quoted = false;
+  for (let index = 0; index < line.length; index += 1) {
+    const character = line[index]!;
+    if (quoted) {
+      if (character === '"' && line[index + 1] === '"') {
+        field += '"';
+        index += 1;
+      } else if (character === '"') {
+        quoted = false;
+      } else {
+        field += character;
+      }
+      continue;
+    }
+    if (character === '"') {
+      quoted = true;
+    } else if (character === ",") {
+      fields.push(field);
+      field = "";
+    } else {
+      field += character;
+    }
+  }
+  fields.push(field);
+  return fields;
+}
+
+test("the tracker row reports the implemented surface and names the real wall", async () => {
+  const root = join(import.meta.dirname, "..");
+  const text = await readFile(join(root, "analysis/coverage-matrix.csv"), "utf8");
+  const lines = text.split("\n").filter((line) => line !== "");
+  const header = csvFields(lines[0]!);
+  const row = lines
+    .map((line) => csvFields(line))
+    .find((fields) => fields[header.indexOf("service_code")] === "windowsWorkloads");
+  assert.ok(row, "the tracker has a windowsWorkloads row");
+  const value = (column: string): string => row![header.indexOf(column)] ?? "";
+
+  assert.equal(value("components_supported"), "43");
+  assert.equal(value("components_total"), "48");
+  assert.equal(value("surface_pct"), "89.6%");
+  assert.equal(value("static_class"), "blocked:subtype");
+  // Exactly the five dedicated-host instances, and nothing else.
+  assert.equal(
+    value("missing_subtypes"),
+    [
+      "input:dedicatedHostsReviewTable:1",
+      "input:dedicatedHostsCostTable:1",
+      "maths:dedicatedHostsMath:1",
+      "input:sqlSummary:1",
+      "input:windowsSummary:1",
+    ].join(";")
+  );
+  assert.equal(value("runtime_use1"), "ok");
+  assert.equal(value("runtime_use2"), "ok");
+  // The action names the wall, not just the subtypes to write code for.
+  assert.match(value("next_action"), /WSPCDedicatedHost recommendation job/);
+  assert.match(value("next_action"), /never fetches a Windows savings rate/);
 });

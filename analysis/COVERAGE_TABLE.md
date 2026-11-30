@@ -193,7 +193,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | amazonKinesisFirehose | Amazon Data firehose | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonKinesisVideoStreams | Amazon Kinesis Video Streams | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonLex | Amazon Lex | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | amazonLookoutForEquipment | Amazon Lookout for Equipment | no | 100.0% | clean | - | - | error | error | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P2 | amazonLookoutForEquipment | Amazon Lookout for Equipment | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonLookoutForMetrics | Amazon Lookout for Metrics | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonLookoutForVision | Amazon Lookout for Vision | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonMacie | Amazon Macie | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |

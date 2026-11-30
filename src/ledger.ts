@@ -1697,6 +1697,23 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "slice E bundle 01: the backup storage children as their own rows so each child's data-size and retention reading is visible; all eight are nonzero and the render agrees row by row",
   },
+  {
+    id: "prep-e-02-s3-storage-classes-use2",
+    service:
+      "amazonS3Glacier + amazonS3GlacierDeepArhive + amazonS3IntelligentTiering + amazonS3StandardInfrequentAccess + s3GlacierInstantRetrieval + s3OneZoneInfrequentAccess + s3Tables + s3Annotations + s3Vector + amazonS3StorageManagement",
+    template: "one live default template per S3 child",
+    region: "us-east-2",
+    fixture:
+      "prep E 02: the ten S3 storage and management children, one nonzero storage size each, 22.62 monthly plus 1.18 upfront from s3Vector",
+    specPath: "examples/prep-e-02-s3-storage-classes.yaml",
+    receiptPath: "receipts/prep-e-02-s3-storage-classes.json",
+    expectedMonthlyCents: 2262,
+    expectedUpfrontCents: 118,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice E bundle 02: every S3 storage class child as its own row; the one upfront charge is s3Vector's 1.18, and the ledger records it because an upfront amount that no column shows is otherwise invisible in the monthly figure",
+  },
 ];
 
 /**

@@ -688,6 +688,22 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "proves the second elementalMediaConvert child; the Basic tier export needs its own usage input, without it both hidden usage rows stay empty and the row prices 0.00",
   },
+  {
+    id: "prep-a-01-slice-a-use1-use2",
+    service:
+      "amazonCodeWhisperer + amazonTranscribeMedical + amazonDetective + amazonFileCache + amazonWorkmail + awsResilienceHub + awsServiceCatalog + awsCodeDeploy + amazonIVSChat + amazonLookoutForMetrics",
+    template: "one live default template per service",
+    region: "us-east-2 (CodeWhisperer, WorkMail, and IVS Chat in us-east-1)",
+    fixture:
+      "10 Q Developer users, 20 medical minutes, 20 MB Detective ingest, 3,600 GB File Cache, 20 WorkMail users, 10 Resilience Hub apps, 10 Service Catalog calls, CodeDeploy defaults, 20 IVS messages, and 20 Lookout for Metrics measures",
+    specPath: "examples/prep-a-01.yaml",
+    receiptPath: "receipts/prep-a-01.json",
+    expectedMonthlyCents: 551036,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "P3 slice A bundle, examples/prep-a-01.yaml; the ten rows price 190.00, 1.50, 0.04, 4,788.00, 80.00, 150.00, 0.01, 0.80, 0.01, and 300.00 monthly",
+  },
 ];
 
 /**

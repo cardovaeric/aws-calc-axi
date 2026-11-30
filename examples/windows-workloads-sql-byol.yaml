@@ -1,0 +1,25 @@
+name: axi-e2e windowsWorkloads SQL Server BYOL with passive node
+currency: USD
+locale: en_US
+services:
+  - code: windowsWorkloads
+    region: us-east-2
+    template: sharedTenancy
+    set:
+      machines:
+        - machineSpecificationDescription: sql cluster
+          machineSpecificationOperatingSystem: windows-li
+          machineSpecificationSQLServerVersion: std-byol
+          cpuInput: 16
+          memoryInput: 128
+          machineSpecificationQuantity: 3
+          machineSpecificationSqlPassiveNode: 1
+          machineSpecificationStorage:
+            v1:
+              volumeType: Provisioned IOPS (io2)
+              volumeSize: 1000
+              provisionedIops: 20000
+      pricingStrategy:
+        model: reserved
+        term: 3yr
+        upfrontPayment: NoUpfront

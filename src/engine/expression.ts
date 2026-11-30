@@ -146,10 +146,10 @@ export function evaluateDisplayIf(expr: unknown, context: ExprContext): boolean 
     return false;
   }
   if ("checkboxChecked" in expr) {
-    return Boolean(context.get(String(expr.checkboxChecked)));
+    return Boolean(checkReferenced(expr.checkboxChecked, context));
   }
   if ("checkboxNotChecked" in expr) {
-    return !context.get(String(expr.checkboxNotChecked));
+    return !checkReferenced(expr.checkboxNotChecked, context);
   }
 
   for (const operator of ["==", "!=", ">=", "<=", ">", "<"]) {
@@ -170,4 +170,16 @@ export function evaluateDisplayIf(expr: unknown, context: ExprContext): boolean 
 
 function asArray(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [value];
+}
+
+/**
+ * `checkboxChecked`/`checkboxNotChecked` accept either a bare component id or
+ * the declarative `{type:"component", id, template}` operand the Windows
+ * workload definitions use (`analysis/bundle.js` 2983660).
+ */
+function checkReferenced(reference: unknown, context: ExprContext): EngineValue {
+  const operand = isOperandObject(reference) ? reference : undefined;
+  const id = operand ? (operand.id ?? operand.variableId) : reference;
+  if (typeof id !== "string" || id === "") return undefined;
+  return context.get(id);
 }

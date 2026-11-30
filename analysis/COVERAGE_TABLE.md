@@ -94,6 +94,21 @@ points at the research probe in `receipts/probes/` that carries the redirect
 chain, the row the EC2 form produces and the posted figure, plus what the probe
 does not prove.
 
+`reverify` is derived in this pass, not read from a stored field: every ledger
+fixture is built and compared with what its receipt recorded, over the same
+priced configuration the reuse guard applies (`pricedConfiguration` in
+`src/contract.ts`: components, costs, currency, and never display text).
+`yes` means today's build still produces that payload, so the receipt can be
+re-read without posting a new link. `stale` means it does not: the row still
+says `ledger_receipt=yes`, but the figure it froze is one the engine no longer
+produces, so nothing can check it again and the receipt queue lists it under
+"stale proofs" instead of leaving the pass alone. `unchecked` means the fixture
+did not build in this run, which is not evidence either way. A receipt minted
+before `payloadVersion` 2 records no comparable hash, so the older path compares
+the money and the summaries it recorded; re-reading the link
+(`verify <url> --expect <spec> --receipt <path>`) settles it and spends no
+link.
+
 Selector rules (`subServiceSelector` rows, `kind: selector`):
 
 - A selector is the live calculator's service menu. The parent has no form and
@@ -129,464 +144,464 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 
 ## P0 - top services
 
-| priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | conformance_receipt | plan_phase | next_action |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 89.6% | blocked:subtype | - | - | ok | ok | no | no | Phase 3 - EC2 module | Blocked on the server-side WSPCDedicatedHost recommendation job: the five remaining subtypes are the dedicated-host cards (review table, host cost table, their maths, sqlSummary, windowsSummary) and live only fills them from that job, whose host grouping is not in the bundle; the two savings plans are refused because live never fetches a Windows savings rate (analysis/FINDINGS.md section 21) |
-| P0 | amazonAuroraMySQLCompatible | Amazon Aurora MySQL-Compatible | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonEc2DedicatedHosts | Amazon EC2 Dedicated Hosts | no | 100.0% | clean | - | - | not-cached | not-cached | no | no | Phase 1 - certify | No live page; research probe is the ceiling: #/addService/amazonEc2DedicatedHosts is rewritten (bundle alias table) to #/addService/ec2Enhancement then #/createCalculator/ec2-enhancement, and an estimate posted under the code renders a Read-only row the live editor never recomputes, so a render receipt would only echo the payload; the probe is receipts/probes/w29-amazon-ec2-dedicated-hosts.json, which records the redirect chain, the EC2 row the form produces, the posted figure and the Read-only row |
-| P0 | amazonElasticBlockStore | Amazon Elastic Block Store (EBS) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRDSAuroraPostgreSQLCompatibleDB | Amazon Aurora PostgreSQL-Compatible DB | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRdsCustomForOracle | Amazon RDS Custom for Oracle | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRdsCustomForSqlServer | Amazon RDS Custom for SQL Server | yes | 100.0% | clean | - | - | substituted:1 | substituted:1 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRdsForDb2 | Amazon RDS for Db2 | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRdsForOracle | Amazon RDS for Oracle | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRdsForOutposts | Amazon RDS on AWS Outposts | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRDSForSQLServer | Amazon RDS for SQL server | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRDSMariaDB | Amazon RDS for MariaDB | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRDSMySQLDB | Amazon RDS for MySQL | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRDSPostgreSQLDB | Amazon RDS for PostgreSQL | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonVirtualPrivateCloud | Amazon Virtual Private Cloud (VPC) | yes | 100.0% | clean | 13 of 13 | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | awsEks | Amazon EKS | yes | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | awsPrivateLinkVpc | AWS PrivateLink | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | cloudWan | Cloud WAN | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | dataTransferVpc | Data Transfer | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | ec2Enhancement | Amazon EC2 | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | eC2Next | Amazon EC2 | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - certify | No live page; research probe is the ceiling: #/addService/eC2Next is rewritten (bundle alias table) to #/addService/ec2Enhancement then #/createCalculator/ec2-enhancement, and an estimate posted under the code renders a Read-only row the live editor never recomputes, so a render receipt would only echo the payload; the probe is receipts/probes/w29-ec2-next.json, which records the redirect chain, the EC2 row the form produces, the posted figure and the Read-only row |
-| P0 | gatewayLoadBalancerVpc | Gateway Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | ipamVpc | IPAM | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | networkAccessAnalyzerVpc | Network Access Analyzer | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | networkAddressTranslationNatGatewayVpc | Network Address Translation (NAT) Gateway | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | publicIpv4Address | Public IPv4 Address | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | reachabilityAnalyzerVpc | Reachability Analyzer | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | trafficMirroringVpc | Traffic Mirroring | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | transitGatewayVpc | Transit Gateway | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | vpcRouteServer | VPC Route Server | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | vpnConnectionVpc | VPN Connection | no | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | reverify | conformance_receipt | plan_phase | next_action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 89.6% | blocked:subtype | - | - | ok | ok | no | - | no | Phase 3 - EC2 module | Blocked on the server-side WSPCDedicatedHost recommendation job: the five remaining subtypes are the dedicated-host cards (review table, host cost table, their maths, sqlSummary, windowsSummary) and live only fills them from that job, whose host grouping is not in the bundle; the two savings plans are refused because live never fetches a Windows savings rate (analysis/FINDINGS.md section 21) |
+| P0 | amazonAuroraMySQLCompatible | Amazon Aurora MySQL-Compatible | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonEc2DedicatedHosts | Amazon EC2 Dedicated Hosts | no | 100.0% | clean | - | - | not-cached | not-cached | no | - | no | Phase 1 - certify | No live page; research probe is the ceiling: #/addService/amazonEc2DedicatedHosts is rewritten (bundle alias table) to #/addService/ec2Enhancement then #/createCalculator/ec2-enhancement, and an estimate posted under the code renders a Read-only row the live editor never recomputes, so a render receipt would only echo the payload; the probe is receipts/probes/w29-amazon-ec2-dedicated-hosts.json, which records the redirect chain, the EC2 row the form produces, the posted figure and the Read-only row |
+| P0 | amazonElasticBlockStore | Amazon Elastic Block Store (EBS) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonRDSAuroraPostgreSQLCompatibleDB | Amazon Aurora PostgreSQL-Compatible DB | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonRdsCustomForOracle | Amazon RDS Custom for Oracle | yes | 100.0% | clean | - | - | ok | ok | yes | unmapped | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonRdsCustomForSqlServer | Amazon RDS Custom for SQL Server | yes | 100.0% | clean | - | - | substituted:1 | substituted:1 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonRdsForDb2 | Amazon RDS for Db2 | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonRdsForOracle | Amazon RDS for Oracle | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | unmapped | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonRdsForOutposts | Amazon RDS on AWS Outposts | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonRDSForSQLServer | Amazon RDS for SQL server | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonRDSMariaDB | Amazon RDS for MariaDB | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonRDSMySQLDB | Amazon RDS for MySQL | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonRDSPostgreSQLDB | Amazon RDS for PostgreSQL | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | amazonVirtualPrivateCloud | Amazon Virtual Private Cloud (VPC) | yes | 100.0% | clean | 13 of 13 | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | awsEks | Amazon EKS | yes | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | awsPrivateLinkVpc | AWS PrivateLink | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | cloudWan | Cloud WAN | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | dataTransferVpc | Data Transfer | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | ec2Enhancement | Amazon EC2 | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | eC2Next | Amazon EC2 | no | 100.0% | clean | - | - | ok | ok | no | - | no | Phase 1 - certify | No live page; research probe is the ceiling: #/addService/eC2Next is rewritten (bundle alias table) to #/addService/ec2Enhancement then #/createCalculator/ec2-enhancement, and an estimate posted under the code renders a Read-only row the live editor never recomputes, so a render receipt would only echo the payload; the probe is receipts/probes/w29-ec2-next.json, which records the redirect chain, the EC2 row the form produces, the posted figure and the Read-only row |
+| P0 | gatewayLoadBalancerVpc | Gateway Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | ipamVpc | IPAM | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | networkAccessAnalyzerVpc | Network Access Analyzer | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | networkAddressTranslationNatGatewayVpc | Network Address Translation (NAT) Gateway | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | publicIpv4Address | Public IPv4 Address | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | reachabilityAnalyzerVpc | Reachability Analyzer | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | trafficMirroringVpc | Traffic Mirroring | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | transitGatewayVpc | Transit Gateway | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | vpcRouteServer | VPC Route Server | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | vpnConnectionVpc | VPN Connection | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 
 ## P1 - visible blocked or partial
 
-| priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | conformance_receipt | plan_phase | next_action |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | reverify | conformance_receipt | plan_phase | next_action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## P2 - visible clean without a receipt
 
-| priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | conformance_receipt | plan_phase | next_action |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | reverify | conformance_receipt | plan_phase | next_action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## P3 - remaining services
 
-| priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | conformance_receipt | plan_phase | next_action |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P3 | activeCustomBatchTranslation | Active Custom Batch Translation | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | agentCoreBrowserTools | AgentCore Browser Tools | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | agentCoreCodeInterpreter | AgentCore Code Interpreter | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | agentCoreGateway | AgentCore Gateway | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | agentCoreIdentity | AgentCore Identity | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | agentCoreMemory | AgentCore Memory | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | agentCoreObservability | AgentCore Observability | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | agentCoreRuntime | AgentCore Runtime | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | ai21 | AI21 Labs | no | 100.0% | clean | - | - | substituted:2 | substituted:4 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazon | Amazon | no | 100.0% | clean | - | - | substituted:1 | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonApiGateway | Amazon API Gateway | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonAppFlow | Amazon AppFlow | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonAppStream | Amazon WorkSpaces Applications | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonAthena | Amazon Athena | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonAugmentedAi | Amazon Augmented AI | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonAuroraBackup | Aurora | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonBedrock | Amazon Bedrock | yes | 100.0% | clean | 13 of 13 | - | substituted:2 | substituted:4 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonBedrockAgentCore | Amazon Bedrock AgentCore | yes | 100.0% | clean | 7 of 7 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonBraket | Amazon Braket | no | 100.0% | clean | - | - | needs-input | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonCarrierIp | Amazon Carrier IP | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonCertificateManager | AWS Certificate Manager | yes | 100.0% | clean | - | - | substituted:1 | substituted:1 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonChime | Amazon Chime | no | 100.0% | clean | 2 of 2 | - | needs-input | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonChimeSdk | Amazon Chime SDK | no | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonChimeTCO | Amazon Chime cost comparison tool | no | 100.0% | clean | - | - | ok | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonCloudFront | Amazon CloudFront | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonCloudWatch | Amazon CloudWatch | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonCodeGuru | Amazon CodeGuru Reviewer | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonCodeWhisperer | Amazon Q Developer | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonCognito | Amazon Cognito | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonComprehend | Amazon Comprehend | yes | 100.0% | clean | 12 of 12 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonComprehendMedical | Amazon Comprehend Medical | yes | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonDetective | Amazon Detective | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonDevOpsGuru | Amazon DevOps Guru | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for an information-only page (its only card is the info alert "DevOps Guru pricing estimates", which points at the DevOps Guru console Cost estimator); it does not prove the service has a chargeable surface |
-| P3 | amazonDocumentDB | Amazon DocumentDB (with MongoDB compatibility) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonDocumentDbBackup | DocumentDB | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonDynamoDb | Amazon DynamoDB | yes | 100.0% | clean | 8 of 8 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonDynamoDbBackup | DynamoDB | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonDynamoDbDaxClusters | DynamoDB Accelerator (DAX) clusters | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonDynamoDbProvisionedThroughputCapacity | DynamoDB provisioned capacity | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonDynamoDbStreams | DynamoDB Streams | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEbsBackup | EBS | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEFS | Amazon Elastic File System (EFS) | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEfsBackup | EFS Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonElastiCache | Amazon ElastiCache | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonElasticContainerRegistry | Amazon Elastic Container Registry | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonElasticGraphics | Amazon Elastic Graphics | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonElasticIP | Amazon Elastic IP | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Keep the native fixture; no live page (isActive=false: the ec2/elasticip price file is an empty shell, so the engine fails closed in every region); a research probe is the ceiling; the addService route answers "Sorry, something went wrong", so the calculator cannot configure it |
-| P3 | amazonElasticsearchService | Amazon OpenSearch Service | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonElasticTranscoder | Amazon Elastic Transcoder | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonElasticVMwareService | Amazon Elastic VMware Service | yes | 100.0% | clean | - | - | not-cached | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEMR | Amazon EMR | yes | 100.0% | clean | 5 of 5 | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEmrCoreNode | Amazon EMR core node on EC2 | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEmrMasterNode | Amazon EMR master node on EC2 | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEmrOnEks | Amazon EMR on EKS | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEmrServerless | Amazon EMR Serverless | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEmrTaskNode | Amazon EMR task node on EC2 | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEventBridge | Amazon EventBridge | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFileCache | Amazon File Cache | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonForecast | Amazon Forecast | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFraudDetector | Amazon Fraud Detector | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFSx | Amazon FSx for Windows File Server | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFSxForLustre | Amazon FSx for Lustre | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFSxForNetAppOntap | Amazon FSx for NetApp ONTAP | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFSxForOpenZfs | Amazon FSx for OpenZFS | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFSxLustreBackup | FSx Lustre | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFSxNetAppOntapBackup | FSx NetApp ONTAP | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFSxOpenZfsBackup | FSx OpenZFS | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonFSxWindowsBackup | FSx Windows | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonGameLift | Amazon GameLift Servers | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonGameLiftStreams | Amazon GameLift Streams | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonGuardDuty | Amazon GuardDuty | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonHealthImaging | AWS HealthImaging | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonHealthlake | Amazon Healthlake | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonInspector | Amazon Inspector | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonIVS | Amazon Interactive Video Service (IVS) | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonIVSChat | Amazon IVS Chat | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonKendra | Amazon Kendra | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonKeyspaces | Amazon Keyspaces | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonKinesisDataAnalytics | Amazon Managed Service for Apache Flink | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonKinesisDataStreams | Amazon Kinesis Data Streams | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonKinesisFirehose | Amazon Data firehose | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonKinesisVideoStreams | Amazon Kinesis Video Streams | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonLex | Amazon Lex | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonLightsail | Amazon Lightsail | yes | 100.0% | clean | 8 of 8 | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonLookoutForEquipment | Amazon Lookout for Equipment | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonLookoutForMetrics | Amazon Lookout for Metrics | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonLookoutForVision | Amazon Lookout for Vision | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonMacie | Amazon Macie | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonMainframeModernization | AWS Mainframe Modernization | yes | 100.0% | clean | 2 of 2 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonManagedBlockchain | Amazon Managed Blockchain | no | 100.0% | clean | - | - | ok | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonManagedGrafana | Amazon Managed Grafana | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonManagedServiceForPrometheus | Amazon Managed Service for Prometheus | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonManagedStreamingForApacheKafkaMsk | Amazon Managed Streaming for Apache Kafka (MSK) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonManagedWorkflowsForApacheAirflow | Amazon Managed Workflows for Apache Airflow | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonMemoryDbForRedis | Amazon MemoryDB | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonMQ | Amazon MQ | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonNeptune | Amazon Neptune | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonNeptuneBackup | Neptune | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonNetworkFirewall | AWS Network Firewall | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonOmics | AWS HealthOmics | yes | 100.0% | clean | 4 of 4 | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonPersonalize | Amazon Personalize | yes | 100.0% | clean | - | - | ok | substituted:1 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonPinpoint | Amazon Pinpoint | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonPolly | Amazon Polly | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonQBusiness | Amazon Q Business | no | 100.0% | clean | - | - | ok | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonQuantumLedgerDatabaseQldb | Amazon Quantum Ledger Database (QLDB) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonQuickSight | Amazon QuickSight | yes | 100.0% | clean | 2 of 2 | - | ok | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonQuickSightAnomalyDetection | Amazon QuickSight Alerts & Anomaly Detection | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonQuickSightReadersAuthorsSpice | Amazon QuickSight Readers, Authors, SPICE | no | 100.0% | clean | - | - | ok | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonRdsBackup | RDS | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonRedshift | Amazon Redshift | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonRekognition | Amazon Rekognition | yes | 100.0% | clean | 5 of 5 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonRoute53 | Amazon Route 53 | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonS3 | Amazon S3 | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for a stale definition (isActive=false: live sells S3 through amazonSimpleStorageServiceGroup and this duplicate's tier meters are no longer in the s3 map); it does not prove the duplicate live replaced is supported |
-| P3 | amazonS3Backup | S3 | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonS3Glacier | S3 Glacier Flexible Retrieval | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonS3GlacierDeepArhive | S3 Glacier Deep Archive | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonS3IntelligentTiering | S3 Intelligent - Tiering | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonS3Standard | S3 Standard | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonS3StandardInfrequentAccess | S3 Standard - Infrequent Access | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonS3StorageManagement | S3 Management and Insights | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSageMaker | Amazon SageMaker | yes | 100.0% | clean | 15 of 15 | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSageMakerEdgeManager | SageMaker Edge Manager | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSageMakerGroundTruth | Amazon SageMaker Ground Truth | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSecurityLake | Amazon Security Lake | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSimpleEmailService | Amazon Simple Email Service (SES) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSimpleNotificationService | Amazon Simple Notification Service (SNS) | yes | 100.0% | clean | 2 of 2 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSimpleQueueService | Amazon Simple Queue Service (SQS) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSimpleStorageServiceGroup | Amazon Simple Storage Service (S3) | yes | 100.0% | clean | 16 of 16 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSimpleWorkflowService | Amazon Simple Workflow Service (SWF) | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonStorageGatewayBackup | Storage Gateway | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonTechnic | AWS MDC Rack | no | 100.0% | clean | - | - | substituted:5 | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonTextract | Amazon Textract | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonTimestream | Amazon Timestream | yes | 100.0% | clean | - | - | not-cached | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonTranscribe | Amazon Transcribe | yes | 100.0% | clean | - | - | substituted:20 | substituted:28 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonTranscribeMedical | Amazon Transcribe Medical | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonTranslate | Amazon Translate | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonVerifiedPermissions | Amazon Verified Permissions | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonVMwareBackup | VMware | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonWorkdocs | Amazon WorkDocs | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonWorkmail | Amazon WorkMail | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonWorkspaces | WorkSpaces Personal | no | 100.0% | clean | - | - | ok | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonWorkSpaces | Amazon WorkSpaces | yes | 100.0% | clean | 4 of 4 | - | ok | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | anthropic | Anthropic | no | 100.0% | clean | - | - | substituted:2 | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | applicationLoadBalancer | Application Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | appSyncApiCall | AppSync GraphQL API Requests | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | appSyncCaching | AppSync GraphQL Caching | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | appsyncDataTransfer | Appsync Data Transfer | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | appSyncEventApi | AppSync Events | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | appSyncRealTime | AppSync GraphQL Real-Time | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | as2 | AS2 | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | auroraBackup | Aurora Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | auroraDsqlBackup | Aurora DSQL Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsAmplify | AWS Amplify | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsAppConfig | AWS AppConfig | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsAppFabric | AWS AppFabric | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsApplicationMigrationSvc | AWS Application Migration Service | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsAppRunner | AWS App Runner | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsAppSync | AWS AppSync | yes | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsAuditManager | AWS Audit Manager | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsB2BDataInterchange | AWS B2B Data Interchange | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsBackup | AWS Backup | yes | 100.0% | clean | 15 of 15 | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsBillingConductor | AWS Billing Conductor | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsBudgets | AWS Budgets | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCertificateManager | AWS Private Certificate Authority | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCloudFormation | AWS CloudFormation | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCloudHsm | AWS CloudHSM | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCloudMap | AWS Cloud Map | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCloudTrail | AWS CloudTrail | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCodeArtifact | AWS CodeArtifact | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCodeBuild | AWS CodeBuild | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCodeCommit | AWS CodeCommit | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCodeDeploy | AWS CodeDeploy | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCodePipeline | AWS CodePipeline | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsConfig | AWS Config | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsCostExplorer | AWS Cost Explorer | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsDatabaseMigrationService | AWS Database Migration Service | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsDataPipeline | AWS Data Pipeline | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | aWSDataSync | AWS DataSync | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | aWSDataTransfer | AWS Data Transfer | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsDeadlineCloud | AWS Deadline Cloud | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsDeepRacer | AWS DeepRacer | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsDeviceFarm | AWS Device Farm | no | 100.0% | clean | - | - | missing-price | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsDirectConnect | AWS Direct Connect | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | aWSDirectoryService | AWS Directory Service | yes | 100.0% | clean | - | - | not-cached | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsDrsDrill | AWS DRS - Drill/Recovery | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsDrsRecoveryReplication | AWS DRS - Replication | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsElasticDisasterRecovery | AWS Elastic Disaster Recovery | yes | 100.0% | clean | 2 of 2 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsElementalMediaConnect | AWS Elemental MediaConnect | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsElementalMediaLive | AWS Elemental MediaLive | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsElementalMediaPackage | AWS Elemental MediaPackage | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsElementalMediaTailor | AWS Elemental Media Tailor | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsEntityResolution | AWS Entity Resolution | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsEtlJobsAndDevelopmentEndpoints | AWS Glue ETL jobs and interactive sessions | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsEtlJobsFlexExecutionOption | AWS Glue ETL jobs with Flex execution option | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsFargate | AWS Fargate | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsFaultINjectorSimulator | AWS Fault Injection Service (FIS) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsFinSpace | Amazon FinSpace Dataset Browser | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsFirewallManager | AWS Firewall Manager | yes | 100.0% | clean | - | - | substituted:9 | substituted:9 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsGlue | AWS Glue | yes | 100.0% | clean | 9 of 9 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsGlueCrawlers | AWS Glue Crawlers | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsGlueDataBrewInteractiveSessions | AWS Glue DataBrew interactive sessions | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsGlueDataCatalogOptimization | AWS Glue Data Catalog Optimization | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsGlueDataCatalogStatistics | AWS Glue Data Catalog Statistics | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsGlueDataCatalogStorageRequests | AWS Glue Data Catalog storage requests | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsGlueEtlForRayJobsAndInteractiveSessions | AWS Glue ETL for Ray jobs and interactive sessions | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsGlueEtlJobsMemoryOptimizedWorkers | AWS Glue ETL jobs and interactive sessions on memory-optimized workers | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIamAccessAnalyzer | AWS IAM Access Analyzer | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTAnalytics | AWS IoT Analytics | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTCore | AWS IoT Core | yes | 100.0% | clean | 3 of 3 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTCoreHttp | HTTP | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTCoreLoRaWan | LoRaWAN | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTCoreMqtt | MQTT | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTDeviceDefender | AWS IoT Device Defender | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTDeviceManagement | AWS IoT Device Management | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTEvents | AWS IoT Events | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTFleetWise | AWS IoT FleetWise | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTGreengrass | AWS IoT Greengrass | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTSiteWise | AWS IoT SiteWise | yes | 100.0% | clean | - | - | ok | substituted:1 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTThingsGraph | AWS IoT Things Graph | no | 100.0% | clean | - | - | needs-input | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsKeyManagementService | AWS Key Management Service | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsLakeFormation | AWS Lake Formation | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | aWSLambda | AWS Lambda | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsOutposts | AWS Outposts | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for an information-only page (its only card is the info alert "Outposts pricing estimates", which quotes a pre-configured or custom configuration through AWS sales); it does not prove the service has a chargeable surface |
-| P3 | awsPaymentCryptography | AWS Payment Cryptography | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsPcs | AWS PCS | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsProfessionalServices | AWS Professional Services | no | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsResilienceHub | AWS Resilience Hub | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsS3DataTransfer | Data Transfer | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSecretsManager | AWS Secrets Manager | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSecurityHub | AWS Security Hub | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsServiceCatalog | AWS Service Catalog | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsShield | AWS Shield | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSnowball | AWS Snowball | yes | 100.0% | clean | 2 of 2 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSnowmobile | AWS Snowmobile | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for an information-only page (its only card is the info alert "Snowmobile pricing estimates", which quotes a capacity-priced engagement through an AWS account manager); it does not prove the service has a chargeable surface |
-| P3 | awsStepFunctions | AWS Step Functions | yes | 100.0% | clean | 2 of 2 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | aWSStorageGateway | AWS Storage Gateway | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSystemsManager | AWS Systems Manager | yes | 100.0% | clean | 8 of 8 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSystemsManagerAutomation | Automation | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSystemsManagerDistributor | Distributor | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSystemsManagerIncidentManager | Incident Manager | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSystemsManagerOnPremisesInstanceManagement | On-Premises Instance Management | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSystemsManagerOpsCenter | OpsCenter | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsSystemsManagerParameterStore | Parameter Store | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsTelcoNetworkBuilder | AWS Telco Network Builder | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | aWSTransferForSFTP | AWS Transfer Family | yes | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsWebApplicationFirewall | AWS Web Application Firewall (WAF) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsWickr | AWS Wickr | no | 100.0% | clean | - | - | needs-input | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | awsXRay | AWS X-Ray | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | backupDynamoDb | DynamoDB Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | chimeBusinessCallingAnalysis | Amazon Chime Business Calling analysis | no | 100.0% | clean | - | - | ok | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | chimeCostAnalysis | Amazon Chime Meetings App | no | 100.0% | clean | - | - | needs-input | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | chimeSdk | Chime SDK | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | chimeSdkCallAnalyticsAndRecording | Call Analytics and Recording | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | chimeSdkMessaging | Messaging | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | chimeVoiceConnectorAnalysis | Chime Voice Connector analysis | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | classicLoadBalancer | Classic Load Balancer | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | codeGuruReviewer | Amazon CodeGuru Reviewer Test | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Keep the native fixture; no live page (isActive=false: the definition is an Amazon CodeGuru Reviewer Test page, live sells amazonCodeGuru, and a saved estimate drops the row (the page renders Empty Estimate)); a research probe is the ceiling; the addService route answers "Sorry, something went wrong", so the calculator cannot configure it |
-| P3 | cohere | Cohere | no | 100.0% | clean | - | - | substituted:2 | substituted:4 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | comprehendCustomClassification | Comprehend Custom Classification | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | comprehendCustomEntities | Comprehend Custom Entities | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | comprehendTopicModeling | Topic Modeling | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | containsPii | Contains PII | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | deepseek | DeepSeek | no | 100.0% | clean | - | - | substituted:3 | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | docDbBackup | DocumentDB Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | dynamoDbBackup | DynamoDB Backup and restore | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | dynamoDbChangeDateCapture | DynamoDB change data capture | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | dynamoDbDataExportToAmazonS3 | DynamoDB Data export to Amazon S3 | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | dynamoDbDataImportFromAmazonS3 | DynamoDB Data Import from Amazon S3 | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | dynamoDbOnDemand | DynamoDB on-demand capacity | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | ebsBackup | EBS Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | elasticLoadBalancing | Elastic Load Balancing | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | elementalMediaConvert | AWS Elemental MediaConvert | yes | 100.0% | clean | 2 of 2 | - | substituted:3 | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | entityRecognition | Entity Recognition | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | eventDetectionPerEventType | Event Detection | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | express | Titan Express | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | fifoTopics | FIFO Topics | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | fsxBackup | FSX Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | ftp | FTP | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | ftps | FTPS | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | gatewayLoadBalancer | Gateway Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | generativeTextToSpeech | Generative Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | imageGenerator | Titan Image Generator | no | 100.0% | clean | - | - | needs-input | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | justInTimeNodeAccess | Just-in-time node access | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | keyPhraseExtraction | Keyphrase Extraction | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | languageDetection | Language Detection | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lightsailBlockStorage | Lightsail Block Storage | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lightsailCdn | Lightsail CDN | no | 100.0% | clean | - | - | ok | substituted:1 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lightsailContainers | Lightsail Containers | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lightsailDataTransfer | Lightsail Data Transfer | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lightsailLoadBalancer | Lightsail Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lightsailManagedDatabases | Lightsail Managed Databases | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lightsailObjectStorage | Lightsail Object Storage | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lightsailVirtualServers | Lightsail Virtual Servers | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lite | Titan Lite | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | locationService | Amazon Location Service | yes | 100.0% | clean | 6 of 6 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | locationServiceGeofencing | Geofences | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | locationServiceMaps | Maps | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | locationServicePlaces | Places | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | locationServiceRouting | Routes | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | locationServiceServiceResources | Service Resources | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | locationServiceTracking | Trackers | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | longFormTextToSpeech | Long-form Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | lumaAi | LumaAI | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | mainframeBluAge | AWS Blu Age automated refactoring | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | mainframeMicroFocus | Micro Focus replatforming | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | mediaLiveAnywhereChannel | MediaLive Anywhere Channel | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | mediaLiveAudioAddOns | MediaLive Add Ons | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | mediaLiveInput1 | MediaLive Inputs | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | mediaLiveOutput1 | MediaLive Outputs | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | medicalIcd10CmOntologyLinkingApi | Medical ICD-10-CM Ontology Linking API | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | medicalNamedEntityAndRelationshipExtractionNeReApi | Medical Named Entity and Relationship Extraction (NERe) API | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi | Medical Protected Health Information Data Extraction and Identification (PHId) API | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | medicalRxNormOntologyLinkingApi | Medical RxNORM Ontology Linking API | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi | Medical Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) API | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | meta | Meta | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | migrationHubRefactorSpaces | AWS Migration Hub Refactor Spaces | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | mistral | Mistral | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | modularDataCenter | AWS Modular Data Center (MDC) | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for an information-only page (its only card is a headerless info alert, which quotes MDC through the AWS MDC Management Console in GovCloud); it does not prove the service has a chargeable surface |
-| P3 | multimodalEmbeddings | Titan Multimodal Embeddings | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | neptuneBackup | Neptune Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | networkLoadBalancer | Network Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | neuralTextToSpeech | Neural Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | novaCanvas | Nova Canvas | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | novaLite | Nova Lite | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | novaMicro | Nova Micro | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | novaPro | Nova Pro | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | novaReel | Nova Reel | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | omicsAnalytics | HealthOmics Analytics | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | omicsReady2RunWorkflows | HealthOmics Ready2Run Workflows | no | 100.0% | clean | - | - | not-cached | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | omicsStorage | HealthOmics Storage | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | omicsWorkflows | HealthOmics Private Workflows | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | openAi | OpenAI | no | 100.0% | clean | - | - | substituted:2 | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | outputConfiguration1 | Output Configuration 1 | no | 100.0% | clean | - | - | substituted:3 | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | outputConfiguration2 | Output Configuration 2 | no | 100.0% | clean | - | - | substituted:3 | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | piiDetection | Detect PII | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | proServeYear1Cost | ProServe Year 1 Price | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | proServeYear2Cost | ProServe Year 2 Price | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | proServeYear3Cost | ProServe Year 3 Price | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | proServeYear4Cost | ProServe Year 4 Price | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | proServeYear5Cost | ProServe Year 5 Price | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | proxyPhoneSession | Proxy Phone Session | no | 100.0% | clean | - | - | ok | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | ptsnAudio | PSTN Audio | no | 100.0% | clean | - | - | ok | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | qwen | Qwen | no | 100.0% | clean | - | - | substituted:4 | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | rdsBackup | RDS Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | realTimeDocumentTranslation | Real-Time Document Translation | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | redshiftBackup | Redshift Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | rekognitionCustomLabels | Rekognition Custom Labels | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | rekognitionFaceLiveness | Rekognition Face Liveness | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | rekognitionImage | Rekognition Image | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | rekognitionStreamingVideoEvents | Rekognition Streaming Video Events | no | 100.0% | clean | - | - | ok | substituted:1 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | rekognitionVideo | Rekognition Stored Video | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | s3AccessGrants | S3 Access Grants | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | s3Annotations | S3 Annotations | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | s3Backup | S3 Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | s3ExpressOneZone | S3 Express One Zone | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | s3Files | S3 Files | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | s3GlacierInstantRetrieval | S3 Glacier Instant Retrieval | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | s3ObjectLambda | S3 Object Lambda | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | s3OneZoneInfrequentAccess | S3 One Zone - Infrequent Access | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | s3Tables | S3 Tables | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | s3Vector | S3 Vectors | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerAsynchronousInference | SageMaker Asynchronous Inference | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerAutopilot | SageMaker Autopilot | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerBatchTransform | SageMaker Batch Transform | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerCodeEditor | SageMaker Code Editor | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerDataWrangler | SageMaker Data Wrangler | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerFeatureStore | SageMaker Feature Store | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sagemakerGeospatialCapabilities | Sagemaker Geospatial ML | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerMLflow | SageMaker MLflow | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerOnDemandNotebookInstances | SageMaker On-Demand Notebook Instances | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerProcessing | SageMaker Processing | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerRealTimeInference | SageMaker Real-Time Inference | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerRStudioOnSageMaker | RStudio on SageMaker | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerServerlessInference | SageMaker Serverless Inference | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerStudioNotebooks | SageMaker Studio Notebooks | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sageMakerTraining | SageMaker Training | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sapHanaBackup | SAP HANA Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sentimentAnalysis | Sentiment Analysis | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sftp | SFTP | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | simSpaceWeaver | AWS SimSpace Weaver | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | sipTrunking | SIP Trunking | no | 100.0% | clean | - | - | ok | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | snowballEdgeComputeOptimizedGpuWithEc2ComputeInstances | Snowball Edge Compute Optimized GPU with EC2 Compute Instances | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | snowballEdgeComputeOptimizedWithEc2ComputeInstances | Snowball Edge Compute Optimized with EC2 Compute Instances | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | snowballEdgeStorageOptimized210TbDataTransferOnly | Snowball Edge Storage Optimized 210TB Data Transfer Only | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | snowballEdgeStorageOptimizedDataTransferOnly | Snowball Edge Storage Optimized Data Transfer Only | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | snowballEdgeStorageOptimizedWithEc2ComputeInstances | Snowball Edge Storage Optimized with EC2 Compute Instances | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | stabilityAi | StabilityAI | no | 100.0% | clean | - | - | substituted:1 | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | standardBatchTranslation | Standard Batch Translation | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | standardRealTimeTranslation | Standard Real-Time Translation | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | standardTextToSpeechTts | Standard Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | standardTopics | Standard topics | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | stepFunctionExpress | Step Functions - Express Workflows | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | stepFunctionStandard | Step Functions - Standard Workflows | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | storageGatewayBackup | Storage Gateway Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | syntaxAnalysis | Syntax Analysis | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | targetedSentiment | Targeted Sentiment | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | textEmbeddings | Titan Text Embeddings | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | timestreamBackup | Timestream Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | titanTextEmbeddingsV2 | Titan Text Embeddings V2 | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | twelveLabs | TwelveLabs | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | vMwareBackup | VMware Backup | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | webApps | Web apps | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | webRtcMedia | WebRTC Media | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | workflow2 | Workload 2 | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | workflow3 | Workload 3 | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | workload1 | Workload 1 | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | workSpacesCore | WorkSpaces Core Bundles | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | workSpacesInstances | WorkSpaces Core Managed Instances | no | 100.0% | clean | - | - | not-cached | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | workSpacesPools | WorkSpaces Pools | no | 100.0% | clean | - | - | needs-input | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | writer | Writer | no | 100.0% | clean | - | - | substituted:2 | substituted:2 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | reverify | conformance_receipt | plan_phase | next_action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P3 | activeCustomBatchTranslation | Active Custom Batch Translation | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | agentCoreBrowserTools | AgentCore Browser Tools | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | agentCoreCodeInterpreter | AgentCore Code Interpreter | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | agentCoreGateway | AgentCore Gateway | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | agentCoreIdentity | AgentCore Identity | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | agentCoreMemory | AgentCore Memory | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | agentCoreObservability | AgentCore Observability | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | agentCoreRuntime | AgentCore Runtime | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | ai21 | AI21 Labs | no | 100.0% | clean | - | - | substituted:2 | substituted:4 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazon | Amazon | no | 100.0% | clean | - | - | substituted:1 | substituted:2 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonApiGateway | Amazon API Gateway | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonAppFlow | Amazon AppFlow | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonAppStream | Amazon WorkSpaces Applications | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonAthena | Amazon Athena | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonAugmentedAi | Amazon Augmented AI | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonAuroraBackup | Aurora | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonBedrock | Amazon Bedrock | yes | 100.0% | clean | 13 of 13 | - | substituted:2 | substituted:4 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonBedrockAgentCore | Amazon Bedrock AgentCore | yes | 100.0% | clean | 7 of 7 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonBraket | Amazon Braket | no | 100.0% | clean | - | - | needs-input | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonCarrierIp | Amazon Carrier IP | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonCertificateManager | AWS Certificate Manager | yes | 100.0% | clean | - | - | substituted:1 | substituted:1 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonChime | Amazon Chime | no | 100.0% | clean | 2 of 2 | - | needs-input | unknown-region | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonChimeSdk | Amazon Chime SDK | no | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonChimeTCO | Amazon Chime cost comparison tool | no | 100.0% | clean | - | - | ok | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonCloudFront | Amazon CloudFront | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonCloudWatch | Amazon CloudWatch | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonCodeGuru | Amazon CodeGuru Reviewer | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonCodeWhisperer | Amazon Q Developer | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonCognito | Amazon Cognito | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonComprehend | Amazon Comprehend | yes | 100.0% | clean | 12 of 12 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonComprehendMedical | Amazon Comprehend Medical | yes | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonDetective | Amazon Detective | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonDevOpsGuru | Amazon DevOps Guru | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for an information-only page (its only card is the info alert "DevOps Guru pricing estimates", which points at the DevOps Guru console Cost estimator); it does not prove the service has a chargeable surface |
+| P3 | amazonDocumentDB | Amazon DocumentDB (with MongoDB compatibility) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonDocumentDbBackup | DocumentDB | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonDynamoDb | Amazon DynamoDB | yes | 100.0% | clean | 8 of 8 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonDynamoDbBackup | DynamoDB | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonDynamoDbDaxClusters | DynamoDB Accelerator (DAX) clusters | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonDynamoDbProvisionedThroughputCapacity | DynamoDB provisioned capacity | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonDynamoDbStreams | DynamoDB Streams | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEbsBackup | EBS | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEFS | Amazon Elastic File System (EFS) | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEfsBackup | EFS Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonElastiCache | Amazon ElastiCache | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonElasticContainerRegistry | Amazon Elastic Container Registry | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonElasticGraphics | Amazon Elastic Graphics | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonElasticIP | Amazon Elastic IP | no | 100.0% | clean | - | - | needs-input | needs-input | no | - | no | Phase 1 - receipts | Keep the native fixture; no live page (isActive=false: the ec2/elasticip price file is an empty shell, so the engine fails closed in every region); a research probe is the ceiling; the addService route answers "Sorry, something went wrong", so the calculator cannot configure it |
+| P3 | amazonElasticsearchService | Amazon OpenSearch Service | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonElasticTranscoder | Amazon Elastic Transcoder | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonElasticVMwareService | Amazon Elastic VMware Service | yes | 100.0% | clean | - | - | not-cached | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEMR | Amazon EMR | yes | 100.0% | clean | 5 of 5 | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEmrCoreNode | Amazon EMR core node on EC2 | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEmrMasterNode | Amazon EMR master node on EC2 | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEmrOnEks | Amazon EMR on EKS | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEmrServerless | Amazon EMR Serverless | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEmrTaskNode | Amazon EMR task node on EC2 | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEventBridge | Amazon EventBridge | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonFileCache | Amazon File Cache | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonForecast | Amazon Forecast | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonFraudDetector | Amazon Fraud Detector | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonFSx | Amazon FSx for Windows File Server | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonFSxForLustre | Amazon FSx for Lustre | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonFSxForNetAppOntap | Amazon FSx for NetApp ONTAP | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonFSxForOpenZfs | Amazon FSx for OpenZFS | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonFSxLustreBackup | FSx Lustre | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonFSxNetAppOntapBackup | FSx NetApp ONTAP | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonFSxOpenZfsBackup | FSx OpenZFS | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonFSxWindowsBackup | FSx Windows | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonGameLift | Amazon GameLift Servers | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonGameLiftStreams | Amazon GameLift Streams | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonGuardDuty | Amazon GuardDuty | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonHealthImaging | AWS HealthImaging | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonHealthlake | Amazon Healthlake | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonInspector | Amazon Inspector | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonIVS | Amazon Interactive Video Service (IVS) | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonIVSChat | Amazon IVS Chat | no | 100.0% | clean | - | - | ok | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonKendra | Amazon Kendra | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonKeyspaces | Amazon Keyspaces | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonKinesisDataAnalytics | Amazon Managed Service for Apache Flink | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonKinesisDataStreams | Amazon Kinesis Data Streams | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonKinesisFirehose | Amazon Data firehose | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonKinesisVideoStreams | Amazon Kinesis Video Streams | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonLex | Amazon Lex | no | 100.0% | clean | - | - | ok | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonLightsail | Amazon Lightsail | yes | 100.0% | clean | 8 of 8 | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonLookoutForEquipment | Amazon Lookout for Equipment | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonLookoutForMetrics | Amazon Lookout for Metrics | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonLookoutForVision | Amazon Lookout for Vision | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonMacie | Amazon Macie | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonMainframeModernization | AWS Mainframe Modernization | yes | 100.0% | clean | 2 of 2 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonManagedBlockchain | Amazon Managed Blockchain | no | 100.0% | clean | - | - | ok | unknown-region | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonManagedGrafana | Amazon Managed Grafana | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonManagedServiceForPrometheus | Amazon Managed Service for Prometheus | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonManagedStreamingForApacheKafkaMsk | Amazon Managed Streaming for Apache Kafka (MSK) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonManagedWorkflowsForApacheAirflow | Amazon Managed Workflows for Apache Airflow | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonMemoryDbForRedis | Amazon MemoryDB | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonMQ | Amazon MQ | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonNeptune | Amazon Neptune | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonNeptuneBackup | Neptune | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonNetworkFirewall | AWS Network Firewall | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonOmics | AWS HealthOmics | yes | 100.0% | clean | 4 of 4 | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonPersonalize | Amazon Personalize | yes | 100.0% | clean | - | - | ok | substituted:1 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonPinpoint | Amazon Pinpoint | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonPolly | Amazon Polly | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonQBusiness | Amazon Q Business | no | 100.0% | clean | - | - | ok | substituted:2 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonQuantumLedgerDatabaseQldb | Amazon Quantum Ledger Database (QLDB) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonQuickSight | Amazon QuickSight | yes | 100.0% | clean | 2 of 2 | - | ok | substituted:2 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonQuickSightAnomalyDetection | Amazon QuickSight Alerts & Anomaly Detection | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonQuickSightReadersAuthorsSpice | Amazon QuickSight Readers, Authors, SPICE | no | 100.0% | clean | - | - | ok | substituted:2 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonRdsBackup | RDS | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonRedshift | Amazon Redshift | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonRekognition | Amazon Rekognition | yes | 100.0% | clean | 5 of 5 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonRoute53 | Amazon Route 53 | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonS3 | Amazon S3 | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for a stale definition (isActive=false: live sells S3 through amazonSimpleStorageServiceGroup and this duplicate's tier meters are no longer in the s3 map); it does not prove the duplicate live replaced is supported |
+| P3 | amazonS3Backup | S3 | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonS3Glacier | S3 Glacier Flexible Retrieval | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonS3GlacierDeepArhive | S3 Glacier Deep Archive | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonS3IntelligentTiering | S3 Intelligent - Tiering | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonS3Standard | S3 Standard | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonS3StandardInfrequentAccess | S3 Standard - Infrequent Access | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonS3StorageManagement | S3 Management and Insights | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSageMaker | Amazon SageMaker | yes | 100.0% | clean | 15 of 15 | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSageMakerEdgeManager | SageMaker Edge Manager | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSageMakerGroundTruth | Amazon SageMaker Ground Truth | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSecurityLake | Amazon Security Lake | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSimpleEmailService | Amazon Simple Email Service (SES) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSimpleNotificationService | Amazon Simple Notification Service (SNS) | yes | 100.0% | clean | 2 of 2 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSimpleQueueService | Amazon Simple Queue Service (SQS) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSimpleStorageServiceGroup | Amazon Simple Storage Service (S3) | yes | 100.0% | clean | 16 of 16 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSimpleWorkflowService | Amazon Simple Workflow Service (SWF) | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonStorageGatewayBackup | Storage Gateway | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonTechnic | AWS MDC Rack | no | 100.0% | clean | - | - | substituted:5 | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonTextract | Amazon Textract | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonTimestream | Amazon Timestream | yes | 100.0% | clean | - | - | not-cached | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonTranscribe | Amazon Transcribe | yes | 100.0% | clean | - | - | substituted:20 | substituted:28 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonTranscribeMedical | Amazon Transcribe Medical | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonTranslate | Amazon Translate | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonVerifiedPermissions | Amazon Verified Permissions | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonVMwareBackup | VMware | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonWorkdocs | Amazon WorkDocs | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonWorkmail | Amazon WorkMail | no | 100.0% | clean | - | - | ok | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonWorkspaces | WorkSpaces Personal | no | 100.0% | clean | - | - | ok | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonWorkSpaces | Amazon WorkSpaces | yes | 100.0% | clean | 4 of 4 | - | ok | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | anthropic | Anthropic | no | 100.0% | clean | - | - | substituted:2 | substituted:2 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | applicationLoadBalancer | Application Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | appSyncApiCall | AppSync GraphQL API Requests | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | appSyncCaching | AppSync GraphQL Caching | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | appsyncDataTransfer | Appsync Data Transfer | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | appSyncEventApi | AppSync Events | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | appSyncRealTime | AppSync GraphQL Real-Time | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | as2 | AS2 | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | auroraBackup | Aurora Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | auroraDsqlBackup | Aurora DSQL Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsAmplify | AWS Amplify | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsAppConfig | AWS AppConfig | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsAppFabric | AWS AppFabric | no | 100.0% | clean | - | - | ok | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsApplicationMigrationSvc | AWS Application Migration Service | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsAppRunner | AWS App Runner | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsAppSync | AWS AppSync | yes | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsAuditManager | AWS Audit Manager | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsB2BDataInterchange | AWS B2B Data Interchange | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsBackup | AWS Backup | yes | 100.0% | clean | 15 of 15 | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsBillingConductor | AWS Billing Conductor | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsBudgets | AWS Budgets | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCertificateManager | AWS Private Certificate Authority | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCloudFormation | AWS CloudFormation | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCloudHsm | AWS CloudHSM | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCloudMap | AWS Cloud Map | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCloudTrail | AWS CloudTrail | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCodeArtifact | AWS CodeArtifact | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCodeBuild | AWS CodeBuild | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCodeCommit | AWS CodeCommit | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCodeDeploy | AWS CodeDeploy | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCodePipeline | AWS CodePipeline | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsConfig | AWS Config | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsCostExplorer | AWS Cost Explorer | no | 100.0% | clean | - | - | ok | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsDatabaseMigrationService | AWS Database Migration Service | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsDataPipeline | AWS Data Pipeline | no | 100.0% | clean | - | - | ok | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | aWSDataSync | AWS DataSync | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | aWSDataTransfer | AWS Data Transfer | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsDeadlineCloud | AWS Deadline Cloud | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsDeepRacer | AWS DeepRacer | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsDeviceFarm | AWS Device Farm | no | 100.0% | clean | - | - | missing-price | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsDirectConnect | AWS Direct Connect | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | aWSDirectoryService | AWS Directory Service | yes | 100.0% | clean | - | - | not-cached | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsDrsDrill | AWS DRS - Drill/Recovery | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsDrsRecoveryReplication | AWS DRS - Replication | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsElasticDisasterRecovery | AWS Elastic Disaster Recovery | yes | 100.0% | clean | 2 of 2 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsElementalMediaConnect | AWS Elemental MediaConnect | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsElementalMediaLive | AWS Elemental MediaLive | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsElementalMediaPackage | AWS Elemental MediaPackage | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsElementalMediaTailor | AWS Elemental Media Tailor | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsEntityResolution | AWS Entity Resolution | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsEtlJobsAndDevelopmentEndpoints | AWS Glue ETL jobs and interactive sessions | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsEtlJobsFlexExecutionOption | AWS Glue ETL jobs with Flex execution option | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsFargate | AWS Fargate | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsFaultINjectorSimulator | AWS Fault Injection Service (FIS) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsFinSpace | Amazon FinSpace Dataset Browser | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsFirewallManager | AWS Firewall Manager | yes | 100.0% | clean | - | - | substituted:9 | substituted:9 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsGlue | AWS Glue | yes | 100.0% | clean | 9 of 9 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsGlueCrawlers | AWS Glue Crawlers | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsGlueDataBrewInteractiveSessions | AWS Glue DataBrew interactive sessions | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsGlueDataCatalogOptimization | AWS Glue Data Catalog Optimization | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsGlueDataCatalogStatistics | AWS Glue Data Catalog Statistics | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsGlueDataCatalogStorageRequests | AWS Glue Data Catalog storage requests | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsGlueEtlForRayJobsAndInteractiveSessions | AWS Glue ETL for Ray jobs and interactive sessions | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsGlueEtlJobsMemoryOptimizedWorkers | AWS Glue ETL jobs and interactive sessions on memory-optimized workers | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIamAccessAnalyzer | AWS IAM Access Analyzer | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTAnalytics | AWS IoT Analytics | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTCore | AWS IoT Core | yes | 100.0% | clean | 3 of 3 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTCoreHttp | HTTP | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTCoreLoRaWan | LoRaWAN | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTCoreMqtt | MQTT | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTDeviceDefender | AWS IoT Device Defender | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTDeviceManagement | AWS IoT Device Management | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTEvents | AWS IoT Events | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTFleetWise | AWS IoT FleetWise | no | 100.0% | clean | - | - | ok | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTGreengrass | AWS IoT Greengrass | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTSiteWise | AWS IoT SiteWise | yes | 100.0% | clean | - | - | ok | substituted:1 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTThingsGraph | AWS IoT Things Graph | no | 100.0% | clean | - | - | needs-input | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsKeyManagementService | AWS Key Management Service | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsLakeFormation | AWS Lake Formation | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | aWSLambda | AWS Lambda | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsOutposts | AWS Outposts | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for an information-only page (its only card is the info alert "Outposts pricing estimates", which quotes a pre-configured or custom configuration through AWS sales); it does not prove the service has a chargeable surface |
+| P3 | awsPaymentCryptography | AWS Payment Cryptography | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsPcs | AWS PCS | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsProfessionalServices | AWS Professional Services | no | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsResilienceHub | AWS Resilience Hub | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsS3DataTransfer | Data Transfer | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSecretsManager | AWS Secrets Manager | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSecurityHub | AWS Security Hub | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsServiceCatalog | AWS Service Catalog | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsShield | AWS Shield | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSnowball | AWS Snowball | yes | 100.0% | clean | 2 of 2 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSnowmobile | AWS Snowmobile | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for an information-only page (its only card is the info alert "Snowmobile pricing estimates", which quotes a capacity-priced engagement through an AWS account manager); it does not prove the service has a chargeable surface |
+| P3 | awsStepFunctions | AWS Step Functions | yes | 100.0% | clean | 2 of 2 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | aWSStorageGateway | AWS Storage Gateway | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSystemsManager | AWS Systems Manager | yes | 100.0% | clean | 8 of 8 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSystemsManagerAutomation | Automation | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSystemsManagerDistributor | Distributor | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSystemsManagerIncidentManager | Incident Manager | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSystemsManagerOnPremisesInstanceManagement | On-Premises Instance Management | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSystemsManagerOpsCenter | OpsCenter | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsSystemsManagerParameterStore | Parameter Store | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsTelcoNetworkBuilder | AWS Telco Network Builder | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | aWSTransferForSFTP | AWS Transfer Family | yes | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsWebApplicationFirewall | AWS Web Application Firewall (WAF) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsWickr | AWS Wickr | no | 100.0% | clean | - | - | needs-input | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsXRay | AWS X-Ray | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | backupDynamoDb | DynamoDB Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | chimeBusinessCallingAnalysis | Amazon Chime Business Calling analysis | no | 100.0% | clean | - | - | ok | unknown-region | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | chimeCostAnalysis | Amazon Chime Meetings App | no | 100.0% | clean | - | - | needs-input | unknown-region | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | chimeSdk | Chime SDK | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | chimeSdkCallAnalyticsAndRecording | Call Analytics and Recording | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | chimeSdkMessaging | Messaging | no | 100.0% | clean | - | - | ok | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | chimeVoiceConnectorAnalysis | Chime Voice Connector analysis | no | 100.0% | clean | - | - | ok | missing-price | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | classicLoadBalancer | Classic Load Balancer | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | codeGuruReviewer | Amazon CodeGuru Reviewer Test | no | 100.0% | clean | - | - | ok | ok | no | - | no | Phase 1 - receipts | Keep the native fixture; no live page (isActive=false: the definition is an Amazon CodeGuru Reviewer Test page, live sells amazonCodeGuru, and a saved estimate drops the row (the page renders Empty Estimate)); a research probe is the ceiling; the addService route answers "Sorry, something went wrong", so the calculator cannot configure it |
+| P3 | cohere | Cohere | no | 100.0% | clean | - | - | substituted:2 | substituted:4 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | comprehendCustomClassification | Comprehend Custom Classification | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | comprehendCustomEntities | Comprehend Custom Entities | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | comprehendTopicModeling | Topic Modeling | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | containsPii | Contains PII | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | deepseek | DeepSeek | no | 100.0% | clean | - | - | substituted:3 | substituted:2 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | docDbBackup | DocumentDB Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | dynamoDbBackup | DynamoDB Backup and restore | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | dynamoDbChangeDateCapture | DynamoDB change data capture | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | dynamoDbDataExportToAmazonS3 | DynamoDB Data export to Amazon S3 | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | dynamoDbDataImportFromAmazonS3 | DynamoDB Data Import from Amazon S3 | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | dynamoDbOnDemand | DynamoDB on-demand capacity | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | ebsBackup | EBS Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | elasticLoadBalancing | Elastic Load Balancing | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | elementalMediaConvert | AWS Elemental MediaConvert | yes | 100.0% | clean | 2 of 2 | - | substituted:3 | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | entityRecognition | Entity Recognition | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | eventDetectionPerEventType | Event Detection | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | express | Titan Express | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | fifoTopics | FIFO Topics | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | fsxBackup | FSX Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | ftp | FTP | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | ftps | FTPS | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | gatewayLoadBalancer | Gateway Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | generativeTextToSpeech | Generative Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | imageGenerator | Titan Image Generator | no | 100.0% | clean | - | - | needs-input | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | justInTimeNodeAccess | Just-in-time node access | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | keyPhraseExtraction | Keyphrase Extraction | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | languageDetection | Language Detection | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | lightsailBlockStorage | Lightsail Block Storage | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | lightsailCdn | Lightsail CDN | no | 100.0% | clean | - | - | ok | substituted:1 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | lightsailContainers | Lightsail Containers | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | lightsailDataTransfer | Lightsail Data Transfer | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | lightsailLoadBalancer | Lightsail Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | lightsailManagedDatabases | Lightsail Managed Databases | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | lightsailObjectStorage | Lightsail Object Storage | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | lightsailVirtualServers | Lightsail Virtual Servers | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | lite | Titan Lite | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | locationService | Amazon Location Service | yes | 100.0% | clean | 6 of 6 | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | locationServiceGeofencing | Geofences | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | locationServiceMaps | Maps | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | locationServicePlaces | Places | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | locationServiceRouting | Routes | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | locationServiceServiceResources | Service Resources | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | locationServiceTracking | Trackers | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | longFormTextToSpeech | Long-form Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | lumaAi | LumaAI | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | mainframeBluAge | AWS Blu Age automated refactoring | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | mainframeMicroFocus | Micro Focus replatforming | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | mediaLiveAnywhereChannel | MediaLive Anywhere Channel | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | mediaLiveAudioAddOns | MediaLive Add Ons | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | mediaLiveInput1 | MediaLive Inputs | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | mediaLiveOutput1 | MediaLive Outputs | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | medicalIcd10CmOntologyLinkingApi | Medical ICD-10-CM Ontology Linking API | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | medicalNamedEntityAndRelationshipExtractionNeReApi | Medical Named Entity and Relationship Extraction (NERe) API | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi | Medical Protected Health Information Data Extraction and Identification (PHId) API | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | medicalRxNormOntologyLinkingApi | Medical RxNORM Ontology Linking API | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi | Medical Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) API | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | meta | Meta | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | migrationHubRefactorSpaces | AWS Migration Hub Refactor Spaces | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | mistral | Mistral | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | modularDataCenter | AWS Modular Data Center (MDC) | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for an information-only page (its only card is a headerless info alert, which quotes MDC through the AWS MDC Management Console in GovCloud); it does not prove the service has a chargeable surface |
+| P3 | multimodalEmbeddings | Titan Multimodal Embeddings | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | neptuneBackup | Neptune Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | networkLoadBalancer | Network Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | neuralTextToSpeech | Neural Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | novaCanvas | Nova Canvas | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | novaLite | Nova Lite | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | novaMicro | Nova Micro | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | novaPro | Nova Pro | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | novaReel | Nova Reel | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | omicsAnalytics | HealthOmics Analytics | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | omicsReady2RunWorkflows | HealthOmics Ready2Run Workflows | no | 100.0% | clean | - | - | not-cached | unknown-region | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | omicsStorage | HealthOmics Storage | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | omicsWorkflows | HealthOmics Private Workflows | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | openAi | OpenAI | no | 100.0% | clean | - | - | substituted:2 | substituted:2 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | outputConfiguration1 | Output Configuration 1 | no | 100.0% | clean | - | - | substituted:3 | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | outputConfiguration2 | Output Configuration 2 | no | 100.0% | clean | - | - | substituted:3 | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | piiDetection | Detect PII | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | proServeYear1Cost | ProServe Year 1 Price | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | proServeYear2Cost | ProServe Year 2 Price | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | proServeYear3Cost | ProServe Year 3 Price | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | proServeYear4Cost | ProServe Year 4 Price | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | proServeYear5Cost | ProServe Year 5 Price | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | proxyPhoneSession | Proxy Phone Session | no | 100.0% | clean | - | - | ok | unknown-region | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | ptsnAudio | PSTN Audio | no | 100.0% | clean | - | - | ok | unknown-region | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | qwen | Qwen | no | 100.0% | clean | - | - | substituted:4 | substituted:2 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | rdsBackup | RDS Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | realTimeDocumentTranslation | Real-Time Document Translation | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | redshiftBackup | Redshift Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | rekognitionCustomLabels | Rekognition Custom Labels | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | rekognitionFaceLiveness | Rekognition Face Liveness | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | rekognitionImage | Rekognition Image | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | rekognitionStreamingVideoEvents | Rekognition Streaming Video Events | no | 100.0% | clean | - | - | ok | substituted:1 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | rekognitionVideo | Rekognition Stored Video | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | s3AccessGrants | S3 Access Grants | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | s3Annotations | S3 Annotations | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | s3Backup | S3 Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | s3ExpressOneZone | S3 Express One Zone | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | s3Files | S3 Files | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | s3GlacierInstantRetrieval | S3 Glacier Instant Retrieval | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | s3ObjectLambda | S3 Object Lambda | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | s3OneZoneInfrequentAccess | S3 One Zone - Infrequent Access | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | s3Tables | S3 Tables | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | s3Vector | S3 Vectors | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerAsynchronousInference | SageMaker Asynchronous Inference | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerAutopilot | SageMaker Autopilot | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerBatchTransform | SageMaker Batch Transform | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerCodeEditor | SageMaker Code Editor | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerDataWrangler | SageMaker Data Wrangler | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerFeatureStore | SageMaker Feature Store | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sagemakerGeospatialCapabilities | Sagemaker Geospatial ML | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerMLflow | SageMaker MLflow | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerOnDemandNotebookInstances | SageMaker On-Demand Notebook Instances | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerProcessing | SageMaker Processing | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerRealTimeInference | SageMaker Real-Time Inference | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerRStudioOnSageMaker | RStudio on SageMaker | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerServerlessInference | SageMaker Serverless Inference | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerStudioNotebooks | SageMaker Studio Notebooks | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sageMakerTraining | SageMaker Training | no | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sapHanaBackup | SAP HANA Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sentimentAnalysis | Sentiment Analysis | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sftp | SFTP | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | simSpaceWeaver | AWS SimSpace Weaver | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | sipTrunking | SIP Trunking | no | 100.0% | clean | - | - | ok | unknown-region | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | snowballEdgeComputeOptimizedGpuWithEc2ComputeInstances | Snowball Edge Compute Optimized GPU with EC2 Compute Instances | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | snowballEdgeComputeOptimizedWithEc2ComputeInstances | Snowball Edge Compute Optimized with EC2 Compute Instances | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | snowballEdgeStorageOptimized210TbDataTransferOnly | Snowball Edge Storage Optimized 210TB Data Transfer Only | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | snowballEdgeStorageOptimizedDataTransferOnly | Snowball Edge Storage Optimized Data Transfer Only | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | snowballEdgeStorageOptimizedWithEc2ComputeInstances | Snowball Edge Storage Optimized with EC2 Compute Instances | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | stabilityAi | StabilityAI | no | 100.0% | clean | - | - | substituted:1 | substituted:2 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | standardBatchTranslation | Standard Batch Translation | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | standardRealTimeTranslation | Standard Real-Time Translation | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | standardTextToSpeechTts | Standard Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | standardTopics | Standard topics | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | stepFunctionExpress | Step Functions - Express Workflows | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | stepFunctionStandard | Step Functions - Standard Workflows | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | storageGatewayBackup | Storage Gateway Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | syntaxAnalysis | Syntax Analysis | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | targetedSentiment | Targeted Sentiment | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | textEmbeddings | Titan Text Embeddings | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | timestreamBackup | Timestream Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | titanTextEmbeddingsV2 | Titan Text Embeddings V2 | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | twelveLabs | TwelveLabs | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | vMwareBackup | VMware Backup | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | webApps | Web apps | no | 100.0% | clean | - | - | ok | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | webRtcMedia | WebRTC Media | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | workflow2 | Workload 2 | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | workflow3 | Workload 3 | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | workload1 | Workload 1 | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | workSpacesCore | WorkSpaces Core Bundles | no | 100.0% | clean | - | - | substituted:2 | substituted:3 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | workSpacesInstances | WorkSpaces Core Managed Instances | no | 100.0% | clean | - | - | not-cached | ok | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | workSpacesPools | WorkSpaces Pools | no | 100.0% | clean | - | - | needs-input | unknown-region | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | writer | Writer | no | 100.0% | clean | - | - | substituted:2 | substituted:2 | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 
 ## Selectors
 
@@ -594,42 +609,42 @@ Every `subServiceSelector` row, with the children it declares and how many of
 the served ones hold a ledger receipt. A parent is only proven when all of its
 children are, so read `selector_proved` - `2 of 5` is not "nothing proved".
 
-| priority | service_code | selector_children | selector_proved | selector_own_ledger | selector_unserved | static_class | selector_nonclean | ledger_receipt | simulation_receipt | conformance_receipt | next_action |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P0 | amazonVirtualPrivateCloud | 13 | 13 of 13 | no | - | clean | - | yes | yes | yes | Keep the rendered receipt and add regression coverage |
-| P3 | amazonBedrock | 13 | 13 of 13 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonBedrockAgentCore | 7 | 7 of 7 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonChime | 2 | 2 of 2 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonChimeSdk | 5 | 5 of 5 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonComprehend | 12 | 12 of 12 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonComprehendMedical | 5 | 5 of 5 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonDynamoDb | 8 | 8 of 8 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonEMR | 5 | 5 of 5 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonLightsail | 8 | 8 of 8 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonMainframeModernization | 2 | 2 of 2 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonOmics | 4 | 4 of 4 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonPolly | 4 | 4 of 4 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonQuickSight | 2 | 2 of 2 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonRekognition | 5 | 5 of 5 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSageMaker | 15 | 15 of 15 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSimpleNotificationService | 2 | 2 of 2 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonSimpleStorageServiceGroup | 16 | 16 of 16 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonTranslate | 4 | 4 of 4 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | amazonWorkSpaces | 6 | 4 of 4 | yes | workSpacesThinClient;workSpacesSecureBrowser | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | awsAppSync | 5 | 5 of 5 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | awsBackup | 15 | 15 of 15 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | awsElasticDisasterRecovery | 2 | 2 of 2 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | awsElementalMediaLive | 4 | 4 of 4 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | awsGlue | 9 | 9 of 9 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | awsIoTCore | 3 | 3 of 3 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | awsProfessionalServices | 5 | 5 of 5 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | awsSnowball | 2 | 2 of 2 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | awsStepFunctions | 2 | 2 of 2 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | awsSystemsManager | 8 | 8 of 8 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | aWSTransferForSFTP | 5 | 5 of 5 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | elasticLoadBalancing | 4 | 4 of 4 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | elementalMediaConvert | 2 | 2 of 2 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
-| P3 | locationService | 6 | 6 of 6 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
+| priority | service_code | selector_children | selector_proved | selector_own_ledger | selector_unserved | static_class | selector_nonclean | ledger_receipt | reverify | simulation_receipt | conformance_receipt | next_action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P0 | amazonVirtualPrivateCloud | 13 | 13 of 13 | no | - | clean | - | yes | yes | yes | yes | Keep the rendered receipt and add regression coverage |
+| P3 | amazonBedrock | 13 | 13 of 13 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonBedrockAgentCore | 7 | 7 of 7 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonChime | 2 | 2 of 2 | yes | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonChimeSdk | 5 | 5 of 5 | yes | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonComprehend | 12 | 12 of 12 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonComprehendMedical | 5 | 5 of 5 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonDynamoDb | 8 | 8 of 8 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonEMR | 5 | 5 of 5 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonLightsail | 8 | 8 of 8 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonMainframeModernization | 2 | 2 of 2 | yes | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonOmics | 4 | 4 of 4 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonPolly | 4 | 4 of 4 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonQuickSight | 2 | 2 of 2 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonRekognition | 5 | 5 of 5 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSageMaker | 15 | 15 of 15 | yes | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSimpleNotificationService | 2 | 2 of 2 | yes | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSimpleStorageServiceGroup | 16 | 16 of 16 | yes | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonTranslate | 4 | 4 of 4 | yes | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonWorkSpaces | 6 | 4 of 4 | yes | workSpacesThinClient;workSpacesSecureBrowser | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | awsAppSync | 5 | 5 of 5 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | awsBackup | 15 | 15 of 15 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | awsElasticDisasterRecovery | 2 | 2 of 2 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | awsElementalMediaLive | 4 | 4 of 4 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | awsGlue | 9 | 9 of 9 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTCore | 3 | 3 of 3 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | awsProfessionalServices | 5 | 5 of 5 | yes | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | awsSnowball | 2 | 2 of 2 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | awsStepFunctions | 2 | 2 of 2 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | awsSystemsManager | 8 | 8 of 8 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | aWSTransferForSFTP | 5 | 5 of 5 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | elasticLoadBalancing | 4 | 4 of 4 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | elementalMediaConvert | 2 | 2 of 2 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | locationService | 6 | 6 of 6 | no | - | clean | - | yes | yes | no | no | Keep the rendered receipt and add regression coverage |
 
 ## Rebuild
 

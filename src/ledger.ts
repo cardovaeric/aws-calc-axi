@@ -1823,6 +1823,20 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "slice F bundle 05: the preparer flagged the Advantage figure as worth checking rather than assuming; the read-only page and the editor recompute both return 215,580.96 on that row, so the number is live's own and not a maths artefact of ours",
   },
+  {
+    id: "prep-f-06-route53-use2",
+    service: "amazonRoute53",
+    template: "Route53",
+    region: "us-east-2",
+    fixture: "prep F 06: one Route 53 row over hosted zones, queries and health checks, 871.11 monthly",
+    specPath: "examples/prep-f-06-route53.yaml",
+    receiptPath: "receipts/prep-f-06-route53.json",
+    expectedMonthlyCents: 87111,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 06: the preparer expected this one not to move, and it does not",
+  },
 ];
 
 /**

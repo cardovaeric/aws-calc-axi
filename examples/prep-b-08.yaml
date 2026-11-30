@@ -1,0 +1,78 @@
+# P3 slice B bundle 08: Professional Services, AppSync combo rows, placeholders
+#
+# Lowest-confidence bundle. ProServe prices 0 because the live priceDisplay uses costType Year
+# 1, AppSync caching/data transfer/real time use pricingCombos and four frequency inputs, MDC
+# only prices through its renewal meter (the first-year meters are absent from the live map),
+# and the DRS drill definition carries a fixed placeholder price.
+#
+# Generated from the live definitions by slice B of the P3 receipt preparation.
+# Every value below was accepted by the live definition's own validation.
+name: "axi-e2e Prep B 08"
+currency: USD
+locale: en_US
+services:
+  # proServeYear1Cost: August 2025-July 2026 unit price, 10 units
+  - code: proServeYear1Cost
+    region: us-east-1
+    set:
+      proServeY1_Select: "17152"
+      proServeY1_numberOfUnits: 10
+  # proServeYear2Cost: August 2025-July 2026 unit price, 10 units
+  - code: proServeYear2Cost
+    region: us-east-1
+    set:
+      proServeY1_Select: "17152"
+      proServeY2_numberOfUnits: 10
+  # proServeYear3Cost: August 2025-July 2026 unit price, 10 units
+  - code: proServeYear3Cost
+    region: us-east-1
+    set:
+      proServeY1_Select: "17152"
+      proServeY3_numberOfUnits: 10
+  # proServeYear4Cost: August 2025-July 2026 unit price, 10 units
+  - code: proServeYear4Cost
+    region: us-east-1
+    set:
+      proServeY1_Select: "17152"
+      proServeY4_numberOfUnits: 10
+  # proServeYear5Cost: August 2025-July 2026 unit price, 10 units
+  - code: proServeYear5Cost
+    region: us-east-1
+    set:
+      proServeY1_Select: "17152"
+      proServeY5_numberOfUnits: 10
+  # amazonTechnic: one rack, Tier 1 region, 1-year commitment renewable for a second year
+  - code: amazonTechnic
+    region: us-east-1
+    set:
+      termSelect: "1Year Price"
+      deliveryLocation: t1Region
+      numberOfRacks: 1
+      additionalCost: yes
+  # awsDrsDrill: default hidden inputs only; the live definition prices a fixed placeholder
+  - code: awsDrsDrill
+    region: us-east-2
+    set: {}
+  # appSyncCaching: cache.medium combo selection, the only input the card offers
+  - code: appSyncCaching
+    region: us-east-2
+    set:
+      cacheSize: API Calls CacheMemorySize 3 22 per Hrs
+  # appsyncDataTransfer: 100 GB outbound to the internet
+  - code: appsyncDataTransfer
+    region: us-east-2
+    set:
+      dataTransfer:
+        value:
+          - entryType: OUTBOUND
+            value: 100
+            unit: gb_month
+            toRegion: External
+  # appSyncRealTime: 100 subscribed clients, 5 days of active duration, inbound and outbound message rates
+  - code: appSyncRealTime
+    region: us-east-2
+    set:
+      realTimeActiveUsers: 100
+      applicationUsageDuration: { value: 5, unit: perDay }
+      noOfMessageSent: { value: 100, unit: perDay }
+      noOfMessageRecieved: { value: 1000, unit: perDay }

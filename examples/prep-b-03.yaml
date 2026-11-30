@@ -1,0 +1,86 @@
+# P3 slice B bundle 03: Polly, Location Service, Step Functions
+#
+# Frequency inputs with per-month and thousand/million units, plus two duration-shaped Step
+# Functions workflows and one Device Farm desktop card.
+#
+# Generated from the live definitions by slice B of the P3 receipt preparation.
+# Every value below was accepted by the live definition's own validation.
+name: "axi-e2e Prep B 03"
+currency: USD
+locale: en_US
+services:
+  # generativeTextToSpeech: 1,000 requests of 500 characters
+  - code: generativeTextToSpeech
+    region: us-east-1
+    set:
+      Number_of_requests: { value: 1000, unit: perMonth }
+      Number_of_characters_per_request: 500
+  # longFormTextToSpeech: 1,000 requests of 500 characters
+  - code: longFormTextToSpeech
+    region: us-east-1
+    set:
+      Number_of_requests: { value: 1000, unit: perMonth }
+      Number_of_characters_per_request: 500
+  # neuralTextToSpeech: 1,000 requests of 500 characters
+  - code: neuralTextToSpeech
+    region: us-east-1
+    set:
+      Number_of_requests_ntts: { value: 1000, unit: perMonth }
+      Number_of_characters_per_request_ntts: 500
+  # standardTextToSpeechTts: 1,000 requests of 500 characters
+  - code: standardTextToSpeechTts
+    region: us-east-1
+    set:
+      Number_of_requests: { value: 1000, unit: perMonth }
+      Number_of_characters_per_request: 500
+  # locationServiceServiceResources: 1,000 resource requests per month
+  - code: locationServiceServiceResources
+    region: us-east-2
+    set:
+      numberOfServiceResource: { value: 1000, unit: perMonth }
+  # locationServiceMaps: 1,000 dynamic, static and open-data map tiles each
+  - code: locationServiceMaps
+    region: us-east-2
+    set:
+      numberOfDynamicMapTiles: { value: 1000, unit: perMonth }
+      numberOfStaticMapTiles: { value: 1000, unit: perMonth }
+      numberOfOpenMapTiles: { value: 1000, unit: perMonth }
+  # locationServiceTracking: 1,000 positions written and read, 10 device deletions, 100 integrity checks per month
+  - code: locationServiceTracking
+    region: us-east-2
+    set:
+      numberOfPositionsWritten: { value: 1000, unit: perMonth }
+      numberOfPositionsRead: { value: 1000, unit: perMonth }
+      numberOfDevicesDeleted: { value: 10, unit: perMonth }
+      Device_Integrity_evaluated: { value: 100, unit: perMonth }
+  # locationServiceGeofencing: 1,000 positions evaluated plus 10 geofence writes, 100 list calls, 10 stored months and 10 forecasts
+  - code: locationServiceGeofencing
+    region: us-east-2
+    set:
+      numberOfPositionsEvaluated: { value: 1000, unit: perMonth }
+      numberOfGeofencesCreatedDeletedDescribed: { value: 10, unit: perMonth }
+      numberOfGeofenceListRequests: { value: 100, unit: perMonth }
+      numberOfGeofenceMonthsStored: { value: 10, unit: perMonth }
+      Forecasted_geofence_events: { value: 10, unit: perMonth }
+  # stepFunctionStandard: 100,000 workflow requests, 10 state transitions each
+  - code: stepFunctionStandard
+    region: us-east-2
+    set:
+      numberOfExecutions: { value: 100000, unit: perMonth }
+      stateTransition: 10
+  # stepFunctionExpress: 100,000 workflow requests of 500 ms and 64 MB
+  - code: stepFunctionExpress
+    region: us-east-2
+    set:
+      MonthlyWorkflowReqs: { value: 100000, unit: perMonth }
+      Average duration of workflow: 500
+      stateMachineDefinitionSize: { value: 64, unit: mb }
+  # awsDeviceFarm: Android pay-as-you-go, 1,000 device minutes and 1,000 Chrome minutes
+  - code: awsDeviceFarm
+    region: us-west-2
+    set:
+      DeviceOS: android
+      usageType: PayAsYouGo
+      deviceMinutes: 1000
+      browsers: automated testing minutes on Windows OS and Chrome per minutes
+      browserMinutes: 1000

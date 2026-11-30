@@ -1,0 +1,98 @@
+name: axi-e2e Prep A 07
+currency: USD
+locale: en_US
+services:
+  - code: awsCertificateManager
+    region: us-east-2
+    set:
+      privateCertCount: 20
+      issuedCertCount: 20
+      integratedServiceCert: 20
+      privateCertCount_sl: 20
+      issuedCertCount_sl: 20
+      OCSPResponseCount: 20
+      OCSPQueryCount: 20
+  - code: amazonKinesisDataAnalytics
+    region: us-east-2
+    set:
+      numberOfFlinkApps: 20
+      numberOfFlinkKPU:
+        value: 20
+        unit: perHour
+      numberOfBackups: 20
+      appBackupSize:
+        value: 20
+        unit: kb|NA
+      numberOfStudioApps: 20
+      numberOfStudioKPU:
+        value: 20
+        unit: perHour
+  - code: amazonMacie
+    region: us-east-2
+    set:
+      NumberofS3bucketsEvaluated: 20
+      totalByteScannedAutomated:
+        value: 20
+        unit: gb|NA
+      totalByteScanned:
+        value: 20
+        unit: gb|NA
+      percentCompressed: 20
+      NumberofObjects: 20
+  - code: awsDeepRacer
+    region: us-east-1
+    set:
+      userType: user1
+  - code: amazonSageMakerGroundTruth
+    region: us-east-2
+  - code: amazonInspector
+    region: us-east-2
+    set:
+      NumberOfEC2Instance: 10
+  - code: amazonHealthlake
+    region: us-east-2
+  - code: awsEntityResolution
+    region: us-east-2
+  - code: awsFargate
+    region: us-east-2
+    set:
+      numberOfTasks:
+        value: 100
+        unit: perDay
+      taskDuration:
+        value: 100
+        unit: sec
+      memoryStandardFargateOnDemand:
+        value: 30
+        unit: gb|NA
+      storageAmountECS:
+        value: 200
+        unit: gb|NA
+  - code: awsFinSpace
+    region: us-east-2
+  - code: amazonApiGateway
+    region: us-east-2
+    set:
+      numberOfAPIRequests:
+        value: 20
+        unit: perMonth
+      dataPerRequest:
+        value: 20
+        unit: bytes|NA
+      numberOfRESTRequests:
+        value: 20
+        unit: perMonth
+      numberOfWSRequests:
+        value: 20
+        unit: perSecond
+      msgSize:
+        value: 20
+        unit: bytes|NA
+      connDuration:
+        value: 20
+        unit: sec
+      connRate:
+        value: 20
+        unit: perSecond
+  - code: amazonManagedWorkflowsForApacheAirflow
+    region: us-east-2

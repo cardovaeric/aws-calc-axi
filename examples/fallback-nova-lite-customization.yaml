@@ -1,0 +1,15 @@
+# Fallback-slice bundle 8: Nova Lite in us-east-2. `9LStqi_TBQmlqsITzSqEdNbFOWhYsIRmuj_WSYtjC2o`
+# (price per 1K training tokens) is published in one bucket of 36, US East
+# (N. Virginia), so the Model Customization and Customization - Storage cards
+# bill 0 as substitutions and live hides both cards in Ohio. The on-demand
+# meters are present. Live, in us-east-2, renders 1.80 for these inputs
+# (10M input tokens x 0.06 + 5M output tokens x 0.24).
+name: axi-e2e fallback Nova Lite on-demand
+currency: USD
+locale: en_US
+services:
+  - code: novaLite
+    region: us-east-2
+    set:
+      noOfInputTokens_1: { value: 10, unit: millionPerMonth }
+      noOfOutputtokens_1: { value: 5, unit: millionPerMonth }

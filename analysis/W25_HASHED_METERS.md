@@ -1,8 +1,17 @@
 # W25 - the hashed meters
 
-Branch `cardovaeric/w25-hashed-meters`, off `main` at `d83f864`. Checks run on the branch:
-`npm run typecheck`, `npm test` (327/327), `npm run lint`,
-`npm run coverage -- --evaluate --offline`. Nothing is pushed or merged.
+First round: branch `cardovaeric/w25-hashed-meters`, off `main` at `d83f864` (typecheck,
+327/327 tests, lint, `coverage --evaluate --offline`). Merged as `978d1d3` ("Merge the
+region-fallback lookup fix"); the merge resolved a conflict in `src/data/pricing.ts` by keeping the
+price-data branch's `globalPrices`/`regionBucket` shape and falling `regionBucket` through
+`regionPriceMap` when `globalPrices` is absent, so a raw `PricingFile` or a fixture has the
+fallback too.
+
+Second round (this revision): branch `cardovaeric/w25-receipts`, off `978d1d3` (332/332 tests,
+typecheck, lint, `coverage --evaluate --offline`). Publishes the five receipts and records two
+corrections to the first round, both below: the uniform zero fallback landed while this report was
+being written, so the 16-entry exemption list is obsolete, and `hideCardWhenMissing` has landed as
+well. Nothing is pushed or merged.
 
 Starting point: `refused-meters.json` lists 17 component/meter pairs that fail closed because the
 meter is missing from the region's price map. Five of them name a 42-character opaque id, and the
@@ -33,11 +42,12 @@ hash-to-label table, a separate dimension file, or a composed `<id>-<something>`
    `awsCodeCommit`. Implemented, tested, and measured against live: AWS Budgets **30.05** (live
    30.00 + 0.05) and Amazon IVS **2.00** (live 2.00), both refused on `main`. Three tracker rows
    move from `missing-price` to `ok` in both evaluated regions.
-4. **Before/after for the five.** All five refuse on `main` and still refuse on this branch, because
-   the remaining blocker is the receipt-gated exemption list, not the loader. With the 16 absent
-   meters exempted in a scratch worktree (nothing from it is on this branch) all five price at
-   live's figure exactly: 224.96, 48.00, 1.80, 19,556.85, 0.60. Each row needs one published
-   receipt; the day's publish budget is already over its cap (57 used, 25 allowed).
+4. **The five are receipted at live's figure.** The uniform zero fallback landed while this wave
+   was open, so the 16-entry exemption list the first round measured is obsolete: `singlePricePoint`
+   and `pricingComboV2` price an absent key at 0 and record a substitution, and `hideCardWhenMissing`
+   hides the card live hides. All five now publish and render-verify at live's number:
+   **224.96, 48.00, 1.80, 19,556.85, 0.60** (section 5), each with an editor recompute that agrees
+   to the cent.
 5. **`auto`** (DRS) is not a placeholder live substitutes. It is a **dropdown option id** that a
    `pricingComboV2` composes into a meter name; live looks it up, misses, and bills 0, while the
    storage cost comes from four sibling `singlePricePoint` lines keyed on human names. Live
@@ -207,44 +217,74 @@ Tracker movement (`npm run coverage -- --evaluate --offline`): 3 rows, `amazonIV
 or partial map, the definition's meters are absent, live bills 0 there, and the row correctly stays
 `missing-price` behind the receipt rule.
 
-## 5. Before and after for the five
+## 5. The five receipts
 
-`main` and this branch (unchanged - see section 7 for why):
+Every row prices and is published. The 16 `LIVE_ZERO_METERS` entries this report listed in its first
+round are **obsolete**: the uniform zero fallback (`singlePricePoint` and `pricingComboV2` price an
+absent key at 0 and record a substitution, per D-036 as amended) landed while this wave was open, and
+`hideCardWhenMissing` landed with it. So the five need no exemption at all, and the third column
+below is the number the engine produces on this branch with no fixture trickery.
 
-| Service | `main` | Live |
-| --- | --- | --- |
-| `awsIoTSiteWise` | `MissingPriceError: D1R2tngj…EjKo` (`price_for_datascanned`) | 224.96 |
-| `amazonQuickSightReadersAuthorsSpice` | `MissingPriceError: gTW3i2vN…xJb2Y` (`proReaderSession`) | 48.00 |
-| `novaLite` | `MissingPriceError: 9LStqi_T…tjC2o` (`inputprice_training`) | 1.80 |
-| `awsFirewallManager` | `MissingPriceError: 1US4UFGA…CbjNI` (`globalMonthlyShieldAdvanced`) | 19,556.85 |
-| `amazonTranscribe` | `MissingPriceError: XC42fGFb…KO5OoA` (`clmRate_singlePricePoint`) | 0.60 |
+| Service | Fixture | Native | Published page | Live (measured) | Receipt |
+| --- | --- | --- | --- | --- | --- |
+| `awsIoTSiteWise` | `examples/fallback-iot-sitewise-retrieval.yaml` | 224.96 | 224.96 | **224.96** | `receipts/fallback-iot-sitewise-retrieval.json` |
+| `amazonQuickSightReadersAuthorsSpice` | `examples/fallback-quicksight-readers-authors-spice.yaml` | 48.00 | 48.00 | **48.00** | `receipts/fallback-quicksight-readers-authors-spice.json` |
+| `novaLite` | `examples/fallback-nova-lite-customization.yaml` | 1.80 | 1.80 | **1.80** | `receipts/fallback-nova-lite-customization.json` |
+| `awsFirewallManager` | `examples/fallback-firewall-manager-full.yaml` | 19,556.85 | 19,556.85 | **19,556.85** | `receipts/fallback-firewall-manager-full.json` |
+| `amazonTranscribe` | `examples/fallback-transcribe-batch-minutes.yaml` | 0.60 | 0.60 | **0.60** | `receipts/fallback-transcribe-batch-minutes.json` |
 
-Each row is one meter short of live's number, and the axe falls on the *first* absent
-`singlePricePoint` line, so the rows need more than one entry. A scratch worktree at `d83f864` with
-`LIVE_ZERO_METERS` extended by every absent meter these five reach prices them at live's figure
-exactly (nothing from that worktree is on this branch):
+Links, all `us-east-2`, all published 2026-11-30, all `verdict: pass` with `mismatches: []` and an
+editor recompute that agrees to the cent:
 
-| Service | Fixture | Entries needed | Result | Live |
-| --- | --- | --- | --- | --- |
-| `awsIoTSiteWise` | `prep-a-09` inputs | 4: `D1R2tngj…`, `8FlcjyuV…` (anomaly training), `QC_KDIetH…` (anomaly low), `M1HYP9xx…` (anomaly high) | **224.96** | **224.96** |
-| `amazonQuickSightReadersAuthorsSpice` | 10 readers, 1 author, 10 GB SPICE | 2: `gTW3i2vN…`, `u8TevJXr…` (`priceAuthorPro`) | **48.00** | **48.00** |
-| `novaLite` | 10M input, 5M output | 5: `9LStqi_T…`, `o3i1b3tY…` (storage), `b164z2P2…`/`NW3x2i1Z…`/`n0mzlLc9…` (provisioned) | **1.80** | **1.80** |
-| `awsFirewallManager` | `examples/fallback-firewall-manager-full.yaml` | 1: `1US4UFGA…` (tiers already fall back) | **19,556.85** | **19,556.85** |
-| `amazonTranscribe` | `examples/fallback-transcribe-batch-minutes.yaml` | 4: `XC42fGFb…`, `sAYSKMx7…` (redaction), `Streaming TranscribeStreamingClm Transcribe Custom Language Model per seconds from 0 to Inf`, `4mv1-szv1…` | **0.60** | **0.60** |
+| Service | Public link |
+| --- | --- |
+| IoT SiteWise | <https://calculator.aws/#/estimate?id=52e1aa7e9bd0bb9f1945e545d956dab582c70c1f> |
+| QuickSight | <https://calculator.aws/#/estimate?id=b9a3f466779bf006103b7f82d63d12f705baebb0> |
+| Nova Lite | <https://calculator.aws/#/estimate?id=3474db9f49fa6209934963277ea5fa750b9da496> |
+| Firewall Manager | <https://calculator.aws/#/estimate?id=9879cfa446897e9af98696b7e9012e43b3a86a55> |
+| Transcribe | <https://calculator.aws/#/estimate?id=b537d0c2b27325b80c1bb7dc6fcd6eb50f865b2b> |
 
-Sixteen entries, five receipts. `LIVE_ZERO_METERS` is receipt-gated by design (D-036: "no receipt, no
-exemption"), `receipts/` is outside this task's edit mandate, and the publish budget is spent
-(`publish.usedToday: 57`, `dailyLimit: 25`). So the code change that would move these five belongs
-to the wave that can publish five links, and the numbers above are what it buys. This is the same
-shape W20 left them in, with the mechanism now settled and the exact entry list measured.
+What each receipt proves, and how it lines up with live's form rather than just its total:
 
-Two adjacent defects the five expose, both outside this task's mandate (`pricing-engine.ts`):
+- **IoT SiteWise 224.96** = 4.96 (ingestion, retrieval, computations, warm storage, volume) + 200.00
+  (20 monitor users) + 20.00 (egress). Live's Ohio page renders the Retrieval card with no
+  "Volume of data scanned" input and prints no line for it; the published page reproduces the same
+  config summary, including live's `Percentage of data that can be buffered at the edge (%) (1)`
+  rendering of the value 100.
+- **QuickSight 48.00** = 10 readers x 3.00 + 1 annual author x 18.00. Live hides "Number of Reader
+  Pros" in Ohio; the published page does too, and the two absent meters (`gTW3i2vN…`,
+  `u8TevJXr…`) bill 0 with no line printed.
+- **Nova Lite 1.80** = 10M input tokens x 0.06 + 5M output tokens x 0.24. Both customization cards are
+  absent from the published page, exactly as live hides them in Ohio (and as live *shows* them after
+  switching the same page to `US East (N. Virginia)`).
+- **Firewall Manager 19,556.85** keeps the Shield data-transfer bands (9,216.00 ELB + 9,216.00
+  Elastic IP) and omits the 3,000.00 Shield Advanced subscription, because its meter is published
+  only as `"1US4UFGA… V1"` and live's exact lookup misses it. This is the receipt that would have
+  been wrong by 3,000.00 had the `RegionlessRateCode` alias been treated as a lookup.
+- **Transcribe 0.60** = 6,000 seconds x 0.0001 for the standard batch line, with no redaction and no
+  CLM line, matching live's page for 100/100/100 minutes.
 
-- **`hideCardWhenMissing` is not implemented.** Live drops a card whose `tieredPricing`/price meters
-  are all absent (Nova Lite's two customization cards, MediaTailor's Ad Insertion, IoT SiteWise's
-  anomaly cards, Pinpoint's email channel). This repo renders them and takes their defaults, which
-  is how `prep-a-09` carries `anomaly_*` and assistant inputs live never shows. Cost-neutral here
-  (those meters are absent, so the cards' lines bill 0 either way), but the config summary diverges.
+Ledger rows `w25-iot-sitewise-retrieval-use2`, `w25-quicksight-readers-authors-spice-use2`,
+`w25-nova-lite-customization-use2`, `fallback-firewall-manager-full-use2` and
+`fallback-transcribe-batch-minutes-use2` freeze these cents (`src/ledger.ts`); `npm run ledger` now
+reports 57 rows with 57 passing rendered receipts. Screenshots are under `receipts/screenshots/`.
+
+One harness defect surfaced while publishing these, and is fixed on this branch: `--screenshot`
+passed the path straight to `agent-browser`, whose daemon resolves it against *its* working
+directory, so the first three receipts were written without their PNGs; and `writeReceiptArtifacts`
+did not await the capture, so the failure floated. `captureScreenshot` now resolves the path before
+it crosses the boundary and the caller awaits it. A publish can no longer report `pass` with no
+screenshot on disk. Pre-existing lint break on `978d1d3` also fixed: `tests/missing-price.test.ts`
+imported `MissingPriceError` as a value.
+
+Two adjacent facts this wave could only report, still outside its mandate:
+
+- **`hideCardWhenMissing` (now landed).** Live drops a card whose price meters are all absent (Nova
+  Lite's two customization cards, MediaTailor's Ad Insertion, IoT SiteWise's anomaly cards,
+  Pinpoint's email channel). The card-visibility chain in the price-data branch now does the same,
+  which is why the Nova Lite receipt carries no substitution at all (the cards are dropped whole)
+  while IoT SiteWise and QuickSight carry one each (their cards stay visible for another meter, so
+  the hidden price line still bills 0).
 - **IoT SiteWise's Retrieval card gate names an `apigateway` mapping with an `iotsitewise` id**
   (definition byte 16811), which is dead as written. Live survives on the `or`'s first branch.
 
@@ -278,47 +318,109 @@ a dropdown may compose a non-meter option id), not a substitution we are missing
 ## 7. The seven plain-name misses
 
 Whole-catalog evidence per row. "Live's figure" is what the bundle's exact lookup produces for that
-line in `us-east-2`; where I drove the page it is marked.
+line in `us-east-2`; where I drove the page it is marked. Since the uniform zero fallback landed,
+every one of these rows prices in this repo at live's figure with the missing line recorded as a
+substitution - the verdicts below are about *why* those lines are 0, not about a refusal.
 
 | Component / meter | What the data holds | Verdict | Evidence |
 | --- | --- | --- | --- |
 | `amazonQBusiness` `price_for_enterprise_index` - `Amazon Q Index-Enterprise Enterprise Index` | exact key in 2 of 30 buckets (`US East (N. Virginia)`, `US West (Oregon)`, 0.264); Ohio has 13 meters, not this one; no alias anywhere | **Live zero** (regional gap) | Live's lookup misses in Ohio; the input `Number_of_documents_(Enterprise)` is `displayIf exists` on the same meter, so live hides it |
 | `amazonPinpoint` `emailMessagesPrice` - `Email Messages` | exact key in 12 of 13 buckets (0.0001); Ohio has 16 meters, not this one | **Live zero** (regional gap), and the channel is hidden | Live's Ohio page renders the "Channels" card with **no inputs at all** (driven 2026-11-30; `#/addService` offers Amazon Pinpoint in Ohio), so the email channel is gated off by the same absent meter |
 | `amazonPersonalize` `content_generator_pricing` - `Batch Content Generation per Batch Recommendations` | exact key in 4 of 13 buckets (1.00); Ohio has 52 meters, not this one; nearest neighbours are `Batch Inference …` meters at 0.000067/0.000058/0.00005/0.00015 | **Live zero** (regional gap) | Live's exact lookup misses; the near neighbours belong to a different component's meter |
-| `awsDeviceFarm` `DeviceSlotPrice` - `androidPayAsYouGo` | **not a meter in any bucket of any file**; it is `concatenate(DeviceOS, usageType)` output, and only `DeviceSlotMUs`'s `replace` list would rewrite it - that list covers `unlimited` and `privateDevice`, not `PayAsYouGo`. The `DevicePrice` line uses `DeviceMUs`, whose `replace` list *does* map it to `Pay as you go automated tests on Android per Minutes` (0.17, present) | **Live zero** (definition `replace` gap) | Device Farm is offered in `us-west-2` only (catalog `regions: ["us-west-2"]`; `#/addService` returns 0 services in Ohio), so the Ohio row cannot exist in live. Driven live in `us-west-2`, Android + Pay as you go, 2,000 device minutes: **340.00** (2,000 x 0.17). With the scratch exemption for `androidPayAsYouGo` this repo gives 340.00 too - the slot line is 0 in both because its quantity is 0 |
+| `awsDeviceFarm` `DeviceSlotPrice` - `androidPayAsYouGo` | **not a meter in any bucket of any file**; it is `concatenate(DeviceOS, usageType)` output, and only `DeviceSlotMUs`'s `replace` list would rewrite it - that list covers `unlimited` and `privateDevice`, not `PayAsYouGo`. The `DevicePrice` line uses `DeviceMUs`, whose `replace` list *does* map it to `Pay as you go automated tests on Android per Minutes` (0.17, present) | **Live zero** (definition `replace` gap) | Device Farm is offered in `us-west-2` only (catalog `regions: ["us-west-2"]`; `#/addService` returns 0 services in Ohio), so the Ohio row cannot exist in live. Driven live in `us-west-2`, Android + Pay as you go, 2,000 device minutes: **340.00** (2,000 x 0.17). This repo gives 340.00 too, with `androidPayAsYouGo` recorded as one substitution - the slot line is 0 in both because its quantity is 0 |
 | `amazonTechnic` (AWS MDC Rack) `racks_price_t1` - `Compute 1 Year T1` | exact key in 2 of 5 buckets, both GovCloud (156,283.00); **no Ohio bucket**, no region-less bucket | **Not offered in the region** | `#/addService` returns 0 services for "MDC" in Ohio; live's map for Ohio is `undefined`, so it has nothing to look up |
 | `amazonFSxLustreBackup` `backupWarmPrice` - `Per GB-Mo Persistent Lustre Storage with Throughput Capacity` | exact key in **0 of 40 buckets**; Ohio has 96 meters and no near match; no alias | **Definition/data gap, live zero** | The name is a storage dimension, not a backup one: no published file carries it, so live bills 0 |
 | `amazonS3StandardInfrequentAccess` `s3StandardInfrequentAccess_generated_3_old` - `Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests` | exact key in **0 of 41 buckets**; Ohio carries the shortened `Lifecycle Transition Requests into Standard Infrequent Access per Requests` at **0.00001** | **ETL label drift, live zero** | Live's exact lookup misses the long name it composes, so live bills 0. Mapping to the shorter key would charge 0.00001 per request that live does not charge - another "looks resolvable, is not live's number" trap |
 
-## 8. What changed on this branch
+## 8. What changed
+
+First round (`cardovaeric/w25-hashed-meters`, merged as `978d1d3`):
 
 - `src/data/pricing.ts` - `regionPriceMap()` plus its use in `createPriceResolver`'s `lookup()` and
-  `meters()` (live's region-less bucket fallback, section 4).
+  `meters()` (live's region-less bucket fallback, section 4). The merge kept the price-data branch's
+  `globalPrices`/`regionBucket` and made `regionBucket` fall through `regionPriceMap` when
+  `globalPrices` is absent, which is what covers fixtures and raw `PricingFile`s.
 - `tests/region-fallback.test.ts` - 5 cases covering the fallback, live's bucket precedence
   (including the empty-bucket truthiness), the region-wins rule, and the still-fail-closed case.
-- `analysis/COVERAGE_TABLE.md`, `analysis/coverage-matrix.csv` - regenerated by
-  `npm run coverage -- --evaluate --offline`; the diff is exactly the three rows above.
-- `analysis/W25_HASHED_METERS.md` - this report.
+- `analysis/COVERAGE_TABLE.md`, `analysis/coverage-matrix.csv` - regenerated; the diff is exactly
+  the three rows that moved.
+
+Second round (`cardovaeric/w25-receipts`, this revision):
+
+- `examples/fallback-iot-sitewise-retrieval.yaml`,
+  `examples/fallback-quicksight-readers-authors-spice.yaml`,
+  `examples/fallback-nova-lite-customization.yaml` - the three focused fixtures whose inputs are
+  what live renders; the Firewall Manager and Transcribe fixtures already existed and only needed
+  their stale "still fails closed" comments corrected.
+- `receipts/fallback-{iot-sitewise-retrieval,quicksight-readers-authors-spice,nova-lite-customization,
+  firewall-manager-full,transcribe-batch-minutes}.json` plus their PNGs under `receipts/screenshots/`.
+- `src/ledger.ts` - the five rows from section 5; `COVERAGE.md`, `analysis/COVERAGE_TABLE.md`,
+  `analysis/coverage-matrix.csv`, `analysis/RECEIPT_QUEUE.md` regenerated (`npm run ledger`,
+  `npm run coverage -- --evaluate --offline`). P2 falls from 123 to 106.
+- `src/verify.ts`, `src/commands/publish.ts` - the screenshot path/capture fix from section 5.
+- `tests/missing-price.test.ts` - pre-existing lint break on `978d1d3` (a value import of a
+  type-only `MissingPriceError`).
 
 ## 9. What did not change, and why
 
-- **`pricing-engine.ts`, `live-zero-meters.ts`** - untouched. The five need receipt-gated entries;
-  no receipt can be produced inside this task (see section 5). The measured entry list and the
-  after-numbers are in section 5 so the receipt wave can apply them verbatim.
-- **`receipts/`, `examples/`, `scripts/coverage.ts`, `src/ledger.ts`** - untouched, per the brief.
-  Scratch specs and probes lived in `/tmp` and are not committed; the scratch worktree is removed.
+- **`pricing-engine.ts`, `live-zero-meters.ts`** - untouched. The uniform fallback makes the
+  exemption list unnecessary for these five; no entry was added.
 - **The `RegionlessRateCode` inversion, the `" V1"` suffix strip and the S3-IA shorter label** -
   deliberately not implemented. Each would price a number live does not charge (3,000.00, 3,000.00
-  and 0.00001 per request respectively).
+  and 0.00001 per request respectively), and the Firewall Manager receipt is the proof: live omits
+  the 3,000.00 line.
+- **`pricingComboV2` bound to a dropdown option id** (`auto`, `androidPayAsYouGo`) - prices 0 through
+  the uniform fallback, which is live's behaviour; no special rule was added.
 
 Recommended follow-ups, in order of value:
 
-1. Five receipts (`fallback-iot-sitewise`, QuickSight, Nova Lite, Firewall Manager, Transcribe) and
-   the 16 entries from section 5, once the publish budget allows. That closes the five rows.
-2. `hideCardWhenMissing` in the engine, so the config summary matches live's card set (Nova Lite,
-   MediaTailor, IoT SiteWise, Pinpoint).
-3. Decide the rule for a `pricingComboV2` whose refer is a `dropdown` option id (`auto`,
-   `androidPayAsYouGo`): both are structurally impossible meters, and both are live zeros.
-4. Report the `replace` gap in `awsDeviceFarm`'s `DeviceSlotMUs` (no `PayAsYouGo` entries) upstream
+1. Decide the rule for a `pricingComboV2` whose refer is a `dropdown` option id (`auto`,
+   `androidPayAsYouGo`): both are structurally impossible meters, both bill 0 today, and a
+   substitution label would make the receipt say why.
+2. Report the `replace` gap in `awsDeviceFarm`'s `DeviceSlotMUs` (no `PayAsYouGo` entries) upstream
    of the definition, and fix the `apigateway`/`iotsitewise` mismatch in IoT SiteWise's Retrieval
    card gate - both are AWS definition defects, neither is ours to patch.
+3. The five rows that gained a region-less map but still miss their own meters
+   (`amazonElasticTranscoder`, `amazonWorkdocs`, `amazonBraket`, `amazonLookoutForEquipment`,
+   `awsIoTThingsGraph`) now price through substitutions; they need fixtures to turn `missing-price`
+   into receipts.
+
+## 10. Named blockers that were something else
+
+The framing this wave was dispatched with - "the engine composes a meter expression live resolves
+some other way" - was the sixth time in this project that a named blocker turned out to be a
+different mechanism. The list, with the source that settled each:
+
+| Service | Was named as | Actually was | Source |
+| --- | --- | --- | --- |
+| `amazonCertificateManager` | price-data gap: tiered meters not published | the free-tier meter is published case-different (`…-r994`) and live prices the tier 0 | W20, `receipts/fallback-acm-api-calls.json` |
+| `amazonCognito` | price-data gap: limited-use tier meters missing | the four meters exist only under GovCloud region keys; live zeroes them in commercial regions | W20, `receipts/fallback-cognito-lite-mau.json` |
+| `awsElementalMediaTailor` | price-data gap: ad-insertion tiers missing | the tier values are human labels no file carries, and live hides the card | W20, `receipts/fallback-mediatailor-channel-hours-use2.json` |
+| `awsFirewallManager` | price-data gap: nine meters missing | they exist only as `"<id> V1"` keys live itself ignores | W20, `receipts/fallback-firewall-manager-full.json` |
+| `amazonTranscribe` | price-data gap: 14 tier meters missing | they exist in no published file and live bills 0 for them | W20, `receipts/fallback-transcribe-batch-minutes.json` |
+| `amazonIVS` | `missing-price`: the region's price map lacks every meter | the file keys no `US East (Ohio)` bucket at all; live falls back to the region-less one and the loader did not | this wave, `analysis/W25_HASHED_METERS.md` section 4 |
+
+The IVS class also covered `awsBudgets` and `awsCodeCommit` (8 mappings, 3 tracker rows). The
+pattern in all six: the tracker named a *data* blocker, the evidence named a *mechanism*, and the
+mechanism was in the bundle or our own loader every time. The five opaque ids in this wave are the
+counter-example that makes the list worth keeping: there the named blocker was wrong in the other
+direction - there was no mechanism to find, because live really does bill those meters at 0.
+
+## 11. The WSPC dedicated-host grouping rule
+
+**No, there is no path to it from the bundle - and yes, the grouping is server-side only.** The
+bundle carries the transport and a reshaping step, nothing that decides the layout:
+`UnallocatedVirtualCores` and `DedicatedHostInstanceFamily` are only ever *read* (5 occurrences of
+the former, 0 assignments) and appear nowhere else; there is no bin-packing routine of any name
+(`binpack`, `knapsack`, `firstfit`, `pack(`: zero hits). What *is* in the bundle is
+`new WSPCDedicatedHost({accessKeyId:"key", secretAccessKey:"creds"})` at 748190 pointed at the
+public CloudFront endpoints (747360; production `d3pv0p0lgn4sbz…` / `d1cec4jo95y6k9…`, default
+`d1jsol0ugtvlyg…` / `d2xkhmkdbp06as…`), the job's five calls (`createDedicatedHostRecommendations`,
+`batchAssociateServer`, `startDedicatedHostRecommendations`, `describeDedicatedHostRecommendations`,
+`listDedicatedHostJobRecommendations`), and the reshaping at 745490 that turns each returned
+`DedicatedHostRecommendationSummaryList` row into a review-table item plus `hostToServersMapping` and
+`hostToLicensesMapping` (used vCPU is a sum of the caller's own machine specs). The rule itself -
+which servers share a host, the host family, the licence counts, the unused cores - arrives in the
+response. So the only route to its output is calling that job API (a live probe, which is what the
+other worker is doing); there is no local derivation to port, and `analysis/FINDINGS.md` section 21
+reaches the same conclusion from the same offsets.

@@ -476,7 +476,9 @@ async function writeReceiptArtifacts(
   }
   if (options.screenshotPath) {
     await mkdir(dirname(options.screenshotPath), { recursive: true });
-    captureScreenshot(receipt.url, options.screenshotPath, {
+    // Awaited: a failed capture used to float as an unhandled rejection, so a
+    // publish could report `pass` with no screenshot on disk.
+    await captureScreenshot(receipt.url, options.screenshotPath, {
       ...(options.session ? { session: options.session } : {}),
       expectedEstimateId: receipt.savedKey,
     });

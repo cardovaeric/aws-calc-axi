@@ -1,0 +1,383 @@
+{
+  "estimate": "axi-e2e prep E 04 comms and live zeros",
+  "specHash": "891e6f7b90dd1ea1",
+  "payloadHash": "d9e8e785ebabffb5",
+  "url": "https://calculator.aws/#/estimate?id=995d36ecd23ca8c0978ad3b8100bbbc24d1d35ad",
+  "savedKey": "995d36ecd23ca8c0978ad3b8100bbbc24d1d35ad",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:51:14.326Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 99042.46,
+    "upfront": 0,
+    "total12m": 1188509.52,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "chimeSdk",
+        "template": "Template4",
+        "region": "us-east-1",
+        "monthly": 1021.42,
+        "upfront": 0,
+        "summary": "Number of attendees (100), Number of sessions per month (100), Number of persisted standard messages sent per month (1000), Number of non-persisted standard messages sent per month (1000), Number of calls to List Channel Messages per month (100), Average Lambda request invocations per call (20), Average Lambda request invocations per call (20)"
+      },
+      {
+        "code": "amazonChimeTCO",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 29.24,
+        "upfront": 0,
+        "summary": "Number of Phone Numbers in Use (10), Current Cost Per Phone Number (3), Number of inbound US audio minutes (1000), Current Rate for inbound US audio minutes (0.01), Number of outbound US audio minutes (1000), Current Rate for outbound US audio minutes (0.01), Number of Phone Numbers in use for business calling (10), Current Cost Per Phone Number for business calling (3), Number of inbound US audio minutes for business calling (1000), Current Rate for inbound US audio minutes for business calling (0.01)"
+      },
+      {
+        "code": "amazonIVS",
+        "template": "lowLatencyStreaming",
+        "region": "us-east-2",
+        "monthly": 315.8,
+        "upfront": 0,
+        "summary": "Basic input hours North America (100), Standard input hours North America (100), AdvancedHD input hours North America (100), SD output hours North America (100), HD output hours North America (100)"
+      },
+      {
+        "code": "amazonFSxLustreBackup",
+        "template": "FSxLustreBackup",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      },
+      {
+        "code": "amazonFSxNetAppOntapBackup",
+        "template": "FSxNetAppONTAPBackup",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      },
+      {
+        "code": "amazonFSxOpenZfsBackup",
+        "template": "FSxNetAppONTAPBackup",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      },
+      {
+        "code": "amazonFSxWindowsBackup",
+        "template": "FSxWindowsBackup",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      },
+      {
+        "code": "amazonTechnic",
+        "template": "Technic",
+        "region": "us-east-1",
+        "monthly": 97676,
+        "upfront": 0,
+        "summary": "Payment duration (1 Year Commit Upfront Pricing), Delivery Location (Tier 1 Region), Number of racks (1), Would you like to renew for an additional year for a lower price? (Yes)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "chimeSdk",
+        "monthly": 1021.42,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonChimeTCO",
+        "monthly": 29.24,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonIVS",
+        "monthly": 315.8,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSxLustreBackup",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSxNetAppOntapBackup",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSxOpenZfsBackup",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSxWindowsBackup",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonTechnic",
+        "monthly": 97676,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 99042.46,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=995d36ecd23ca8c0978ad3b8100bbbc24d1d35ad",
+    "title": "axi-e2e prep E 04 comms and live zeros",
+    "monthly": "99,042.46 USD",
+    "upfront": "0.00 USD",
+    "annual": "1,188,509.52 USD",
+    "monthlyValue": 99042.46,
+    "upfrontValue": 0,
+    "annualValue": 1188509.52,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "995d36ecd23ca8c0978ad3b8100bbbc24d1d35ad",
+    "services": [
+      {
+        "name": "Chime SDK",
+        "upfront": "0.00 USD",
+        "monthly": "1,021.42 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of attendees (100), Number of sessions per month (100), Number of persisted standard messages sent per month (1000), Number of non-persisted standard messages sent per month (1000), Number of calls to List Channel Messages per month (100), Average Lambda request invocations per call (20), Average Lambda request invocations per call (20)",
+        "status": null
+      },
+      {
+        "name": "Amazon Chime cost comparison tool",
+        "upfront": "0.00 USD",
+        "monthly": "29.24 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Phone Numbers in Use (10), Current Cost Per Phone Number (3), Number of inbound US audio minutes (1000), Current Rate for inbound US audio minutes (0.01), Number of outbound US audio minutes (1000), Current Rate for outbound US audio minutes (0.01), Number of Phone Numbers in use for business calling (10), Current Cost Per Phone Number for business calling (3), Number of inbound US audio minutes for business calling (1000), Current Rate for inbound US audio minutes for business calling (0.01)",
+        "status": null
+      },
+      {
+        "name": "Amazon Interactive Video Service (IVS)",
+        "upfront": "0.00 USD",
+        "monthly": "315.80 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Basic input hours North America (100), Standard input hours North America (100), AdvancedHD input hours North America (100), SD output hours North America (100), HD output hours North America (100)",
+        "status": null
+      },
+      {
+        "name": "FSx Lustre",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "-",
+        "status": null
+      },
+      {
+        "name": "FSx NetApp ONTAP",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "-",
+        "status": null
+      },
+      {
+        "name": "FSx OpenZFS",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "-",
+        "status": null
+      },
+      {
+        "name": "FSx Windows",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "-",
+        "status": null
+      },
+      {
+        "name": "AWS MDC Rack",
+        "upfront": "0.00 USD",
+        "monthly": "97,676.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Payment duration (1 Year Commit Upfront Pricing), Delivery Location (Tier 1 Region), Number of racks (1), Would you like to renew for an additional year for a lower price? (Yes)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:51:18.659Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=995d36ecd23ca8c0978ad3b8100bbbc24d1d35ad",
+    "savedKey": "995d36ecd23ca8c0978ad3b8100bbbc24d1d35ad",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=995d36ecd23ca8c0978ad3b8100bbbc24d1d35ad",
+      "title": "axi-e2e prep E 04 comms and live zeros",
+      "monthly": "99,042.46 USD",
+      "upfront": "0.00 USD",
+      "annual": "1,188,509.52 USD",
+      "monthlyValue": 99042.46,
+      "upfrontValue": 0,
+      "annualValue": 1188509.52,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 99042.46,
+      "loadedEstimateId": "995d36ecd23ca8c0978ad3b8100bbbc24d1d35ad",
+      "services": [
+        {
+          "name": "Chime SDK",
+          "upfront": "0.00 USD",
+          "monthly": "1,021.42 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of attendees (100), Number of sessions per month (100), Number of persisted standard messages sent per month (1000), Number of non-persisted standard messages sent per month (1000), Number of calls to List Channel Messages per month (100), Average Lambda request invocations per call (20), Average Lambda request invocations per call (20)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Chime cost comparison tool",
+          "upfront": "0.00 USD",
+          "monthly": "29.24 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of Phone Numbers in Use (10), Current Cost Per Phone Number (3), Number of inbound US audio minutes (1000), Current Rate for inbound US audio minutes (0.01), Number of outbound US audio minutes (1000), Current Rate for outbound US audio minutes (0.01), Number of Phone Numbers in use for business calling (10), Current Cost Per Phone Number for business calling (3), Number of inbound US audio minutes for business calling (1000), Current Rate for inbound US audio minutes for business calling (0.01)",
+          "status": "Required input Info"
+        },
+        {
+          "name": "Amazon Interactive Video Service (IVS)",
+          "upfront": "0.00 USD",
+          "monthly": "315.80 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Basic input hours North America (100), Standard input hours North America (100), AdvancedHD input hours North America (100), SD output hours North America (100), HD output hours North America (100)",
+          "status": "-"
+        },
+        {
+          "name": "FSx Lustre",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "-"
+        },
+        {
+          "name": "FSx NetApp ONTAP",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "-"
+        },
+        {
+          "name": "FSx OpenZFS",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "-"
+        },
+        {
+          "name": "FSx Windows",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "-"
+        },
+        {
+          "name": "AWS MDC Rack",
+          "upfront": "0.00 USD",
+          "monthly": "97,676.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Payment duration (1 Year Commit Upfront Pricing), Delivery Location (Tier 1 Region), Number of racks (1), Would you like to renew for an additional year for a lower price? (Yes)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:51:20.081Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 99042.46,
+      "serviceRowsMonthly": 99042.46,
+      "stateTotalMonthly": 99042.46,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep E 04 comms and live zeros",
+    "monthly": 99042.46,
+    "upfront": 0,
+    "annual": 1188509.52,
+    "services": [
+      {
+        "name": "Chime SDK",
+        "monthly": 1021.42,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of attendees (100), Number of sessions per month (100), Number of persisted standard messages sent per month (1000), Number of non-persisted standard messages sent per month (1000), Number of calls to List Channel Messages per month (100), Average Lambda request invocations per call (20), Average Lambda request invocations per call (20)"
+      },
+      {
+        "name": "Amazon Chime cost comparison tool",
+        "monthly": 29.24,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Phone Numbers in Use (10), Current Cost Per Phone Number (3), Number of inbound US audio minutes (1000), Current Rate for inbound US audio minutes (0.01), Number of outbound US audio minutes (1000), Current Rate for outbound US audio minutes (0.01), Number of Phone Numbers in use for business calling (10), Current Cost Per Phone Number for business calling (3), Number of inbound US audio minutes for business calling (1000), Current Rate for inbound US audio minutes for business calling (0.01)"
+      },
+      {
+        "name": "Amazon Interactive Video Service (IVS)",
+        "monthly": 315.8,
+        "region": "US East (Ohio)",
+        "configSummary": "Basic input hours North America (100), Standard input hours North America (100), AdvancedHD input hours North America (100), SD output hours North America (100), HD output hours North America (100)"
+      },
+      {
+        "name": "FSx Lustre",
+        "monthly": 0,
+        "region": "US East (Ohio)"
+      },
+      {
+        "name": "FSx NetApp ONTAP",
+        "monthly": 0,
+        "region": "US East (Ohio)"
+      },
+      {
+        "name": "FSx OpenZFS",
+        "monthly": 0,
+        "region": "US East (Ohio)"
+      },
+      {
+        "name": "FSx Windows",
+        "monthly": 0,
+        "region": "US East (Ohio)"
+      },
+      {
+        "name": "AWS MDC Rack",
+        "monthly": 97676,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Payment duration (1 Year Commit Upfront Pricing), Delivery Location (Tier 1 Region), Number of racks (1), Would you like to renew for an additional year for a lower price? (Yes)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

@@ -1731,6 +1731,23 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "slice E bundle 03: four services have no us-east-2 meter, so those rows carry us-east-1 or us-west-2 exactly as the fixture sets them; the render and the editor recompute both agree on every row",
   },
+  {
+    id: "prep-e-04-comms-and-live-zeros-use2-use1",
+    service:
+      "chimeSdk + amazonChimeTCO + amazonIVS + amazonFSxLustreBackup + amazonFSxNetAppOntapBackup + amazonFSxOpenZfsBackup + amazonFSxWindowsBackup + amazonTechnic",
+    template:
+      "Template4, template_0, lowLatencyStreaming, FSxLustreBackup, FSxNetAppONTAPBackup, FSxWindowsBackup, Technic",
+    region: "us-east-2 (Chime SDK, Chime TCO and AWS MDC Rack in us-east-1)",
+    fixture:
+      "prep E 04: comms services plus the four FSx backup rows, which are live zeros, and one MDC rack; 99,042.46 monthly",
+    specPath: "examples/prep-e-04-comms-and-live-zeros.yaml",
+    receiptPath: "receipts/prep-e-04-comms-and-live-zeros.json",
+    expectedMonthlyCents: 9904246,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice E bundle 04: the four FSx backup rows render 0.00 on the read-only page and after Update estimate, with no substitution entry of their own, so the zero is live's own figure and the editor oracle is what proves it. The five absent-meter substitutions the bundle records belong to amazonTechnic's five rack price meters, not to the FSx rows",
+  },
 ];
 
 /**

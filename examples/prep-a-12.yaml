@@ -1,0 +1,125 @@
+name: axi-e2e Prep A 12
+currency: USD
+locale: en_US
+services:
+  - code: aWSDataTransfer
+    region: us-east-2
+    set:
+      dataTransfer:
+        value:
+          - entryType: OUTBOUND
+            value: 1
+            unit: tb_month
+            toRegion: External
+  - code: amazonElasticContainerRegistry
+    region: us-east-2
+    set:
+      amountofdatastored:
+        value: 10
+        unit: mb|month
+      dataTransfer:
+        value:
+          - entryType: OUTBOUND
+            value: 1
+            unit: tb_month
+            toRegion: External
+  - code: awsCodeArtifact
+    region: us-east-2
+    set:
+      dataTransfer:
+        value:
+          - entryType: OUTBOUND
+            value: 1
+            unit: tb_month
+            toRegion: External
+  - code: awsElementalMediaPackage
+    region: us-east-2
+    set:
+      emp_dataTransfer:
+        value:
+          - entryType: OUTBOUND
+            value: 1
+            unit: tb_month
+            toRegion: External
+  - code: awsAppSync
+    region: us-east-2
+    subServices:
+      - code: appSyncApiCall
+        set:
+          noOfSearches:
+            value: 10000
+            unit: perMonth
+      - code: appsyncDataTransfer
+        set:
+          dataTransfer:
+            value:
+              - entryType: OUTBOUND
+                value: 1
+                unit: tb_month
+                toRegion: External
+  - code: amazonMQ
+    region: us-east-2
+    set:
+      numberOfBrokers: 10
+      numberOfBrokers_2: 10
+      storagePerBroker_2:
+        value: 10
+        unit: mb|NA
+      dataTransfer:
+        value:
+          - entryType: OUTBOUND
+            value: 1
+            unit: tb_month
+            toRegion: External
+  - code: awsAppRunner
+    region: us-east-2
+    set:
+      dataTransfer:
+        value:
+          - entryType: OUTBOUND
+            value: 1
+            unit: tb_month
+            toRegion: External
+      requestsPerContainer: 10
+      peakHours: 10
+      peakRequests: 10
+      nonPeakRequests: 10
+  - code: aWSStorageGateway
+    region: us-east-2
+    set:
+      sizeOfDataToFileGateway:
+        value: 10
+        unit: gb|hour
+      dataTransfer:
+        value:
+          - entryType: OUTBOUND
+            value: 1
+            unit: tb_month
+            toRegion: External
+  - code: amazonSimpleNotificationService
+    region: us-east-2
+    subServices:
+      - code: standardTopics
+        set:
+          simpleNotificationServiceSns_generated_23:
+            value:
+              - entryType: OUTBOUND
+                value: 1
+                unit: tb_month
+                toRegion: External
+  - code: amazonSimpleStorageServiceGroup
+    region: us-east-2
+    subServices:
+      - code: amazonS3Standard
+        set:
+          s3StandardStorageSize:
+            value: 10
+            unit: gb|month
+      - code: awsS3DataTransfer
+        set:
+          dataTransfer:
+            value:
+              - entryType: OUTBOUND
+                value: 1
+                unit: tb_month
+                toRegion: External

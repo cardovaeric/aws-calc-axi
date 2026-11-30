@@ -1,0 +1,3466 @@
+{
+ "slice": "A",
+ "sliceSize": 126,
+ "sliceDefinition": "The 3 P0 rows and all 123 P2 rows of the receipt queue (visible services and selectors).",
+ "preparedAt": "2026-11-30T06:37:15.324Z",
+ "branch": "cardovaeric/prep-a",
+ "publishNote": "Nothing here is published and no receipt is written: the daily publish budget (25) is exhausted. Every number below is the repo's own native engine, computed with `aws-calc-axi cost <fixture> --full`.",
+ "regions": {
+  "policy": "us-east-2 first, then us-east-1, then us-west-2, taking the first region whose live price data prices the configuration above zero. Selector children are all priced in the selector's own region because a live estimate prices a selector's children in the selected region.",
+  "usEast2": 97,
+  "usEast1": 21,
+  "usWest2": 0,
+  "usEast1Codes": [
+   "amazonCodeWhisperer",
+   "amazonWorkmail",
+   "amazonIVSChat",
+   "awsCostExplorer",
+   "awsTelcoNetworkBuilder",
+   "awsAppFabric",
+   "awsIoTFleetWise",
+   "awsBillingConductor",
+   "amazonLookoutForEquipment",
+   "awsIoTThingsGraph",
+   "amazonElasticTranscoder",
+   "amazonLex",
+   "amazonWorkdocs",
+   "awsWickr",
+   "awsDataPipeline",
+   "amazonHealthImaging",
+   "awsDeepRacer",
+   "amazonBraket",
+   "amazonPolly",
+   "awsIoTCore",
+   "amazonBedrock"
+  ]
+ },
+ "counts": {
+  "rows": 126,
+  "bundledRows": 118,
+  "bundledServices": 118,
+  "unbundledRows": 6,
+  "noLivePageRows": 2
+ },
+ "bundles": [
+  {
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "entries": 10,
+   "servicesPriced": 10,
+   "monthly": 5510.36,
+   "upfront": 0,
+   "total12m": 66124.32,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "amazonCodeWhisperer",
+    "amazonTranscribeMedical",
+    "amazonDetective",
+    "amazonFileCache",
+    "amazonWorkmail",
+    "awsResilienceHub",
+    "awsServiceCatalog",
+    "awsCodeDeploy",
+    "amazonIVSChat",
+    "amazonLookoutForMetrics"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "entries": 10,
+   "servicesPriced": 10,
+   "monthly": 42716.41,
+   "upfront": 16.8,
+   "total12m": 512613.72,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "awsCloudHsm",
+    "awsPaymentCryptography",
+    "awsCostExplorer",
+    "awsApplicationMigrationSvc",
+    "awsTelcoNetworkBuilder",
+    "awsAppFabric",
+    "awsCodePipeline",
+    "awsSecretsManager",
+    "aWSDataSync",
+    "awsIoTFleetWise"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "entries": 10,
+   "servicesPriced": 10,
+   "monthly": 3399.46,
+   "upfront": 0,
+   "total12m": 40793.52,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "amazonManagedGrafana",
+    "awsB2BDataInterchange",
+    "amazonAugmentedAi",
+    "amazonQuantumLedgerDatabaseQldb",
+    "amazonSecurityLake",
+    "amazonVerifiedPermissions",
+    "awsBillingConductor",
+    "amazonAppFlow",
+    "amazonSimpleWorkflowService",
+    "awsIoTEvents"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "entries": 10,
+   "servicesPriced": 10,
+   "monthly": 10419.28,
+   "upfront": 0,
+   "total12m": 125031.36,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "amazonLookoutForEquipment",
+    "awsWebApplicationFirewall",
+    "awsAuditManager",
+    "awsFaultINjectorSimulator",
+    "awsIoTThingsGraph",
+    "amazonCodeGuru",
+    "amazonQBusiness",
+    "awsConfig",
+    "awsKeyManagementService",
+    "amazonElasticTranscoder"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "entries": 10,
+   "servicesPriced": 10,
+   "monthly": 11234.07,
+   "upfront": 0,
+   "total12m": 134808.84,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "amazonForecast",
+    "amazonNetworkFirewall",
+    "awsIamAccessAnalyzer",
+    "awsIoTGreengrass",
+    "awsShield",
+    "amazonLookoutForVision",
+    "amazonLex",
+    "awsAmplify",
+    "amazonWorkdocs",
+    "awsSecurityHub"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "entries": 10,
+   "servicesPriced": 10,
+   "monthly": 2974.08,
+   "upfront": 0,
+   "total12m": 35688.96,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "awsWickr",
+    "awsDataPipeline",
+    "awsIoTDeviceManagement",
+    "amazonFraudDetector",
+    "awsCloudMap",
+    "awsIoTAnalytics",
+    "awsLakeFormation",
+    "amazonPinpoint",
+    "amazonHealthImaging",
+    "awsIoTDeviceDefender"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "entries": 12,
+   "servicesPriced": 12,
+   "monthly": 125421.95,
+   "upfront": 0,
+   "total12m": 1505063.4,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "awsCertificateManager",
+    "amazonKinesisDataAnalytics",
+    "amazonMacie",
+    "awsDeepRacer",
+    "amazonSageMakerGroundTruth",
+    "amazonInspector",
+    "amazonHealthlake",
+    "awsEntityResolution",
+    "awsFargate",
+    "awsFinSpace",
+    "amazonApiGateway",
+    "amazonManagedWorkflowsForApacheAirflow"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "entries": 10,
+   "servicesPriced": 10,
+   "monthly": 86108.69,
+   "upfront": 0,
+   "total12m": 1033304.28,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "amazonKendra",
+    "amazonPersonalize",
+    "amazonFSx",
+    "awsCloudTrail",
+    "amazonManagedServiceForPrometheus",
+    "amazonKinesisFirehose",
+    "amazonGuardDuty",
+    "migrationHubRefactorSpaces",
+    "amazonKinesisVideoStreams",
+    "amazonBraket"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-09.yaml",
+   "estimate": "axi-e2e Prep A 09",
+   "entries": 9,
+   "servicesPriced": 9,
+   "monthly": 493638.39,
+   "upfront": 0,
+   "total12m": 5923660.68,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "awsIoTSiteWise",
+    "amazonEFS",
+    "amazonRoute53",
+    "amazonTextract",
+    "amazonKinesisDataStreams",
+    "amazonFSxForOpenZfs",
+    "amazonCloudFront",
+    "amazonFSxForNetAppOntap",
+    "amazonSimpleEmailService"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "entries": 10,
+   "servicesPriced": 10,
+   "monthly": 222.19,
+   "upfront": 3,
+   "total12m": 2669.28,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "amazonPolly",
+    "awsStepFunctions",
+    "aWSTransferForSFTP",
+    "awsElasticDisasterRecovery",
+    "amazonComprehendMedical",
+    "awsSnowball",
+    "amazonBedrockAgentCore",
+    "amazonRekognition",
+    "elasticLoadBalancing",
+    "awsGlue"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-11.yaml",
+   "estimate": "axi-e2e Prep A 11",
+   "entries": 7,
+   "servicesPriced": 7,
+   "monthly": 120.75,
+   "upfront": 0,
+   "total12m": 1449,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "awsSystemsManager",
+    "locationService",
+    "amazonQuickSight",
+    "awsIoTCore",
+    "amazonComprehend",
+    "awsBackup",
+    "amazonBedrock"
+   ]
+  },
+  {
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "entries": 10,
+   "servicesPriced": 10,
+   "monthly": 1869.97,
+   "upfront": 0,
+   "total12m": 22439.64,
+   "currency": "USD",
+   "publishOracle": "--oracle-editor",
+   "oracleReason": "The bundle carries dataTransferV2 rows, which the read-only share page drops; the editor recompute is the oracle.",
+   "codes": [
+    "aWSDataTransfer",
+    "amazonElasticContainerRegistry",
+    "awsCodeArtifact",
+    "awsElementalMediaPackage",
+    "awsAppSync",
+    "amazonMQ",
+    "awsAppRunner",
+    "aWSStorageGateway",
+    "amazonSimpleNotificationService",
+    "amazonSimpleStorageServiceGroup"
+   ]
+  }
+ ],
+ "services": [
+  {
+   "code": "amazonCodeWhisperer",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "region": "us-east-1",
+   "template": "template_0",
+   "monthly": 190,
+   "upfront": 0,
+   "set": {
+    "Number_of_users_per_month": 10
+   },
+   "configuration": "Number of users per month (10)"
+  },
+  {
+   "code": "amazonTranscribeMedical",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 1.5,
+   "upfront": 0,
+   "set": {
+    "numberofMedicalMinutes4": {
+     "value": 20,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Number of minutes of medical audio transcription per month (20 per month)"
+  },
+  {
+   "code": "amazonDetective",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 0.04,
+   "upfront": 0,
+   "set": {
+    "dataIngested": {
+     "value": 20,
+     "unit": "mb|month"
+    }
+   },
+   "configuration": "Data ingested from AWS CloudTrail, Amazon VPC Flow Logs, Amazon GuardDuty (per account, per region) (20 MB per month)"
+  },
+  {
+   "code": "amazonFileCache",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 4788,
+   "upfront": 0,
+   "set": {
+    "storageCapacity": {
+     "value": 3600,
+     "unit": "gb|month"
+    }
+   },
+   "configuration": "Throughput capacity (1000 MBps/TiB), Storage capacity (3600 GB per month)"
+  },
+  {
+   "code": "amazonWorkmail",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "region": "us-east-1",
+   "template": "template",
+   "monthly": 80,
+   "upfront": 0,
+   "set": {
+    "numberOfEnabledUsers": 20
+   },
+   "configuration": "Number of enabled users in the calendar month (20)"
+  },
+  {
+   "code": "awsResilienceHub",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 150,
+   "upfront": 0,
+   "set": {
+    "Number_of_applications_assessed_for_resilience": 10
+   },
+   "configuration": "Number of applications assessed for resilience (10)"
+  },
+  {
+   "code": "awsServiceCatalog",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 0.01,
+   "upfront": 0,
+   "set": {
+    "Number_of_API_calls_per_month": {
+     "value": 10,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Number of API calls (10 per month)"
+  },
+  {
+   "code": "awsCodeDeploy",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "region": "us-east-2",
+   "template": "CodeDeployTemplate",
+   "monthly": 0.8,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of on-premise instances (10), Number of deployments (4 per month)"
+  },
+  {
+   "code": "amazonIVSChat",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "region": "us-east-1",
+   "template": "ivsChat",
+   "monthly": 0.01,
+   "upfront": 0,
+   "set": {
+    "chatRequests": 20,
+    "chatDeliveries": 20
+   },
+   "configuration": "Messages sent (20), Messages delivered (20)"
+  },
+  {
+   "code": "amazonLookoutForMetrics",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-01.yaml",
+   "estimate": "axi-e2e Prep A 01",
+   "region": "us-east-2",
+   "template": "amazonLookoutMetric",
+   "monthly": 300,
+   "upfront": 0,
+   "set": {
+    "numberOfMetrics": 20,
+    "numberOfdimensions": 20
+   },
+   "configuration": "Total number of measures (20), Total number of dimension values (20)"
+  },
+  {
+   "code": "awsCloudHsm",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "region": "us-east-2",
+   "template": "awsCloudhsm",
+   "monthly": 42340,
+   "upfront": 0,
+   "set": {
+    "totalNumberOfHSMs": 20,
+    "totalNumberOfHSMs_2": 20
+   },
+   "configuration": "Total number of hsm1.medium HSMs (20), Total number of hsm2m.medium HSMs (20)"
+  },
+  {
+   "code": "awsPaymentCryptography",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 30,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of API requests (100000 per month), Number of active keys (10)"
+  },
+  {
+   "code": "awsCostExplorer",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "region": "us-east-1",
+   "template": "template_0",
+   "monthly": 0.2,
+   "upfront": 0,
+   "set": {
+    "Number_of_API_requests": 20,
+    "Number_of_UsageRecords_PerMonth": 20
+   },
+   "configuration": "Number of API requests per month (20), Number of UsageRecords per month (20)"
+  },
+  {
+   "code": "awsApplicationMigrationSvc",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 0,
+   "upfront": 16.8,
+   "set": {
+    "numberOfServers": 20,
+    "numberOfHours": 20
+   },
+   "configuration": "Number of server/s (20), Number of hour/s per server (20)"
+  },
+  {
+   "code": "awsTelcoNetworkBuilder",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "region": "us-east-1",
+   "template": "template",
+   "monthly": 25.55,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of network functions in a month (1), Number of API requests in a month (1)"
+  },
+  {
+   "code": "awsAppFabric",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "region": "us-east-1",
+   "template": "template_0",
+   "monthly": 300,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of Users (100), Number of Applications (5)"
+  },
+  {
+   "code": "awsCodePipeline",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "region": "us-east-2",
+   "template": "awscodepipeline",
+   "monthly": 19,
+   "upfront": 0,
+   "set": {
+    "numberOfPipelines": 20,
+    "numberOfPipelines_v2": 20
+   },
+   "configuration": "Number of active pipelines of type V1 used per account per month (20), Number of action execution minutes used in pipeline of type V2 per account per month (20)"
+  },
+  {
+   "code": "awsSecretsManager",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "region": "us-east-2",
+   "template": "awssecretsmanager",
+   "monthly": 0.4,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of secrets (1), Average duration of each secret (30 days), Number of API calls (1 per month)"
+  },
+  {
+   "code": "aWSDataSync",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "region": "us-east-2",
+   "template": "dataSync",
+   "monthly": 0.13,
+   "upfront": 0,
+   "set": {
+    "sizeOfDataCopied": {
+     "value": 10,
+     "unit": "gb|NA"
+    },
+    "sizeOfDataCopied_enhanced": {
+     "value": 10,
+     "unit": "gb|NA"
+    }
+   },
+   "configuration": "Choose a DataSync Task Mode (Basic), Total data copied by AWS DataSync per month (10 GB)"
+  },
+  {
+   "code": "awsIoTFleetWise",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-02.yaml",
+   "estimate": "axi-e2e Prep A 02",
+   "region": "us-east-1",
+   "template": "template_0",
+   "monthly": 1.13,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of vehicles (1), Messages per vehicle (10000 per day)"
+  },
+  {
+   "code": "amazonManagedGrafana",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 9,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of active editors/administrators (1 per workspace per month)"
+  },
+  {
+   "code": "awsB2BDataInterchange",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 160.2,
+   "upfront": 0,
+   "set": {
+    "Number_of_partnerships": 20,
+    "Number_of_EDI_translations_per_month": 20,
+    "Number_of_EDI_mappings_per_month": 20
+   },
+   "configuration": "Number of partnerships (20), Number of transformation steps per month (20)"
+  },
+  {
+   "code": "amazonAugmentedAi",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "region": "us-east-2",
+   "template": "amazona2i",
+   "monthly": 2.8,
+   "upfront": 0,
+   "set": {
+    "Number_of_reviewed_images_per_month": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "Number_of_reviewed_pages_per_month": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "Number_of_reviewed_objects_per_month": {
+     "value": 20,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Number of reviewed images per month with Amazon Rekognition and Amazon Augmented AI (20 per month), Number of reviewed pages per month with Amazon Textract and Amazon Augmented AI (20 per month), Number of reviewed objects per month with a Custom Model and Amazon Augmented AI (20 per month)"
+  },
+  {
+   "code": "amazonQuantumLedgerDatabaseQldb",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 22.32,
+   "upfront": 0,
+   "set": {
+    "Number_of_Write_I/Os": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "Number_of_Read_I/Os": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "Journal_Storage": {
+     "value": 20,
+     "unit": "gb|month"
+    },
+    "Indexed_Storage": {
+     "value": 20,
+     "unit": "gb|month"
+    }
+   },
+   "configuration": "Number of Write I/Os (20 million per month), Number of Read I/Os (20 million per month), Journal Storage (20 GB per month), Indexed Storage (20 GB per month)"
+  },
+  {
+   "code": "amazonSecurityLake",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "region": "us-east-2",
+   "template": "template_securitylake",
+   "monthly": 21.4,
+   "upfront": 0,
+   "set": {
+    "cloudTrailLogEvents": {
+     "value": 20,
+     "unit": "gb|NA"
+    },
+    "cloudTrailLogEventsOther": {
+     "value": 20,
+     "unit": "gb|NA"
+    }
+   },
+   "configuration": "CloudTrail events (20 GB), Other AWS Logs (20 GB)"
+  },
+  {
+   "code": "amazonVerifiedPermissions",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "region": "us-east-2",
+   "template": "template_verifiedPermissions",
+   "monthly": 3100.8,
+   "upfront": 0,
+   "set": {
+    "numberofSingleAuhthorizationRequest": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "numberofAuthorizationRequest": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "numberofPolicyManagementRequest": {
+     "value": 20,
+     "unit": "thousandPerMonth"
+    }
+   },
+   "configuration": "Number of Single Authorization Requests (20 million per month), Number of Batch Authorization Requests (20 million per month), Number of Policy Management Requests (20 thousand per month)"
+  },
+  {
+   "code": "awsBillingConductor",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "region": "us-east-1",
+   "template": "template_0",
+   "monthly": 82.5,
+   "upfront": 0,
+   "set": {
+    "Number_of_Accounts": {
+     "value": 10,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Number of accounts (10 per month), Calculate percentage of total AWS cost? (No)"
+  },
+  {
+   "code": "amazonAppFlow",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "region": "us-east-2",
+   "template": "Appflow",
+   "monthly": 0.3,
+   "upfront": 0,
+   "set": {
+    "VolumeDataFlow": {
+     "value": 10,
+     "unit": "kb|NA"
+    },
+    "numberOfFlow": {
+     "value": 10,
+     "unit": "perDay"
+    }
+   },
+   "configuration": "Number of flows (10 per day), Volume of data per flow (10 KB)"
+  },
+  {
+   "code": "amazonSimpleWorkflowService",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "region": "us-east-2",
+   "template": "simpleWorkflow",
+   "monthly": 0.02,
+   "upfront": 0,
+   "set": {
+    "workflowExecutions": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "totalTasksMarkersTimersSignals": 20,
+    "workflowLifetime": {
+     "value": 20,
+     "unit": "days"
+    },
+    "workflowRetention": {
+     "value": 20,
+     "unit": "days"
+    }
+   },
+   "configuration": "Workflow Executions (20 per month), Total Tasks, Markers, Timers and Signals (20), Workflow lifetime (20 Days), Workflow retention (20 Days)"
+  },
+  {
+   "code": "awsIoTEvents",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-03.yaml",
+   "estimate": "axi-e2e Prep A 03",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 0.12,
+   "upfront": 0,
+   "set": {
+    "numberOfDevices": 20,
+    "numberOfMessages": 20,
+    "numberOfModels": 20,
+    "dataPerMessage": {
+     "value": 10,
+     "unit": "bytes|NA"
+    },
+    "Number_of_actions_triggered_per_message": 20
+   },
+   "configuration": "Number of devices (20), Number of messages for a device including timer expiry messages (20), Number of event detector models per device (20), Average size of each message (10 Bytes), Number of actions triggered per message (20)"
+  },
+  {
+   "code": "amazonLookoutForEquipment",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "region": "us-east-1",
+   "template": "lookoutequip",
+   "monthly": 185.78,
+   "upfront": 0,
+   "set": {
+    "Average_amount_of_data_to_be_ingested_per_month_per_asset": {
+     "value": 2,
+     "unit": "gb|NA"
+    }
+   },
+   "configuration": "Number of assets (1), Number of data ingestion per month per asset (1), Average amount of data to be ingested per month per asset (2 GB), Average number of training hours per month per asset (Typical is 8-16 hours) (12), Do you have inference? (Yes)"
+  },
+  {
+   "code": "awsWebApplicationFirewall",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "region": "us-east-2",
+   "template": "awsWaf",
+   "monthly": 9312,
+   "upfront": 0,
+   "set": {
+    "numberOfWebAcls": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfRulesPerWebAcl": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfRuleGroupsPerWebAcl": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfRulesPerRuleGroup": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfManangedRules": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfWebRequests": {
+     "value": 20,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Number of Web Access Control Lists (Web ACLs) utilized (20 per month), Number of Rules added per Web ACL (20 per month), Number of Rule Groups per Web ACL (20 per month), Number of Rules inside each Rule Group (20 per month), Number of Managed Rule Groups per Web ACL (20 per month)"
+  },
+  {
+   "code": "awsAuditManager",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "region": "us-east-2",
+   "template": "template_auditmanager",
+   "monthly": 30,
+   "upfront": 0,
+   "set": {
+    "numberOfAccounts": 20,
+    "numberOfResources": 20,
+    "numberOfConfigurationSnapshot": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberofConfigurationChange": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberofComplianceCheck": {
+     "value": 20,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Number of accounts (20), Resource type (EC2 instances), Number of resources per account (20), Number of configuration snapshots (API calls) (20 per month), Number of configuration changes/user activity logs (Cloudtrail) (20 per month), Number of compliance checks (Security Hub, Config) (20 per month)"
+  },
+  {
+   "code": "awsFaultINjectorSimulator",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 10,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Experiments per Month (1 per month), Average action-minutes per experiment (100), Average count of target accounts per experiment (1), % of Experiments per Month with experiment report (0)"
+  },
+  {
+   "code": "awsIoTThingsGraph",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "region": "us-east-1",
+   "template": "awsIoTThingsGraph",
+   "monthly": 4.16,
+   "upfront": 0,
+   "set": {
+    "numberOfFlows": 20,
+    "numberOfStepsExecutedperFlow": 20,
+    "numberOfLocations": 20,
+    "numberOfExecutionsperFlow": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfDeploymentsperLocation": {
+     "value": 20,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Number of flows (20), Number of executions per flow (20 per month), Number of steps executed per flow (20), Average number of locations (20), Average number of deployments per location (20 per month)"
+  },
+  {
+   "code": "amazonCodeGuru",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 10,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Total number of repositories (1), Average lines of code (LOC) per repository (1000), Do you plan to run additional full repository scans? (No)"
+  },
+  {
+   "code": "amazonQBusiness",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 460,
+   "upfront": 0,
+   "set": {
+    "Number_of_Lite_licences": 20,
+    "Number_of_Pro_licences": 20,
+    "Number_of_documents_(Enterprise)": 20,
+    "Number_of_documents_(Starter)": 20
+   },
+   "configuration": "Number of Lite subscriptions (20), Number of Pro subscriptions (20)"
+  },
+  {
+   "code": "awsConfig",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "region": "us-east-2",
+   "template": "awsConfig",
+   "monthly": 0.34,
+   "upfront": 0,
+   "set": {
+    "numberOfConfigrationItemsRecorded": 20,
+    "Number_of_Periodic_Configuration_items_recorded": 20,
+    "numberOfAWSConfigRuleEvaluations": 20,
+    "numberOfConformancePackEvaluations": 20
+   },
+   "configuration": "Number of Continuous Configuration items recorded (20), Number of Periodic Configuration items recorded (20), Number of Config rule evaluations (20), Number of Conformance pack evaluations (20)"
+  },
+  {
+   "code": "awsKeyManagementService",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "region": "us-east-2",
+   "template": "kms",
+   "monthly": 11,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of customer managed Customer Master Keys (CMK) (5), Number of symmetric requests (2000000)"
+  },
+  {
+   "code": "amazonElasticTranscoder",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-04.yaml",
+   "estimate": "axi-e2e Prep A 04",
+   "region": "us-east-1",
+   "template": "amazonElasticTranscoder",
+   "monthly": 396,
+   "upfront": 0,
+   "set": {
+    "videoAssetsTranscodingFrequency": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "averageDurationOfVideoAssets": {
+     "value": 20,
+     "unit": "min"
+    },
+    "countOFSDOutputs": 20,
+    "countOFHDOutputs": 20,
+    "audioAssetsTranscodingFrequency": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "averageDurationOfAudioAssets": {
+     "value": 20,
+     "unit": "min"
+    },
+    "countOFAudioOutputs": 20
+   },
+   "configuration": "Video assets to transcode (20 per month), SD output formats count (20), HD output formats count (20), Audio (only) assets to transcode (20 per month), Audio output formats count (20)"
+  },
+  {
+   "code": "amazonForecast",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 0.33,
+   "upfront": 0,
+   "set": {
+    "frequencyOfForecasting": {
+     "value": 10,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Data imported (1 GB per month), Training hours (1 per month), Forecasting frequency (10 per month)"
+  },
+  {
+   "code": "amazonNetworkFirewall",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "region": "us-east-2",
+   "template": "AWSnetworkfirewall",
+   "monthly": 374.5,
+   "upfront": 0,
+   "set": {
+    "networkfirewallendpoints": 20,
+    "usage": {
+     "value": 20,
+     "unit": "hr"
+    },
+    "advanceInspection": {
+     "value": 20,
+     "unit": "hr"
+    },
+    "Number_of_Network_Firewall_secondary_endpoints": 20,
+    "Usage_per_secondary_endpoint": {
+     "value": 20,
+     "unit": "hr"
+    },
+    "dataProcessed": {
+     "value": 20,
+     "unit": "gb|NA"
+    }
+   },
+   "configuration": "Number of AWS Network Firewall endpoints (20), Monthly usage per endpoint (20 hours), Advanced Inspection Monthly usage per endpoint (20 hours), Number of Network Firewall secondary endpoints (20), Usage per secondary endpoint (20 hours), Data processed per month (20 GB)"
+  },
+  {
+   "code": "awsIamAccessAnalyzer",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "region": "us-east-2",
+   "template": "iamaccessanalyzer",
+   "monthly": 40,
+   "upfront": 0,
+   "set": {
+    "numberOfAccountsToMonitor": 10,
+    "avgRolesPerAccount": 10,
+    "avgUsersPerAccount": 10
+   },
+   "configuration": "Number of accounts to monitor (10), Average roles per account (10), Average users per account (10), Number of analyzers per account (1)"
+  },
+  {
+   "code": "awsIoTGreengrass",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 0.16,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of greengrass core devices (1), Activity Period in minutes per month (1)"
+  },
+  {
+   "code": "awsShield",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 3000,
+   "upfront": 0,
+   "set": {},
+   "configuration": "set: {}"
+  },
+  {
+   "code": "amazonLookoutForVision",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "region": "us-east-2",
+   "template": "amazonLookoutVision",
+   "monthly": 7803.2,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of plants (2), Number of production lines per plant (2), Number of inspection points per production line (2), Number of cameras per inspection point (2), Time to train initial model (hours) (2.5), Average number of model retrains per model per month (0), Number of inference units (1), Number of production shifts per day (2), Production hours per shift (3), Production days per month (22)"
+  },
+  {
+   "code": "amazonLex",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "region": "us-east-1",
+   "template": "lex",
+   "monthly": 10.26,
+   "upfront": 0,
+   "set": {
+    "numberOfSpeechInteractions": 20,
+    "numberOfTextInteractions": 20,
+    "numberOfSpeechConversations": 20,
+    "numberOfTextConversations": 20,
+    "numberOfTrainingMinutesChatbot": 20
+   },
+   "configuration": "Number of speech requests (Request and Response Interaction) (20), Number of text requests (Request and Response Interaction) (20), Number of speech intervals (20), Number of text requests (Streaming Conversation) (20), Number of training minutes (Automated Chatbot) (20)"
+  },
+  {
+   "code": "awsAmplify",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "region": "us-east-2",
+   "template": "awsAmplify",
+   "monthly": 0.22,
+   "upfront": 0,
+   "set": {
+    "numberOfBuildMinutes": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "storedAmount": {
+     "value": 20,
+     "unit": "mb|NA"
+    },
+    "servedAmount": {
+     "value": 20,
+     "unit": "mb|NA"
+    },
+    "numberOfSSRRequests": {
+     "value": 20,
+     "unit": "perHour"
+    },
+    "durationOfEachRequest": 20
+   },
+   "configuration": "Select build instance size (Standard (8 GB Memory, 4 vCPUs)), Number of build minutes (20 per month), Data stored per month (20 MB), Data served per month (20 MB), Number of SSR requests (20 per hour), Duration of each request (in ms) (20)"
+  },
+  {
+   "code": "amazonWorkdocs",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "region": "us-east-1",
+   "template": "workDocs",
+   "monthly": 5,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of users (1), Storage per user (1024 GB per month)"
+  },
+  {
+   "code": "awsSecurityHub",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-05.yaml",
+   "estimate": "axi-e2e Prep A 05",
+   "region": "us-east-2",
+   "template": "template_securityhub",
+   "monthly": 0.4,
+   "upfront": 0,
+   "set": {
+    "noOfAccounts": 20,
+    "noOfSecurityChecks": 20,
+    "noOfIngestion": 20,
+    "noOfautomationrules": 20,
+    "noOfcriteria": 20
+   },
+   "configuration": "Number of Accounts (20), Number of Security Checks per Account (20), Number of Finding Ingested per Account (20), Number of Automation Rules (20), Number of criteria in each automation rule (20)"
+  },
+  {
+   "code": "awsWickr",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "region": "us-east-1",
+   "template": "Simple",
+   "monthly": 50,
+   "upfront": 0,
+   "set": {
+    "Number_of_users": 10,
+    "Number_of_guest_users": 10
+   },
+   "configuration": "Number of standard users (10), Add on Guest Users? (Yes), Number of guest users (10)"
+  },
+  {
+   "code": "awsDataPipeline",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "region": "us-east-1",
+   "template": "template_0",
+   "monthly": 152,
+   "upfront": 0,
+   "set": {
+    "Number_of_high_frequency_activities_in_a_month": 20,
+    "Number_of_low_frequency_activities_in_a_month": 20,
+    "Number_of_inactive_pipelines_per_month": 20,
+    "Number_of_high_frequency_activities_in_a_month_OP": 20,
+    "Number_of_low_frequency_activities_in_a_month_OP": 20,
+    "Number_of_inactive_pipelines_per_month_OP": 20
+   },
+   "configuration": "Number of high frequency activities in a month (20), Number of low frequency activities in a month (20), Number of inactive pipelines per month (20), Number of high frequency activities in a month (20), Number of low frequency activities in a month (20), Number of inactive pipelines per month (20)"
+  },
+  {
+   "code": "awsIoTDeviceManagement",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "region": "us-east-2",
+   "template": "IotDeviceManagementSimple",
+   "monthly": 20.06,
+   "upfront": 0,
+   "set": {
+    "indexUpdates": 20,
+    "deviceUpdates": 20,
+    "dataPerIndexUpdate": {
+     "value": 20,
+     "unit": "bytes|NA"
+    },
+    "indexQueries": 20,
+    "remoteActions": 20,
+    "secureTunnels": 20,
+    "thingsRegistration": 20,
+    "commandExecutions": 20
+   },
+   "configuration": "Number of Fleet Index updates (20), Number of devices (20), Average size of each index update (20 Bytes), Number of Fleet Index queries (20), Number of remote actions (20), Number of secure tunnels created (20), Number of Things registered (20), Number of Commands Executed (20)"
+  },
+  {
+   "code": "amazonFraudDetector",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "region": "us-east-2",
+   "template": "Frauddetector",
+   "monthly": 1033.3,
+   "upfront": 0,
+   "set": {
+    "dataProcessed": {
+     "value": 20,
+     "unit": "mb|NA"
+    },
+    "numberOfModeVersions": 20,
+    "timeFortrainingPerModel": 20,
+    "numberOfModelsHosted": 20,
+    "numberOfPredictionsOFI": 20,
+    "numberOfPredictionsTFI": 20,
+    "numberOfPredictionsRFI": 20
+   },
+   "configuration": "Event data processed and stored (20 MB), Number of model versions (20), Training time per model version in hours (20), Number of active model versions (20), Number of monthly predictions with Online Fraud Insights (OFI) model type (20), Number of monthly predictions with Transaction Fraud Insights (TFI) model type (20), Number of monthly predictions with rules only (no ML model) (20)"
+  },
+  {
+   "code": "awsCloudMap",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 1471.44,
+   "upfront": 0,
+   "set": {
+    "numberNonECSResources": 20,
+    "numRegisteredResourcesAPI": 20,
+    "numberOfAPIcall": {
+     "value": 20,
+     "unit": "perSecond"
+    },
+    "numRegisteredResourcesDNS": 20,
+    "numberOfHostedZones": 20,
+    "numberOfQueries": {
+     "value": 20,
+     "unit": "perSecond"
+    }
+   },
+   "configuration": "Registered via ECS (Yes), Number of services to discover (20), Number of API calls per service (20 per second), Number of services to discover  (20), Number of DNS namespaces (Route53 hosted zones) (20), Number of DNS queries per registered service (20 per second)"
+  },
+  {
+   "code": "awsIoTAnalytics",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 0.08,
+   "upfront": 0,
+   "set": {
+    "Number_of_IoT_devices": 20,
+    "Data_generation_by_each_device": {
+     "value": 20,
+     "unit": "kb|month"
+    },
+    "Number_of_data_pipelines": 20,
+    "Data_queried_per_month": {
+     "value": 20,
+     "unit": "kb|month"
+    },
+    "Number_of_queries": 20,
+    "Data_scanned_per_query": {
+     "value": 20,
+     "unit": "mb|NA"
+    },
+    "Number_of_queries_1": 20,
+    "Average_ACU_execution_time": {
+     "value": 20,
+     "unit": "sec"
+    }
+   },
+   "configuration": "Number of IoT devices (monthly) (20), Data generation by each device (20 KB per month), Number of data pipelines (monthly) (20), Data queried per month (20 KB per month), Number of queries (monthly) (20), Data scanned per query (20 MB), Analytics Compute Unit (ACU) type (ACU-1), Number of queries (monthly) (20), Average ACU execution time (20 seconds)"
+  },
+  {
+   "code": "awsLakeFormation",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 209.57,
+   "upfront": 0,
+   "set": {
+    "dataScanned": {
+     "value": 20,
+     "unit": "gb|NA"
+    },
+    "Storage": 20,
+    "Request": 20,
+    "numberOfTables": 20,
+    "numberOfSmallFiles": 20,
+    "sizeOfSmallFile": {
+     "value": 20,
+     "unit": "mb|NA"
+    }
+   },
+   "configuration": "Data scanned (20 GB), Storage usage in a month (in millions) (20), Requests in a month (in millions) (20), Number of tables (20), Number of small files ingested per table per day (20), Size of small files (less than 64MB) (20 MB)"
+  },
+  {
+   "code": "amazonPinpoint",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "region": "us-east-2",
+   "template": "pinpoint",
+   "monthly": 1.7,
+   "upfront": 0,
+   "set": {
+    "numberInAppMessageRequests": {
+     "value": 1000,
+     "unit": "perDay"
+    },
+    "numberOfEmails": {
+     "value": 1000,
+     "unit": "perDay"
+    },
+    "numberOfPushNotifications": {
+     "value": 1000,
+     "unit": "perDay"
+    },
+    "numberMTAs": {
+     "value": 1000,
+     "unit": "perMonth"
+    },
+    "numberOfEvents": {
+     "value": 1000,
+     "unit": "perDay"
+    }
+   },
+   "configuration": "Number of push notifications (1000 per day), Number of in-app message requests (1000 per day), Monthly Targeted Audiences (MTA) (1000 per month), Number of events (1000 per day)"
+  },
+  {
+   "code": "amazonHealthImaging",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "region": "us-east-1",
+   "template": "amazonMedicalImaging",
+   "monthly": 5,
+   "upfront": 0,
+   "set": {
+    "Storage_per_Month": {
+     "value": 10,
+     "unit": "mb|month"
+    }
+   },
+   "configuration": "Storage per Month (10 MB per month), Percentage of Storage in Frequent Access Tier (0.05), Percentage of Storage in Archive Instant Access Tier (0.95), Average Study Size (200 MB), Number of Series per Study (2), Number of SOP Instances per Series (150)"
+  },
+  {
+   "code": "awsIoTDeviceDefender",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-06.yaml",
+   "estimate": "axi-e2e Prep A 06",
+   "region": "us-east-2",
+   "template": "deviceDefenderTemplate",
+   "monthly": 30.93,
+   "upfront": 0,
+   "set": {
+    "auditDevices": 20,
+    "detectDevices": 20,
+    "detectMetrics": 20,
+    "frequencyMetricsReported": 20,
+    "detectMLDevices": 20,
+    "detectMLMetrics": 20,
+    "frequencyMLMetricsReported": 20
+   },
+   "configuration": "Number of devices (20), Number of devices (Rules) (20), Number of metrics (Rules) (20), Disconnect Duration (Not Included), Number of devices (ML) (20), Number of metrics (ML) (20)"
+  },
+  {
+   "code": "awsCertificateManager",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "certificateManager",
+   "monthly": 9002.39,
+   "upfront": 0,
+   "set": {
+    "privateCertCount": 20,
+    "issuedCertCount": 20,
+    "integratedServiceCert": 20,
+    "privateCertCount_sl": 20,
+    "issuedCertCount_sl": 20,
+    "OCSPResponseCount": 20,
+    "OCSPQueryCount": 20
+   },
+   "configuration": "Number of Private CAs (20), Number of general purpose mode private certificates issued (20), Number of certificates used with ACM-integrated services (20), Number of Private CAs (20), Number of short lived certificate mode private certificates issued (20), Number of OCSP responses per Month (20), Number of OCSP Queries per hour (20)"
+  },
+  {
+   "code": "amazonKinesisDataAnalytics",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 73058,
+   "upfront": 0,
+   "set": {
+    "numberOfFlinkApps": 20,
+    "numberOfFlinkKPU": {
+     "value": 20,
+     "unit": "perHour"
+    },
+    "numberOfBackups": 20,
+    "appBackupSize": {
+     "value": 20,
+     "unit": "kb|NA"
+    },
+    "numberOfStudioApps": 20,
+    "numberOfStudioKPU": {
+     "value": 20,
+     "unit": "perHour"
+    }
+   },
+   "configuration": "Apache Flink applications (20), Apache Flink KPUs (20 per hour), Durable application backups maintained (20), Studio applications (20), Studio KPUs (20 per hour)"
+  },
+  {
+   "code": "amazonMacie",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "template0",
+   "monthly": 29.02,
+   "upfront": 0,
+   "set": {
+    "NumberofS3bucketsEvaluated": 20,
+    "totalByteScannedAutomated": {
+     "value": 20,
+     "unit": "gb|NA"
+    },
+    "totalByteScanned": {
+     "value": 20,
+     "unit": "gb|NA"
+    },
+    "percentCompressed": 20,
+    "NumberofObjects": 20
+   },
+   "configuration": "Number of S3 buckets (20), Total bytes in S3 storage (20 GB), Total bytes scanned per month (20 GB per month), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0.2), Compression Ratio (3x), Number of objects monitored for automated data discovery (20)"
+  },
+  {
+   "code": "awsDeepRacer",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-1",
+   "template": "template_0",
+   "monthly": 35.07,
+   "upfront": 0,
+   "set": {
+    "userType": "user1"
+   },
+   "configuration": "User type (Single-user), Training hours per month (10), Evaluation hours per month (0), Number of models stored on account (2), Average size per model (1.5 GB per month)"
+  },
+  {
+   "code": "amazonSageMakerGroundTruth",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "sagemakerGT",
+   "monthly": 0.08,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Dataset object type (Image classification), Number of dataset objects (1 per month)"
+  },
+  {
+   "code": "amazonInspector",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "Inspectorv2",
+   "monthly": 12.5,
+   "upfront": 0,
+   "set": {
+    "NumberOfEC2Instance": 10
+   },
+   "configuration": "Average* No. of EC2 instances scanned per month (10), Total number of newly pushed container images per month (0), Average number of Lambda functions scanned in a month (0), Total number of repositories (0), Number of SAST periodic scans per repository per month (0), Number of SCA periodc scans per repository per month (0), Number of IaC periodic scans per repository per month (0), Total Number of on-demand scans (across each scan-type including SAST, SCA and IaC) per repository per month (0), Total number of change-based scans (across each scan-type including SAST, SCA, IaC) per repository per month (including pull request/merge request or push) (0)"
+  },
+  {
+   "code": "amazonHealthlake",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "healthlake",
+   "monthly": 197.1,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Exported Data per GB (0)"
+  },
+  {
+   "code": "awsEntityResolution",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "matchingWorkflows",
+   "monthly": 216.5,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)"
+  },
+  {
+   "code": "awsFargate",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 17.68,
+   "upfront": 0,
+   "set": {
+    "numberOfTasks": {
+     "value": 100,
+     "unit": "perDay"
+    },
+    "taskDuration": {
+     "value": 100,
+     "unit": "sec"
+    },
+    "memoryStandardFargateOnDemand": {
+     "value": 30,
+     "unit": "gb|NA"
+    },
+    "storageAmountECS": {
+     "value": 200,
+     "unit": "gb|NA"
+    }
+   },
+   "configuration": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (100 per day), Average duration (100 seconds), Amount of memory allocated (30 GB), Amount of ephemeral storage allocated for Amazon ECS (200 GB)"
+  },
+  {
+   "code": "awsFinSpace",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "FinSpace",
+   "monthly": 150,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Number of users (1)"
+  },
+  {
+   "code": "amazonApiGateway",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 42342.47,
+   "upfront": 0,
+   "set": {
+    "numberOfAPIRequests": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "dataPerRequest": {
+     "value": 20,
+     "unit": "bytes|NA"
+    },
+    "numberOfRESTRequests": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfWSRequests": {
+     "value": 20,
+     "unit": "perSecond"
+    },
+    "msgSize": {
+     "value": 20,
+     "unit": "bytes|NA"
+    },
+    "connDuration": {
+     "value": 20,
+     "unit": "sec"
+    },
+    "connRate": {
+     "value": 20,
+     "unit": "perSecond"
+    }
+   },
+   "configuration": "HTTP API requests units (millions), Requests (20 per month), Average size of each request (20 Bytes), REST API request units (millions), Requests (20 per month), Cache memory size (GB) (None), WebSocket message units (thousands), Messages (20 per second), Average message size (20 Bytes), Average connection duration (20 seconds), Average connection rate (20 per second)"
+  },
+  {
+   "code": "amazonManagedWorkflowsForApacheAirflow",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-07.yaml",
+   "estimate": "axi-e2e Prep A 07",
+   "region": "us-east-2",
+   "template": "mwaa",
+   "monthly": 361.14,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Select an environment (Small), Minimum workers (1), Maximum workers (2), Hours at maximum workers (1 per day), Minimum web servers (2), Maximum web servers (3), Hours at maximum web servers (1 per day), Number of schedulers (2), Data storage size (1 GB)"
+  },
+  {
+   "code": "amazonKendra",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "region": "us-east-2",
+   "template": "amazonKendra",
+   "monthly": 821.25,
+   "upfront": 0,
+   "set": {
+    "amazonKendraEnterpriseEditionTotalDocuments": 10,
+    "amazonKendraEnterpriseEditionTotalSearchesPerDay": 10,
+    "amazonKendraGenAIEditionTotalDocuments": 10,
+    "amazonKendraGenAIEditionTotalUsers": 10,
+    "edition": "developerEdition"
+   },
+   "configuration": "Amazon Kendra Edition (Amazon Kendra Developer Edition), Amazon Kendra Developer Edition Hours (Per Month) (730)"
+  },
+  {
+   "code": "amazonPersonalize",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 19.55,
+   "upfront": 0,
+   "set": {
+    "Average_amount_of_data_ingested_ucor": {
+     "value": 20,
+     "unit": "kb|month"
+    },
+    "Number_of_Users_in_dataset_ucor": 20,
+    "Number_of_hours_recommender_is_active_per_month": 20,
+    "Number_of_additional_recommendations": 20,
+    "Number_of_hours_with_additional_recommendations_per_month": 20,
+    "number_of_recommended_hours_enabled_metadata": 20,
+    "number_of_additional_recommended_hours_enabled_metadata": 20,
+    "Average_amount_of_data_ingested_us": {
+     "value": 20,
+     "unit": "kb|month"
+    },
+    "Average_Training_hours_per_month_us": 20,
+    "Number_of_Users_in_dataset": 20,
+    "Average_amount_of_data_ingested": {
+     "value": 20,
+     "unit": "kb|month"
+    },
+    "Average_Training_hours_per_month": 20,
+    "Number_of_recommendation_for_batch": 20,
+    "Tps_hours_for_real_time": 7200,
+    "realtime_recommedation_request": 20,
+    "theme_output_content_generator": 20
+   },
+   "configuration": "Average amount of data ingested per month (20 KB per month), Number of Users in dataset (20), Number of hours recommender is active per month (20), Number of additional recommendations per hour (20), Number of hours with additional recommendations per month (20), Number of recommender hours with metadata enabled per month (20), Number of additional recommendations with metadata enabled per month (20), Average amount of data ingested per month (20 KB per month), Average training hours per month (20), Number of Users in dataset  (20), Average amount of data ingested per month (20 KB per month), Average training hours per month (20), Number of batch recommendations per month (20), Number of real-time recommendation requests per month (7200), Number of real-time recommendation requests with metadata enabled per month (20)"
+  },
+  {
+   "code": "amazonFSx",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "region": "us-east-2",
+   "template": "singleAZDeployment",
+   "monthly": 19.68,
+   "upfront": 0,
+   "set": {
+    "storageCapacity": {
+     "value": 32,
+     "unit": "gb|NA"
+    }
+   },
+   "configuration": "Desired storage capacity (32 GB), Provisioned SSD IOPS (Automatic)"
+  },
+  {
+   "code": "awsCloudTrail",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "region": "us-east-2",
+   "template": "template",
+   "monthly": 4875.56,
+   "upfront": 0,
+   "set": {
+    "numberOfWriteEvents": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfWriteTrails": 5,
+    "numberOfReadEvents": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfReadTrails": 5,
+    "numberOfS3Ops": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfS3Trails": 5,
+    "numberOfLambdaOps": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfLambdaTrails": 5,
+    "numberOfNetworkActivityEvents": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfNetworkActivityTrails": 5,
+    "numberOfWMEvents": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfInsightTrails": 20,
+    "dataIngestedCloudtrail": {
+     "value": 20,
+     "unit": "gb|NA"
+    },
+    "dataIngestedOther": {
+     "value": 20,
+     "unit": "gb|NA"
+    },
+    "dataRetention": {
+     "value": 20,
+     "unit": "gb|NA"
+    },
+    "dataIngested7YearRetention": {
+     "value": 20,
+     "unit": "gb|NA"
+    },
+    "dataScannedUsingQueries": {
+     "value": 20,
+     "unit": "gb|NA"
+    }
+   },
+   "configuration": "Management events units (millions), Number of management events (20 per month), Management event trails (5), Read management events (20 per month), Read management trails (5), Data events units (millions), S3 operations (20 per month), S3 trails (5), Lambda data events (20 per month), Lambda trails (5), Network activity events units (millions), Number of network activity events (20 per month), Network activity event trails (5), Insight events units (millions), Total number of management API calls (both read and write) to be analyzed for unusual activity (20 per month), Number of trails and/or event data stores where Insights events are enabled (20)"
+  },
+  {
+   "code": "amazonManagedServiceForPrometheus",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "region": "us-east-2",
+   "template": "prometheusSimple",
+   "monthly": 647.03,
+   "upfront": 0,
+   "set": {
+    "numberof_collectors": 10
+   },
+   "configuration": "Average active time series (150000), Average Number of Dashboard users per day (10), Number of Prometheus rules (10), Average number of queries per day per dashboard user (2400), Average samples per query for Monitoring queries (100000), Average samples per query for Alerting queries (100000), Number of collectors (10)"
+  },
+  {
+   "code": "amazonKinesisFirehose",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "region": "us-east-2",
+   "template": "KinesisDataFirehose",
+   "monthly": 7580.74,
+   "upfront": 0,
+   "set": {
+    "numberOfRecordsIngested": {
+     "value": 20,
+     "unit": "perSecond"
+    },
+    "dataPerRecord": {
+     "value": 20,
+     "unit": "bytes|NA"
+    },
+    "dataDigestGB": {
+     "value": 20,
+     "unit": "kb|NA"
+    },
+    "numberOfRecordsIngested_2": {
+     "value": 20,
+     "unit": "perSecond"
+    },
+    "dataPerRecord_2": {
+     "value": 20,
+     "unit": "bytes|NA"
+    },
+    "sizeObjectDelivered": {
+     "value": 128,
+     "unit": "mb|NA"
+    },
+    "hrsJQprocessing": 20,
+    "numberOfSubnets": 16,
+    "ratioDataRetry": 20
+   },
+   "configuration": "Source Type (Direct PUT or Kinesis Data Stream), Data records units (thousands), Number of records for data ingestion (20 per second), Record size (20 Bytes), Data format conversion (optional) (Disabled), Dynamic Partitioning (Add On) (Disabled), Number of subnets for VPC delivery (16), Average ratio of data processed to VPC vs data ingested (20)"
+  },
+  {
+   "code": "amazonGuardDuty",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 115.08,
+   "upfront": 0,
+   "set": {
+    "managementEventsAnalysis": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "vpcFlowLogs_EC2": {
+     "value": 20,
+     "unit": "mb|month"
+    },
+    "dnsLogs_EC2": {
+     "value": 20,
+     "unit": "mb|month"
+    },
+    "s3Events": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "KubernetesEvents": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "malwareDataScan": {
+     "value": 20,
+     "unit": "mb|month"
+    },
+    "s3Data": {
+     "value": 20,
+     "unit": "mb|month"
+    },
+    "s3put": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "ebsBackupDataScan": {
+     "value": 20,
+     "unit": "mb|month"
+    },
+    "ec2BackupDataScan": {
+     "value": 20,
+     "unit": "mb|month"
+    },
+    "s3BackupDataScan": {
+     "value": 20,
+     "unit": "mb|month"
+    },
+    "vCPURDS": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "auroraServerless": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "vpcFlowLogs_lambda": {
+     "value": 20,
+     "unit": "mb|month"
+    },
+    "eksInstances": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "ecsInstances": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "ec2Instances": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "aiDataEvents": {
+     "value": 20,
+     "unit": "mb|month"
+    }
+   },
+   "configuration": "AWS CloudTrail Management Event Analysis (20 per month), EC2 VPC Flow Log Analysis (20 MB per month), EC2 DNS Query Log Analysis (20 MB per month), EBS Volume Data Scan Analysis (20 MB per month), Total Size of S3 Objects scanned per month (20 MB per month), Enter the amount of data scanned from EBS snapshots per month (20 MB per month), Enter the amount of data scanned from EC2 AMI per month (20 MB per month), Enter the amount of data scanned from S3 Recovery Point per month (20 MB per month), RDS provisioned instance vCPU (20 per month), Aurora Serverless v2 instances ACUs (20 per month), Lambda VPC Flow Log Analysis (20 MB per month), AI Data Events Analyzed (20 MB per month)"
+  },
+  {
+   "code": "migrationHubRefactorSpaces",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "region": "us-east-2",
+   "template": "migrationhub",
+   "monthly": 2029.4,
+   "upfront": 0,
+   "set": {
+    "numberOfEnvironments": 10,
+    "dataProcessedPerTransitGatewayAttachment": {
+     "value": 10,
+     "unit": "gb|hour"
+    }
+   },
+   "configuration": "Number of Environments (10), Number of Hours (730), Cache memory size (GB) (None)"
+  },
+  {
+   "code": "amazonKinesisVideoStreams",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "region": "us-east-2",
+   "template": "kinesisVideoStreams",
+   "monthly": 0.4,
+   "upfront": 0,
+   "set": {
+    "numberOfDevices": 10,
+    "bitRate": {
+     "value": 10,
+     "unit": "mbps"
+    },
+    "streamDurationStorage": {
+     "value": 10,
+     "unit": "sec"
+    },
+    "playbackDuration": {
+     "value": 10,
+     "unit": "sec"
+    },
+    "otherDuration": {
+     "value": 10,
+     "unit": "sec"
+    },
+    "retentionLength": {
+     "value": 10,
+     "unit": "hr"
+    }
+   },
+   "configuration": "Number of devices (10), Average bitrate (10 Mbps), Duration of video streamed to Amazon Kinesis Video Streams (per device) (10 seconds per day), Duration of video playback over HLS or MPEG-DASH (per camera) (10 seconds per day), Duration of video consumed by other applications (per camera) (10 seconds per day), Average retention for video (10 hours)"
+  },
+  {
+   "code": "amazonBraket",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-08.yaml",
+   "estimate": "axi-e2e Prep A 08",
+   "region": "us-east-1",
+   "template": "amazonBraket",
+   "monthly": 70000,
+   "upfront": 0,
+   "set": {
+    "ionqforteReservationHours": 10,
+    "iqmGarnetTasksCount": 10,
+    "iqmGarnetShotsCount": 10,
+    "iqmReservationHours": 10
+   },
+   "configuration": "set: {\"ionqforteReservationHours\":10,\"iqmGarnetTasksCount\":10,\"iqmGarnetShotsCount\":10,\"iqmReservationHours\":10}"
+  },
+  {
+   "code": "awsIoTSiteWise",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-09.yaml",
+   "estimate": "axi-e2e Prep A 09",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 224.96,
+   "upfront": 0,
+   "set": {
+    "number_of_gateways": 20,
+    "number_of_daily_measurements": 20,
+    "Number_of_tags_sensors": 20,
+    "cloud_data_availability": {
+     "value": 20,
+     "unit": "sec"
+    },
+    "data_buffered_at_the_edge": 20,
+    "buffer_period": {
+     "value": 20,
+     "unit": "min"
+    },
+    "numberofmessages_egressapicalls": {
+     "value": 20,
+     "unit": "perDay"
+    },
+    "numberofmessages_apicalls_2": {
+     "value": 20,
+     "unit": "perDay"
+    },
+    "volumeofdatascanned_query": {
+     "value": 20,
+     "unit": "perDay"
+    },
+    "numberof_computations_1": {
+     "value": 20,
+     "unit": "perDay"
+    },
+    "volume_of_monthly_data": 20,
+    "count_of_monthly_activeusers": 20,
+    "number_of_egress": 20,
+    "number_of_sitewise_assistant": 20,
+    "anomaly_training_minutes": {
+     "value": 20,
+     "unit": "min"
+    },
+    "anomaly_low_frequency_inferences": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "anomaly_high_frequency_hours": {
+     "value": 20,
+     "unit": "hr"
+    }
+   },
+   "configuration": "Number of daily measurements (20), Number of tags or sensors (20), Cloud data availablity (20 seconds), Percentage of data that can be buffered at the edge (%) (0.2), Buffer period (20 minutes), Number of messages in response to egress API calls (20 per day), Number of messages in response to API calls measured in 20 KB increments (20 per day), Total computations of metrics and transforms (20 per day), Volume of data (GB) (20), Enable 6 hour data export to customer owned S3 bucket (Disabled), Optimize your bandwidth usage (Disabled), Count of monthly active users (20), Cost of Egress from IoT Sitewise Pricing Tool (20), Monthly Training Minutes (20 minutes), Number of Low-Frequency Inferences per Month (20 per month), Total High-Frequency Inference Hours per Month (20 hours)"
+  },
+  {
+   "code": "amazonEFS",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-09.yaml",
+   "estimate": "axi-e2e Prep A 09",
+   "region": "us-east-2",
+   "template": "elasticFileSystem",
+   "monthly": 3,
+   "upfront": 0,
+   "set": {
+    "standardStorageSize": {
+     "value": 10,
+     "unit": "gb|NA"
+    }
+   },
+   "configuration": "Desired Storage Capacity (10 GB per month)"
+  },
+  {
+   "code": "amazonRoute53",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-09.yaml",
+   "estimate": "axi-e2e Prep A 09",
+   "region": "us-east-2",
+   "template": "Route53",
+   "monthly": 3224.04,
+   "upfront": 0,
+   "set": {
+    "numberOfHostedZones": 20,
+    "RRsetRecord": 20,
+    "numberOfPolicyRecordsForTrafficFlow": 20,
+    "numberOfStandardQueries": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "numberOfLatencyBasedRoutingQueries": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "numberOfGeoDNSQueries": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "numberOfIPRoutingQueries": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "numberOf_IP_blocks": 20,
+    "numberOfHostedZonesMVP": 20,
+    "numberOfStandardQueriesMVP": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "numberOfBasicChecksWithinAWS": 20,
+    "numberOfBasicChecksOutsideAWS": 20,
+    "numberOfHTTPSChecksWithinAWS": 20,
+    "numberOfHTTPSChecksOutsideAWS": 20,
+    "numberOfStringMatchingChecksWithinAWS": 20,
+    "numberOfStringMatchingChecksOutsideAWS": 20,
+    "numberOfFastIntervalChecksWithinAWS": 20,
+    "numberOfFastIntervalChecksOutsideAWS": 20,
+    "numberOfLatencyMeasurementChecksWithinAWS": 20,
+    "numberOfLatencyMeasurementChecksOutsideAWS": 20,
+    "numberOfBasicChecksWithinAWSMVP": 20,
+    "numberOfBasicChecksOutsideAWSMVP": 20,
+    "numberOfHTTPSChecksWithinAWSMVP": 20,
+    "numberOfHTTPSChecksOutsideAWSMVP": 20,
+    "numberOfStringMatchingChecksWithinAWSMVP": 20,
+    "numberOfStringMatchingChecksOutsideAWSMVP": 20,
+    "numberOfFastIntervalChecksWithinAWSMVP": 20,
+    "numberOfFastIntervalChecksOutsideAWSMVP": 20,
+    "numberOfLatencyMeasurementChecksWithinAWSMVP": 20,
+    "numberOfLatencyMeasurementChecksOutsideAWSMVP": 20,
+    "numberOfElasticNetworkInterfaces": 20,
+    "numberOfRecursiveAverageDNSQueries": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "numberOfDNSFirewallDomains": 20,
+    "numberOfFirewallDNSQueries": {
+     "value": 20,
+     "unit": "millionPerMonth"
+    },
+    "numberOfVPCs": 20,
+    "numberOFhours": {
+     "value": 20,
+     "unit": "hr"
+    }
+   },
+   "configuration": "Hosted Zones (20), Additional Records in Hosted Zones (20), IP (CIDR) blocks (20), Basic Checks Within AWS (20), Number of Elastic Network Interfaces (20), Number of domains stored (20), Number of VPCs associated to the rule group (20)"
+  },
+  {
+   "code": "amazonTextract",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-09.yaml",
+   "estimate": "axi-e2e Prep A 09",
+   "region": "us-east-2",
+   "template": "amazonTextract",
+   "monthly": 3.52,
+   "upfront": 0,
+   "set": {
+    "numberOfPages": 20,
+    "percentWithText": 20,
+    "percentWithQueries": 20,
+    "percentWithTables": 20,
+    "percentWithTablesQueries": 20,
+    "percentWithForms": 20,
+    "percentWithFormsQueries": 20,
+    "percentWithFormsTables": 20,
+    "percentWithTablesFormsQueries": 20,
+    "percentWithLayout": 20,
+    "percentWithLayoutForms": 20,
+    "percentWithLayoutTables": 20,
+    "percentWithLayoutQueries": 20,
+    "percentWithLayoutFormsTables": 20,
+    "percentWithLayoutTablesQueries": 20,
+    "percentWithLayoutFormsQueries": 20,
+    "percentWithLayoutFormsTablesQueries": 20,
+    "expenseAPI": 20,
+    "analyzeIdAPI": 20,
+    "lendingdocIdAPI": 20,
+    "SigndocIdAPI": 20,
+    "cq": 20,
+    "cqpt": 20,
+    "cqpf": 20,
+    "cqpfpt": 20
+   },
+   "configuration": "Number of pages (20)"
+  },
+  {
+   "code": "amazonKinesisDataStreams",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-09.yaml",
+   "estimate": "axi-e2e Prep A 09",
+   "region": "us-east-2",
+   "template": "amazonKinesisDataStreamsOnDemand",
+   "monthly": 49.25,
+   "upfront": 0,
+   "set": {
+    "averageRecordSizeOnDemand": {
+     "value": 10,
+     "unit": "kb|NA"
+    },
+    "numberOfRecordsOnDemand": {
+     "value": 10,
+     "unit": "perSecond"
+    }
+   },
+   "configuration": "Number of records (10 per second), Number of days for data retention (1 days)"
+  },
+  {
+   "code": "amazonFSxForOpenZfs",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-09.yaml",
+   "estimate": "axi-e2e Prep A 09",
+   "region": "us-east-2",
+   "template": "SingleAZ2",
+   "monthly": 44.48,
+   "upfront": 0,
+   "set": {
+    "desired_storage_capacity": {
+     "value": 64,
+     "unit": "gb|NA"
+    }
+   },
+   "configuration": "Desired storage capacity (64 GB), Desired aggregate throughput (160 MB/s)"
+  },
+  {
+   "code": "amazonCloudFront",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-09.yaml",
+   "estimate": "axi-e2e Prep A 09",
+   "region": "us-east-2",
+   "template": "productPackd1",
+   "monthly": 488300,
+   "upfront": 0,
+   "set": {
+    "Enter_Quantity_hp": 3,
+    "Enter_Quantity_prop": 20,
+    "Enter_Quantity_pp": 20,
+    "Enter_Quantity_premp": 20,
+    "Enter_Quantity_prem750m75tb": 20,
+    "Enter_Quantity_prem125b125tb": 20,
+    "Enter_Quantity_prem2b200tb": 20,
+    "Enter_Quantity_prem35b350tb": 20,
+    "Enter_Quantity_prem6b600tb": 20
+   },
+   "configuration": "Free Plan (3), Pro Plan (20), Business Plan (20), Premium Plan (20), Premium (750M / 75TB) Plan (20), Premium (1.25B / 125TB) Plan (20), Premium (2B / 200TB) Plan (20), Premium (3.5B / 350TB) Plan (20), Premium (6B / 600TB) Plan (20)"
+  },
+  {
+   "code": "amazonFSxForNetAppOntap",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-09.yaml",
+   "estimate": "axi-e2e Prep A 09",
+   "region": "us-east-2",
+   "template": "singleAZDeployment_2N",
+   "monthly": 226.44,
+   "upfront": 0,
+   "set": {},
+   "configuration": "Choose Deployment Type (Single-AZ 1 Deployment), Desired storage capacity (1024 GB), Desired aggregate throughput (1 MBps)"
+  },
+  {
+   "code": "amazonSimpleEmailService",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-09.yaml",
+   "estimate": "axi-e2e Prep A 09",
+   "region": "us-east-2",
+   "template": "simpleEmailService",
+   "monthly": 1562.7,
+   "upfront": 0,
+   "set": {
+    "number_of_endpoints": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "number_of_emails": {
+     "value": 20,
+     "unit": "perDay"
+    },
+    "numberOfEmailMessagesSentFromEC2": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "averageSizeOfEmailAttachmentSentFromEC2": {
+     "value": 20,
+     "unit": "gb|month"
+    },
+    "numberOfEmailMessagesSentFromEmailClient": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "averageSizeOfEmailAttachmentSentFromEmailClient": {
+     "value": 20,
+     "unit": "gb|month"
+    },
+    "numberOfEmailMessagesReceived": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "averageSizeOfEmailReceived": {
+     "value": 20,
+     "unit": "kb|NA"
+    },
+    "numberOfEmailSentDedicatedIPs": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "numberOfDedicatedIPAddresses": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "number_of_GB_inserted_and_indexed": {
+     "value": 20,
+     "unit": "perMonth"
+    },
+    "number_of_GB_stored": {
+     "value": 20,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Number of Open Ingress Endpoint(s) (20 per month), Number of Emails processed by Mail Manager (20 per day), Email messages sent from EC2 (20 per month), Email messages sent from email client (20 per month), Gigabytes Inserted & Indexed (20 per month), Gigabytes Already Stored (20 per month)"
+  },
+  {
+   "code": "amazonPolly",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "region": "us-east-1",
+   "template": "PollyGroups",
+   "monthly": 0.09999999999999999,
+   "upfront": 0,
+   "configuration": "neuralTextToSpeech: Number of requests (Neural Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20) | standardTextToSpeechTts: Number of requests (Standard Text-to-Speech) (100 per month), Number of characters per request including white spaces, but excluding SSML (100) | longFormTextToSpeech: Number of requests (Long-form Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20) | generativeTextToSpeech: Number of requests (Generative Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)",
+   "childrenTotal": 4,
+   "childrenCovered": 4,
+   "children": [
+    {
+     "code": "neuralTextToSpeech",
+     "monthly": 0.01,
+     "upfront": 0,
+     "set": {
+      "Number_of_requests_ntts": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "Number_of_characters_per_request_ntts": 20
+     },
+     "configuration": "Number of requests (Neural Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)"
+    },
+    {
+     "code": "standardTextToSpeechTts",
+     "monthly": 0.04,
+     "upfront": 0,
+     "set": {
+      "Number_of_requests": {
+       "value": 100,
+       "unit": "perMonth"
+      },
+      "Number_of_characters_per_request": 100
+     },
+     "configuration": "Number of requests (Standard Text-to-Speech) (100 per month), Number of characters per request including white spaces, but excluding SSML (100)"
+    },
+    {
+     "code": "longFormTextToSpeech",
+     "monthly": 0.04,
+     "upfront": 0,
+     "set": {
+      "Number_of_requests": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "Number_of_characters_per_request": 20
+     },
+     "configuration": "Number of requests (Long-form Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)"
+    },
+    {
+     "code": "generativeTextToSpeech",
+     "monthly": 0.01,
+     "upfront": 0,
+     "set": {
+      "Number_of_requests": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "Number_of_characters_per_request": 20
+     },
+     "configuration": "Number of requests (Generative Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)"
+    }
+   ],
+   "childrenRemaining": 0
+  },
+  {
+   "code": "awsStepFunctions",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "region": "us-east-2",
+   "template": "awsStepFunctionGroups",
+   "monthly": 0.15,
+   "upfront": 0,
+   "configuration": "stepFunctionStandard: Workflow requests (100 per month), State transitions per workflow (100)",
+   "childrenTotal": 2,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "stepFunctionStandard",
+     "monthly": 0.15,
+     "upfront": 0,
+     "set": {
+      "stateTransition": 100,
+      "numberOfExecutions": {
+       "value": 100,
+       "unit": "perMonth"
+      }
+     },
+     "configuration": "Workflow requests (100 per month), State transitions per workflow (100)"
+    }
+   ],
+   "childrenRemaining": 1
+  },
+  {
+   "code": "aWSTransferForSFTP",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "region": "us-east-2",
+   "template": "TransferFamilySubServiceSelector",
+   "monthly": 0.2,
+   "upfront": 0,
+   "configuration": "as2: Total number of endpoints with AS2 enabled (0), Number of AS2 messages sent per month (10), Number of AS2 messages received per month (10)",
+   "childrenTotal": 5,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "as2",
+     "monthly": 0.2,
+     "upfront": 0,
+     "set": {
+      "msgSentUnder": 10,
+      "msgReceivedUnder": 10
+     },
+     "configuration": "Total number of endpoints with AS2 enabled (0), Number of AS2 messages sent per month (10), Number of AS2 messages received per month (10)"
+    }
+   ],
+   "childrenRemaining": 4
+  },
+  {
+   "code": "awsElasticDisasterRecovery",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "region": "us-east-2",
+   "template": "awsDRSGroups",
+   "monthly": 204.4,
+   "upfront": 0,
+   "configuration": "awsDrsRecoveryReplication: Number of source servers replicated per month (10), Number of disks (10), Average change rate on disks per day (0.5), Storage on all disks and all servers (10 MB), EBS volume type (Auto volume type selection), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)",
+   "childrenTotal": 2,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "awsDrsRecoveryReplication",
+     "monthly": 204.4,
+     "upfront": 0,
+     "set": {
+      "numberOnPremiseServerReplicated": 10,
+      "numberOfDisk": 10,
+      "avgChangeRateOfDisk": 50,
+      "storageAmount": {
+       "value": 10,
+       "unit": "mb|NA"
+      },
+      "percentOfHigherPerformance": 50
+     },
+     "configuration": "Number of source servers replicated per month (10), Number of disks (10), Average change rate on disks per day (0.5), Storage on all disks and all servers (10 MB), EBS volume type (Auto volume type selection), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)"
+    }
+   ],
+   "childrenRemaining": 1
+  },
+  {
+   "code": "amazonComprehendMedical",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "region": "us-east-2",
+   "template": "amazonComprehendMedicalGroups",
+   "monthly": 0.01,
+   "upfront": 0,
+   "configuration": "medicalNamedEntityAndRelationshipExtractionNeReApi: Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (10), Average characters in a document (NERe) (10)",
+   "childrenTotal": 5,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "medicalNamedEntityAndRelationshipExtractionNeReApi",
+     "monthly": 0.01,
+     "upfront": 0,
+     "set": {
+      "Number_of_text_(utf-8)_documents": 10,
+      "Average_characters_in_a_document": 10,
+      "Number_of_text_(utf-8)_documents_a": 10,
+      "Average_characters_in_a_document_a": 10
+     },
+     "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (10), Average characters in a document (NERe) (10)"
+    }
+   ],
+   "childrenRemaining": 4
+  },
+  {
+   "code": "awsSnowball",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "region": "us-east-2",
+   "template": "awsSnowballClassesGroup",
+   "monthly": 0,
+   "upfront": 3,
+   "configuration": "snowballEdgeComputeOptimizedWithEc2ComputeInstances: Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 GB)",
+   "childrenTotal": 2,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "snowballEdgeComputeOptimizedWithEc2ComputeInstances",
+     "monthly": 0,
+     "upfront": 3,
+     "set": {
+      "numberOfDevices_upFront": 1,
+      "storageAmount": {
+       "value": 100,
+       "unit": "gb|NA"
+      }
+     },
+     "configuration": "Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 GB)"
+    }
+   ],
+   "childrenRemaining": 1
+  },
+  {
+   "code": "amazonBedrockAgentCore",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "region": "us-east-2",
+   "template": "agentCoreGroups",
+   "monthly": 0.02,
+   "upfront": 0,
+   "configuration": "agentCoreRuntime: Number of agent sessions per month (10), Average Session Duration (seconds) (10), I/O Wait Time (%) (0.5), Average vCPU excluding I/O wait time (10), Average Session Memory (in GB) (10)",
+   "childrenTotal": 7,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "agentCoreRuntime",
+     "monthly": 0.02,
+     "upfront": 0,
+     "set": {
+      "Number_of_agentsessions_per_month": 10,
+      "Average_session_duration_seconds": 10,
+      "IO_wait_time_percentage": 50,
+      "Average_vCPU_excluding_IO_wait": 10,
+      "Average_session_memory_GB": 10
+     },
+     "configuration": "Number of agent sessions per month (10), Average Session Duration (seconds) (10), I/O Wait Time (%) (0.5), Average vCPU excluding I/O wait time (10), Average Session Memory (in GB) (10)"
+    }
+   ],
+   "childrenRemaining": 6
+  },
+  {
+   "code": "amazonRekognition",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "region": "us-east-2",
+   "template": "amazonRekognition",
+   "monthly": 0.42,
+   "upfront": 0,
+   "configuration": "rekognitionImage: Number of images processed with labels API calls per month (20 per month), Number of images processed with content moderation API calls per month (20 per month), Number of images processed with detect text API calls per month (20 per month), Number of images processed with celebrity API calls per month (20 per month), Number of images processed with PPE detection API calls per month (20 per month), Number of images processed with Image Properties API calls per month (20 per month), Number of DetectFaces API calls per month (20 per month), Number of CompareFaces API calls per month (20 per month), Number of IndexFaces API calls per month (20 per month), Number of AssociateFaces API calls per month (20 per month), Number of SearchUsers API calls per month (20 per month), Number of SearchUsersByImage API calls per month (20 per month), Number of SearchFaces API calls per month (20 per month), Number of SearchFacesByImage API calls per month (20 per month), Number of faces stored in a collection (20 per month), Number of users stored in a collection (20 per month)",
+   "childrenTotal": 5,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "rekognitionImage",
+     "monthly": 0.42,
+     "upfront": 0,
+     "set": {
+      "labelsAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "contentModerationAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "detectTextAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "celebrityAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "PPEAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "numberOfImagesProcessedWithImageProperties": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "detectFacesAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "compareFacesAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "indexFacesAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "associateFacesAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "searchUsersAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "searchUsersbyimageAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "searchFacesAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "searchFacesbyImageAPI": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "facesStored": {
+       "value": 20,
+       "unit": "perMonth"
+      },
+      "usersStored": {
+       "value": 20,
+       "unit": "perMonth"
+      }
+     },
+     "configuration": "Number of images processed with labels API calls per month (20 per month), Number of images processed with content moderation API calls per month (20 per month), Number of images processed with detect text API calls per month (20 per month), Number of images processed with celebrity API calls per month (20 per month), Number of images processed with PPE detection API calls per month (20 per month), Number of images processed with Image Properties API calls per month (20 per month), Number of DetectFaces API calls per month (20 per month), Number of CompareFaces API calls per month (20 per month), Number of IndexFaces API calls per month (20 per month), Number of AssociateFaces API calls per month (20 per month), Number of SearchUsers API calls per month (20 per month), Number of SearchUsersByImage API calls per month (20 per month), Number of SearchFaces API calls per month (20 per month), Number of SearchFacesByImage API calls per month (20 per month), Number of faces stored in a collection (20 per month), Number of users stored in a collection (20 per month)"
+    }
+   ],
+   "childrenRemaining": 4
+  },
+  {
+   "code": "elasticLoadBalancing",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "region": "us-east-2",
+   "template": "elasticLoadBalancingGroups",
+   "monthly": 16.43,
+   "upfront": 0,
+   "configuration": "applicationLoadBalancer: Number of Application Load Balancers (1)",
+   "childrenTotal": 4,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "applicationLoadBalancer",
+     "monthly": 16.43,
+     "upfront": 0,
+     "set": {},
+     "configuration": "Number of Application Load Balancers (1)"
+    }
+   ],
+   "childrenRemaining": 3
+  },
+  {
+   "code": "awsGlue",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-10.yaml",
+   "estimate": "axi-e2e Prep A 10",
+   "region": "us-east-2",
+   "template": "amazonGlue",
+   "monthly": 0.46,
+   "upfront": 0,
+   "configuration": "awsEtlJobsAndDevelopmentEndpoints: Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job (10), Number of DPUs for Python Shell job (0.0625), Glue version (Glue version 5.1 and below)",
+   "childrenTotal": 9,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "awsEtlJobsAndDevelopmentEndpoints",
+     "monthly": 0.46,
+     "upfront": 0,
+     "set": {
+      "durationForInteractiveSession": {
+       "value": 10,
+       "unit": "min"
+      }
+     },
+     "configuration": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job (10), Number of DPUs for Python Shell job (0.0625), Glue version (Glue version 5.1 and below)"
+    }
+   ],
+   "childrenRemaining": 8
+  },
+  {
+   "code": "awsSystemsManager",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-11.yaml",
+   "estimate": "axi-e2e Prep A 11",
+   "region": "us-east-2",
+   "template": "awsSystemsManager",
+   "monthly": 90.62,
+   "upfront": 0,
+   "configuration": "awsSystemsManagerOnPremisesInstanceManagement:  | awsSystemsManagerParameterStore: Standard parameters (20), Advanced parameters (20), Frequency of API interactions per parameter (20 per minute)",
+   "childrenTotal": 8,
+   "childrenCovered": 2,
+   "children": [
+    {
+     "code": "awsSystemsManagerOnPremisesInstanceManagement",
+     "monthly": 2,
+     "upfront": 0,
+     "set": {},
+     "configuration": "set: {}"
+    },
+    {
+     "code": "awsSystemsManagerParameterStore",
+     "monthly": 88.62,
+     "upfront": 0,
+     "set": {
+      "sysManagerParamStore_numberOfStandardParameters": 20,
+      "sysManagerParamStore_numberOfAdvParameters": 20,
+      "sysManagerParamStore_numberOfAPIInteractions": {
+       "value": 20,
+       "unit": "perMinute"
+      }
+     },
+     "configuration": "Standard parameters (20), Advanced parameters (20), Frequency of API interactions per parameter (20 per minute)"
+    }
+   ],
+   "childrenRemaining": 6
+  },
+  {
+   "code": "locationService",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-11.yaml",
+   "estimate": "axi-e2e Prep A 11",
+   "region": "us-east-2",
+   "template": "LocationServiceSubServiceSelector",
+   "monthly": 11.5,
+   "upfront": 0,
+   "configuration": "locationServiceMaps: Dynamic Maps (20 thousand per month), Static Maps (20 thousand per month), Open Data Dynamic Maps (20 thousand per month)",
+   "childrenTotal": 6,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "locationServiceMaps",
+     "monthly": 11.5,
+     "upfront": 0,
+     "set": {
+      "numberOfDynamicMapTiles": {
+       "value": 20,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfStaticMapTiles": {
+       "value": 20,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfOpenMapTiles": {
+       "value": 20,
+       "unit": "thousandPerMonth"
+      }
+     },
+     "configuration": "Dynamic Maps (20 thousand per month), Static Maps (20 thousand per month), Open Data Dynamic Maps (20 thousand per month)"
+    }
+   ],
+   "childrenRemaining": 5
+  },
+  {
+   "code": "amazonQuickSight",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-11.yaml",
+   "estimate": "axi-e2e Prep A 11",
+   "region": "us-east-2",
+   "template": "amazonQuickSight",
+   "monthly": 18,
+   "upfront": 0,
+   "configuration": "amazonQuickSightReadersAuthorsSpice: Number of Readers (0), Number of Authors (1), SPICE capacity in gigabytes (GB) (10)",
+   "childrenTotal": 2,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "amazonQuickSightReadersAuthorsSpice",
+     "monthly": 18,
+     "upfront": 0,
+     "set": {},
+     "configuration": "Number of Readers (0), Number of Authors (1), SPICE capacity in gigabytes (GB) (10)"
+    }
+   ],
+   "childrenRemaining": 1
+  },
+  {
+   "code": "awsIoTCore",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-11.yaml",
+   "estimate": "axi-e2e Prep A 11",
+   "region": "us-east-1",
+   "template": "IoTCoreGroups",
+   "monthly": 0.47,
+   "upfront": 0,
+   "configuration": "awsIoTCoreMqtt: Number of devices (MQTT) (20), Average number of connection minutes for a device (20), Number of messages for a device (20), Average size of each message (20 Bytes), Number of Shadow operations for a device (20), Average size of each record (20 Bytes), Number of Registry requests (20), Average size of each record (20 Bytes), Number of rules triggered (20), Average number of actions executed per rule (10), Average size of each message (20 Bytes), Average number of location updates (20 per month)",
+   "childrenTotal": 3,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "awsIoTCoreMqtt",
+     "monthly": 0.47,
+     "upfront": 0,
+     "set": {
+      "numberOfDevices": 20,
+      "numberOfConnectionMinutes": 20,
+      "numberOfMessages": 20,
+      "dataPerMessage": {
+       "value": 20,
+       "unit": "bytes|NA"
+      },
+      "numberOfShadowOperations": 20,
+      "dataPerShadowOperation": {
+       "value": 20,
+       "unit": "bytes|NA"
+      },
+      "numberOfRegRequests": 20,
+      "dataPerRequest": {
+       "value": 20,
+       "unit": "bytes|NA"
+      },
+      "numberOfRules": 20,
+      "numberOfActions": 10,
+      "dataPerRule": {
+       "value": 20,
+       "unit": "bytes|NA"
+      },
+      "averageNumberOfLocationUpdates": {
+       "value": 20,
+       "unit": "perMonth"
+      }
+     },
+     "configuration": "Number of devices (MQTT) (20), Average number of connection minutes for a device (20), Number of messages for a device (20), Average size of each message (20 Bytes), Number of Shadow operations for a device (20), Average size of each record (20 Bytes), Number of Registry requests (20), Average size of each record (20 Bytes), Number of rules triggered (20), Average number of actions executed per rule (10), Average size of each message (20 Bytes), Average number of location updates (20 per month)"
+    }
+   ],
+   "childrenRemaining": 2
+  },
+  {
+   "code": "amazonComprehend",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-11.yaml",
+   "estimate": "axi-e2e Prep A 11",
+   "region": "us-east-2",
+   "template": "amazonComprehendGroups",
+   "monthly": 0.01,
+   "upfront": 0,
+   "configuration": "piiDetection: Number of documents synchronous (20), Average characters in a document synchronous (20), Number of documents asynchronous (20), Average characters in a document asynchronous (20)",
+   "childrenTotal": 12,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "piiDetection",
+     "monthly": 0.01,
+     "upfront": 0,
+     "set": {
+      "CustomerComments_sync_PII": 20,
+      "CustomerChars_sync_PII": 20,
+      "CustomerComments_async_PII": 20,
+      "CustomerChars_async_PII": 20
+     },
+     "configuration": "Number of documents synchronous (20), Average characters in a document synchronous (20), Number of documents asynchronous (20), Average characters in a document asynchronous (20)"
+    }
+   ],
+   "childrenRemaining": 11
+  },
+  {
+   "code": "awsBackup",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-11.yaml",
+   "estimate": "axi-e2e Prep A 11",
+   "region": "us-east-2",
+   "template": "awsBackupSelector",
+   "monthly": 0.01,
+   "upfront": 0,
+   "configuration": "amazonEfsBackup: Amount of primary data to be backed up (100 MB), Estimated annual increase in primary data (%) (0), Estimated daily change of primary data (%) (0), Hourly backups warm retention period (0 Days), Daily backups warm retention period (0 Days), Weekly backups warm retention period (0 Weeks), Monthly backups warm retention period (0 Months), Hourly backups cold retention period (0 Days), Daily backups cold retention period (0 Days), Weekly backups cold retention period (0 Weeks), Monthly backups cold retention period (0 Months)",
+   "childrenTotal": 15,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "amazonEfsBackup",
+     "monthly": 0.01,
+     "upfront": 0,
+     "set": {
+      "dataSize": {
+       "value": 100,
+       "unit": "mb|NA"
+      }
+     },
+     "configuration": "Amount of primary data to be backed up (100 MB), Estimated annual increase in primary data (%) (0), Estimated daily change of primary data (%) (0), Hourly backups warm retention period (0 Days), Daily backups warm retention period (0 Days), Weekly backups warm retention period (0 Weeks), Monthly backups warm retention period (0 Months), Hourly backups cold retention period (0 Days), Daily backups cold retention period (0 Days), Weekly backups cold retention period (0 Weeks), Monthly backups cold retention period (0 Months)"
+    }
+   ],
+   "childrenRemaining": 14
+  },
+  {
+   "code": "amazonBedrock",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-11.yaml",
+   "estimate": "axi-e2e Prep A 11",
+   "region": "us-east-1",
+   "template": "amazonBedrockClassesGroup",
+   "monthly": 0.14,
+   "upfront": 0,
+   "configuration": "ai21: Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1)",
+   "childrenTotal": 13,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "ai21",
+     "monthly": 0.14,
+     "upfront": 0,
+     "set": {},
+     "configuration": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1)"
+    }
+   ],
+   "childrenRemaining": 12
+  },
+  {
+   "code": "aWSDataTransfer",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "region": "us-east-2",
+   "template": "awsDatatransfer",
+   "monthly": 92.16,
+   "upfront": 0,
+   "set": {
+    "dataTransfer": {
+     "value": [
+      {
+       "entryType": "OUTBOUND",
+       "value": 1,
+       "unit": "tb_month",
+       "toRegion": "External"
+      }
+     ]
+    }
+   },
+   "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+  },
+  {
+   "code": "amazonElasticContainerRegistry",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 92.16,
+   "upfront": 0,
+   "set": {
+    "amountofdatastored": {
+     "value": 10,
+     "unit": "mb|month"
+    },
+    "dataTransfer": {
+     "value": [
+      {
+       "entryType": "OUTBOUND",
+       "value": 1,
+       "unit": "tb_month",
+       "toRegion": "External"
+      }
+     ]
+    }
+   },
+   "configuration": "Amount of data stored (10 MB per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)"
+  },
+  {
+   "code": "awsCodeArtifact",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "region": "us-east-2",
+   "template": "CodeArtifact",
+   "monthly": 92.16,
+   "upfront": 0,
+   "set": {
+    "dataTransfer": {
+     "value": [
+      {
+       "entryType": "OUTBOUND",
+       "value": 1,
+       "unit": "tb_month",
+       "toRegion": "External"
+      }
+     ]
+    }
+   },
+   "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+  },
+  {
+   "code": "awsElementalMediaPackage",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "region": "us-east-2",
+   "template": "mediaPackage",
+   "monthly": 92.16,
+   "upfront": 0,
+   "set": {
+    "emp_dataTransfer": {
+     "value": [
+      {
+       "entryType": "OUTBOUND",
+       "value": 1,
+       "unit": "tb_month",
+       "toRegion": "External"
+      }
+     ]
+    }
+   },
+   "configuration": "Number of inputs per channel (1), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)"
+  },
+  {
+   "code": "awsAppSync",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "region": "us-east-2",
+   "template": "appSyncClassesGroup",
+   "monthly": 92.2,
+   "upfront": 0,
+   "configuration": "appSyncApiCall: Number of API Requests (10000 exact number) | appsyncDataTransfer: DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+   "childrenTotal": 5,
+   "childrenCovered": 2,
+   "children": [
+    {
+     "code": "appSyncApiCall",
+     "monthly": 0.04,
+     "upfront": 0,
+     "set": {
+      "noOfSearches": {
+       "value": 10000,
+       "unit": "perMonth"
+      }
+     },
+     "configuration": "Number of API Requests (10000 exact number)"
+    },
+    {
+     "code": "appsyncDataTransfer",
+     "monthly": 92.16,
+     "upfront": 0,
+     "set": {
+      "dataTransfer": {
+       "value": [
+        {
+         "entryType": "OUTBOUND",
+         "value": 1,
+         "unit": "tb_month",
+         "toRegion": "External"
+        }
+       ]
+      }
+     },
+     "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+    }
+   ],
+   "childrenRemaining": 3
+  },
+  {
+   "code": "amazonMQ",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "region": "us-east-2",
+   "template": "singleInstanceBroker",
+   "monthly": 911.16,
+   "upfront": 0,
+   "set": {
+    "numberOfBrokers": 10,
+    "numberOfBrokers_2": 10,
+    "storagePerBroker_2": {
+     "value": 10,
+     "unit": "mb|NA"
+    },
+    "dataTransfer": {
+     "value": [
+      {
+       "entryType": "OUTBOUND",
+       "value": 1,
+       "unit": "tb_month",
+       "toRegion": "External"
+      }
+     ]
+    }
+   },
+   "configuration": "Broker type (Single-instance Broker), Number of Brokers running (10), Amazon MQ Broker Instance (mq.t2.micro), Storage per Broker (200 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+  },
+  {
+   "code": "awsAppRunner",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "region": "us-east-2",
+   "template": "AppRunner",
+   "monthly": 148.26,
+   "upfront": 0,
+   "set": {
+    "dataTransfer": {
+     "value": [
+      {
+       "entryType": "OUTBOUND",
+       "value": 1,
+       "unit": "tb_month",
+       "toRegion": "External"
+      }
+     ]
+    },
+    "requestsPerContainer": 10,
+    "peakHours": 10,
+    "peakRequests": 10,
+    "nonPeakRequests": 10
+   },
+   "configuration": "Container compute size (1 vCPU), Container memory size (2 GB), Concurrency (10), Minimum provisioned container instances (1), Peak traffic hours (10), Number of requests during peak traffic (requests/second) (10), Number of requests during off-peak traffic (requests/second) (10), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+  },
+  {
+   "code": "aWSStorageGateway",
+   "kind": "service",
+   "priority": "P2",
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "region": "us-east-2",
+   "template": "fileGateway",
+   "monthly": 165.16,
+   "upfront": 0,
+   "set": {
+    "sizeOfDataToFileGateway": {
+     "value": 10,
+     "unit": "gb|hour"
+    },
+    "dataTransfer": {
+     "value": [
+      {
+       "entryType": "OUTBOUND",
+       "value": 1,
+       "unit": "tb_month",
+       "toRegion": "External"
+      }
+     ]
+    }
+   },
+   "configuration": "Data written to Amazon file storage by your gateway (10 GB per hour), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+  },
+  {
+   "code": "amazonSimpleNotificationService",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "region": "us-east-2",
+   "template": "amazonSnsClassesGroup",
+   "monthly": 92.16,
+   "upfront": 0,
+   "configuration": "standardTopics: DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)",
+   "childrenTotal": 2,
+   "childrenCovered": 1,
+   "children": [
+    {
+     "code": "standardTopics",
+     "monthly": 92.16,
+     "upfront": 0,
+     "set": {
+      "simpleNotificationServiceSns_generated_23": {
+       "value": [
+        {
+         "entryType": "OUTBOUND",
+         "value": 1,
+         "unit": "tb_month",
+         "toRegion": "External"
+        }
+       ]
+      }
+     },
+     "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)"
+    }
+   ],
+   "childrenRemaining": 1
+  },
+  {
+   "code": "amazonSimpleStorageServiceGroup",
+   "kind": "selector",
+   "priority": "P2",
+   "fixture": "examples/prep-a-12.yaml",
+   "estimate": "axi-e2e Prep A 12",
+   "region": "us-east-2",
+   "template": "simpleStorageServiceClassesGroup",
+   "monthly": 92.39,
+   "upfront": 0,
+   "configuration": "amazonS3Standard: S3 Standard storage (10 GB per month) | awsS3DataTransfer: DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)",
+   "childrenTotal": 16,
+   "childrenCovered": 2,
+   "children": [
+    {
+     "code": "amazonS3Standard",
+     "monthly": 0.23,
+     "upfront": 0,
+     "set": {
+      "s3StandardStorageSize": {
+       "value": 10,
+       "unit": "gb|month"
+      }
+     },
+     "configuration": "S3 Standard storage (10 GB per month)"
+    },
+    {
+     "code": "awsS3DataTransfer",
+     "monthly": 92.16,
+     "upfront": 0,
+     "set": {
+      "dataTransfer": {
+       "value": [
+        {
+         "entryType": "OUTBOUND",
+         "value": 1,
+         "unit": "tb_month",
+         "toRegion": "External"
+        }
+       ]
+      }
+     },
+     "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)"
+    }
+   ],
+   "childrenRemaining": 14
+  }
+ ],
+ "unbundled": [
+  {
+   "code": "windowsWorkloads",
+   "priority": "P0",
+   "reason": "Fails closed: UNSUPPORTED_COMPONENT, input subtype \"conditionalCheckboxes\" has no engine handler (windowsWorkloads/sharedTenancy/windowsLicenseCheckboxes). No configuration can price.",
+   "defect": "engine: conditionalCheckboxes input subtype is unimplemented"
+  },
+  {
+   "code": "amazonCertificateManager",
+   "priority": "P2",
+   "reason": "Fails closed in every region: tieredPricing APIcall_tierPrice references meter \"-VSpzeYEDVnZJ0IBtNwVbYpzI_hGoxzDKc9lw6-R994\" (the 0 to 10000 free tier) which is absent from the acm price file in all 37 regions. The tier is resolved before any input is read, so even an estimate with no API calls throws.",
+   "defect": "price data/engine: tiered pricing requires a price for every tier, including an absent free tier"
+  },
+  {
+   "code": "amazonCognito",
+   "priority": "P2",
+   "reason": "Fails closed in every region: cognitoUserPool_tierPriceLimitedUse references 4 meters (for example \"JsC_lulOjIOITvw6XxSGWMkCw5S2bd09TFEhFW0C44A\") that exist only in the AWS GovCloud regions of the cognito price file. The commercial regions have no price, so the tier throws before MAUs are read.",
+   "defect": "price data/engine: tiered pricing meters missing in commercial regions"
+  },
+  {
+   "code": "amazonTranscribe",
+   "priority": "P2",
+   "reason": "Fails closed in every region: 52 tier meters in tieredTranscriptionRate3/4, tieredTranscriptionRate4_combined and tieredAnalyticsRate4 are absent from the transcribe price file, so tier resolution throws at defaults.",
+   "defect": "price data/engine: tiered pricing meters absent from the transcribe price file"
+  },
+  {
+   "code": "awsElementalMediaTailor",
+   "priority": "P2",
+   "reason": "Fails closed in every region: both adInsertionRate tiers (\"Ad Insertion 0 to 5000000 per month\" and \"Ad Insertion over 5000000 per month\") are absent from the elementalmediatailor price file.",
+   "defect": "price data/engine: tiered pricing meters absent from the elementalmediatailor price file"
+  },
+  {
+   "code": "awsFirewallManager",
+   "priority": "P2",
+   "reason": "Fails closed in every region: tierExp, tierExp_3 and globalMonthlyShieldAdvanced reference meters (for example \"FA_6qS1ypkPvBTbuHBXKbI_EEt9oWKlIJG2kT7h3y2E\") that are absent from the shield-calc, config, waf, route53, fms and networkfirewall price files.",
+   "defect": "price data/engine: Firewall Manager tiers point at meters the price files do not carry"
+  }
+ ],
+ "noLivePage": [
+  {
+   "code": "amazonEc2DedicatedHosts",
+   "reason": "No live page: #/addService redirects this code to the EC2 form (ec2Down), so calculator.aws cannot render a standalone estimate for it. Bundled: nothing."
+  },
+  {
+   "code": "eC2Next",
+   "reason": "No live page: #/addService redirects this code to the EC2 form (ec2Down), so calculator.aws cannot render a standalone estimate for it. Bundled: nothing."
+  }
+ ],
+ "defects": [
+  {
+   "id": "D-PREP-A-1",
+   "service": "windowsWorkloads",
+   "kind": "engine gap",
+   "detail": "input subtype \"conditionalCheckboxes\" has no handler: Encountered UNSUPPORTED_COMPONENT at windowsWorkloads/sharedTenancy/windowsLicenseCheckboxes. This is the row's tracker class (blocked:subtype), so it needs an engine change, not a fixture."
+  },
+  {
+   "id": "D-PREP-A-2",
+   "service": "amazonCertificateManager, amazonCognito, amazonTranscribe, awsElementalMediaTailor, awsFirewallManager",
+   "kind": "price data / engine",
+   "detail": "Tiered pricing resolves every tier's metered unit before reading any input, and these tiers reference meters the live price files do not carry in any region. The engine fails closed (unmapped meter is not silently priced at zero, which is right), so the whole service is unpriceable. Whether the live page renders a 0.00 for such a tier is a render-time question that needs the editor."
+  },
+  {
+   "id": "D-PREP-A-3",
+   "service": "awsBackup",
+   "kind": "definition data",
+   "detail": "Selector child \"infoBackup\" is declared in awsBackup's defaultTemplates but has no live definition (data/infoBackup/en_US.json returns 403 / is not cached). The child cannot be priced or rendered. awsBackup is bundled through amazonEfsBackup only (1 of 2 default children)."
+  },
+  {
+   "id": "D-PREP-A-4",
+   "service": "amazonLookoutForEquipment",
+   "kind": "engine validation",
+   "detail": "fileSize \"Average_amount_of_data_to_be_ingested_per_month_per_asset\" declares defaultOption {size: gb, frequency: month} while its own outputFrequency is NA and it offers no dropDownFrequency. The engine validates that declared default against its own unit rule and throws VALIDATION_ERROR as soon as the input is visible. Fixture workaround: set the unit explicitly to \"gb|NA\". The engine should collapse an unexpressible declared frequency to NA."
+  },
+  {
+   "id": "D-PREP-A-5",
+   "service": "awsSnowball",
+   "kind": "needs render check",
+   "detail": "snowballEdgeComputeOptimizedWithEc2ComputeInstances prices its device line (DisplayPrice subtotal) at 0.00 for 1 or 100 devices; only the export storage line charges (0.60 upfront for 100 GB). Either the job fee meter legitimately resolves to zero in the live data or pricingComboV2 is dropping it. Confirm against the editor before treating the row as proved."
+  },
+  {
+   "id": "D-PREP-A-6",
+   "service": "all selectors",
+   "kind": "coverage limit",
+   "detail": "Each selector bundles its live default selection (defaultTemplates), not its whole template list, and it drops children that cannot price. A selector row is proved only when every child is, so these stay partially covered: awsStepFunctions 1 of 2, aWSTransferForSFTP 1 of 5, awsElasticDisasterRecovery 1 of 2, amazonComprehendMedical 1 of 5, awsSnowball 1 of 2, amazonBedrockAgentCore 1 of 7, amazonRekognition 1 of 5, elasticLoadBalancing 1 of 4, awsGlue 1 of 9, awsSystemsManager 2 of 8, locationService 1 of 6, amazonQuickSight 1 of 2, awsIoTCore 1 of 3, amazonComprehend 1 of 12, awsBackup 1 of 15, amazonBedrock 1 of 13, awsAppSync 2 of 5, amazonSimpleNotificationService 1 of 2, amazonSimpleStorageServiceGroup 2 of 16. The remaining children need further bundles, not new engine work."
+  }
+ ]
+}

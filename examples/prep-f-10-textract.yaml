@@ -1,0 +1,37 @@
+# Slice F fixture 10 of 10: Amazon Textract (123 components, 1 card, 1 template).
+#
+# One row, one card, every percent input the definition declares. 10,000 pages, 40% of them
+# with plain text (the required DetectDocumentText share) and 2% on each of the 23 optional
+# Analyze APIs, so the shares stay under 100% and every API meter renders with 200 pages.
+name: axi-e2e Prep F 10 Textract
+currency: USD
+locale: en_US
+services:
+  - code: amazonTextract
+    region: us-east-2
+    set:
+      numberOfPages: 10000
+      percentWithText: 40
+      percentWithQueries: 2
+      percentWithTables: 2
+      percentWithTablesQueries: 2
+      percentWithForms: 2
+      percentWithFormsQueries: 2
+      percentWithFormsTables: 2
+      percentWithTablesFormsQueries: 2
+      percentWithLayout: 2
+      percentWithLayoutForms: 2
+      percentWithLayoutTables: 2
+      percentWithLayoutQueries: 2
+      percentWithLayoutFormsTables: 2
+      percentWithLayoutTablesQueries: 2
+      percentWithLayoutFormsQueries: 2
+      percentWithLayoutFormsTablesQueries: 2
+      expenseAPI: 2
+      analyzeIdAPI: 2
+      lendingdocIdAPI: 2
+      SigndocIdAPI: 2
+      cq: 2
+      cqpt: 2
+      cqpf: 2
+      cqpfpt: 2

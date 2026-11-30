@@ -1,0 +1,51 @@
+# Slice F fixture 6 of 10: Amazon Route 53 (118 components, 7 cards, 1 template).
+#
+# One row. Every card the definition declares gets a nonzero value: hosted zones and records,
+# the four routing-policy query cards, the health-check feature card, Route 53 Resolver and
+# DNS Firewall. The `...MVP` duplicates are the alternate card variant the same definition
+# renders when the newer zone/query meters are absent, so they are set too; whichever variant
+# the region resolves is the one that prices. Live defaults kept for every unit select
+# (million per month / hours).
+name: axi-e2e Prep F 06 Route 53
+currency: USD
+locale: en_US
+services:
+  - code: amazonRoute53
+    region: us-east-2
+    set:
+      numberOfHostedZones: 10
+      RRsetRecord: 1000
+      numberOfPolicyRecordsForTrafficFlow: 5
+      numberOfStandardQueries: { value: 100, unit: millionPerMonth }
+      numberOfLatencyBasedRoutingQueries: { value: 10, unit: millionPerMonth }
+      numberOfGeoDNSQueries: { value: 10, unit: millionPerMonth }
+      numberOfIPRoutingQueries: { value: 10, unit: millionPerMonth }
+      numberOf_IP_blocks: 5
+      numberOfHostedZonesMVP: 10
+      numberOfStandardQueriesMVP: { value: 100, unit: millionPerMonth }
+      numberOfBasicChecksWithinAWS: 10
+      numberOfBasicChecksOutsideAWS: 10
+      numberOfHTTPSChecksWithinAWS: 10
+      numberOfHTTPSChecksOutsideAWS: 10
+      numberOfStringMatchingChecksWithinAWS: 10
+      numberOfStringMatchingChecksOutsideAWS: 10
+      numberOfFastIntervalChecksWithinAWS: 10
+      numberOfFastIntervalChecksOutsideAWS: 10
+      numberOfLatencyMeasurementChecksWithinAWS: 10
+      numberOfLatencyMeasurementChecksOutsideAWS: 10
+      numberOfBasicChecksWithinAWSMVP: 10
+      numberOfBasicChecksOutsideAWSMVP: 10
+      numberOfHTTPSChecksWithinAWSMVP: 10
+      numberOfHTTPSChecksOutsideAWSMVP: 10
+      numberOfStringMatchingChecksWithinAWSMVP: 10
+      numberOfStringMatchingChecksOutsideAWSMVP: 10
+      numberOfFastIntervalChecksWithinAWSMVP: 10
+      numberOfFastIntervalChecksOutsideAWSMVP: 10
+      numberOfLatencyMeasurementChecksWithinAWSMVP: 10
+      numberOfLatencyMeasurementChecksOutsideAWSMVP: 10
+      numberOfElasticNetworkInterfaces: 2
+      numberOfRecursiveAverageDNSQueries: { value: 10, unit: millionPerMonth }
+      numberOfDNSFirewallDomains: 10
+      numberOfFirewallDNSQueries: { value: 10, unit: millionPerMonth }
+      numberOfVPCs: 2
+      numberOFhours: { value: 730, unit: hr }

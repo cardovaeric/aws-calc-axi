@@ -1,0 +1,62 @@
+# Slice F fixture 4 of 10: Amazon FSx for OpenZFS (164 components, 12 cards, 4 templates).
+#
+# Each of the four live templates is a different deployment and a different card set, so one
+# row per template, four rows in one estimate:
+#   row 1 - SingleAZ2 (Single-AZ non-HA, SSD, live default)
+#   row 2 - SSD Storage (Single-AZ HA, SSD)
+#   row 3 - Multi-AZ (HA, SSD)
+#   row 4 - Multi-AZ_IntelligentTiering (the only template with the tier split and the SSD
+#           read cache dropdown)
+# Live defaults (50% compression, 160 MBps default throughput) plus 1 TB of storage, 320 MBps
+# of throughput, 1,000 provisioned IOPS and 100 GB of backup storage. Row 4 sets the SSD read
+# cache dropdown to "1" (User-provisioned, 100 GB) so the cache card renders too; the three
+# data tiers keep their live defaults 20/20/60.
+name: axi-e2e Prep F 04 FSx OpenZFS
+currency: USD
+locale: en_US
+services:
+  # Row 1: Single-AZ (non-HA) Deployment - SSD, live default template.
+  - code: amazonFSxForOpenZfs
+    region: us-east-2
+    set:
+      desired_storage_capacity: { value: 1024, unit: gb|NA }
+      percentCompressionSavings: 50
+      throughputCapacity: 320
+      numberOfSSDIOPS: 1000
+      singleAzHaDeploymentSsd_generated_5: { value: 100, unit: gb|NA }
+  # Row 2: Single-AZ (HA) Deployment - SSD.
+  - code: amazonFSxForOpenZfs
+    region: us-east-2
+    template: SSD Storage
+    set:
+      singleAzNonHaDeploymentSsd_generated_0: { value: 1024, unit: gb|NA }
+      percentCompressionSavings: 50
+      throughputCapacity: 320
+      numberOfSSDIOPS: 1000
+      singleAzHaDeploymentSsd_generated_5: { value: 100, unit: gb|NA }
+  # Row 3: Multi-AZ (HA) Deployment - SSD.
+  - code: amazonFSxForOpenZfs
+    region: us-east-2
+    template: Multi-AZ
+    set:
+      singleAzNonHaDeploymentSsd_generated_0: { value: 1024, unit: gb|NA }
+      percentCompressionSavings: 50
+      throughputCapacity: 320
+      numberOfSSDIOPS: 1000
+      singleAzHaDeploymentSsd_generated_5: { value: 100, unit: gb|NA }
+  # Row 4: Multi-AZ (HA) Deployment - Intelligent-Tiering.
+  - code: amazonFSxForOpenZfs
+    region: us-east-2
+    template: Multi-AZ_IntelligentTiering
+    set:
+      multiAzDeployment: { value: 1024, unit: gb|NA }
+      percentCompressionSavings_MultiAZ: 50
+      FrequentDataTier: 20
+      InfrequentDataTier: 20
+      ArchiveDataTier: 60
+      throughputCapacity_intelligent: 320
+      selectSSDReadCahce: "1"
+      UserProvisionedSSDReadCache: { value: 100, unit: gb|NA }
+      averageReadRequests: { value: 1000, unit: perDay }
+      averageWriteRequests: { value: 1000, unit: perDay }
+      singleAzHaDeploymentSsd_generated_5: { value: 100, unit: gb|NA }

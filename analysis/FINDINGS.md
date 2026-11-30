@@ -1542,3 +1542,76 @@ Catalog-wide effect of the rule, in the two tracker regions: 86 runtime cells on
 children, Rekognition Face Liveness), the hidden-operand composites (MediaConvert and its two output
 configurations, Snowball and its EC2 variant), and the four `exempt-live-zero` rows. Every remaining
 `missing-price` row is an unexempted absent meter and stays loud on purpose.
+
+## 23. A `displayIf`-hidden component cannot satisfy a required maths operand (2026-11-30)
+
+Found on the first real editor recompute of `examples/prep-a-02.yaml`: AWS Application Migration
+Service (MGN) billed 16.80 upfront where the live editor recomputes 0.00, and 512,613.72 annual
+where live shows 512,596.92 - the difference is exactly that 16.80.
+
+### The live mechanism
+
+MGN's template (`.../data/awsApplicationMigrationSvc/en_US.json`) declares, in order:
+
+```
+serviceUsage   = numberOfServers x numberOfHours                              (no displayIf)
+freeHours      = numberOfServers x 2,160    displayIf numberOfHours > 2,160
+remainingHours = serviceUsage - freeHours   displayIf serviceUsage > freeHours
+upFrontCost    = remainingHours x normalPrice
+```
+
+The 2,160 is the free migration period per server (90 days continuously, per the card's `helpText`).
+At 20 servers x 20 hours: `serviceUsage` = 400, `freeHours` would be 20 x 2,160 = 43,200, and 20 is
+not greater than 2,160, so `freeHours` is hidden. Live then:
+
+1. Marks the hidden component `displayState: false` and, for an input, dispatches a delete of it
+   from `calculationComponents` (`displayIfWrapper`, bundle 2011241; the default is
+   `{displayState: true}` at 2010049).
+2. Builds the operand list for each maths component from operands whose component exists, has a
+   `value !== undefined`, and has `displayState !== false` (basicMaths container, bundle 2017750).
+   A hidden component therefore never enters `stateVariables`.
+3. Checks `requiredVariables`: if a required `variableId` is absent from `stateVariables` the
+   subtraction returns `{value: 0}` (bundle 2440852). The same check in multiplication and addition
+   also requires a non-zero value (`0 !== +value`, module 224 at 1127130); division and exponent
+   only require presence.
+4. `remainingHours` is therefore 0, `upFrontCost` is suppressed to 0 by its own required-non-zero
+   check, and the `priceDisplay` subtotal is 0.00. The `warningAlert` and the display are gated on
+   the same comparison, which coerces the absent side to 0 (`s` at bundle 817607), so they still
+   render - only the money is suppressed.
+
+The engine zeroed hidden maths components instead of removing them. The zero then satisfied the
+subtraction's required operand, so `remainingHours = 400 - 0` and `upFrontCost = 400 x 0.042`. The
+fix applies the rule the engine already used for hidden inputs: a hidden component leaves state.
+
+### Why this is not the S3/Lambda free tier
+
+The early-proven free tiers are constant subtractions evaluated unconditionally (Lambda's
+`..._generated_5 = requests - 1,000,000`, EBS gp3's `gp3IOPSFree = gp3Iops - 3,000`, RDS gp3's
+`billableGp3IOPS`, S3's storage tiers). Those need no `displayIf`, so the zeroing never applied to
+them. MGN is a per-server allowance, so it cannot be a constant: the definition makes it a maths
+component `servers x 2,160` gated on the per-server hours. A catalog-wide scan finds exactly one
+definition with that shape - a gated multiplication whose constant is also the threshold in its own
+`displayIf`, feeding a required subtraction. AWS Wickr's `free_guest_users = users x 2` is the
+nearest neighbour, but its allowance and its subtraction share the same `add_ons == 1` gate, so the
+allowance is never hidden while the subtraction runs: 10 standard users and 100 guest users price
+at 210.00 monthly both before and after the fix with guests enabled (80 billable guests x 2.00 plus
+10 x 5.00), and at 50.00 both ways with guests disabled. FSx for Windows' `totDefaultProvisionedIOPS
+= storageCapacity x 3` is a default baseline, and its other operand is an input gated on the same
+`ProvisionedSSDIOPS == UserProvisionedIOPS` mode, so zeroing it never changed a price either.
+Across the 132 example estimates only `prep-a-02` changed.
+
+### Verification
+
+`tests/free-tier.test.ts` evaluates the live template (fixture
+`tests/fixtures/mgn-free-tier.definition.json`, price 0.042 from
+`.../meteredUnitMaps/applicationmigrationsvc/USD/current/applicationmigrationsvc.json`):
+
+| Configuration | Live editor | Old engine | Now |
+| --- | --- | --- | --- |
+| 20 servers x 20 hours | 0.00 | 16.80 | 0.00 |
+| 20 servers x 2,160 hours | 0.00 | 1,814.40 | 0.00 |
+| 20 servers x 2,161 hours | 0.84 | 0.84 | 0.84 |
+
+The read-only estimate page echoes the saved payload, so it shows our wrong number as if it were
+right; only the editor's recompute exposes this. `examples/prep-a-02.yaml` now costs
+`upfront 0, total12m 512,596.92`, matching the editor.

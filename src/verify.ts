@@ -620,6 +620,108 @@ export function diffRendered(
   return mismatches;
 }
 
+/**
+ * The one-cent banner difference an editor recompute can honestly show, and the
+ * evidence that explains it.
+ *
+ * The editor recompute aggregates twice in the same page, and the two answers
+ * differ by a cent when any service cost carries a sub-cent part:
+ *
+ * - its banner sums the raw, unrounded service costs and rounds once for
+ *   display (`analysis/bundle.js`, `te={monthly:0,upfront:0}` at 9256023,
+ *   accumulated at 9256088/9256110, handed to the banner at 9268471, formatted
+ *   with `Intl.NumberFormat` at 6589-6640, which rounds);
+ * - its service rows and its own estimate total round each service to two
+ *   decimals first and sum afterwards (`Ze` at 215825 and
+ *   `i.totalCost.monthly+=` at 217761 - the same arithmetic the save format and
+ *   this engine use).
+ *
+ * So a banner one cent below the rows is not a truncation and not a tolerance:
+ * it is the rounding point moving. It can only happen when a service's raw cost
+ * has a sub-cent part, because with exact-cent service costs the two
+ * aggregations are identical. That is measurable, so this rule requires it to
+ * be measured rather than assumed: every row must match to the cent, the app's
+ * own estimate total must equal the expectation to the cent, and the page's
+ * annual must be the figure its own banner derives (banner x 12 + upfront).
+ * Two cents, a row difference, a differing estimate total, or a banner that its
+ * own annual does not follow all stay failures.
+ */
+export interface BannerAllowance {
+  field: "monthly";
+  /** The total this engine computed and the page's estimate total agrees with. */
+  expectedMonthly: number;
+  /** The banner the editor recompute rendered, one cent away. */
+  bannerMonthly: number;
+  /** The app's own `totalCost.monthly`, read from its state. */
+  stateTotalMonthly: number;
+  /** The annual the page derived from its own banner. */
+  bannerAnnual: number;
+  expectedAnnual: number;
+  reason: string;
+}
+
+/**
+ * Diff the editor recompute, allowing the banner rounding point to differ by one
+ * cent when the page proves that is what happened.
+ */
+export function diffOracleRecompute(
+  rendered: RenderedEstimate,
+  expectation: RenderedExpectation
+): { mismatches: Mismatch[]; allowance?: BannerAllowance } {
+  const allowance = bannerAllowance(rendered, expectation);
+  if (!allowance) return { mismatches: diffRendered(rendered, expectation) };
+  return { mismatches: diffRendered(rendered, withoutTotals(expectation)), allowance };
+}
+
+/** The expectation with the totals removed, so only rows and groups are diffed. */
+function withoutTotals(expectation: RenderedExpectation): RenderedExpectation {
+  const { monthly: _monthly, upfront: _upfront, annual: _annual, ...rows } = expectation;
+  return rows;
+}
+
+function bannerAllowance(
+  rendered: RenderedEstimate,
+  expectation: RenderedExpectation
+): BannerAllowance | undefined {
+  const expectedMonthly = expectation.monthly;
+  const expectedAnnual = expectation.annual;
+  if (expectedMonthly === undefined || expectedAnnual === undefined) return undefined;
+  if (rendered.monthlyValue === null || rendered.upfrontValue === null) return undefined;
+  if (rendered.annualValue === null) return undefined;
+  // Exactly one cent, in either direction. Two cents is a different estimate or
+  // a different rule, not a rounding point.
+  const monthlyDelta = Math.abs(rendered.monthlyValue - expectedMonthly);
+  if (monthlyDelta <= 0.005 || monthlyDelta > 0.011) return undefined;
+  // Support is added to the banner after the estimate total, so with a support
+  // plan the two numbers are different quantities and a cent rule cannot apply.
+  if (expectation.support) return undefined;
+  // The upfront total must match exactly: only the monthly banner is derived by
+  // the second aggregation described above.
+  if (Math.abs(rendered.upfrontValue - (expectation.upfront ?? 0)) > 0.005) return undefined;
+  // Every row must already agree, or the row is the finding.
+  if (diffRendered(rendered, withoutTotals(expectation)).length > 0) return undefined;
+  // The app's own estimate total must agree with the expectation: that is what
+  // makes the banner the outlier rather than the answer.
+  const stateTotal = rendered.stateTotalMonthly;
+  if (stateTotal === undefined || stateTotal === null) return undefined;
+  if (Math.abs(stateTotal - expectedMonthly) > 0.005) return undefined;
+  // The page derives its annual from its own banner, so the annual must follow
+  // the banner it printed, not the total this engine expected.
+  const bannerAnnual =
+    Math.round((rendered.monthlyValue * 12 + rendered.upfrontValue) * 100) / 100;
+  if (Math.abs(bannerAnnual - rendered.annualValue) > 0.005) return undefined;
+  return {
+    field: "monthly",
+    expectedMonthly,
+    bannerMonthly: rendered.monthlyValue,
+    stateTotalMonthly: stateTotal,
+    bannerAnnual,
+    expectedAnnual,
+    reason:
+      "the editor banner sums raw service costs and rounds once, the rows and the estimate total round each service first; one cent, all rows and the estimate total agree",
+  };
+}
+
 function moneyValue(text: string | null): number | null {
   if (!text) return null;
   const match = /(-?[0-9][0-9,]*\.[0-9]{2})/.exec(text);

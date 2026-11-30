@@ -104,3 +104,33 @@ components live happens to keep from its own card mount (see below).
   task's scope). The links above are the evidence a receipt can be minted from.
 - The 12,668.42 SQL-BYOL dedicated configuration was not re-published in this
   session; the 6,153.90 Windows-BYOL reference configuration was.
+
+## Follow-up: the two links are now receipted
+
+The published links had no matching fixture on disk (the existing
+`examples/windows-workloads-*.yaml` build 980.32 and 12,668.42). Two fixtures now
+build exactly what live recomputed, and both links were re-read from the
+fixtures with `verify --receipt --oracle-editor`, without publishing anything:
+
+| Receipt | Fixture | Figure | Origin | Editor recompute |
+| --- | --- | --- | --- | --- |
+| `receipts/w46-windows-workloads-shared.json` | `analysis/fixtures/windows-workloads-live-shared.yaml` | 300.08 USD | `existing-link` | 300.08 USD, row status `-`, state total 300.08 |
+| `receipts/w46-windows-workloads-dedicated.json` | `analysis/fixtures/windows-workloads-live-dedicated.yaml` | 6,153.90 USD | `existing-link` | 6,153.90 USD, row status `-`, state total 6,153.90, banner = own rows |
+
+Both are ledger rows (`w46-windows-workloads-shared-use2`,
+`w46-windows-workloads-dedicated-use2`) and both receipts verify against the
+current build (`reverify: yes`); the tracker row reads `Done - ledger receipt`.
+The dedicated re-read rebuilt the 6,153.90 layout from the fixture (running the
+`WSPCDedicatedHost` job again) and matched the stored payload hash, so the saved
+host layout and the job output agree. The upload fixture uses the `|-` block
+scalar (no trailing newline), because live re-parses `allText` on load.
+
+## The dedicated orphan machine-card components
+
+Live's own saved dedicated payload carries the ten hidden machine-card
+components (description, storage, both dropdowns as `null`, instance choice,
+cpu, memory, quantity, passive node, optimize vCPUs) at the card's defaults even
+though `sharedTenancy.value` is `[]`; our payload does not, and that absence is
+deliberate rather than a stray component on our side - live rebuilds the machine
+card from `sharedTenancy.value` and never reads them on a re-read, which the
+receipts above demonstrate.

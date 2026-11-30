@@ -49,6 +49,41 @@ const memo = new Map<string, PricingFile>();
 const NON_REGION_KEYS = ["Any", "any", "", "all", "All", "All regions"];
 
 /**
+ * The price map live prices a region from.
+ *
+ * Live's per-service loader sets
+ *
+ *   pricingData: t.regions[d] || (o ? globalBucket(t.nonRegions) : null) || …
+ *
+ * (`analysis/bundle.js` offset 895664, cited in `analysis/W25_HASHED_METERS.md`),
+ * where `d` is the region display name and `globalBucket` is `Object(c.b)` at
+ * offset 1492123 - the **first present** bucket among `NON_REGION_KEYS` (a JS
+ * object is truthy even when empty, which is why this mirrors presence rather
+ * than size), not their union. So a file that keys no bucket for the region
+ * still has a price map there: the region-less one. Amazon IVS keys only `""`
+ * (its meters are keyed by IVS billing region, not by AWS region) and AWS
+ * Budgets keys only `"Any"`, yet both price in US East (Ohio) - see the
+ * report's live runs.
+ *
+ * `mergeNonRegionPrices()` cannot cover this case because it only folds the
+ * region-less keys into regions the file already keys. A file with neither the
+ * region nor a region-less bucket returns `undefined`, which the engine treats
+ * as a data gap and refuses to price (live has no map either, so it bills 0).
+ */
+export function regionPriceMap(
+  file: PricingFile,
+  regionName: string
+): Record<string, PriceRecord> | undefined {
+  const regional = file.regions[regionName];
+  if (regional !== undefined) return regional;
+  for (const key of NON_REGION_KEYS) {
+    const bucket = file.regions[key];
+    if (bucket !== undefined) return bucket;
+  }
+  return undefined;
+}
+
+/**
  * Merge region-less meters into every regional price map, exactly as the live
  * data loader does. Without this, meters like CloudWatch's tiered request price
  * look missing in a region that actually inherits them.
@@ -121,7 +156,7 @@ export function createPriceResolver(context: PriceContext): PriceResolver {
           `add it to the definition's mappingDefinitions`
       );
     }
-    const region = file.regions[context.regionName];
+    const region = regionPriceMap(file, context.regionName);
     if (!region) return undefined;
     return region[meteredUnit];
   };
@@ -156,7 +191,7 @@ export function createPriceResolver(context: PriceContext): PriceResolver {
             `add it to the definition's mappingDefinitions`
         );
       }
-      return file.regions[context.regionName];
+      return regionPriceMap(file, context.regionName);
     },
   };
 }

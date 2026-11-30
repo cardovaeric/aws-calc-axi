@@ -599,6 +599,22 @@ export const LEDGER: LedgerEntry[] = [
       "four EC2 advanced-pricing strategies in one estimate; the editor recompute agrees row by row (1.53, 3.07, 22.00 upfront, 11.63). eC2Next shares the same maths but has no live page; its native figures and the reason are in receipts/ec2-next-render-probe.json",
   },
   {
+    id: "w49-ec2-dedicated-tenancy-use2",
+    service: "ec2Enhancement (tenancy=host: two c5 On-Demand hosts with gp3, and one a1 Standard Reserved 3yr Partial Upfront host)",
+    template: "template",
+    region: "us-east-2",
+    fixture:
+      "the dedicated-host configuration live writes under ec2Enhancement with tenancy=host: c5 On-Demand, 2 hosts, 2,924 GB gp3 at 5,000 IOPS and 125 MB/s (live's own bulk-import row, 5,402.20) and a1 Standard Reserved 3yr Partial Upfront (0.09/hour plus the 2,359 upfront record)",
+    specPath: "examples/ec2-dedicated-hosts.yaml",
+    receiptPath: "receipts/ec2-dedicated-hosts-tenancy.json",
+    expectedMonthlyCents: 546790,
+    expectedUpfrontCents: 235900,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "this receipt proves an ec2Enhancement row, not an amazonEc2DedicatedHosts row: live never writes a dedicated-host estimate under the retired code (receipts/probes/w46-amazon-ec2-dedicated-hosts-live-writes.json), so the reachable surface is ec2Enhancement with tenancy=host, priced from the dedicatedhost-calc PLC_2.0 records. The editor recompute returns live's own 5,402.20 for the c5 row and 65.70 / 2,359.00 upfront for the a1 reservation. Host compute-savings plans still refuse: dedicatedhost-calc publishes OnDemand and Reserved records only, so live's 75.19 compute-savings default is not reproducible from any served host rate",
+  },
+  {
     id: "w10-step2-rds-family-use2",
     service:
       "amazonAuroraMySQLCompatible + amazonRDSAuroraPostgreSQLCompatibleDB + amazonRDSMariaDB + amazonRDSMySQLDB + amazonRDSPostgreSQLDB + amazonRdsCustomForSqlServer + amazonRdsForDb2 + amazonRdsForOutposts",

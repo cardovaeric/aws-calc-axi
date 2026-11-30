@@ -191,12 +191,12 @@ test("a host family dedicatedhost-calc does not price refuses instead of pricing
   await assert.rejects(
     prefetch(
       hostOverrides({
-        family: "m9g",
+        family: "z99",
         instances: 1,
         strategy: { selectedOption: "on-demand", term: "1 year", utilizationUnit: "Hours/Week" },
       })
     ),
-    /dedicatedhost-calc has no host shape for family "m9g"/
+    /dedicatedhost-calc has no host shape for family "z99"/
   );
 });
 

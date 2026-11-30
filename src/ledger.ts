@@ -1517,11 +1517,11 @@ export const LEDGER: LedgerEntry[] = [
       "all 9 served Glue children as their own rows, 10 DPUs on the Spark ETL child, 1,000 crawl minutes on the crawler child",
     specPath: "examples/w23-awsGlue-children.yaml",
     receiptPath: "receipts/w23-awsGlue-children.json",
-    expectedMonthlyCents: 53780,
+    expectedMonthlyCents: 51421,
     path: "native",
     oracle: "editor",
     notes:
-      "w23 selector child proof: every served child of the awsGlue selector carries its own row, so the parent rollup is whole; fixture is examples/w23-awsGlue-children.yaml",
+      "w23 selector child proof: every served child of the awsGlue selector carries its own row, so the parent rollup is whole; fixture is examples/w23-awsGlue-children.yaml. Re-minted at 514.21 (link 87dd36339993) because the saved duration-unit fix (main 2f0bdbd) moved DataBrew interactive sessions from 25.00 to live's 1.41: the fixture leaves durationForDataBrewJob at its default 10, and the old payload saved that default as unit hours instead of the min live rehydrates, so 5 nodes x 10 hr x 0.48 was priced where live prices 5 x 0.17 hr x 0.48. Live's editor recompute of the new payload agrees row by row (1.41 on that row, 514.21 total), so the receipt was re-minted, not the engine. Superseded receipt: receipts/superseded/w23-awsGlue-children-superseded-databrew-unit-hours-for-minutes.json (537.80 with 25.00 on that row)",
   },
   {
     id: "publish2-w23-awsSystemsManager-children-use2",

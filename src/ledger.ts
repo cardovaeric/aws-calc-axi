@@ -1902,6 +1902,21 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "proof of a zero, not support for the service: amazonS3 is isActive=false, live sells S3 through amazonSimpleStorageServiceGroup, and this duplicate's tier meters (\"General Purpose Standard 0/51200/512000\") are not in the s3 map, so live hides its only card. The saved estimate rehydrates a single row worth 0.00 - live's figure, matched by the editor recompute - which proves we do not invent a charge for the dead definition. The addService route answers \"Sorry, something went wrong\" for this code and no user can configure it (analysis/FINDINGS.md section 25)",
   },
+  {
+    id: "prep-f-07-ses-use2",
+    service: "amazonSimpleEmailService",
+    template: "one live default template per SES feature card",
+    region: "us-east-2",
+    fixture:
+      "prep F 07: five SES rows over Mail Manager, EC2 sending, email-client sending, validation and Vade/Trend/Abusix/Spamhaus add-ons, 4,912.11 monthly",
+    specPath: "examples/prep-f-07-ses.yaml",
+    receiptPath: "receipts/prep-f-07-ses.json",
+    expectedMonthlyCents: 491211,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 07, re-read on its original link rather than republished: live stores configSummary HTML-encoded (so the stored row says Gigabytes Inserted &amp; Indexed while its own editor prints the raw ampersand), and the live-text decoding fix compares that text on the live side only, so the receipt now passes with the money unchanged at 4,912.11",
+  },
 ];
 
 /**

@@ -613,7 +613,10 @@ test("replace substitutes every occurrence of the original string", () => {
   assert.equal(evaluate(definition).values.get("replaced"), "z-a");
 });
 
-test("pricingComboV2 bills a derived meter that the region lacks as zero, like the live engine", () => {
+test("pricingComboV2 fails closed on a derived meter that the loaded region lacks", () => {
+  // This used to assert 0 "like the live engine". A silent zero here became a
+  // receipt that looked plausible, so the loader's missing-price error is now
+  // the contract; the three cases are pinned in tests/missing-price.test.ts.
   const prices = resolverFor({
     "mediaconnect": { regions: { "US East (Ohio)": {} } },
   });
@@ -634,7 +637,10 @@ test("pricingComboV2 bills a derived meter that the region lacks as zero, like t
       } as unknown as Component,
     ],
   });
-  assert.equal(evaluate(definition, prices).values.get("price"), 0);
+  assert.throws(
+    () => evaluate(definition, prices),
+    /no price for metered unit "DataProcessedReservedMbps1Yr" in US East \(Ohio\)/
+  );
 });
 
 test("pricingComboV2 still fails closed when the region never loaded", () => {

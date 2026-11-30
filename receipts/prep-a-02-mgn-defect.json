@@ -1,0 +1,479 @@
+{
+  "estimate": "axi-e2e prep-a-02",
+  "specHash": "8521df94c684d787",
+  "payloadHash": "ad149914bcd2f288",
+  "url": "https://calculator.aws/#/estimate?id=c1702ac4685e4d428dcbdb83e502f3897e519775",
+  "savedKey": "c1702ac4685e4d428dcbdb83e502f3897e519775",
+  "origin": "existing-link",
+  "publishedAt": "2026-11-30T07:38:32.329Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 42716.41,
+    "upfront": 16.8,
+    "total12m": 512613.72,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsCloudHsm",
+        "template": "awsCloudhsm",
+        "region": "us-east-2",
+        "monthly": 42340,
+        "upfront": 0,
+        "summary": "Total number of hsm1.medium HSMs (20), Total number of hsm2m.medium HSMs (20)"
+      },
+      {
+        "code": "awsPaymentCryptography",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 30,
+        "upfront": 0,
+        "summary": "Number of API requests (100000 per month), Number of active keys (10)"
+      },
+      {
+        "code": "awsCostExplorer",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 0.2,
+        "upfront": 0,
+        "summary": "Number of API requests per month (20), Number of UsageRecords per month (20)"
+      },
+      {
+        "code": "awsApplicationMigrationSvc",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 16.8,
+        "summary": "Number of server/s (20), Number of hour/s per server (20)"
+      },
+      {
+        "code": "awsTelcoNetworkBuilder",
+        "template": "template",
+        "region": "us-east-1",
+        "monthly": 25.55,
+        "upfront": 0,
+        "summary": "Number of network functions in a month (1), Number of API requests in a month (1)"
+      },
+      {
+        "code": "awsAppFabric",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 300,
+        "upfront": 0,
+        "summary": "Number of Users (100), Number of Applications (5)"
+      },
+      {
+        "code": "awsCodePipeline",
+        "template": "awscodepipeline",
+        "region": "us-east-2",
+        "monthly": 19,
+        "upfront": 0,
+        "summary": "Number of active pipelines of type V1 used per account per month (20), Number of action execution minutes used in pipeline of type V2 per account per month (20)"
+      },
+      {
+        "code": "awsSecretsManager",
+        "template": "awssecretsmanager",
+        "region": "us-east-2",
+        "monthly": 0.4,
+        "upfront": 0,
+        "summary": "Number of secrets (1), Average duration of each secret (30 days), Number of API calls (1 per month)"
+      },
+      {
+        "code": "aWSDataSync",
+        "template": "dataSync",
+        "region": "us-east-2",
+        "monthly": 0.13,
+        "upfront": 0,
+        "summary": "Choose a DataSync Task Mode (Basic), Total data copied by AWS DataSync per month (10 GB)"
+      },
+      {
+        "code": "awsIoTFleetWise",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 1.13,
+        "upfront": 0,
+        "summary": "Number of vehicles (1), Messages per vehicle (10000 per day)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsCloudHsm",
+        "monthly": 42340,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsPaymentCryptography",
+        "monthly": 30,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsCostExplorer",
+        "monthly": 0.2,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsApplicationMigrationSvc",
+        "monthly": 0,
+        "upfront": 16.8
+      },
+      {
+        "serviceCode": "awsTelcoNetworkBuilder",
+        "monthly": 25.55,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsAppFabric",
+        "monthly": 300,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsCodePipeline",
+        "monthly": 19,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsSecretsManager",
+        "monthly": 0.4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "aWSDataSync",
+        "monthly": 0.13,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIoTFleetWise",
+        "monthly": 1.13,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 42716.41,
+      "upfront": 16.8
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=c1702ac4685e4d428dcbdb83e502f3897e519775",
+    "title": "axi-e2e prep-a-02",
+    "monthly": "42,716.41 USD",
+    "upfront": "16.80 USD",
+    "annual": "512,613.72 USD",
+    "monthlyValue": 42716.41,
+    "upfrontValue": 16.8,
+    "annualValue": 512613.72,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "c1702ac4685e4d428dcbdb83e502f3897e519775",
+    "services": [
+      {
+        "name": "AWS CloudHSM",
+        "upfront": "0.00 USD",
+        "monthly": "42,340.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of hsm1.medium HSMs (20), Total number of hsm2m.medium HSMs (20)",
+        "status": null
+      },
+      {
+        "name": "AWS Payment Cryptography",
+        "upfront": "0.00 USD",
+        "monthly": "30.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of API requests (100000 per month), Number of active keys (10)",
+        "status": null
+      },
+      {
+        "name": "AWS Cost Explorer",
+        "upfront": "0.00 USD",
+        "monthly": "0.20 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of API requests per month (20), Number of UsageRecords per month (20)",
+        "status": null
+      },
+      {
+        "name": "AWS Application Migration Service",
+        "upfront": "16.80 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of server/s (20), Number of hour/s per server (20)",
+        "status": null
+      },
+      {
+        "name": "AWS Telco Network Builder",
+        "upfront": "0.00 USD",
+        "monthly": "25.55 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of network functions in a month (1), Number of API requests in a month (1)",
+        "status": null
+      },
+      {
+        "name": "AWS AppFabric",
+        "upfront": "0.00 USD",
+        "monthly": "300.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Users (100), Number of Applications (5)",
+        "status": null
+      },
+      {
+        "name": "AWS CodePipeline",
+        "upfront": "0.00 USD",
+        "monthly": "19.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of active pipelines of type V1 used per account per month (20), Number of action execution minutes used in pipeline of type V2 per account per month (20)",
+        "status": null
+      },
+      {
+        "name": "AWS Secrets Manager",
+        "upfront": "0.00 USD",
+        "monthly": "0.40 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of secrets (1), Average duration of each secret (30 days), Number of API calls (1 per month)",
+        "status": null
+      },
+      {
+        "name": "AWS DataSync",
+        "upfront": "0.00 USD",
+        "monthly": "0.13 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Choose a DataSync Task Mode (Basic), Total data copied by AWS DataSync per month (10 GB)",
+        "status": null
+      },
+      {
+        "name": "AWS IoT FleetWise",
+        "upfront": "0.00 USD",
+        "monthly": "1.13 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of vehicles (1), Messages per vehicle (10000 per day)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:00.539Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=c1702ac4685e4d428dcbdb83e502f3897e519775",
+    "savedKey": "c1702ac4685e4d428dcbdb83e502f3897e519775",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=c1702ac4685e4d428dcbdb83e502f3897e519775",
+      "title": "axi-e2e prep-a-02",
+      "monthly": "42,716.41 USD",
+      "upfront": "0.00 USD",
+      "annual": "512,596.92 USD",
+      "monthlyValue": 42716.41,
+      "upfrontValue": 0,
+      "annualValue": 512596.92,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 42716.41,
+      "loadedEstimateId": "c1702ac4685e4d428dcbdb83e502f3897e519775",
+      "services": [
+        {
+          "name": "AWS CloudHSM",
+          "upfront": "0.00 USD",
+          "monthly": "42,340.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of hsm1.medium HSMs (20), Total number of hsm2m.medium HSMs (20)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Payment Cryptography",
+          "upfront": "0.00 USD",
+          "monthly": "30.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of API requests (100000 per month), Number of active keys (10)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Cost Explorer",
+          "upfront": "0.00 USD",
+          "monthly": "0.20 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of API requests per month (20), Number of UsageRecords per month (20)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Application Migration Service",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of server/s (20), Number of hour/s per server (20)",
+          "status": "Cost updated"
+        },
+        {
+          "name": "AWS Telco Network Builder",
+          "upfront": "0.00 USD",
+          "monthly": "25.55 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of network functions in a month (1), Number of API requests in a month (1)",
+          "status": "-"
+        },
+        {
+          "name": "AWS AppFabric",
+          "upfront": "0.00 USD",
+          "monthly": "300.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of Users (100), Number of Applications (5)",
+          "status": "-"
+        },
+        {
+          "name": "AWS CodePipeline",
+          "upfront": "0.00 USD",
+          "monthly": "19.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of active pipelines of type V1 used per account per month (20), Number of action execution minutes used in pipeline of type V2 per account per month (20)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Secrets Manager",
+          "upfront": "0.00 USD",
+          "monthly": "0.40 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of secrets (1), Average duration of each secret (30 days), Number of API calls (1 per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS DataSync",
+          "upfront": "0.00 USD",
+          "monthly": "0.13 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Choose a DataSync Task Mode (Basic), Total data copied by AWS DataSync per month (10 GB)",
+          "status": "-"
+        },
+        {
+          "name": "AWS IoT FleetWise",
+          "upfront": "0.00 USD",
+          "monthly": "1.13 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of vehicles (1), Messages per vehicle (10000 per day)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:01.922Z"
+    },
+    "mismatches": [
+      {
+        "field": "upfront",
+        "expected": "16.80",
+        "actual": "0.00"
+      },
+      {
+        "field": "annual",
+        "expected": "512613.72",
+        "actual": "512596.92"
+      },
+      {
+        "field": "service:AWS Application Migration Service:upfront",
+        "expected": "16.80",
+        "actual": "0.00"
+      }
+    ],
+    "verdict": "fail",
+    "banner": {
+      "bannerMonthly": 42716.41,
+      "serviceRowsMonthly": 42716.41,
+      "stateTotalMonthly": 42716.41,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep-a-02",
+    "monthly": 42716.41,
+    "upfront": 16.8,
+    "annual": 512613.72,
+    "services": [
+      {
+        "name": "AWS CloudHSM",
+        "monthly": 42340,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of hsm1.medium HSMs (20), Total number of hsm2m.medium HSMs (20)"
+      },
+      {
+        "name": "AWS Payment Cryptography",
+        "monthly": 30,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of API requests (100000 per month), Number of active keys (10)"
+      },
+      {
+        "name": "AWS Cost Explorer",
+        "monthly": 0.2,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of API requests per month (20), Number of UsageRecords per month (20)"
+      },
+      {
+        "name": "AWS Application Migration Service",
+        "monthly": 0,
+        "upfront": 16.8,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of server/s (20), Number of hour/s per server (20)"
+      },
+      {
+        "name": "AWS Telco Network Builder",
+        "monthly": 25.55,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of network functions in a month (1), Number of API requests in a month (1)"
+      },
+      {
+        "name": "AWS AppFabric",
+        "monthly": 300,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Users (100), Number of Applications (5)"
+      },
+      {
+        "name": "AWS CodePipeline",
+        "monthly": 19,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of active pipelines of type V1 used per account per month (20), Number of action execution minutes used in pipeline of type V2 per account per month (20)"
+      },
+      {
+        "name": "AWS Secrets Manager",
+        "monthly": 0.4,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of secrets (1), Average duration of each secret (30 days), Number of API calls (1 per month)"
+      },
+      {
+        "name": "AWS DataSync",
+        "monthly": 0.13,
+        "region": "US East (Ohio)",
+        "configSummary": "Choose a DataSync Task Mode (Basic), Total data copied by AWS DataSync per month (10 GB)"
+      },
+      {
+        "name": "AWS IoT FleetWise",
+        "monthly": 1.13,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of vehicles (1), Messages per vehicle (10000 per day)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "fail",
+  "verdictReason": "oracle: upfront, annual, service:AWS Application Migration Service:upfront"
+}

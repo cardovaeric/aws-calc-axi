@@ -1655,6 +1655,8 @@ Snowball-only today:
   are bound (`amazonWorkSpaces`, `workSpacesCore`, `awsDirectConnect`) use PLC_2.0
   `$overridePriceKeyWith`, already handled by the column-form path.
 
+### 24.1 The fixture that discriminates
+
 Rehydration, investigated separately because the prep-c-10 editor recompute looked like it was
 not reproducing the saved row: it is. 6,272 = 3,072 data transfer + 3,200 job fee + 0 extra-day
 fee, where the extra-day term is `(15 - 15) * 250 * 1`. The saved payload carries
@@ -1663,12 +1665,35 @@ fee, where the extra-day term is `(15 - 15) * 250 * 1`. The saved payload carrie
 live's `Me` (offset 2992494) reads those shapes directly (`numericInput` at 2992707, dropdown at
 2993316). The job fee is not composed from the dropdown: both fixed meters are multiplied by the
 saved device counts and summed. The row is non-discriminating because 15/1/1 are the definition
-defaults, so a payload-shape defect would be invisible. A future fixture needs a non-default day
-count and threshold (20 days, 0 over-100TB gives stored 4,323, correct 6,122, defaults-only 6,272).
+defaults, so a payload-shape defect would be invisible.
 
-Found but not changed: four Snowball `pricingComboV2` components use `variableKeyId: "termSelect"`
-(`1YrJobFee`, `3YrJobFee`) and our combo path ignores it, so a 3-year
-`snowballEdgeStorageOptimizedWithEc2ComputeInstances` bills 1.00 for the job fee instead of
-`3-Year Price` 38,325.00. That fix is in `src/engine/template.ts`, which the W26 worker changed on
-`main`; this branch reports it instead of colliding. Details, offsets and the scan table are in
+The follow-up fixture makes it discriminating. `examples/w27-snowball-rehydration.yaml` saves 20
+days, 1 device and 0 over-100TB devices. The three hypotheses give three numbers: old
+placeholder price with saved values 4,323.00, fixed column with saved values 6,122.00, and saved
+values dropped in favour of defaults 6,272.00. Published on 2026-11-30
+(<https://calculator.aws/#/estimate?id=ae19e1d17ba0746acf4b165eb803a283dd301387>,
+`receipts/w27-snowball-rehydration.json`), the read-only render and the `--oracle-editor`
+recompute both read 6,122.00, oracle pass, banner 0/0/0. The recomputed config summary says 20
+days, 1 device, 0 over-100TB devices. Live therefore used the saved values *and* the `Job Fee`
+column; it produced neither 4,323.00 nor 6,272.00. A non-discriminating fixture is the silent-zero
+trap one layer up: it looks like a passing test and proves nothing.
+
+### 24.2 Composed meters
+
+The same shape exists in `pricingComboV2`, which read a literal `refers[0].key` but ignored
+`refers[0].variableKeyId` and then read `record[key] ?? price`. Four Snowball components use
+`variableKeyId: "termSelect"` (`1YrJobFee`, `3YrJobFee`) to pick `1-Year Price`/`3-Year Price`.
+The composed path now resolves the column with the same `priceColumn` helper and follows live's
+`record[column] || 0` (offset 2991348): `price` is the default only when the refer names no
+column, and a declared but unresolved `variableKeyId` is 0, not `price`. A 3-year
+`snowballEdgeStorageOptimizedWithEc2ComputeInstances` estimate now bills the job fee at 38,325.00
+(was 1.00), total 41,397.00.
+
+The composed scan is equally narrow. Across 441 definitions, 312 `pricingComboV2` refers name
+`price`, twelve name `Job Fee`/`Extra Day Fee`/`Free Days`, and four name
+`variableKeyId: "termSelect"`; all twelve and all four are Snowball. Across 439 flat price maps
+and 1,486,246 rows, the only `price: "1.0000000000"` rows with a declared combo column populated
+are `ingestionservicesnowball` (216 + 132 + 46 rows); no other service has a composed meter with
+this shape. Five composed-path tests in `tests/column-price.test.ts` fail on `e4e620e` and pass
+on the follow-up branch. Details, offsets and the scan table are in
 `analysis/W27_COLUMN_PRICES.md`.

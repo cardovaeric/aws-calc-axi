@@ -16,6 +16,7 @@ import { evaluateMaths, applyMathsDecimals, resolveOperandValue } from "./maths.
 import {
   magicPrice,
   MissingMeterPriceError,
+  priceColumn,
   resolveTiers,
   singlePricePoint,
   tieredCost,
@@ -579,7 +580,14 @@ function evaluatePricingComponent(
         return;
       }
       const mapping = String(component["mappingDefinitionName"] ?? "");
-      const key = first && typeof first["key"] === "string" ? first["key"] : "price";
+      // Live resolves the column with the same `d(key, variableKeyId)` helper
+      // as singlePricePoint (`analysis/bundle.js` offset 2991348), then reads
+      // `record[column] || 0` in the same function. `price` is the default
+      // only when the refer names no column; Snowball's 1YrJobFee/3YrJobFee
+      // use `variableKeyId: "termSelect"` to pick 1-Year Price/3-Year Price.
+      const column = first
+        ? priceColumn(first, (id) => runtime.values.get(id))
+        : "price";
       const record = pricingContext.prices.record(mapping, label);
       if (!record) {
         // Live reads the composed meter name out of the regional map and falls
@@ -596,13 +604,26 @@ function evaluatePricingComponent(
         );
         return;
       }
-      const raw = (record as unknown as Record<string, unknown>)[key];
+      if (column === undefined) {
+        // `variableKeyId` is declared but unresolved. Live drops the literal
+        // key too and reads `record[undefined] || 0`; the combo has no `price`
+        // fallback, unlike the editor's singlePricePoint path.
+        runtime.values.set(component.id, 0);
+        return;
+      }
+      const raw = (record as unknown as Record<string, unknown>)[column];
+      if (raw === undefined || raw === null) {
+        // Live's `record[column] || 0`: a declared column absent from this row
+        // is a zero, not a bad price.
+        runtime.values.set(component.id, 0);
+        return;
+      }
       const value = Number(raw);
       if (!Number.isFinite(value)) {
         throw new EngineError(
-          `pricingComboV2 "${component.id}" price field "${key}" is "${String(raw)}"`,
+          `pricingComboV2 "${component.id}" price field "${column}" is "${String(raw)}"`,
           "BAD_PRICE",
-          { componentId: component.id, label, key }
+          { componentId: component.id, label, key: column }
         );
       }
       runtime.values.set(component.id, value);

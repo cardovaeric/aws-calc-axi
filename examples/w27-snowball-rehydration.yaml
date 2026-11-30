@@ -1,0 +1,20 @@
+# W27 rehydration probe: every saved value differs from its definition default.
+# The 210TB child defaults to 15 days and 1 over-100TB device; this fixture saves
+# 20 days and 0 over-100TB devices, so the editor recompute separates:
+#   old placeholder price + saved values   4,323
+#   fixed column price + saved values      6,122
+#   fixed column price + definition defaults 6,272
+# A payload that cannot carry the saved values falls back to the defaults.
+name: axi-e2e w27 snowball rehydration
+currency: USD
+locale: en_US
+services:
+  - code: snowballEdgeStorageOptimized210TbDataTransferOnly
+    region: us-east-1
+    set:
+      numberOfDays: 20
+      numberOfDevices_onDemand: 1
+      numberOfDevicesmorethan100TB_onDemand: 0
+      storageAmount:
+        value: 100
+        unit: tb|NA

@@ -20,14 +20,14 @@ no calculator surface.
 | Priority | Services |
 | --- | ---: |
 | P0 | 31 |
-| P2 | 84 |
-| P3 | 326 |
+| P2 | 83 |
+| P3 | 327 |
 
 | Plan phase | Services |
 | --- | ---: |
-| Done - ledger receipt | 284 |
+| Done - ledger receipt | 286 |
 | Phase 1 - certify | 2 |
-| Phase 1 - receipts | 154 |
+| Phase 1 - receipts | 152 |
 | Phase 3 - EC2 module | 1 |
 
 | Blocker | Services |
@@ -242,7 +242,6 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | awsIoTDeviceManagement | AWS IoT Device Management | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsIoTEvents | AWS IoT Events | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsIoTFleetWise | AWS IoT FleetWise | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | awsIoTSiteWise | AWS IoT SiteWise | yes | 100.0% | clean | - | - | ok | substituted:1 | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsIoTThingsGraph | AWS IoT Things Graph | no | 100.0% | clean | - | - | needs-input | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsKeyManagementService | AWS Key Management Service | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsLakeFormation | AWS Lake Formation | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -406,6 +405,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | awsIoTCoreLoRaWan | LoRaWAN | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsIoTCoreMqtt | MQTT | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsIoTGreengrass | AWS IoT Greengrass | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | awsIoTSiteWise | AWS IoT SiteWise | yes | 100.0% | clean | - | - | ok | substituted:1 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | aWSLambda | AWS Lambda | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | awsOutposts | AWS Outposts | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | awsPcs | AWS PCS | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
@@ -499,7 +499,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | networkLoadBalancer | Network Load Balancer | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | neuralTextToSpeech | Neural Text-to-Speech | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | novaCanvas | Nova Canvas | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | novaLite | Nova Lite | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | novaLite | Nova Lite | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | novaMicro | Nova Micro | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | novaPro | Nova Pro | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | novaReel | Nova Reel | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |

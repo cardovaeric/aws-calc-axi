@@ -1730,20 +1730,41 @@ passed the read-only render and the recompute, and the page is live today with t
 banner. The share page rehydrates `calculationComponents` and never consults the Add-service
 list, so an API publish can still create verifiable evidence for a code no user can configure.
 
-What that leaves per row, and why the tracker still stops them:
+### The two zero publishes (2026-11-30)
 
-- `amazonElasticIP` cannot be priced at all. Its price file
-  (`pricing/2.0/meteredUnitMaps/ec2/USD/current/elasticip.json`) is an empty shell -
-  `{"manifest":{...},"sets":{},"regions":{}}` - so the engine fails closed in every region on
-  "Additional Elastic IP address attached to a running instance". There is no native number to
-  publish.
-- `amazonS3` and `codeGuruReviewer` only ever price 0.00 through a hidden card: the duplicate S3
+Both rows price 0.00 through a hidden card, so the question was whether the page would accept a
+zero row at all. One does, one cannot:
+
+- **`amazonS3` is proved.** `examples/stale-zero-amazon-s3.yaml` published
+  <https://calculator.aws/#/estimate?id=fa79bb6346cfcae459531bf33e170abf9b45e1cd>
+  (`receipts/stale-zero-amazon-s3.json`, verdict pass, editor oracle pass). The duplicate S3
   definition's tier meters ("General Purpose Standard 0/51200/512000") are not in the `s3` map
-  (live publishes "Standard Storage First 50 TB per GB Mo" and siblings), and the definition
-  literally named "Amazon CodeGuru Reviewer Test" asks for "CodeGuru per 100LinesOfCode", which
-  the `codeguru` map does not carry. An API publish would prove the zero of a definition live
-  replaced (`amazonSimpleStorageServiceGroup`, `amazonCodeGuru`) on a page nobody can reach from
-  Add service. That is not receipts work, so those rows stay out of the queue.
+  (live publishes "Standard Storage First 50 TB per GB Mo" and siblings), so live hides its only
+  card and rehydrates one row worth 0.00. The read-only page and the editor recompute both agree.
+  It is in the ledger as `stale-zero-amazon-s3-use2`, and the ledger note says what the pass
+  means: we do not invent a charge for a definition live replaced (`amazonSimpleStorageServiceGroup`),
+  not that the duplicate is supported. The receipt has no prose field, so the estimate name
+  ("axi-e2e stale zero amazon s3"), the fixture header, the ledger note and this section are where
+  that statement lives.
+- **`codeGuruReviewer` cannot be rendered.** Its definition ("Amazon CodeGuru Reviewer Test")
+  asks for the meter "CodeGuru per 100LinesOfCode", which the `codeguru` map does not carry (it
+  carries "CodeGuru per hours"), so its card hides and the row prices 0.00. Two publishes show
+  the page will not take it: alone (`receipts/stale-zero-codeguru.json`) and beside a live S3
+  Standard row at 2.30 (`receipts/stale-zero-codeguru-bundle.json`). In both, the app's loaded
+  estimate holds `services: []` for this code while the sibling row loads, the table shows
+  "Empty Estimate", and the editor view drops it too. The service is discarded at rehydration,
+  so there is no service row to diff and no receipt can pass. That is a fact about live, not a
+  gap in the fixture, and it is why this row keeps the no-live-page action.
+- **Two stale rows in one estimate collide.** A bundle of `amazonS3` and `codeGuruReviewer`
+  (`receipts/stale-zero-rows.json`) loads one row: neither definition has a `serviceName`, live
+  falls back to the template id, and both rows are named "template_0", so the page keeps only
+  one. Each row therefore gets its own estimate.
+
+`amazonElasticIP` remains the third case: its price file
+(`pricing/2.0/meteredUnitMaps/ec2/USD/current/elasticip.json`) is an empty shell -
+`{"manifest":{...},"sets":{},"regions":{}}` - so the engine fails closed in every region on
+"Additional Elastic IP address attached to a running instance". There is no native number to
+publish, so it keeps the exclusion.
 
 ### The tracker rule
 
@@ -1755,9 +1776,12 @@ the addService route answers "Sorry, something went wrong", so the calculator ca
 ```
 
 `scripts/receipt-queue.ts` keeps every row whose `next_action` says "no live page" out of the
-queue (`noLivePage()`), which covers these three rows and the two `ec2Down` rows that already
-carried the phrase. `tests/receipt-queue.test.ts` asserts that each of the three names its reason
-and is absent from the queue. The per-row evidence is D-PREP-E-1..E-2 in
+queue (`noLivePage()`), which covers the two unproved stale rows and the two `ec2Down` rows that
+already carried the phrase. A stale row that *is* proved (`amazonS3`) no longer says "no live
+page": the tracker keeps the ledger action and appends the context note from
+`STALE_ENTRY_REASONS`, so `noLivePage()` does not match it and only `isProved()` keeps it out of
+the queue. `tests/receipt-queue.test.ts` asserts that the two unproved rows name their reason and
+are absent from the queue. The per-row evidence is D-PREP-E-1..E-2 in
 `analysis/PREPARED_E.json`.
 
 ## 26. The MDC rack reports a one-year price as a monthly line (2026-11-30)

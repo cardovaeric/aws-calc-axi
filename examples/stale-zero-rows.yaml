@@ -1,0 +1,28 @@
+# Two stale catalog entries published as one estimate (kept as a finding).
+#
+# Both definitions have no serviceName, so live derives each row name from the
+# template id and both rows are called "template_0"; the page keeps only one of
+# them, so a two-row estimate cannot prove both. The row that survives renders
+# 0.00, which is why each row is published on its own instead. The bundle is
+# kept because its receipt records the collision
+# (analysis/FINDINGS.md section 25).
+name: axi-e2e stale zero rows
+currency: USD
+locale: en_US
+services:
+  - code: amazonS3
+    region: us-east-2
+    set:
+      s3Services_generated_0: { value: 100, unit: gb|NA }
+      s3Services_generated_1: 1000
+      s3Services_generated_2: 10000
+      s3Services_generated_3: { value: 1, unit: gb|NA }
+  - code: codeGuruReviewer
+    region: us-east-2
+    set:
+      NoOfDev: 10
+      NoOfPR: 10
+      NoOfFiles: 10
+      NoOfLines: 100
+      NoOfRevisions: 2
+      NoOfLinesInRev: 20

@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e prep-c-26-location-routes",
+  "specHash": "281f86b244af49e5",
+  "payloadHash": "5db1b170b58b3439",
+  "url": "https://calculator.aws/#/estimate?id=75f8986700bfea2f5b8ace3694267efa4983db60",
+  "savedKey": "75f8986700bfea2f5b8ace3694267efa4983db60",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:57:31.303Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 651260,
+    "upfront": 0,
+    "total12m": 7815120,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "locationServiceRouting",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 651260,
+        "upfront": 0,
+        "summary": "Number of origins (10), Number of destinations (100), Route Calls: Core (1000 thousand per month), Route Calls: Advanced (100 thousand per month), Routes Calculated - Core (1000 thousand per month), Routes Calculated - Advanced (100 thousand per month), Routes Calculated - Premium (10 thousand per month), Snap to Road Requests - Advanced (100 thousand per month), Snap to Road Requests - Premium (10 thousand per month), Optimize Waypoints Requests - Advanced (100 thousand per month), Optimize Waypoints Requests - Premium (10 thousand per month), Isolines Calculated - Advanced (100 thousand per month), Isolines Calculated - Premium (10 thousand per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "locationServiceRouting",
+        "monthly": 651260,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 651260,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=75f8986700bfea2f5b8ace3694267efa4983db60",
+    "title": "axi-e2e prep-c-26-location-routes",
+    "monthly": "651,260.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "7,815,120.00 USD",
+    "monthlyValue": 651260,
+    "upfrontValue": 0,
+    "annualValue": 7815120,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "75f8986700bfea2f5b8ace3694267efa4983db60",
+    "services": [
+      {
+        "name": "Routes",
+        "upfront": "0.00 USD",
+        "monthly": "651,260.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of origins (10), Number of destinations (100), Route Calls: Core (1000 thousand per month), Route Calls: Advanced (100 thousand per month), Routes Calculated - Core (1000 thousand per month), Routes Calculated - Advanced (100 thousand per month), Routes Calculated - Premium (10 thousand per month), Snap to Road Requests - Advanced (100 thousand per month), Snap to Road Requests - Premium (10 thousand per month), Optimize Waypoints Requests - Advanced (100 thousand per month), Optimize Waypoints Requests - Premium (10 thousand per month), Isolines Calculated - Advanced (100 thousand per month), Isolines Calculated - Premium (10 thousand per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:57:34.600Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=75f8986700bfea2f5b8ace3694267efa4983db60",
+    "savedKey": "75f8986700bfea2f5b8ace3694267efa4983db60",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=75f8986700bfea2f5b8ace3694267efa4983db60",
+      "title": "axi-e2e prep-c-26-location-routes",
+      "monthly": "651,260.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "7,815,120.00 USD",
+      "monthlyValue": 651260,
+      "upfrontValue": 0,
+      "annualValue": 7815120,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 651260,
+      "loadedEstimateId": "75f8986700bfea2f5b8ace3694267efa4983db60",
+      "services": [
+        {
+          "name": "Routes",
+          "upfront": "0.00 USD",
+          "monthly": "651,260.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of origins (10), Number of destinations (100), Route Calls: Core (1000 thousand per month), Route Calls: Advanced (100 thousand per month), Routes Calculated - Core (1000 thousand per month), Routes Calculated - Advanced (100 thousand per month), Routes Calculated - Premium (10 thousand per month), Snap to Road Requests - Advanced (100 thousand per month), Snap to Road Requests - Premium (10 thousand per month), Optimize Waypoints Requests - Advanced (100 thousand per month), Optimize Waypoints Requests - Premium (10 thousand per month), Isolines Calculated - Advanced (100 thousand per month), Isolines Calculated - Premium (10 thousand per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:57:35.709Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 651260,
+      "serviceRowsMonthly": 651260,
+      "stateTotalMonthly": 651260,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep-c-26-location-routes",
+    "monthly": 651260,
+    "upfront": 0,
+    "annual": 7815120,
+    "services": [
+      {
+        "name": "Routes",
+        "monthly": 651260,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of origins (10), Number of destinations (100), Route Calls: Core (1000 thousand per month), Route Calls: Advanced (100 thousand per month), Routes Calculated - Core (1000 thousand per month), Routes Calculated - Advanced (100 thousand per month), Routes Calculated - Premium (10 thousand per month), Snap to Road Requests - Advanced (100 thousand per month), Snap to Road Requests - Premium (10 thousand per month), Optimize Waypoints Requests - Advanced (100 thousand per month), Optimize Waypoints Requests - Premium (10 thousand per month), Isolines Calculated - Advanced (100 thousand per month), Isolines Calculated - Premium (10 thousand per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

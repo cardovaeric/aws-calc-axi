@@ -1,0 +1,276 @@
+{
+  "estimate": "axi-e2e W23 aWSTransferForSFTP children",
+  "specHash": "d207b705d9c994a0",
+  "payloadHash": "5937f74407b07800",
+  "url": "https://calculator.aws/#/estimate?id=7dcd7ed0ec6915f8c7d987400438c3059b9b0508",
+  "savedKey": "7dcd7ed0ec6915f8c7d987400438c3059b9b0508",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:57:39.899Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 6092.1,
+    "upfront": 0,
+    "total12m": 73105.2,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "as2",
+        "template": "awsTransferForAS2",
+        "region": "us-east-2",
+        "monthly": 2,
+        "upfront": 0,
+        "summary": "Total number of endpoints with AS2 enabled (0), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)"
+      },
+      {
+        "code": "sftp",
+        "template": "awsTransferForSFTP",
+        "region": "us-east-2",
+        "monthly": 232.1,
+        "upfront": 0,
+        "summary": "Total number of server endpoints with SFTP enabled (1), Data uploaded per month over SFTP server endpoints (100 GB), Data downloaded per month over SFTP server endpoints (100 GB), Data uploaded per month over SFTP to be decrypted using PGP (10 GB), Number of connector calls (100), Data sent or retrieved per month using SFTP connectors (10 GB)"
+      },
+      {
+        "code": "ftps",
+        "template": "awsTransferForFTPS",
+        "region": "us-east-2",
+        "monthly": 2199,
+        "upfront": 0,
+        "summary": "Total number of endpoints with FTPS enabled (10), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB), Data uploaded per month over FTPS to be decrypted using PGP (10 GB)"
+      },
+      {
+        "code": "ftp",
+        "template": "awsTransferForFTP",
+        "region": "us-east-2",
+        "monthly": 2199,
+        "upfront": 0,
+        "summary": "Total number of endpoints with FTP enabled (10), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB), Data uploaded per month over FTP to be decrypted using PGP (10 GB)"
+      },
+      {
+        "code": "webApps",
+        "template": "awsTransferForWebApps",
+        "region": "us-east-2",
+        "monthly": 1460,
+        "upfront": 0,
+        "summary": "Total number of web app units (4)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "as2",
+        "monthly": 2,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sftp",
+        "monthly": 232.1,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "ftps",
+        "monthly": 2199,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "ftp",
+        "monthly": 2199,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "webApps",
+        "monthly": 1460,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 6092.1,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=7dcd7ed0ec6915f8c7d987400438c3059b9b0508",
+    "title": "axi-e2e W23 aWSTransferForSFTP children",
+    "monthly": "6,092.10 USD",
+    "upfront": "0.00 USD",
+    "annual": "73,105.20 USD",
+    "monthlyValue": 6092.1,
+    "upfrontValue": 0,
+    "annualValue": 73105.2,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "7dcd7ed0ec6915f8c7d987400438c3059b9b0508",
+    "services": [
+      {
+        "name": "AS2",
+        "upfront": "0.00 USD",
+        "monthly": "2.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with AS2 enabled (0), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)",
+        "status": null
+      },
+      {
+        "name": "SFTP",
+        "upfront": "0.00 USD",
+        "monthly": "232.10 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of server endpoints with SFTP enabled (1), Data uploaded per month over SFTP server endpoints (100 GB), Data downloaded per month over SFTP server endpoints (100 GB), Data uploaded per month over SFTP to be decrypted using PGP (10 GB), Number of connector calls (100), Data sent or retrieved per month using SFTP connectors (10 GB)",
+        "status": null
+      },
+      {
+        "name": "FTPS",
+        "upfront": "0.00 USD",
+        "monthly": "2,199.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with FTPS enabled (10), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB), Data uploaded per month over FTPS to be decrypted using PGP (10 GB)",
+        "status": null
+      },
+      {
+        "name": "FTP",
+        "upfront": "0.00 USD",
+        "monthly": "2,199.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with FTP enabled (10), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB), Data uploaded per month over FTP to be decrypted using PGP (10 GB)",
+        "status": null
+      },
+      {
+        "name": "Web apps",
+        "upfront": "0.00 USD",
+        "monthly": "1,460.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of web app units (4)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:57:44.023Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=7dcd7ed0ec6915f8c7d987400438c3059b9b0508",
+    "savedKey": "7dcd7ed0ec6915f8c7d987400438c3059b9b0508",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=7dcd7ed0ec6915f8c7d987400438c3059b9b0508",
+      "title": "axi-e2e W23 aWSTransferForSFTP children",
+      "monthly": "6,092.10 USD",
+      "upfront": "0.00 USD",
+      "annual": "73,105.20 USD",
+      "monthlyValue": 6092.1,
+      "upfrontValue": 0,
+      "annualValue": 73105.2,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 6092.1,
+      "loadedEstimateId": "7dcd7ed0ec6915f8c7d987400438c3059b9b0508",
+      "services": [
+        {
+          "name": "AS2",
+          "upfront": "0.00 USD",
+          "monthly": "2.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)",
+          "status": "-"
+        },
+        {
+          "name": "SFTP",
+          "upfront": "0.00 USD",
+          "monthly": "232.10 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of server endpoints with SFTP enabled (1), Data uploaded per month over SFTP server endpoints (100 GB), Data downloaded per month over SFTP server endpoints (100 GB), Data uploaded per month over SFTP to be decrypted using PGP (10 GB), Number of connector calls (100), Data sent or retrieved per month using SFTP connectors (10 GB)",
+          "status": "-"
+        },
+        {
+          "name": "FTPS",
+          "upfront": "0.00 USD",
+          "monthly": "2,199.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of endpoints with FTPS enabled (10), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB), Data uploaded per month over FTPS to be decrypted using PGP (10 GB)",
+          "status": "-"
+        },
+        {
+          "name": "FTP",
+          "upfront": "0.00 USD",
+          "monthly": "2,199.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of endpoints with FTP enabled (10), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB), Data uploaded per month over FTP to be decrypted using PGP (10 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Web apps",
+          "upfront": "0.00 USD",
+          "monthly": "1,460.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of web app units (4)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:57:45.219Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 6092.1,
+      "serviceRowsMonthly": 6092.1,
+      "stateTotalMonthly": 6092.1,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 aWSTransferForSFTP children",
+    "monthly": 6092.1,
+    "upfront": 0,
+    "annual": 73105.2,
+    "services": [
+      {
+        "name": "AS2",
+        "monthly": 2,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with AS2 enabled (0), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)"
+      },
+      {
+        "name": "SFTP",
+        "monthly": 232.1,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of server endpoints with SFTP enabled (1), Data uploaded per month over SFTP server endpoints (100 GB), Data downloaded per month over SFTP server endpoints (100 GB), Data uploaded per month over SFTP to be decrypted using PGP (10 GB), Number of connector calls (100), Data sent or retrieved per month using SFTP connectors (10 GB)"
+      },
+      {
+        "name": "FTPS",
+        "monthly": 2199,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with FTPS enabled (10), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB), Data uploaded per month over FTPS to be decrypted using PGP (10 GB)"
+      },
+      {
+        "name": "FTP",
+        "monthly": 2199,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with FTP enabled (10), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB), Data uploaded per month over FTP to be decrypted using PGP (10 GB)"
+      },
+      {
+        "name": "Web apps",
+        "monthly": 1460,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of web app units (4)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

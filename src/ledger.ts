@@ -766,6 +766,114 @@ export const LEDGER: LedgerEntry[] = [
     oracle: "editor",
     notes:
       "the pricing file's free-tier meter is keyed differently from the definition's input, so the tier fallback prices the call at 0.00 and the live page then renders 0.50 for 20,000 calls; the editor recompute confirms it",
+  },  {
+    id: "prep-b-07-use2",
+    service:
+      "s3Files + s3ExpressOneZone + s3ObjectLambda + the five Comprehend Medical APIs + snowballEdgeStorageOptimizedDataTransferOnly",
+    template: "s3files + s3expressonezone + template_0 (seven rows)",
+    region: "us-east-2",
+    fixture:
+      "P3 slice B bundle 07: 1 TB S3 Files bucket, 100 GB S3 Express One Zone, 10,000 S3 Object Lambda requests, five medical APIs at 100 documents and 500 characters, one Snowball Edge",
+    specPath: "examples/prep-b-07.yaml",
+    receiptPath: "receipts/prep-b-07-use2.json",
+    expectedMonthlyCents: 3497,
+    expectedUpfrontCents: 30300,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "Prep B 07 fixture: nine rows; only the Snowball Edge Storage Optimized Data Transfer Only row is upfront, at 303.00",
+  },
+  {
+    id: "w23-awstransfer-sftp-children-use2",
+    service: "as2 + sftp + ftps + ftp + webApps (AWS Transfer Family children)",
+    template:
+      "awsTransferForAS2 + awsTransferForSFTP + awsTransferForFTPS + awsTransferForFTP + awsTransferForWebApps",
+    region: "us-east-2",
+    fixture:
+      "one estimate carrying all five served aWSTransferForSFTP children so each child's own native row is recorded",
+    specPath: "examples/w23-aWSTransferForSFTP-children.yaml",
+    receiptPath: "receipts/w23-awstransfer-sftp-children-use2.json",
+    expectedMonthlyCents: 609210,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof for aWSTransferForSFTP; AS2 2.00, SFTP 232.10, FTPS and FTP 2,199.00 each, web apps 1,460.00",
+  },
+  {
+    id: "w23-comprehend-medical-children-use2",
+    service:
+      "medicalNamedEntityAndRelationshipExtractionNeReApi + medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi + medicalIcd10CmOntologyLinkingApi + medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi + medicalRxNormOntologyLinkingApi",
+    template: "template_0 (five rows)",
+    region: "us-east-2",
+    fixture:
+      "one estimate carrying all five served amazonComprehendMedical children at 100 documents and 100 characters each",
+    specPath: "examples/w23-amazonComprehendMedical-children.yaml",
+    receiptPath: "receipts/w23-comprehend-medical-children-use2.json",
+    expectedMonthlyCents: 197,
+    path: "native",
+    oracle: "editor",
+    notes: "W23 selector child proof for amazonComprehendMedical; completes the served-child set",
+  },
+  {
+    id: "w23-elb-children-use2",
+    service:
+      "applicationLoadBalancer + networkLoadBalancer + gatewayLoadBalancer + classicLoadBalancer",
+    template: "template_0 (four rows)",
+    region: "us-east-2",
+    fixture:
+      "one estimate carrying all four served elasticLoadBalancing children at 1 load balancer and 100 GB processed each",
+    specPath: "examples/w23-elasticLoadBalancing-children.yaml",
+    receiptPath: "receipts/w23-elb-children-use2.json",
+    expectedMonthlyCents: 249844,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof for elasticLoadBalancing; ALB 746.43, NLB 585.83, GWLB 563.93, CLB 602.25",
+  },
+  {
+    id: "w23-iot-core-children-use2",
+    service: "awsIoTCoreMqtt + awsIoTCoreHttp + awsIoTCoreLoRaWan",
+    template: "iotAllPricing + template_0 (two rows)",
+    region: "us-east-2 (MQTT and HTTP in us-east-1)",
+    fixture:
+      "one estimate carrying all three served awsIoTCore children at 100 devices, 1000 messages, 100 shadow operations, 100 registry requests and 10 rules",
+    specPath: "examples/w23-awsIoTCore-children.yaml",
+    receiptPath: "receipts/w23-iot-core-children-use2.json",
+    expectedMonthlyCents: 57,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof for awsIoTCore; LoRaWAN prices 0.00 at the live defaults because its message, shadow, request and rules meters are all zero",
+  },
+  {
+    id: "prep-c-21-bedrock-amazon-use2",
+    service: "amazon (Amazon Bedrock Amazon models)",
+    template: "Amazon",
+    region: "us-east-2",
+    fixture:
+      "Slice C solo estimate for the Bedrock Amazon model page: 10 requests per minute, 1000 input and 500 output tokens per request on the geo cross-region config",
+    specPath: "examples/prep-c-21-bedrock-amazon.yaml",
+    receiptPath: "receipts/prep-c-21-bedrock-amazon-use2.json",
+    expectedMonthlyCents: 12528,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "Prep C 21 fixture: 390 components; the geo cross-region branch of this page reads the *geoStan input ids",
+  },
+  {
+    id: "prep-c-16-bedrock-meta-use2",
+    service: "meta (Amazon Bedrock Meta models)",
+    template: "meta",
+    region: "us-east-2",
+    fixture:
+      "Slice C solo estimate for the Bedrock Meta model page: 10 requests per minute, 1000 input and 500 output tokens per request on the geo cross-region config",
+    specPath: "examples/prep-c-16-bedrock-meta.yaml",
+    receiptPath: "receipts/prep-c-16-bedrock-meta-use2.json",
+    expectedMonthlyCents: 6984,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "Prep C 16 fixture: 126 components, too large to bundle, so it gets its own estimate and one geo cross-region config",
   },
 ];
 

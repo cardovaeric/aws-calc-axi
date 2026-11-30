@@ -1,0 +1,276 @@
+{
+  "estimate": "axi-e2e W23 amazonComprehendMedical children",
+  "specHash": "2a954fd5398dfe96",
+  "payloadHash": "d733a42de971b4c1",
+  "url": "https://calculator.aws/#/estimate?id=c2e445b62eb6ff73fbd925ce8dab06e11c314f0f",
+  "savedKey": "c2e445b62eb6ff73fbd925ce8dab06e11c314f0f",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:57:50.427Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 1.97,
+    "upfront": 0,
+    "total12m": 23.64,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "medicalNamedEntityAndRelationshipExtractionNeReApi",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 1,
+        "upfront": 0,
+        "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (100)"
+      },
+      {
+        "code": "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.14,
+        "upfront": 0,
+        "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (100)"
+      },
+      {
+        "code": "medicalIcd10CmOntologyLinkingApi",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.05,
+        "upfront": 0,
+        "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (100)"
+      },
+      {
+        "code": "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.75,
+        "upfront": 0,
+        "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (100)"
+      },
+      {
+        "code": "medicalRxNormOntologyLinkingApi",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.03,
+        "upfront": 0,
+        "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (100)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "medicalNamedEntityAndRelationshipExtractionNeReApi",
+        "monthly": 1,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi",
+        "monthly": 0.14,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "medicalIcd10CmOntologyLinkingApi",
+        "monthly": 0.05,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi",
+        "monthly": 0.75,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "medicalRxNormOntologyLinkingApi",
+        "monthly": 0.03,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 1.97,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=c2e445b62eb6ff73fbd925ce8dab06e11c314f0f",
+    "title": "axi-e2e W23 amazonComprehendMedical children",
+    "monthly": "1.97 USD",
+    "upfront": "0.00 USD",
+    "annual": "23.64 USD",
+    "monthlyValue": 1.97,
+    "upfrontValue": 0,
+    "annualValue": 23.64,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "c2e445b62eb6ff73fbd925ce8dab06e11c314f0f",
+    "services": [
+      {
+        "name": "Medical Named Entity and Relationship Extraction (NERe) API",
+        "upfront": "0.00 USD",
+        "monthly": "1.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (100)",
+        "status": null
+      },
+      {
+        "name": "Medical Protected Health Information Data Extraction and Identification (PHId) API",
+        "upfront": "0.00 USD",
+        "monthly": "0.14 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (100)",
+        "status": null
+      },
+      {
+        "name": "Medical ICD-10-CM Ontology Linking API",
+        "upfront": "0.00 USD",
+        "monthly": "0.05 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (100)",
+        "status": null
+      },
+      {
+        "name": "Medical Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) API",
+        "upfront": "0.00 USD",
+        "monthly": "0.75 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (100)",
+        "status": null
+      },
+      {
+        "name": "Medical RxNORM Ontology Linking API",
+        "upfront": "0.00 USD",
+        "monthly": "0.03 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (100)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:57:54.252Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=c2e445b62eb6ff73fbd925ce8dab06e11c314f0f",
+    "savedKey": "c2e445b62eb6ff73fbd925ce8dab06e11c314f0f",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=c2e445b62eb6ff73fbd925ce8dab06e11c314f0f",
+      "title": "axi-e2e W23 amazonComprehendMedical children",
+      "monthly": "1.97 USD",
+      "upfront": "0.00 USD",
+      "annual": "23.64 USD",
+      "monthlyValue": 1.97,
+      "upfrontValue": 0,
+      "annualValue": 23.64,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 1.97,
+      "loadedEstimateId": "c2e445b62eb6ff73fbd925ce8dab06e11c314f0f",
+      "services": [
+        {
+          "name": "Medical Named Entity and Relationship Extraction (NERe) API",
+          "upfront": "0.00 USD",
+          "monthly": "1.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (100)",
+          "status": "-"
+        },
+        {
+          "name": "Medical Protected Health Information Data Extraction and Identification (PHId) API",
+          "upfront": "0.00 USD",
+          "monthly": "0.14 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (100)",
+          "status": "-"
+        },
+        {
+          "name": "Medical ICD-10-CM Ontology Linking API",
+          "upfront": "0.00 USD",
+          "monthly": "0.05 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (100)",
+          "status": "-"
+        },
+        {
+          "name": "Medical Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) API",
+          "upfront": "0.00 USD",
+          "monthly": "0.75 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (100)",
+          "status": "-"
+        },
+        {
+          "name": "Medical RxNORM Ontology Linking API",
+          "upfront": "0.00 USD",
+          "monthly": "0.03 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (100)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:57:55.510Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 1.97,
+      "serviceRowsMonthly": 1.97,
+      "stateTotalMonthly": 1.97,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 amazonComprehendMedical children",
+    "monthly": 1.97,
+    "upfront": 0,
+    "annual": 23.64,
+    "services": [
+      {
+        "name": "Medical Named Entity and Relationship Extraction (NERe) API",
+        "monthly": 1,
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (100)"
+      },
+      {
+        "name": "Medical Protected Health Information Data Extraction and Identification (PHId) API",
+        "monthly": 0.14,
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (100)"
+      },
+      {
+        "name": "Medical ICD-10-CM Ontology Linking API",
+        "monthly": 0.05,
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (100)"
+      },
+      {
+        "name": "Medical Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) API",
+        "monthly": 0.75,
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (100)"
+      },
+      {
+        "name": "Medical RxNORM Ontology Linking API",
+        "monthly": 0.03,
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (100)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

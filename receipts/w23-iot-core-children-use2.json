@@ -1,0 +1,202 @@
+{
+  "estimate": "axi-e2e W23 awsIoTCore children",
+  "specHash": "cda1a9ac2cc7e0ea",
+  "payloadHash": "fec8f9cc632213fd",
+  "url": "https://calculator.aws/#/estimate?id=d20a4133c82dfaf18e529c244840521309fd4a0c",
+  "savedKey": "d20a4133c82dfaf18e529c244840521309fd4a0c",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:27.247Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 0.57,
+    "upfront": 0,
+    "total12m": 6.84,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsIoTCoreMqtt",
+        "template": "iotAllPricing",
+        "region": "us-east-1",
+        "monthly": 0.46,
+        "upfront": 0,
+        "summary": "Number of devices (MQTT) (100), Average number of connection minutes for a device (0), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+      },
+      {
+        "code": "awsIoTCoreHttp",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 0.11,
+        "upfront": 0,
+        "summary": "Number of devices (HTTP) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+      },
+      {
+        "code": "awsIoTCoreLoRaWan",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "Number of devices (LoRaWAN) (1), Number of Shadow operations for a device (0), Average size of each record (1 KB), Number of Registry requests (0), Average size of each record (1 KB), Average number of rules triggered by a message (0), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsIoTCoreMqtt",
+        "monthly": 0.46,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIoTCoreHttp",
+        "monthly": 0.11,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIoTCoreLoRaWan",
+        "monthly": 0,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 0.57,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=d20a4133c82dfaf18e529c244840521309fd4a0c",
+    "title": "axi-e2e W23 awsIoTCore children",
+    "monthly": "0.57 USD",
+    "upfront": "0.00 USD",
+    "annual": "6.84 USD",
+    "monthlyValue": 0.57,
+    "upfrontValue": 0,
+    "annualValue": 6.84,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "d20a4133c82dfaf18e529c244840521309fd4a0c",
+    "services": [
+      {
+        "name": "MQTT",
+        "upfront": "0.00 USD",
+        "monthly": "0.46 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of devices (MQTT) (100), Average number of connection minutes for a device (0), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+        "status": null
+      },
+      {
+        "name": "HTTP",
+        "upfront": "0.00 USD",
+        "monthly": "0.11 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of devices (HTTP) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+        "status": null
+      },
+      {
+        "name": "LoRaWAN",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of devices (LoRaWAN) (1), Number of Shadow operations for a device (0), Average size of each record (1 KB), Number of Registry requests (0), Average size of each record (1 KB), Average number of rules triggered by a message (0), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:31.185Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=d20a4133c82dfaf18e529c244840521309fd4a0c",
+    "savedKey": "d20a4133c82dfaf18e529c244840521309fd4a0c",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=d20a4133c82dfaf18e529c244840521309fd4a0c",
+      "title": "axi-e2e W23 awsIoTCore children",
+      "monthly": "0.57 USD",
+      "upfront": "0.00 USD",
+      "annual": "6.84 USD",
+      "monthlyValue": 0.57,
+      "upfrontValue": 0,
+      "annualValue": 6.84,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 0.57,
+      "loadedEstimateId": "d20a4133c82dfaf18e529c244840521309fd4a0c",
+      "services": [
+        {
+          "name": "MQTT",
+          "upfront": "0.00 USD",
+          "monthly": "0.46 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of devices (MQTT) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+          "status": "-"
+        },
+        {
+          "name": "HTTP",
+          "upfront": "0.00 USD",
+          "monthly": "0.11 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of devices (HTTP) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+          "status": "-"
+        },
+        {
+          "name": "LoRaWAN",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of devices (LoRaWAN) (1), Average size of each record (1 KB), Average size of each record (1 KB), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:32.792Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 0.57,
+      "serviceRowsMonthly": 0.57,
+      "stateTotalMonthly": 0.57,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 awsIoTCore children",
+    "monthly": 0.57,
+    "upfront": 0,
+    "annual": 6.84,
+    "services": [
+      {
+        "name": "MQTT",
+        "monthly": 0.46,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of devices (MQTT) (100), Average number of connection minutes for a device (0), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+      },
+      {
+        "name": "HTTP",
+        "monthly": 0.11,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of devices (HTTP) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+      },
+      {
+        "name": "LoRaWAN",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of devices (LoRaWAN) (1), Number of Shadow operations for a device (0), Average size of each record (1 KB), Number of Registry requests (0), Average size of each record (1 KB), Average number of rules triggered by a message (0), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

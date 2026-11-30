@@ -1,0 +1,239 @@
+{
+  "estimate": "axi-e2e W23 amazonPolly children",
+  "specHash": "c6c00f0e6d0aae31",
+  "payloadHash": "b616ecbce2a57aae",
+  "url": "https://calculator.aws/#/estimate?id=08964836d7831f6d9e2329a6be8119f26ab017bf",
+  "savedKey": "08964836d7831f6d9e2329a6be8119f26ab017bf",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:18.024Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 15,
+    "upfront": 0,
+    "total12m": 180,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "neuralTextToSpeech",
+        "template": "pollyNSST",
+        "region": "us-east-1",
+        "monthly": 1.6,
+        "upfront": 0,
+        "summary": "Number of requests (Neural Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)"
+      },
+      {
+        "code": "standardTextToSpeechTts",
+        "template": "pollySST",
+        "region": "us-east-2",
+        "monthly": 0.4,
+        "upfront": 0,
+        "summary": "Number of requests (Standard Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)"
+      },
+      {
+        "code": "longFormTextToSpeech",
+        "template": "pollySST",
+        "region": "us-east-1",
+        "monthly": 10,
+        "upfront": 0,
+        "summary": "Number of requests (Long-form Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)"
+      },
+      {
+        "code": "generativeTextToSpeech",
+        "template": "pollyGen",
+        "region": "us-east-1",
+        "monthly": 3,
+        "upfront": 0,
+        "summary": "Number of requests (Generative Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "neuralTextToSpeech",
+        "monthly": 1.6,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "standardTextToSpeechTts",
+        "monthly": 0.4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "longFormTextToSpeech",
+        "monthly": 10,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "generativeTextToSpeech",
+        "monthly": 3,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 15,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=08964836d7831f6d9e2329a6be8119f26ab017bf",
+    "title": "axi-e2e W23 amazonPolly children",
+    "monthly": "15.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "180.00 USD",
+    "monthlyValue": 15,
+    "upfrontValue": 0,
+    "annualValue": 180,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "08964836d7831f6d9e2329a6be8119f26ab017bf",
+    "services": [
+      {
+        "name": "Neural Text-to-Speech",
+        "upfront": "0.00 USD",
+        "monthly": "1.60 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of requests (Neural Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+        "status": null
+      },
+      {
+        "name": "Standard Text-to-Speech",
+        "upfront": "0.00 USD",
+        "monthly": "0.40 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of requests (Standard Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+        "status": null
+      },
+      {
+        "name": "Long-form Text-to-Speech",
+        "upfront": "0.00 USD",
+        "monthly": "10.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of requests (Long-form Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+        "status": null
+      },
+      {
+        "name": "Generative Text-to-Speech",
+        "upfront": "0.00 USD",
+        "monthly": "3.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of requests (Generative Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:20.122Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=08964836d7831f6d9e2329a6be8119f26ab017bf",
+    "savedKey": "08964836d7831f6d9e2329a6be8119f26ab017bf",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=08964836d7831f6d9e2329a6be8119f26ab017bf",
+      "title": "axi-e2e W23 amazonPolly children",
+      "monthly": "15.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "180.00 USD",
+      "monthlyValue": 15,
+      "upfrontValue": 0,
+      "annualValue": 180,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 15,
+      "loadedEstimateId": "08964836d7831f6d9e2329a6be8119f26ab017bf",
+      "services": [
+        {
+          "name": "Neural Text-to-Speech",
+          "upfront": "0.00 USD",
+          "monthly": "1.60 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of requests (Neural Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+          "status": "-"
+        },
+        {
+          "name": "Standard Text-to-Speech",
+          "upfront": "0.00 USD",
+          "monthly": "0.40 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of requests (Standard Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+          "status": "-"
+        },
+        {
+          "name": "Long-form Text-to-Speech",
+          "upfront": "0.00 USD",
+          "monthly": "10.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of requests (Long-form Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+          "status": "-"
+        },
+        {
+          "name": "Generative Text-to-Speech",
+          "upfront": "0.00 USD",
+          "monthly": "3.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of requests (Generative Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:21.315Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 15,
+      "serviceRowsMonthly": 15,
+      "stateTotalMonthly": 15,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 amazonPolly children",
+    "monthly": 15,
+    "upfront": 0,
+    "annual": 180,
+    "services": [
+      {
+        "name": "Neural Text-to-Speech",
+        "monthly": 1.6,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of requests (Neural Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)"
+      },
+      {
+        "name": "Standard Text-to-Speech",
+        "monthly": 0.4,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of requests (Standard Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)"
+      },
+      {
+        "name": "Long-form Text-to-Speech",
+        "monthly": 10,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of requests (Long-form Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)"
+      },
+      {
+        "name": "Generative Text-to-Speech",
+        "monthly": 3,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of requests (Generative Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

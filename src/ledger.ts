@@ -704,6 +704,164 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "P3 slice A bundle, examples/prep-a-01.yaml; the ten rows price 190.00, 1.50, 0.04, 4,788.00, 80.00, 150.00, 0.01, 0.80, 0.01, and 300.00 monthly",
   },
+  {
+    id: "prep-b-01-slice-b-use1-use2",
+    service:
+      "appSyncApiCall + novaReel + rekognitionFaceLiveness + s3AccessGrants + justInTimeNodeAccess + textEmbeddings + titanTextEmbeddingsV2 + amazonQuickSightAnomalyDetection + webApps + awsSystemsManagerIncidentManager",
+    template: "one live default template per service",
+    region: "us-east-2 (Nova Reel, Face Liveness, and Titan Text Embeddings in us-east-1)",
+    fixture:
+      "1M AppSync requests, 10 Nova Reel videos, 1,000 face liveness checks, 100,000 S3 Access Grants requests, 100 managed node hours, 1M input tokens per embedding model, 1,000 QuickSight anomaly metrics, 2 web app units, and one Incident Manager response plan",
+    specPath: "examples/prep-b-01.yaml",
+    receiptPath: "receipts/prep-b-01.json",
+    expectedMonthlyCents: 76579,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "P3 slice B bundle, examples/prep-b-01.yaml; the ten rows price 4.00, 4.80, 15.00, 3.00, 1.37, 0.10, 0.02, 0.50, 730.00, and 7.00 monthly. Its first link could not be reused: the payload the engine builds now differs from the one posted before the harness fix (967ecd8c2542204b against f1d5e07307e04add), so the receipt comes from a fresh link",
+  },
+  {
+    id: "prep-c-02-backup-size-one-use2",
+    service:
+      "docDbBackup + neptuneBackup + redshiftBackup + fsxBackup + storageGatewayBackup + auroraBackup + s3Backup + ebsBackup",
+    template: "one live default backup template per service (dataSize plus warm retention)",
+    region: "us-east-2",
+    fixture:
+      "100 GB of primary data, 10% annual growth, 5% daily change, hourly/daily/weekly/monthly warm retention of 1 day, 7 days, 4 weeks, and 1 month, plus 30-day continuous retention and 1-month cold retention where the definition has them",
+    specPath: "examples/prep-c-02-backup-size-one.yaml",
+    receiptPath: "receipts/prep-c-02-backup-size-one.json",
+    expectedMonthlyCents: 32287,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "P3 slice C data-size backup bundle, examples/prep-c-02-backup-size-one.yaml; the eight rows price 78.41 DocumentDB, 78.41 Neptune, 85.87 Redshift, 16.95 FSx, 16.95 Storage Gateway, 3.34 Aurora, 24.83 S3, and 18.11 EBS monthly. Receipted from the link the flake left behind, with origin existing-link, so it cost no new publish",
+  },
+  {
+    id: "prep-c-17-bedrock-deepseek-use2",
+    service: "deepseek",
+    template: "DeepSeek",
+    region: "us-east-2",
+    fixture:
+      "DeepSeek model page at 10 requests per minute, 8 hours per day, 1,000 input and 500 output tokens per request",
+    specPath: "examples/prep-c-17-bedrock-deepseek.yaml",
+    receiptPath: "receipts/prep-c-17-bedrock-deepseek.json",
+    expectedMonthlyCents: 31536,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "P3 slice C solo estimate, examples/prep-c-17-bedrock-deepseek.yaml; Geo Cross Region Inference with On Demand standard pricing and two variant-mapping substitutions onto the bedrockfoundationmodels meters",
+  },
+  {
+    id: "prep-c-22-workflow2-use2",
+    service: "workflow2",
+    template: "abc",
+    region: "us-east-2",
+    fixture:
+      "Workload 2 model page at 10 requests per minute, 8 hours per day, 1,000 input and 500 output tokens per request",
+    specPath: "examples/prep-c-22-workflow2.yaml",
+    receiptPath: "receipts/prep-c-22-workflow2.json",
+    expectedMonthlyCents: 118800,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "P3 slice C solo estimate, examples/prep-c-22-workflow2.yaml; three variant-mapping substitutions resolve the lite input and output meters",
+  },
+  {
+    id: "w23-amazonBedrock-children-use1-use2",
+    service:
+      "ai21 + amazon + anthropic + cohere + deepseek + lumaAi + meta + mistral + openAi + qwen",
+    template: "one live default template per child",
+    region: "us-east-2 (AI21, Cohere, and Mistral in us-east-1)",
+    fixture:
+      "half 1 of 2 of the Bedrock child proof: 10 requests per minute at 1,000 input and 500 output tokens per child, with 100 requests per batch for Luma AI; the last three children are examples/w23-amazonBedrock-children-2.yaml",
+    specPath: "examples/w23-amazonBedrock-children.yaml",
+    receiptPath: "receipts/w23-amazonBedrock-children.json",
+    expectedMonthlyCents: 330552,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof, examples/w23-amazonBedrock-children.yaml; the estimate is split because the live page truncates a top-level estimate at 10 rows, and Luma AI stays 0.00 because its page has no metered request row at these inputs",
+  },
+  {
+    id: "w23-amazonBedrock-children-2-use2",
+    service: "stabilityAi + twelveLabs + writer",
+    template: "one live default template per child",
+    region: "us-east-2",
+    fixture:
+      "half 2 of 2 of the Bedrock child proof: Stability AI and TwelveLabs at their live defaults and Writer at 10 requests per minute with 1,000 input and 500 output tokens",
+    specPath: "examples/w23-amazonBedrock-children-2.yaml",
+    receiptPath: "receipts/w23-amazonBedrock-children-2.json",
+    expectedMonthlyCents: 108000,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof, examples/w23-amazonBedrock-children-2.yaml; carries the three children that do not fit beside the first ten, and Stability AI and TwelveLabs price 0.00 because their pages carry no metered request row at these inputs",
+  },
+  {
+    id: "w23-amazonPolly-children-use1-use2",
+    service:
+      "neuralTextToSpeech + standardTextToSpeechTts + longFormTextToSpeech + generativeTextToSpeech",
+    template: "pollyNSST + pollySST + pollySST + pollyGen",
+    region: "us-east-2 (Neural, Long-form, and Generative in us-east-1)",
+    fixture: "1,000 requests of 100 characters per month on each of the four TTS children",
+    specPath: "examples/w23-amazonPolly-children.yaml",
+    receiptPath: "receipts/w23-amazonPolly-children.json",
+    expectedMonthlyCents: 1500,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof, examples/w23-amazonPolly-children.yaml; the four rows price 1.60 Neural, 0.40 Standard, 10.00 Long-form, and 3.00 Generative monthly",
+  },
+  {
+    id: "w23-awsAppSync-children-use2",
+    service:
+      "appSyncApiCall + appSyncRealTime + appSyncCaching + appsyncDataTransfer + appSyncEventApi",
+    template:
+      "apiquerydatamodification + apiquerydatamodification + cacheSpeed + awsDatatransfer + appSyncEventAPI_calcs",
+    region: "us-east-2",
+    fixture:
+      "1M API requests, 1,000 real-time clients with 10,000 inbound and outbound messages, caching defaults, 1 TB outbound data transfer, and 1,000 AppSync Events clients with daily message counts",
+    specPath: "examples/w23-awsAppSync-children.yaml",
+    receiptPath: "receipts/w23-awsAppSync-children.json",
+    expectedMonthlyCents: 13858,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof, examples/w23-awsAppSync-children.yaml; the rows price 4.00, 0.86, 32.12, 92.16, and 9.44 monthly, and the 1 TB outbound row is why the editor recompute is the oracle",
+  },
+  {
+    id: "w23-awsProfessionalServices-children-use2",
+    service:
+      "proServeYear1Cost + proServeYear2Cost + proServeYear3Cost + proServeYear4Cost + proServeYear5Cost",
+    template:
+      "proServeYear1 + proServeYear2 + proServeYear3 + proServeYear4 + proServeYear5",
+    region: "us-east-2",
+    fixture: "one ProServe unit on each of the five service-year children",
+    specPath: "examples/w23-awsProfessionalServices-children.yaml",
+    receiptPath: "receipts/w23-awsProfessionalServices-children.json",
+    expectedMonthlyCents: 0,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof, examples/w23-awsProfessionalServices-children.yaml; each child's subtotal is a Year 1 to Year 5 costType of 16,652.00 and neither the native estimate nor the live editor sums a custom cost type into monthly or upfront, so both sides render 0.00 and the yearly figures are recorded here. This closes the w8 open question with agreement rather than a mismatch",
+  },
+  {
+    id: "w23-locationService-children-use2",
+    service:
+      "locationServiceMaps + locationServicePlaces + locationServiceRouting + locationServiceTracking + locationServiceGeofencing + locationServiceServiceResources",
+    template:
+      "MapsService + PlacesService + template_0 + TrackingService + GeofencingService + ServiceResourcesgService",
+    region: "us-east-2",
+    fixture:
+      "1,000 thousand map tiles and Places calls, 10 origins by 100 destinations with 1,000 thousand core route calls and routes, 1,000 thousand tracker positions, 1,000 thousand geofence events, and 1,000 thousand resource requests",
+    specPath: "examples/w23-locationService-children.yaml",
+    receiptPath: "receipts/w23-locationService-children.json",
+    expectedMonthlyCents: 65934000,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof, examples/w23-locationService-children.yaml; the rows price 575.00 Maps, 4,180.00 Places, 651,260.00 Routes, 1,142.50 Trackers, 2,172.50 Geofences, and 10.00 Service Resources monthly. The Routes total rests on a 650,000.00 RoutingConvert subtotal, and the live editor recompute returns the same 659,340.00, so the thousandPerMonth scaling is the calculator's own behaviour and the earlier scaling suspicion is dropped",
+  },
 ];
 
 /**

@@ -1,0 +1,201 @@
+{
+  "estimate": "axi-e2e W23 amazonBedrock children 2 of 2",
+  "specHash": "1ac2fcc76df25783",
+  "payloadHash": "8b8264969421eaeb",
+  "url": "https://calculator.aws/#/estimate?id=ed0bce1f5adf96545564a4479dfa5e9c9a066cab",
+  "savedKey": "ed0bce1f5adf96545564a4479dfa5e9c9a066cab",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:50.161Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 1080,
+    "upfront": 0,
+    "total12m": 12960,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "stabilityAi",
+        "template": "Stability AI",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (1)"
+      },
+      {
+        "code": "twelveLabs",
+        "template": "bedrockTwelve",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      },
+      {
+        "code": "writer",
+        "template": "writer",
+        "region": "us-east-2",
+        "monthly": 1080,
+        "upfront": 0,
+        "summary": "Location Selection (Geo-CRIS), Tier Selection (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "stabilityAi",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "twelveLabs",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "writer",
+        "monthly": 1080,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 1080,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=ed0bce1f5adf96545564a4479dfa5e9c9a066cab",
+    "title": "axi-e2e W23 amazonBedrock children 2 of 2",
+    "monthly": "1,080.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "12,960.00 USD",
+    "monthlyValue": 1080,
+    "upfrontValue": 0,
+    "annualValue": 12960,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "ed0bce1f5adf96545564a4479dfa5e9c9a066cab",
+    "services": [
+      {
+        "name": "StabilityAI",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (1)",
+        "status": null
+      },
+      {
+        "name": "TwelveLabs",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "-",
+        "status": null
+      },
+      {
+        "name": "Writer",
+        "upfront": "0.00 USD",
+        "monthly": "1,080.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Location Selection (Geo-CRIS), Tier Selection (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:52.353Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=ed0bce1f5adf96545564a4479dfa5e9c9a066cab",
+    "savedKey": "ed0bce1f5adf96545564a4479dfa5e9c9a066cab",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=ed0bce1f5adf96545564a4479dfa5e9c9a066cab",
+      "title": "axi-e2e W23 amazonBedrock children 2 of 2",
+      "monthly": "1,080.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "12,960.00 USD",
+      "monthlyValue": 1080,
+      "upfrontValue": 0,
+      "annualValue": 12960,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 1080,
+      "loadedEstimateId": "ed0bce1f5adf96545564a4479dfa5e9c9a066cab",
+      "services": [
+        {
+          "name": "StabilityAI",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (1)",
+          "status": "-"
+        },
+        {
+          "name": "TwelveLabs",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "-"
+        },
+        {
+          "name": "Writer",
+          "upfront": "0.00 USD",
+          "monthly": "1,080.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Location Selection (Geo-CRIS), Tier Selection (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:53.481Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 1080,
+      "serviceRowsMonthly": 1080,
+      "stateTotalMonthly": 1080,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 amazonBedrock children 2 of 2",
+    "monthly": 1080,
+    "upfront": 0,
+    "annual": 12960,
+    "services": [
+      {
+        "name": "StabilityAI",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (1)"
+      },
+      {
+        "name": "TwelveLabs",
+        "monthly": 0,
+        "region": "US East (Ohio)"
+      },
+      {
+        "name": "Writer",
+        "monthly": 1080,
+        "region": "US East (Ohio)",
+        "configSummary": "Location Selection (Geo-CRIS), Tier Selection (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

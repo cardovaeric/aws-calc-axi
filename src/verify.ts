@@ -28,6 +28,13 @@ export interface RenderedEstimate {
   estimateDate: string | null;
   banner: string | null;
   readOnlyNotice: boolean;
+  /**
+   * The estimate's own total from the running app state (the redux `totalCost`),
+   * read from the React tree after `Update estimate`. It is evidence that a
+   * banner number and the rows it should sum disagree. Null when the walk finds
+   * no estimate object (for example on the read-only page).
+   */
+  stateTotalMonthly?: number | null;
   services: ServiceRow[];
   groups: RenderedGroup[];
   supportRow: ServiceRow | null;
@@ -83,8 +90,10 @@ function runBrowser(
   };
 }
 
-const EXTRACTION = String.raw`
+function extractionScript(includeStateTotal: boolean): string {
+  return String.raw`
 (() => {
+  const INCLUDE_STATE_TOTAL = ${includeStateTotal ? "true" : "false"};
   const text = (el) => (el ? (el.textContent || "").trim() : null);
   const money = (el) => {
     if (!el) return null;
@@ -137,6 +146,49 @@ const EXTRACTION = String.raw`
     parent: el.hasAttribute("data-parent-group"),
   }));
   const supportRow = services.find((row) => /Support/i.test(row.name || "")) || null;
+  const stateTotalMonthly = (() => {
+    if (!INCLUDE_STATE_TOTAL) return null;
+    try {
+      const container = Array.from(document.querySelectorAll("*")).find((el) =>
+        Object.keys(el).some((key) => key.startsWith("__reactContainer$"))
+      );
+      if (!container) return null;
+      const rootKey = Object.keys(container).find((key) => key.startsWith("__reactContainer$"));
+      if (!rootKey) return null;
+      const seen = new Set();
+      const visited = new Set();
+      const stack = [container[rootKey]];
+      let count = 0;
+      const scan = (value, depth) => {
+        if (!value || typeof value !== "object" || depth > 5 || visited.has(value)) return null;
+        visited.add(value);
+        if (value.totalCost && typeof value.totalCost === "object" && value.services) {
+          return value.totalCost;
+        }
+        for (const key of Object.keys(value)) {
+          if (key === "return" || key === "child" || key === "sibling" || key === "stateNode") continue;
+          const found = scan(value[key], depth + 1);
+          if (found) return found;
+        }
+        return null;
+      };
+      while (stack.length > 0 && count < 5000) {
+        const node = stack.pop();
+        if (!node || seen.has(node)) continue;
+        seen.add(node);
+        count += 1;
+        for (const slot of [node.memoizedProps, node.memoizedState]) {
+          const total = scan(slot, 0);
+          if (total) return typeof total.monthly === "number" ? total.monthly : null;
+        }
+        if (node.child) stack.push(node.child);
+        if (node.sibling) stack.push(node.sibling);
+      }
+    } catch (error) {
+      return null;
+    }
+    return null;
+  })();
   return JSON.stringify({
     title: text(document.querySelector("#current-group-label h1")) || text(document.querySelector("h1")),
     monthly: text(document.querySelector("[data-monthly-cost]")),
@@ -148,6 +200,7 @@ const EXTRACTION = String.raw`
     estimateDate: text(document.querySelector("#estimate-date")),
     banner: updatedMatch ? updatedMatch[0] : text(bannerEl),
     readOnlyNotice: /This is a read only document/.test(bodyText),
+    stateTotalMonthly,
     services,
     groups,
     supportRow,
@@ -155,9 +208,14 @@ const EXTRACTION = String.raw`
   });
 })()
 `;
+}
 
 function readSnapshot(url: string, options: VerifyOptions): RenderedEstimate {
-  const evaluated = runBrowser(["eval", "--json", "--stdin"], options, EXTRACTION);
+  const evaluated = runBrowser(
+    ["eval", "--json", "--stdin"],
+    options,
+    extractionScript(options.recompute === true)
+  );
   if (evaluated.status !== 0) {
     throw new BrowserError(`eval on ${url}`, evaluated.stderr || evaluated.stdout);
   }

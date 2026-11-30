@@ -1,0 +1,35 @@
+# W23 selector child proof: amazonChime.
+# One estimate carrying 2 of the selector's 2 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 amazonChime children
+currency: USD
+locale: en_US
+services:
+  - code: chimeCostAnalysis
+    region: us-east-1
+    set:
+      numberOfUsers: 100
+      percentUsers5PlusDaysPerMonth: 20
+      percentUsers4DaysPerMonth: 20
+      percentUsers3DaysPerMonth: 20
+      percentUsers2DaysPerMonth: 20
+      percentUsers1DaysPerMonth: 10
+      percentUsers0DayPerMonth: 10
+      numberOfUSTollFreeAudioConfMins: 1000
+      numberOfUSTollAudioConfMins: 1000
+      columnFormIPM_inbound_TollFree:
+        Country: United States of America
+      columnFormIPM_inbound:
+        Country: United States of America
+  - code: chimeBusinessCallingAnalysis
+    region: us-east-1
+    set:
+      numberOfPhoneNumbersForBusinessCalling: 10
+      numberOfInboundUSAudioMinsForBusinessCalling: 1000
+      numberOfOutboundUSAudioMinsForBusinessCalling: 1000
+      NumberOfUSTextMessagesSent: 1000
+      columnFormIPM_Outbound:
+        ToCountry: United States of America
+      columnFormIPM_send_text:
+        ToCountry: United States of America

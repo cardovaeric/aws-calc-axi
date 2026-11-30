@@ -1,0 +1,20 @@
+# W23 blocked child: s3OneZoneInfrequentAccess (selector amazonSimpleStorageServiceGroup).
+# The engine refuses this child today. Reproduce with:
+#   node bin/aws-calc-axi.js cost examples/w23-blocked-s3OneZoneInfrequentAccess.yaml --full
+# The reason is recorded in analysis/PREPARED_CHILDREN.json.
+name: axi-e2e W23 blocked s3OneZoneInfrequentAccess
+currency: USD
+locale: en_US
+services:
+  - code: s3OneZoneInfrequentAccess
+    region: us-east-2
+    set:
+      s3OneZoneIAStorageSize:
+        value: 100
+        unit: gb|month
+      s3OneZoneIAPutRequests: 1000
+      s3OneZoneIaGetRequests: 10000
+      s3OneZoneIaLifecycleTransitionRequests: 100
+      s3OneZoneIaDataRetrievals:
+        value: 10
+        unit: gb|month

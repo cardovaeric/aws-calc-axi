@@ -1,0 +1,177 @@
+# W23 selector child proof: amazonSimpleStorageServiceGroup.
+# One estimate carrying 13 of the selector's 16 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+# Excluded because the engine cannot price them today: amazonS3IntelligentTiering, amazonS3StandardInfrequentAccess, s3OneZoneInfrequentAccess.
+# Each has its own repro fixture and a reason in analysis/PREPARED_CHILDREN.json.
+name: axi-e2e W23 amazonSimpleStorageServiceGroup children
+currency: USD
+locale: en_US
+services:
+  - code: amazonS3Standard
+    region: us-east-2
+    set:
+      s3StandardStorageSize:
+        value: 100
+        unit: gb|month
+      s3StandardPutRequests: 100
+      s3StandardGetRequests: 100
+      s3StandardDataReturnedSize:
+        value: 100
+        unit: gb|month
+      s3StandardDataScannedSize:
+        value: 100
+        unit: gb|month
+  - code: amazonS3Glacier
+    region: us-east-2
+    set:
+      s3GlacierStorage:
+        value: 100
+        unit: gb|month
+      s3GlacierProvisionedCapacityUnits: "0"
+      s3GlacierPutRequests: 1000
+      s3GlacierLifecycleTransitions: 100
+      s3GlacierDataRetrievalRequestsStandard: 10
+      s3GlacierDataRetrievalRequestsExpedited: 10
+      s3GlacierDataRetrievalRequestsBulk: 10
+      s3GlacierDataRetrievalsStandard:
+        value: 10
+        unit: gb|month
+      s3GlacierDataRetrievalsExpedited:
+        value: 10
+        unit: gb|month
+      s3GlacierDataRetrievalsBulk:
+        value: 10
+        unit: gb|month
+  - code: amazonS3GlacierDeepArhive
+    region: us-east-2
+    set:
+      s3GlacierDeepArchiveStorageSize:
+        value: 100
+        unit: gb|month
+      s3GlacierDeepArchivePutRequests: 1000
+      s3GlacierDeepArchiveLifecycleTransitions: 100
+      s3GlacierDeepArchiveRestoreRequestsStandard: 10
+      s3GlacierDeepArchiveRestoreRequestsBulk: 10
+      s3GlacierDeepArchiveDataRetrievalsStandard:
+        value: 10
+        unit: gb|month
+      s3GlacierDeepArchiveDataRetrievalsBulk:
+        value: 10
+        unit: gb|month
+  - code: amazonS3StorageManagement
+    region: us-east-2
+    set:
+      S3StorageLensObjects:
+        value: 1
+        unit: perMonth
+      S3BatchJobs:
+        value: 10
+        unit: perMonth
+      S3BatchOperationsObjects:
+        value: 1
+        unit: perMonth
+      dataEncrypted:
+        value: 100
+        unit: gb|NA
+      s3Inventory:
+        value: 1
+        unit: perMonth
+      s3Analytics:
+        value: 1
+        unit: perMonth
+      s3ObjectTagging:
+        value: 1000
+        unit: perMonth
+      metadataExistingObjects: 1000
+      metadataUpdatePercent: 10
+  - code: s3Annotations
+    region: us-east-2
+    set:
+      annotationsStored: 1000000
+      annotationsAvgSizeKB:
+        value: 4
+        unit: kb|NA
+  - code: s3Vector
+    region: us-east-2
+    set:
+      number_of_indexes: 1
+      number_of_vectors: 1000000
+      number_of_queries:
+        value: 100000
+        unit: perMonth
+  - code: s3ObjectLambda
+    region: us-east-2
+    set:
+      GET_requests_from_S3_Object_Lambda: 100000
+      durationOfEachRequest_s3: 100
+      sizeOfMemoryAllocated_s3:
+        value: 1
+        unit: gb|NA
+      Size_of_data_returned_by_Lambda_function:
+        value: 100
+        unit: kb|NA
+  - code: s3GlacierInstantRetrieval
+    region: us-east-2
+    set:
+      s3GIRStorageSize:
+        value: 100
+        unit: gb|month
+      s3GIRPutRequests: 1000
+      s3GIRGetRequests: 10000
+      s3GIRLifecycleTransitionRequests: 100
+      s3GIRDataRetrievals:
+        value: 10
+        unit: gb|month
+  - code: awsS3DataTransfer
+    region: us-east-2
+    set:
+      dataTransfer:
+        value:
+          - entryType: OUTBOUND
+            value: 1
+            unit: tb_month
+            toRegion: External
+  - code: s3ExpressOneZone
+    region: us-east-2
+    set:
+      s3expressonezoneSize:
+        value: 100
+        unit: gb|month
+      s3ExpressonePutRequests: 100
+      s3ExpressoneGetRequests: 100
+      s3ExpressPUTSize:
+        value: 100
+        unit: kb|NA
+      s3ExpressGETSize:
+        value: 100
+        unit: kb|NA
+  - code: s3AccessGrants
+    region: us-east-2
+    set:
+      numberofrequests_S3: 1000000
+  - code: s3Files
+    region: us-east-2
+  - code: s3Tables
+    region: us-east-2
+    set:
+      s3TablesStdStorage:
+        value: 100
+        unit: gb|month
+      s3TablesIntStorage:
+        value: 10
+        unit: gb|month
+      s3TablesStdTier1Requests: 1000
+      s3TablesStdTier2Requests: 10000
+      s3TablesIntTier1Requests: 100
+      s3TablesIntTier2Requests: 1000
+      s3TablesMonitoredObjects: 1000
+      s3TablesCompactedObjects: 100
+      s3TablesProcessedBytes:
+        value: 10
+        unit: gb|NA
+      s3TablesSortCompactedObjects: 50
+      s3TablesSortProcessedBytes:
+        value: 5
+        unit: gb|NA
+      s3TablesReplicationUpdates: 10

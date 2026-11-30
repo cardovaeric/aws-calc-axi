@@ -1,0 +1,5240 @@
+{
+ "slice": "W23 selector children (second pass)",
+ "preparedAt": "2026-11-30T07:33:53.000Z",
+ "base": "main a79ca78 (Merge the substituted:N reading guide)",
+ "branch": "cardovaeric/w23-selector-children",
+ "publishNote": "Nothing here is published. The daily publish budget is 25 of 25 until 00:00 UTC, so no receipt and no ledger row is written. Every number is this repo's native engine, from `node bin/aws-calc-axi.js cost <fixture> --full --offline`.",
+ "howToReproduce": "node bin/aws-calc-axi.js cost examples/w23-<selector>-children.yaml --full --offline",
+ "regionPolicy": "us-east-2 unless the child only prices elsewhere. Children moved to us-east-1: ai21, amazonQuickSightReadersAuthorsSpice, awsIoTCoreHttp, awsIoTCoreMqtt, chimeBusinessCallingAnalysis, chimeCostAnalysis, cohere, generativeTextToSpeech, longFormTextToSpeech, mistral, neuralTextToSpeech, rekognitionStreamingVideoEvents, snowballEdgeComputeOptimizedWithEc2ComputeInstances, snowballEdgeStorageOptimized210TbDataTransferOnly. The selector is priced in one region per child because a selector estimate prices its children in the selected region; a child that only has a meter in us-east-1 is published in us-east-1, exactly as PREPARED_c did.",
+ "shape": "One estimate per selector. Every served child is its own top-level service row, the shape that already rendered and verified for W10 selector children (receipts/p1-w10-selector-children.json). That keeps one row per child, so cost --full reports each child's own monthly and upfront and attributes substitutions per child. Children the engine cannot price are split into their own blocked repro fixture so the rest of the selector still prices.",
+ "counts": {
+  "selectors": 22,
+  "servedChildren": 134,
+  "pricedChildren": 131,
+  "cannotPriceChildren": 3,
+  "substitutedChildren": 14,
+  "zeroRowChildren": 11,
+  "fixtures": 25
+ },
+ "phantomChildren": [],
+ "phantomCheck": "Checked every declared child against the live catalog manifest (`loadCatalog`, offline cache of calculator.aws/data/awsServices.json): all 134 declared children are manifest entries and each selectors manifest template list equals its definition subServices list exactly. No phantom or unserved child in this set, unlike Amazon WorkSpaces (2 of 6 declared children absent from the manifest).",
+ "selectors": {
+  "awsBackup": {
+   "priority": "P2",
+   "declared": 15,
+   "served": 15,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 15",
+   "selectorProvedAfter": "15 of 15",
+   "fixture": "examples/w23-awsBackup-children.yaml",
+   "estimate": {
+    "monthly": 3863.33,
+    "upfront": 0.0,
+    "total12m": 46359.96
+   },
+   "counts": {
+    "priced": 15,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 15 children price with no substitutions. Largest rows: backupDynamoDb and auroraDsqlBackup (1362.98 each, cold plans included) and sapHanaBackup (569.64).",
+   "code": "awsBackup",
+   "children": {
+    "amazonEfsBackup": {
+     "region": "us-east-2",
+     "template": "efsBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 44.92,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      },
+      "hourlyPlansColdDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "dailyPlansColdDays": {
+       "value": 90,
+       "unit": "day"
+      },
+      "weeklyPlansColdDays": {
+       "value": 12,
+       "unit": "week"
+      },
+      "monthlyPlansColdDays": {
+       "value": 3,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-03-backup-size-two.yaml",
+      "monthly": 44.92,
+      "upfront": 0
+     },
+     "code": "amazonEfsBackup"
+    },
+    "vMwareBackup": {
+     "region": "us-east-2",
+     "template": "vmwareBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 44.95,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      },
+      "hourlyPlansColdDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "dailyPlansColdDays": {
+       "value": 90,
+       "unit": "day"
+      },
+      "weeklyPlansColdDays": {
+       "value": 12,
+       "unit": "week"
+      },
+      "monthlyPlansColdDays": {
+       "value": 3,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-03-backup-size-two.yaml",
+      "monthly": 44.95,
+      "upfront": 0
+     },
+     "code": "vMwareBackup"
+    },
+    "timestreamBackup": {
+     "region": "us-east-2",
+     "template": "TsBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 117.83,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      },
+      "hourlyPlansColdDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "dailyPlansColdDays": {
+       "value": 90,
+       "unit": "day"
+      },
+      "weeklyPlansColdDays": {
+       "value": 12,
+       "unit": "week"
+      },
+      "monthlyPlansColdDays": {
+       "value": 3,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-03-backup-size-two.yaml",
+      "monthly": 117.83,
+      "upfront": 0
+     },
+     "code": "timestreamBackup"
+    },
+    "storageGatewayBackup": {
+     "region": "us-east-2",
+     "template": "sgwBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 16.95,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-02-backup-size-one.yaml",
+      "monthly": 16.95,
+      "upfront": 0
+     },
+     "code": "storageGatewayBackup"
+    },
+    "fsxBackup": {
+     "region": "us-east-2",
+     "template": "fsxBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 16.95,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-02-backup-size-one.yaml",
+      "monthly": 16.95,
+      "upfront": 0
+     },
+     "code": "fsxBackup"
+    },
+    "s3Backup": {
+     "region": "us-east-2",
+     "template": "sssBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 24.83,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "Continuous_backups_warm_retention_period": {
+       "value": 30,
+       "unit": "day"
+      },
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-02-backup-size-one.yaml",
+      "monthly": 24.83,
+      "upfront": 0
+     },
+     "code": "s3Backup"
+    },
+    "redshiftBackup": {
+     "region": "us-east-2",
+     "template": "redshiftBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 85.87,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-02-backup-size-one.yaml",
+      "monthly": 85.87,
+      "upfront": 0
+     },
+     "code": "redshiftBackup"
+    },
+    "rdsBackup": {
+     "region": "us-east-2",
+     "template": "rdsBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 37.16,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "Continuous_backups_warm_retention_period": {
+       "value": 30,
+       "unit": "day"
+      },
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-03-backup-size-two.yaml",
+      "monthly": 37.16,
+      "upfront": 0
+     },
+     "code": "rdsBackup"
+    },
+    "ebsBackup": {
+     "region": "us-east-2",
+     "template": "ebsBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 18.11,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      },
+      "monthlyPlansColdDays": {
+       "value": 1,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Monthly backups cold retention period (1 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-02-backup-size-one.yaml",
+      "monthly": 18.11,
+      "upfront": 0
+     },
+     "code": "ebsBackup"
+    },
+    "backupDynamoDb": {
+     "region": "us-east-2",
+     "template": "ddbBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 1362.98,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      },
+      "hourlyPlansColdDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "dailyPlansColdDays": {
+       "value": 90,
+       "unit": "day"
+      },
+      "weeklyPlansColdDays": {
+       "value": 12,
+       "unit": "week"
+      },
+      "monthlyPlansColdDays": {
+       "value": 3,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-03-backup-size-two.yaml",
+      "monthly": 1362.98,
+      "upfront": 0
+     },
+     "code": "backupDynamoDb"
+    },
+    "auroraBackup": {
+     "region": "us-east-2",
+     "template": "AuroraBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 3.34,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "Continuous_backups_warm_retention_period": {
+       "value": 30,
+       "unit": "day"
+      },
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-02-backup-size-one.yaml",
+      "monthly": 3.34,
+      "upfront": 0
+     },
+     "code": "auroraBackup"
+    },
+    "neptuneBackup": {
+     "region": "us-east-2",
+     "template": "neptuneBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 78.41,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-02-backup-size-one.yaml",
+      "monthly": 78.41,
+      "upfront": 0
+     },
+     "code": "neptuneBackup"
+    },
+    "docDbBackup": {
+     "region": "us-east-2",
+     "template": "docdbBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 78.41,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-02-backup-size-one.yaml",
+      "monthly": 78.41,
+      "upfront": 0
+     },
+     "code": "docDbBackup"
+    },
+    "sapHanaBackup": {
+     "region": "us-east-2",
+     "template": "saphanaBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 569.64,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "Continuous_backups_warm_retention_period": {
+       "value": 30,
+       "unit": "day"
+      },
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      },
+      "hourlyPlansColdDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "dailyPlansColdDays": {
+       "value": 90,
+       "unit": "day"
+      },
+      "weeklyPlansColdDays": {
+       "value": 12,
+       "unit": "week"
+      },
+      "monthlyPlansColdDays": {
+       "value": 3,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-03-backup-size-two.yaml",
+      "monthly": 569.64,
+      "upfront": 0
+     },
+     "code": "sapHanaBackup"
+    },
+    "auroraDsqlBackup": {
+     "region": "us-east-2",
+     "template": "ddbBackup",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 1362.98,
+     "upfront": 0.0,
+     "overrides": {
+      "dataSize": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "annualGrowthOfPrimaryUsage": 10,
+      "dailyChangeOfPrimaryUsage": 5,
+      "hourlyPlansWarmDays": {
+       "value": 1,
+       "unit": "day"
+      },
+      "dailyPlansWarmDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "weeklyPlansWarmDays": {
+       "value": 4,
+       "unit": "week"
+      },
+      "monthlyPlansWarmDays": {
+       "value": 1,
+       "unit": "month"
+      },
+      "hourlyPlansColdDays": {
+       "value": 7,
+       "unit": "day"
+      },
+      "dailyPlansColdDays": {
+       "value": 90,
+       "unit": "day"
+      },
+      "weeklyPlansColdDays": {
+       "value": 12,
+       "unit": "week"
+      },
+      "monthlyPlansColdDays": {
+       "value": 3,
+       "unit": "month"
+      }
+     },
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+     "fixture": "examples/w23-awsBackup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-03-backup-size-two.yaml",
+      "monthly": 1362.98,
+      "upfront": 0
+     },
+     "code": "auroraDsqlBackup"
+    }
+   },
+   "declaredChildren": [
+    "amazonEfsBackup",
+    "vMwareBackup",
+    "timestreamBackup",
+    "storageGatewayBackup",
+    "fsxBackup",
+    "s3Backup",
+    "redshiftBackup",
+    "rdsBackup",
+    "ebsBackup",
+    "backupDynamoDb",
+    "auroraBackup",
+    "neptuneBackup",
+    "docDbBackup",
+    "sapHanaBackup",
+    "auroraDsqlBackup"
+   ],
+   "servedChildren": [
+    "amazonEfsBackup",
+    "vMwareBackup",
+    "timestreamBackup",
+    "storageGatewayBackup",
+    "fsxBackup",
+    "s3Backup",
+    "redshiftBackup",
+    "rdsBackup",
+    "ebsBackup",
+    "backupDynamoDb",
+    "auroraBackup",
+    "neptuneBackup",
+    "docDbBackup",
+    "sapHanaBackup",
+    "auroraDsqlBackup"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 15,
+    "definitionSubServices": 15,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "amazonSimpleStorageServiceGroup": {
+   "priority": "P2",
+   "declared": 16,
+   "served": 16,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 2,
+   "selectorProvedBefore": "2 of 16",
+   "selectorProvedAfter": "13 of 16",
+   "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+   "estimate": {
+    "monthly": 154.83,
+    "upfront": 0.8,
+    "total12m": 1858.76
+   },
+   "counts": {
+    "priced": 13,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 3
+   },
+   "notes": "13 of 16 price. The three infrequent-access classes cannot price (finding P-1). amazonS3Standard and amazonS3Glacier already hold receipts; the other 11 priced children would take the selector to 13 of 16, not 16 of 16.",
+   "code": "amazonSimpleStorageServiceGroup",
+   "children": {
+    "amazonS3Standard": {
+     "region": "us-east-2",
+     "template": "s3Standard",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 2.57,
+     "upfront": 0.0,
+     "overrides": {
+      "s3StandardStorageSize": {
+       "value": 100,
+       "unit": "gb|month"
+      },
+      "s3StandardPutRequests": 100,
+      "s3StandardGetRequests": 100,
+      "s3StandardDataReturnedSize": {
+       "value": 100,
+       "unit": "gb|month"
+      },
+      "s3StandardDataScannedSize": {
+       "value": 100,
+       "unit": "gb|month"
+      }
+     },
+     "summary": "S3 Standard storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Standard (100), GET, SELECT, and all other requests from S3 Standard (100), Data returned by S3 Select (100 GB per month), Data scanned by S3 Select (100 GB per month)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "code": "amazonS3Standard"
+    },
+    "amazonS3IntelligentTiering": {
+     "region": "us-east-2",
+     "status": "cannot-price",
+     "runtime": "missing-price",
+     "reason": "missing-price: the definition carries an unconditional legacy pricing component (\"..._generated_3_old\") whose composed meter \"Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests\" is not a key in the s3-intelligent-tiering price map; the current per-service lifecycle meter is a sibling component, so the engine has no live-matching zero reason to substitute.",
+     "overrides": {
+      "s3IntStorage": {
+       "value": 100,
+       "unit": "gb|month"
+      },
+      "s3FreqPercentStorageAccessed": 80,
+      "s3IntPercentStorageNotAccessed": 10,
+      "s3ArchivePercentStorageInstantAccessed": 5,
+      "s3ArchivePercentStorageAccessed": 3,
+      "s3DeepArchivePercentStorageAccessed": 2,
+      "s3IntPutRequests": 1000,
+      "s3IntGetRequests": 10000,
+      "s3IntLifecycleTransitionRequests": 100
+     },
+     "fixture": "examples/w23-blocked-amazonS3IntelligentTiering.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-04-s3-classes.yaml",
+      "monthly": 2.02,
+      "upfront": 0
+     },
+     "code": "amazonS3IntelligentTiering",
+     "error": "no price for metered unit \"Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests\" in US East (Ohio) (mapping definition \"s3-intelligent-tiering\"); component \"s3IntelligentTiering_generated_24_old\" in amazonS3IntelligentTiering/s3IntelligentTiering requires it"
+    },
+    "amazonS3StandardInfrequentAccess": {
+     "region": "us-east-2",
+     "status": "cannot-price",
+     "runtime": "missing-price",
+     "reason": "missing-price: same legacy \"..._generated_3_old\" composed meter, not a key in the s3-standard-infrequent price map. The current per-service meter \"Lifecycle Transition Requests into Standard Infrequent Access per Requests\" exists, so this is a stale-name line rather than absent price data.",
+     "overrides": {
+      "s3IaStorageSize": {
+       "value": 100,
+       "unit": "gb|month"
+      },
+      "s3IaPutRequests": 1000,
+      "s3IaGetRequests": 10000,
+      "s3IaLifecycleTransitionRequests": 100,
+      "s3IaDataRetrievalsSize": {
+       "value": 10,
+       "unit": "gb|month"
+      }
+     },
+     "fixture": "examples/w23-blocked-amazonS3StandardInfrequentAccess.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-04-s3-classes.yaml",
+      "monthly": 1.37,
+      "upfront": 0
+     },
+     "code": "amazonS3StandardInfrequentAccess",
+     "error": "no price for metered unit \"Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests\" in US East (Ohio) (mapping definition \"s3-standard-infrequent\"); component \"s3StandardInfrequentAccess_generated_3_old\" in amazonS3StandardInfrequentAccess/s3StandardInfrequentAccess requires it"
+    },
+    "amazonS3Glacier": {
+     "region": "us-east-2",
+     "template": "S3Glacier",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.9,
+     "upfront": 0.0,
+     "overrides": {
+      "s3GlacierStorage": {
+       "value": 100,
+       "unit": "gb|month"
+      },
+      "s3GlacierProvisionedCapacityUnits": "0",
+      "s3GlacierPutRequests": 1000,
+      "s3GlacierLifecycleTransitions": 100,
+      "s3GlacierDataRetrievalRequestsStandard": 10,
+      "s3GlacierDataRetrievalRequestsExpedited": 10,
+      "s3GlacierDataRetrievalRequestsBulk": 10,
+      "s3GlacierDataRetrievalsStandard": {
+       "value": 10,
+       "unit": "gb|month"
+      },
+      "s3GlacierDataRetrievalsExpedited": {
+       "value": 10,
+       "unit": "gb|month"
+      },
+      "s3GlacierDataRetrievalsBulk": {
+       "value": 10,
+       "unit": "gb|month"
+      }
+     },
+     "summary": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Restore requests (Expedited) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Expedited) (10 GB per month), Data retrievals (Bulk) (10 GB per month), Provisioned Capacity Units (0)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-04-s3-classes.yaml",
+      "monthly": 0.9,
+      "upfront": 0
+     },
+     "code": "amazonS3Glacier"
+    },
+    "amazonS3GlacierDeepArhive": {
+     "region": "us-east-2",
+     "template": "s3GlacierDeepArhive",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.38,
+     "upfront": 0.0,
+     "overrides": {
+      "s3GlacierDeepArchiveStorageSize": {
+       "value": 100,
+       "unit": "gb|month"
+      },
+      "s3GlacierDeepArchivePutRequests": 1000,
+      "s3GlacierDeepArchiveLifecycleTransitions": 100,
+      "s3GlacierDeepArchiveRestoreRequestsStandard": 10,
+      "s3GlacierDeepArchiveRestoreRequestsBulk": 10,
+      "s3GlacierDeepArchiveDataRetrievalsStandard": {
+       "value": 10,
+       "unit": "gb|month"
+      },
+      "s3GlacierDeepArchiveDataRetrievalsBulk": {
+       "value": 10,
+       "unit": "gb|month"
+      }
+     },
+     "summary": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Bulk) (10 GB per month)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-04-s3-classes.yaml",
+      "monthly": 0.38,
+      "upfront": 0
+     },
+     "code": "amazonS3GlacierDeepArhive"
+    },
+    "amazonS3StorageManagement": {
+     "region": "us-east-2",
+     "template": "s3StorageManagementFeatures",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 4.75,
+     "upfront": 0.0,
+     "overrides": {
+      "S3StorageLensObjects": {
+       "value": 1,
+       "unit": "perMonth"
+      },
+      "S3BatchJobs": {
+       "value": 10,
+       "unit": "perMonth"
+      },
+      "S3BatchOperationsObjects": {
+       "value": 1,
+       "unit": "perMonth"
+      },
+      "dataEncrypted": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "s3Inventory": {
+       "value": 1,
+       "unit": "perMonth"
+      },
+      "s3Analytics": {
+       "value": 1,
+       "unit": "perMonth"
+      },
+      "s3ObjectTagging": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "metadataExistingObjects": 1000,
+      "metadataUpdatePercent": 10
+     },
+     "summary": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (2 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-04-s3-classes.yaml",
+      "monthly": 4.75,
+      "upfront": 0
+     },
+     "code": "amazonS3StorageManagement"
+    },
+    "s3Annotations": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 7.09,
+     "upfront": 0.0,
+     "overrides": {
+      "annotationsStored": 1000000,
+      "annotationsAvgSizeKB": {
+       "value": 4,
+       "unit": "kb|NA"
+      }
+     },
+     "summary": "Number of annotations stored per month (1000000), Average annotation size (4 KB), Enable Annotations Table (No)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-04-s3-classes.yaml",
+      "monthly": 0.01,
+      "upfront": 0
+     },
+     "code": "s3Annotations"
+    },
+    "s3OneZoneInfrequentAccess": {
+     "region": "us-east-2",
+     "status": "cannot-price",
+     "runtime": "missing-price",
+     "reason": "missing-price: same legacy \"..._generated_3_old\" composed meter, not a key in the s3-onezone-infrequent price map.",
+     "overrides": {
+      "s3OneZoneIAStorageSize": {
+       "value": 100,
+       "unit": "gb|month"
+      },
+      "s3OneZoneIAPutRequests": 1000,
+      "s3OneZoneIaGetRequests": 10000,
+      "s3OneZoneIaLifecycleTransitionRequests": 100,
+      "s3OneZoneIaDataRetrievals": {
+       "value": 10,
+       "unit": "gb|month"
+      }
+     },
+     "fixture": "examples/w23-blocked-s3OneZoneInfrequentAccess.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-04-s3-classes.yaml",
+      "monthly": 1.12,
+      "upfront": 0
+     },
+     "code": "s3OneZoneInfrequentAccess",
+     "error": "no price for metered unit \"Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests\" in US East (Ohio) (mapping definition \"s3-onezone-infrequent\"); component \"s3OneZoneInfrequentAccess_generated_3_old\" in s3OneZoneInfrequentAccess/s3OneZoneInfrequentAccess requires it"
+    },
+    "s3Vector": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 1.48,
+     "upfront": 0.8,
+     "overrides": {
+      "number_of_indexes": 1,
+      "number_of_vectors": 1000000,
+      "number_of_queries": {
+       "value": 100000,
+       "unit": "perMonth"
+      }
+     },
+     "summary": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (0 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.167), Total number of queries per month (across all indexes) (100000 per month)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-04-s3-classes.yaml",
+      "monthly": 1.48,
+      "upfront": 0.8
+     },
+     "code": "s3Vector"
+    },
+    "s3ObjectLambda": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.27,
+     "upfront": 0.0,
+     "overrides": {
+      "GET_requests_from_S3_Object_Lambda": 100000,
+      "durationOfEachRequest_s3": 100,
+      "sizeOfMemoryAllocated_s3": {
+       "value": 1,
+       "unit": "gb|NA"
+      },
+      "Size_of_data_returned_by_Lambda_function": {
+       "value": 100,
+       "unit": "kb|NA"
+      }
+     },
+     "summary": "GET requests from S3 (100000), Duration that the Lambda function is set to execute per request (in ms) (100), Amount of memory allocated to the Lambda function (1 GB), Size of data returned by S3 Object Lambda (100 KB)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "code": "s3ObjectLambda"
+    },
+    "s3GlacierInstantRetrieval": {
+     "region": "us-east-2",
+     "template": "s3GlacierInstantRetrieval",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.82,
+     "upfront": 0.0,
+     "overrides": {
+      "s3GIRStorageSize": {
+       "value": 100,
+       "unit": "gb|month"
+      },
+      "s3GIRPutRequests": 1000,
+      "s3GIRGetRequests": 10000,
+      "s3GIRLifecycleTransitionRequests": 100,
+      "s3GIRDataRetrievals": {
+       "value": 10,
+       "unit": "gb|month"
+      }
+     },
+     "summary": "S3 Glacier Instant Retrieval storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-04-s3-classes.yaml",
+      "monthly": 0.82,
+      "upfront": 0
+     },
+     "code": "s3GlacierInstantRetrieval"
+    },
+    "awsS3DataTransfer": {
+     "region": "us-east-2",
+     "template": "awsS3DataTransfer",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 92.16,
+     "upfront": 0.0,
+     "overrides": {
+      "dataTransfer": {
+       "value": [
+        {
+         "entryType": "OUTBOUND",
+         "value": 1,
+         "unit": "tb_month",
+         "toRegion": "External"
+        }
+       ]
+      }
+     },
+     "summary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "code": "awsS3DataTransfer"
+    },
+    "s3ExpressOneZone": {
+     "region": "us-east-2",
+     "template": "s3expressonezone",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 11.0,
+     "upfront": 0.0,
+     "overrides": {
+      "s3expressonezoneSize": {
+       "value": 100,
+       "unit": "gb|month"
+      },
+      "s3ExpressonePutRequests": 100,
+      "s3ExpressoneGetRequests": 100,
+      "s3ExpressPUTSize": {
+       "value": 100,
+       "unit": "kb|NA"
+      },
+      "s3ExpressGETSize": {
+       "value": 100,
+       "unit": "kb|NA"
+      }
+     },
+     "summary": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (100), GET and all other requests from S3 Express One Zone (100), PUT/ COPY request size (100 KB), GET request size (100 KB)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "code": "s3ExpressOneZone"
+    },
+    "s3AccessGrants": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 30.0,
+     "upfront": 0.0,
+     "overrides": {
+      "numberofrequests_S3": 1000000
+     },
+     "summary": "Number of AccessGrants Requests (1000000)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "code": "s3AccessGrants"
+    },
+    "s3Files": {
+     "region": "us-east-2",
+     "template": "s3files",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.35,
+     "upfront": 0.0,
+     "overrides": {},
+     "summary": "Your S3 bucket (or prefix) size (100 GB), % of bucket read (total read throughput) (0.05), % objects read smaller than 128 KiB (0.1), Total Write Throughput in month (1.1 GB)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "code": "s3Files"
+    },
+    "s3Tables": {
+     "region": "us-east-2",
+     "template": "s3Tables",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 3.06,
+     "upfront": 0.0,
+     "overrides": {
+      "s3TablesStdStorage": {
+       "value": 100,
+       "unit": "gb|month"
+      },
+      "s3TablesIntStorage": {
+       "value": 10,
+       "unit": "gb|month"
+      },
+      "s3TablesStdTier1Requests": 1000,
+      "s3TablesStdTier2Requests": 10000,
+      "s3TablesIntTier1Requests": 100,
+      "s3TablesIntTier2Requests": 1000,
+      "s3TablesMonitoredObjects": 1000,
+      "s3TablesCompactedObjects": 100,
+      "s3TablesProcessedBytes": {
+       "value": 10,
+       "unit": "gb|NA"
+      },
+      "s3TablesSortCompactedObjects": 50,
+      "s3TablesSortProcessedBytes": {
+       "value": 5,
+       "unit": "gb|NA"
+      },
+      "s3TablesReplicationUpdates": 10
+     },
+     "summary": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (10 GB per month), Percentage in Frequent Access tier (1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)",
+     "fixture": "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-04-s3-classes.yaml",
+      "monthly": 3.06,
+      "upfront": 0
+     },
+     "code": "s3Tables"
+    }
+   },
+   "declaredChildren": [
+    "amazonS3Standard",
+    "amazonS3IntelligentTiering",
+    "amazonS3StandardInfrequentAccess",
+    "amazonS3Glacier",
+    "amazonS3GlacierDeepArhive",
+    "amazonS3StorageManagement",
+    "s3Annotations",
+    "s3OneZoneInfrequentAccess",
+    "s3Vector",
+    "s3ObjectLambda",
+    "s3GlacierInstantRetrieval",
+    "awsS3DataTransfer",
+    "s3ExpressOneZone",
+    "s3AccessGrants",
+    "s3Files",
+    "s3Tables"
+   ],
+   "servedChildren": [
+    "amazonS3Standard",
+    "amazonS3IntelligentTiering",
+    "amazonS3StandardInfrequentAccess",
+    "amazonS3Glacier",
+    "amazonS3GlacierDeepArhive",
+    "amazonS3StorageManagement",
+    "s3Annotations",
+    "s3OneZoneInfrequentAccess",
+    "s3Vector",
+    "s3ObjectLambda",
+    "s3GlacierInstantRetrieval",
+    "awsS3DataTransfer",
+    "s3ExpressOneZone",
+    "s3AccessGrants",
+    "s3Files",
+    "s3Tables"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 16,
+    "definitionSubServices": 16,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "amazonBedrock": {
+   "priority": "P2",
+   "declared": 13,
+   "served": 13,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 13",
+   "selectorProvedAfter": "13 of 13",
+   "fixture": "examples/w23-amazonBedrock-children.yaml",
+   "estimate": {
+    "monthly": 4385.52,
+    "upfront": 0.0,
+    "total12m": 52626.24
+   },
+   "counts": {
+    "priced": 13,
+    "pricedWithZeroRow": 3,
+    "substituted": 12,
+    "cannotPrice": 0
+   },
+   "notes": "All 13 children return a row, but 12 of them price with substitutions (2 or 3 meters each): the provider pages resolve model meters through the variant-mapping zero, so their runtime label is substituted:N, not ok. lumaAi and stabilityAi price 0 because every pricing input sits on a card hidden by the served route/tier (finding P-4); twelveLabs has no inputs at all. A receipt proves 13 of 13 rows only if it records the substitutions, and the two zero rows are weak evidence.",
+   "code": "amazonBedrock",
+   "children": {
+    "ai21": {
+     "region": "us-east-1",
+     "template": "ai21",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 864.0,
+     "upfront": 0.0,
+     "overrides": {
+      "avgRequestsPerMin": 10,
+      "avgInputTokensPerRequest": 1000,
+      "avgOutputTokensPerRequest": 500
+     },
+     "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "ai21",
+       "region": "inputPriceLiteBedrock",
+       "meter": "US East (N. Virginia)",
+       "mapping": "igJjIVFaUoBY6jj90bhd_eIO5FaqDhRmnsO7UbeWTSY"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "ai21",
+       "region": "outputPriceLiteBedrock",
+       "meter": "US East (N. Virginia)",
+       "mapping": "TPTGCn_Wcnx7smcAAXIwzG9ZQQZJA9h5Te1Pk8TV8AA"
+      }
+     ],
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-14-bedrock-providers.yaml",
+      "monthly": 864,
+      "upfront": 0
+     },
+     "code": "ai21"
+    },
+    "amazon": {
+     "region": "us-east-2",
+     "template": "Amazon",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 125.28,
+     "upfront": 0.0,
+     "overrides": {
+      "modelSelectiongeoStan": "hOVX6YV0nc7dJsBt_QBM3iHB3scS6hhBba9iJNP2DHY",
+      "selectedModel_odgeoStan": "34444",
+      "avgRequestsPerMingeoStan": 10,
+      "avgInputTokensPerRequestgeoStan": 1000,
+      "avgOutputTokensPerRequestgeoStan": 500
+     },
+     "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "amazon",
+       "region": "inputPriceLiteBedrockMarketplacegeoStan",
+       "meter": "US East (Ohio)",
+       "mapping": "hOVX6YV0nc7dJsBt_QBM3iHB3scS6hhBba9iJNP2DHY"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "amazon",
+       "region": "outputPriceLiteBedrockMarketplacegeoStan",
+       "meter": "US East (Ohio)",
+       "mapping": "PHF5wVRqgGpg_KsGiK2hLZWH8U98CjxcClifD6NE5Ng"
+      }
+     ],
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-21-bedrock-amazon.yaml",
+      "monthly": 125.28,
+      "upfront": 0
+     },
+     "code": "amazon"
+    },
+    "anthropic": {
+     "region": "us-east-2",
+     "template": "anthropic",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 504.0,
+     "upfront": 0.0,
+     "overrides": {
+      "avgRequestsPerMin": 10,
+      "avgInputTokensPerRequest": 1000,
+      "avgOutputTokensPerRequest": 500
+     },
+     "summary": "Select the inference route (Global), Select the inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "anthropic",
+       "region": "inputPriceLiteBedrock",
+       "meter": "US East (Ohio)",
+       "mapping": "_r8V-SFggVQuxv1P-SqJsHy8RfumOshpIFF_L6qPq6o"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "anthropic",
+       "region": "outputPriceLiteBedrock",
+       "meter": "US East (Ohio)",
+       "mapping": "vDqahVmWe6KjKycHquhsfDFr-uxoU12GJDLUhr83OPg"
+      }
+     ],
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-19-bedrock-anthropic.yaml",
+      "monthly": 504,
+      "upfront": 0
+     },
+     "code": "anthropic"
+    },
+    "cohere": {
+     "region": "us-east-1",
+     "template": "cohere",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 288.0,
+     "upfront": 0.0,
+     "overrides": {
+      "avgRequestsPerMin": 10,
+      "avgInputTokensPerRequest": 1000,
+      "avgOutputTokensPerRequest": 500
+     },
+     "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "cohere",
+       "region": "inputPriceLiteBedrock",
+       "meter": "US East (N. Virginia)",
+       "mapping": "YG-Vy1w36DvcycIbslB4_zrAqchhzMyQfKsrOeeHlos"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "cohere",
+       "region": "outputPriceLiteBedrock",
+       "meter": "US East (N. Virginia)",
+       "mapping": "kBw40pEmf9de_q3zjLb09K1Ib_EN-yLBcLUfWYLbjf0"
+      }
+     ],
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-14-bedrock-providers.yaml",
+      "monthly": 288,
+      "upfront": 0
+     },
+     "code": "cohere"
+    },
+    "deepseek": {
+     "region": "us-east-2",
+     "template": "DeepSeek",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 315.36,
+     "upfront": 0.0,
+     "overrides": {
+      "avgRequestsPerMinGeostan": 10,
+      "avgInputTokensPerRequestGeostan": 1000,
+      "avgOutputTokensPerRequestGeostan": 500
+     },
+     "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "deepseek",
+       "region": "inputPriceLiteBedrockMarketplaceGeostan",
+       "meter": "US East (Ohio)",
+       "mapping": "8GcgizyE0bV0D21n9V1ffbgAemf5yroW-5ICq-cadvs"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "deepseek",
+       "region": "outputPriceLiteBedrockMarketplaceGeostan",
+       "meter": "US East (Ohio)",
+       "mapping": "a6nEQhfahuDZiy91CdsNpx6YqnI-HPv_Dh9MgvOux_Q"
+      }
+     ],
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-17-bedrock-deepseek.yaml",
+      "monthly": 315.36,
+      "upfront": 0
+     },
+     "code": "deepseek"
+    },
+    "lumaAi": {
+     "region": "us-east-2",
+     "template": "Luma AI",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {
+      "requestsPerBatch": 100
+     },
+     "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "lumaAi",
+       "region": "imageModelPricing",
+       "meter": "US East (Ohio)",
+       "mapping": "ITw40UyqjP802SXaI4J1aoSakgD4Ebq9nhyzhStItc4"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "lumaAi",
+       "region": "imageModelPricingmp",
+       "meter": "US East (Ohio)",
+       "mapping": "ITw40UyqjP802SXaI4J1aoSakgD4Ebq9nhyzhStItc4"
+      }
+     ],
+     "zeroRow": true,
+     "note": "Every pricing input (modelSelection, requestsPerBatch) sits on a card hidden by the served route/tier branch, so the child prices 0 with substituted:2. Not configurable through a live-valid form; keep as a live-verification finding.",
+     "code": "lumaAi"
+    },
+    "meta": {
+     "region": "us-east-2",
+     "template": "meta",
+     "status": "priced",
+     "runtime": "substituted:3",
+     "monthly": 69.84,
+     "upfront": 0.0,
+     "overrides": {
+      "avgRequestsPerMinGeostan": 10,
+      "avgInputTokensPerRequestGeostan": 1000,
+      "avgOutputTokensPerRequestGeostan": 500
+     },
+     "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "meta",
+       "region": "inputPriceLiteBedrockGeostan",
+       "meter": "US East (Ohio)",
+       "mapping": "miHw6fPO_-8SGD337KGr2CY2Ia2PiKhgKTd-W4GNEjA"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "meta",
+       "region": "inputPriceLiteBedrockMarketplaceGeostan",
+       "meter": "US East (Ohio)",
+       "mapping": "miHw6fPO_-8SGD337KGr2CY2Ia2PiKhgKTd-W4GNEjA"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "meta",
+       "region": "outputPriceLiteBedrockMarketplaceGeostan",
+       "meter": "US East (Ohio)",
+       "mapping": "0k-ciqeTNeHfkQVGKy5X3RG2ul7-vA9IfjA4EpHhVUA"
+      }
+     ],
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-16-bedrock-meta.yaml",
+      "monthly": 69.84,
+      "upfront": 0
+     },
+     "code": "meta"
+    },
+    "mistral": {
+     "region": "us-east-1",
+     "template": "mistral",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 36.0,
+     "upfront": 0.0,
+     "overrides": {
+      "avgRequestsPerMin": 10,
+      "avgInputTokensPerRequest": 1000,
+      "avgOutputTokensPerRequest": 500
+     },
+     "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "mistral",
+       "region": "inputPriceLiteBedrockMarketplace",
+       "meter": "US East (N. Virginia)",
+       "mapping": "iY7ydouRdIY6udr3NXFUtiJHeR4fM2GoS3Phk8-SmOs"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "mistral",
+       "region": "outputPriceLiteBedrockMarketplace",
+       "meter": "US East (N. Virginia)",
+       "mapping": "nJi9zuSSHhdOIgUEjiJCnx3_gPHx1nua_TbyAOk8cpI"
+      }
+     ],
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-14-bedrock-providers.yaml",
+      "monthly": 36,
+      "upfront": 0
+     },
+     "code": "mistral"
+    },
+    "openAi": {
+     "region": "us-east-2",
+     "template": "OpenAI",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 1008.0,
+     "upfront": 0.0,
+     "overrides": {
+      "avgRequestsPerMinGlobalstan": 10,
+      "avgInputTokensPerRequestGlobalstan": 1000,
+      "avgOutputTokensPerRequestGlobalstan": 500
+     },
+     "summary": "Select your inference route (Global), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "openAi",
+       "region": "inputPriceLiteBedrockGlobalstan",
+       "meter": "US East (Ohio)",
+       "mapping": "z8DEbC3zPhQ62J8EfqqqdtPsxhkTfhNhuAFkRex_jdk"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "openAi",
+       "region": "outputPriceLiteBedrockGlobalstan",
+       "meter": "US East (Ohio)",
+       "mapping": "t4s1cJcUM4Fk-lpRpVwuRsIhoIpuRN0op411a8K4HRA"
+      }
+     ],
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-20-bedrock-openai.yaml",
+      "monthly": 1008,
+      "upfront": 0
+     },
+     "code": "openAi"
+    },
+    "qwen": {
+     "region": "us-east-2",
+     "template": "qwen",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 95.04,
+     "upfront": 0.0,
+     "overrides": {
+      "avgRequestsPerMinGeostan": 10,
+      "avgInputTokensPerRequestGeostan": 1000,
+      "avgOutputTokensPerRequestGeostan": 500
+     },
+     "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "qwen",
+       "region": "inputPriceLiteBedrockMarketplaceGeostan",
+       "meter": "US East (Ohio)",
+       "mapping": "IjoMXLR2uIzuelhW3xpZKPPneJ9Zfn6m2ve7bb0lINE"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "qwen",
+       "region": "outputPriceLiteBedrockMarketplaceGeostan",
+       "meter": "US East (Ohio)",
+       "mapping": "OddzfLl3WZjvqoTXQQvZ52ACHmAppBh-3T047X56yMA"
+      }
+     ],
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-18-bedrock-qwen.yaml",
+      "monthly": 95.04,
+      "upfront": 0
+     },
+     "code": "qwen"
+    },
+    "stabilityAi": {
+     "region": "us-east-2",
+     "template": "Stability AI",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {},
+     "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (1)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "stabilityAi",
+       "region": "imageModelPricing",
+       "meter": "US East (Ohio)",
+       "mapping": "FTu04He5_b2UoGiT0TW-LiNs8rMBgugi2h7tfj3BNFg"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "stabilityAi",
+       "region": "imageModelPricingmp",
+       "meter": "US East (Ohio)",
+       "mapping": "FTu04He5_b2UoGiT0TW-LiNs8rMBgugi2h7tfj3BNFg"
+      }
+     ],
+     "zeroRow": true,
+     "note": "Every pricing input (modelSelection, requestsPerBatch) sits on a card hidden by the served route/tier branch, so the child prices 0 with substituted:2. Not configurable through a live-valid form; keep as a live-verification finding.",
+     "code": "stabilityAi"
+    },
+    "twelveLabs": {
+     "region": "us-east-2",
+     "template": "bedrockTwelve",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {},
+     "summary": "",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "zeroRow": true,
+     "note": "The definition has no inputs at all (one template, zero input components), so the live page offers nothing and the child prices 0 with no substitutions.",
+     "code": "twelveLabs"
+    },
+    "writer": {
+     "region": "us-east-2",
+     "template": "writer",
+     "status": "priced",
+     "runtime": "substituted:2",
+     "monthly": 1080.0,
+     "upfront": 0.0,
+     "overrides": {
+      "avgRequestsPerMin": 10,
+      "avgInputTokensPerRequest": 1000,
+      "avgOutputTokensPerRequest": 500
+     },
+     "summary": "Location Selection (Geo-CRIS), Tier Selection (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+     "fixture": "examples/w23-amazonBedrock-children.yaml",
+     "substitutions": [
+      {
+       "reason": "variant-mapping",
+       "componentId": "writer",
+       "region": "inputPriceLiteBedrock",
+       "meter": "US East (Ohio)",
+       "mapping": "hzRMEReNQ8Kt-cBL2Re29kKToo5L0fpusKzqPiOeANM"
+      },
+      {
+       "reason": "variant-mapping",
+       "componentId": "writer",
+       "region": "outputPriceLiteBedrock",
+       "meter": "US East (Ohio)",
+       "mapping": "j9Xlp1naiB1BMCJlpTRH1xUD7kyXZ90tcZMEpoaXpjU"
+      }
+     ],
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-14-bedrock-providers.yaml",
+      "monthly": 1080,
+      "upfront": 0
+     },
+     "code": "writer"
+    }
+   },
+   "declaredChildren": [
+    "ai21",
+    "amazon",
+    "anthropic",
+    "cohere",
+    "deepseek",
+    "lumaAi",
+    "meta",
+    "mistral",
+    "openAi",
+    "qwen",
+    "stabilityAi",
+    "twelveLabs",
+    "writer"
+   ],
+   "servedChildren": [
+    "ai21",
+    "amazon",
+    "anthropic",
+    "cohere",
+    "deepseek",
+    "lumaAi",
+    "meta",
+    "mistral",
+    "openAi",
+    "qwen",
+    "stabilityAi",
+    "twelveLabs",
+    "writer"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 13,
+    "definitionSubServices": 13,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "amazonComprehend": {
+   "priority": "P2",
+   "declared": 12,
+   "served": 12,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 12",
+   "selectorProvedAfter": "12 of 12",
+   "fixture": "examples/w23-amazonComprehend-children.yaml",
+   "estimate": {
+    "monthly": 575.56,
+    "upfront": 0.0,
+    "total12m": 6906.72
+   },
+   "counts": {
+    "priced": 12,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 12 children price with no substitutions; totals are small because the per-unit prices are fractions of a cent, so 1,000,000 documents at 5,000 characters is the shape used for containsPii.",
+   "code": "amazonComprehend",
+   "children": {
+    "piiDetection": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.04,
+     "upfront": 0.0,
+     "overrides": {
+      "CustomerComments_sync_PII": 100,
+      "CustomerChars_sync_PII": 100,
+      "CustomerComments_async_PII": 100,
+      "CustomerChars_async_PII": 100
+     },
+     "summary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "code": "piiDetection"
+    },
+    "containsPii": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 1.0,
+     "upfront": 0.0,
+     "overrides": {
+      "CustomerComments_sync_PII_cp": 100000,
+      "CustomerChars_sync_PII_cp": 500
+     },
+     "summary": "Number of documents (100000), Average characters in a document (500)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "code": "containsPii"
+    },
+    "entityRecognition": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.04,
+     "upfront": 0.0,
+     "overrides": {
+      "CustomerComments_sync_entity": 100,
+      "CustomerChars_sync_entity": 100,
+      "CustomerComments_async_entity": 100,
+      "CustomerChars_async_entity": 100
+     },
+     "summary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "code": "entityRecognition"
+    },
+    "sentimentAnalysis": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.04,
+     "upfront": 0.0,
+     "overrides": {
+      "CustomerComments_sync_senti": 100,
+      "CustomerChars_sync_senti": 100,
+      "CustomerComments_async_senti": 100,
+      "CustomerChars_async_senti": 100
+     },
+     "summary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "code": "sentimentAnalysis"
+    },
+    "targetedSentiment": {
+     "region": "us-east-2",
+     "template": "template_targeted",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 50.0,
+     "upfront": 0.0,
+     "overrides": {
+      "CustomerComments_async_targeted": 100000,
+      "CustomerChars_async_targeted": 500
+     },
+     "summary": "Number of documents asynchronous (100000), Average characters in a document asynchronous (500)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "code": "targetedSentiment"
+    },
+    "comprehendCustomClassification": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 201.65,
+     "upfront": 0.0,
+     "overrides": {
+      "modelTrainingRunTime": {
+       "value": 1,
+       "unit": "hours"
+      },
+      "modelRetentionTime": 1,
+      "documentsPerMin": 100,
+      "charsPerDoc": 500,
+      "modelTrainingRunTime_1": {
+       "value": 1,
+       "unit": "hours"
+      },
+      "modelRetentionTime_1": 1,
+      "documentsPerMin_1": 100,
+      "charsPerDoc_1": 500,
+      "endpointActiveDuration": {
+       "value": 12,
+       "unit": "hours"
+      }
+     },
+     "summary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-09-comprehend.yaml",
+      "monthly": 201.65,
+      "upfront": 0
+     },
+     "code": "comprehendCustomClassification"
+    },
+    "comprehendCustomEntities": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 201.65,
+     "upfront": 0.0,
+     "overrides": {
+      "modelTrainingRunTime": {
+       "value": 1,
+       "unit": "hours"
+      },
+      "modelRetentionTime": 1,
+      "documentsPerMin": 100,
+      "charsPerDoc": 500,
+      "modelTrainingRunTime_1": {
+       "value": 1,
+       "unit": "hours"
+      },
+      "modelRetentionTime_1": 1,
+      "documentsPerMin_1": 100,
+      "charsPerDoc_1": 500,
+      "endpointActiveDuration": {
+       "value": 12,
+       "unit": "hours"
+      }
+     },
+     "summary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-09-comprehend.yaml",
+      "monthly": 201.65,
+      "upfront": 0
+     },
+     "code": "comprehendCustomEntities"
+    },
+    "keyPhraseExtraction": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.5,
+     "upfront": 0.0,
+     "overrides": {
+      "CustomerComments_async_key": 1000,
+      "CustomerChars_async_key": 500
+     },
+     "summary": "Number of documents asynchronous (1000), Average characters in a document asynchronous (500)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-09-comprehend.yaml",
+      "monthly": 0.5,
+      "upfront": 0
+     },
+     "code": "keyPhraseExtraction"
+    },
+    "languageDetection": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.04,
+     "upfront": 0.0,
+     "overrides": {
+      "CustomerComments_sync_language": 100,
+      "CustomerChars_sync_language": 100,
+      "CustomerComments_async_language": 100,
+      "CustomerChars_async_language": 100
+     },
+     "summary": "Number of documents synchronous (100), Average characters in a document synchronous (100), Number of documents asynchronous (100), Average characters in a document asynchronous (100)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "code": "languageDetection"
+    },
+    "syntaxAnalysis": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 50.0,
+     "upfront": 0.0,
+     "overrides": {
+      "CustomerComments_sync_synt": 100000,
+      "CustomerChars_sync_synt": 500,
+      "CustomerComments_async_synt": 100000,
+      "CustomerChars_async_synt": 500
+     },
+     "summary": "Number of documents synchronous (100000), Average characters in a document synchronous (500), Number of documents asynchronous (100000), Average characters in a document asynchronous (500)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "code": "syntaxAnalysis"
+    },
+    "comprehendTopicModeling": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 40.6,
+     "upfront": 0.0,
+     "overrides": {
+      "documentSize": {
+       "value": 100,
+       "unit": "mb|NA"
+      },
+      "jobsPerMonth": 100
+     },
+     "summary": "Documents size per job (100 MB), Jobs per month (100)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "code": "comprehendTopicModeling"
+    },
+    "eventDetectionPerEventType": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 30.0,
+     "upfront": 0.0,
+     "overrides": {
+      "documents_event": 100,
+      "Chars_Event": 100,
+      "eventTypes": 100
+     },
+     "summary": "Number of documents (100), Average characters in a document (100), Number of event types (100)",
+     "fixture": "examples/w23-amazonComprehend-children.yaml",
+     "code": "eventDetectionPerEventType"
+    }
+   },
+   "declaredChildren": [
+    "piiDetection",
+    "containsPii",
+    "entityRecognition",
+    "sentimentAnalysis",
+    "targetedSentiment",
+    "comprehendCustomClassification",
+    "comprehendCustomEntities",
+    "keyPhraseExtraction",
+    "languageDetection",
+    "syntaxAnalysis",
+    "comprehendTopicModeling",
+    "eventDetectionPerEventType"
+   ],
+   "servedChildren": [
+    "piiDetection",
+    "containsPii",
+    "entityRecognition",
+    "sentimentAnalysis",
+    "targetedSentiment",
+    "comprehendCustomClassification",
+    "comprehendCustomEntities",
+    "keyPhraseExtraction",
+    "languageDetection",
+    "syntaxAnalysis",
+    "comprehendTopicModeling",
+    "eventDetectionPerEventType"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 12,
+    "definitionSubServices": 12,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "awsGlue": {
+   "priority": "P2",
+   "declared": 9,
+   "served": 9,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 9",
+   "selectorProvedAfter": "9 of 9",
+   "fixture": "examples/w23-awsGlue-children.yaml",
+   "estimate": {
+    "monthly": 537.8,
+    "upfront": 0.0,
+    "total12m": 6453.6
+   },
+   "counts": {
+    "priced": 9,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 9 children price with no substitutions. awsGlueDataCatalogStorageRequests uses the definition's own frequency ids (values are millions, the label carries the word million).",
+   "code": "awsGlue",
+   "children": {
+    "awsEtlJobsAndDevelopmentEndpoints": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 484.28,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfDPUsForApacheSpark": 10,
+      "durationForApacheSparkJob": {
+       "value": 100,
+       "unit": "hr"
+      },
+      "durationForPythonShellJob": {
+       "value": 10,
+       "unit": "hr"
+      },
+      "durationForInteractiveSession": {
+       "value": 10,
+       "unit": "hr"
+      },
+      "durationForDevelopmentEndpoint": {
+       "value": 10,
+       "unit": "hr"
+      }
+     },
+     "summary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job (10), Number of DPUs for Python Shell job (0.0625), Glue version (Glue version 5.1 and below)",
+     "fixture": "examples/w23-awsGlue-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-11-ssm-dr.yaml",
+      "monthly": 484.28,
+      "upfront": 0
+     },
+     "code": "awsEtlJobsAndDevelopmentEndpoints"
+    },
+    "awsEtlJobsFlexExecutionOption": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.06,
+     "upfront": 0.0,
+     "overrides": {},
+     "summary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)",
+     "fixture": "examples/w23-awsGlue-children.yaml",
+     "code": "awsEtlJobsFlexExecutionOption"
+    },
+    "awsGlueEtlJobsMemoryOptimizedWorkers": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.38,
+     "upfront": 0.0,
+     "overrides": {
+      "durationForMemoryOptimizedInteractiveSession": {
+       "value": 10,
+       "unit": "min"
+      }
+     },
+     "summary": "Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (0 hours per month), Glue version (Glue version 6.0 and above), Worker architecture (x86), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)",
+     "fixture": "examples/w23-awsGlue-children.yaml",
+     "code": "awsGlueEtlJobsMemoryOptimizedWorkers"
+    },
+    "awsGlueEtlForRayJobsAndInteractiveSessions": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.45,
+     "upfront": 0.0,
+     "overrides": {
+      "durationForRayInteractiveSession": {
+       "value": 10,
+       "unit": "min"
+      }
+     },
+     "summary": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (0 hour), Number of M-DPUs for each provisioned Ray interactive session (6), Duration for provisioned Ray interactive sessions (10 minutes)",
+     "fixture": "examples/w23-awsGlue-children.yaml",
+     "code": "awsGlueEtlForRayJobsAndInteractiveSessions"
+    },
+    "awsGlueDataCatalogStorageRequests": {
+     "region": "us-east-2",
+     "template": "glueDataCatalog",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 20.0,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfObjectsStored": {
+       "value": 1,
+       "unit": "perMonth"
+      },
+      "numberOfAccessRequests": {
+       "value": 10,
+       "unit": "perMonth"
+      }
+     },
+     "summary": "Number of Objects stored (1 million per month), Number of access requests (10 million per month)",
+     "fixture": "examples/w23-awsGlue-children.yaml",
+     "code": "awsGlueDataCatalogStorageRequests"
+    },
+    "awsGlueDataBrewInteractiveSessions": {
+     "region": "us-east-2",
+     "template": "glueDataBrew",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 25.0,
+     "upfront": 0.0,
+     "overrides": {},
+     "summary": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)",
+     "fixture": "examples/w23-awsGlue-children.yaml",
+     "code": "awsGlueDataBrewInteractiveSessions"
+    },
+    "awsGlueCrawlers": {
+     "region": "us-east-2",
+     "template": "glueCrawlers",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 7.33,
+     "upfront": 0.0,
+     "overrides": {
+      "durationForCrawl": {
+       "value": 1000,
+       "unit": "min"
+      }
+     },
+     "summary": "Number of crawlers (1)",
+     "fixture": "examples/w23-awsGlue-children.yaml",
+     "code": "awsGlueCrawlers"
+    },
+    "awsGlueDataCatalogOptimization": {
+     "region": "us-east-2",
+     "template": "glueOptimization",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.15,
+     "upfront": 0.0,
+     "overrides": {
+      "durationForWorker": {
+       "value": 10,
+       "unit": "min"
+      }
+     },
+     "summary": "Number of Workers (2)",
+     "fixture": "examples/w23-awsGlue-children.yaml",
+     "code": "awsGlueDataCatalogOptimization"
+    },
+    "awsGlueDataCatalogStatistics": {
+     "region": "us-east-2",
+     "template": "glueOptimization",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.15,
+     "upfront": 0.0,
+     "overrides": {
+      "durationForWorker": {
+       "value": 10,
+       "unit": "min"
+      }
+     },
+     "summary": "Number of Workers (2)",
+     "fixture": "examples/w23-awsGlue-children.yaml",
+     "code": "awsGlueDataCatalogStatistics"
+    }
+   },
+   "declaredChildren": [
+    "awsEtlJobsAndDevelopmentEndpoints",
+    "awsEtlJobsFlexExecutionOption",
+    "awsGlueEtlJobsMemoryOptimizedWorkers",
+    "awsGlueEtlForRayJobsAndInteractiveSessions",
+    "awsGlueDataCatalogStorageRequests",
+    "awsGlueDataBrewInteractiveSessions",
+    "awsGlueCrawlers",
+    "awsGlueDataCatalogOptimization",
+    "awsGlueDataCatalogStatistics"
+   ],
+   "servedChildren": [
+    "awsEtlJobsAndDevelopmentEndpoints",
+    "awsEtlJobsFlexExecutionOption",
+    "awsGlueEtlJobsMemoryOptimizedWorkers",
+    "awsGlueEtlForRayJobsAndInteractiveSessions",
+    "awsGlueDataCatalogStorageRequests",
+    "awsGlueDataBrewInteractiveSessions",
+    "awsGlueCrawlers",
+    "awsGlueDataCatalogOptimization",
+    "awsGlueDataCatalogStatistics"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 9,
+    "definitionSubServices": 9,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "awsSystemsManager": {
+   "priority": "P2",
+   "declared": 8,
+   "served": 8,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 8",
+   "selectorProvedAfter": "8 of 8",
+   "fixture": "examples/w23-awsSystemsManager-children.yaml",
+   "estimate": {
+    "monthly": 16919.41,
+    "upfront": 0.0,
+    "total12m": 203032.92
+   },
+   "counts": {
+    "priced": 8,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 8 children price. AppConfig (14600, carried from PREPARED_c) dominates; On-Premises Instance Management is a fixed 2.00 because its only inputs are the definition's two fake hidden inputs.",
+   "code": "awsSystemsManager",
+   "children": {
+    "awsSystemsManagerOpsCenter": {
+     "region": "us-east-2",
+     "template": "smOpsCenter",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 6.87,
+     "upfront": 0.0,
+     "overrides": {
+      "sysManagerOpsCenter_numberOfOpsItems": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "sysManagerOpsCenter_numberOfOpsItemAPIRequests": {
+       "value": 100000,
+       "unit": "perMonth"
+      }
+     },
+     "summary": "Frequency of OpsItems (operational work items) (1000 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (100000 per month)",
+     "fixture": "examples/w23-awsSystemsManager-children.yaml",
+     "code": "awsSystemsManagerOpsCenter"
+    },
+    "awsAppConfig": {
+     "region": "us-east-2",
+     "template": "smAppConfig",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 14600.0,
+     "upfront": 0.0,
+     "overrides": {
+      "sysManagerAppConfig_numberOfTargets": 100,
+      "sysManagerAppConfig_numberOfAppConfigs": 10,
+      "sysManagerAppConfig_numberOfGetAPIRequests": {
+       "value": 1000,
+       "unit": "perMinute"
+      },
+      "sysManagerAppConfig_numberOfConfigsReceived": {
+       "value": 10,
+       "unit": "perHour"
+      }
+     },
+     "summary": "Targets (100), Application configurations (10), Frequency of configuration requests (1000 per minute), Frequency of configurations received (10 per hour)",
+     "fixture": "examples/w23-awsSystemsManager-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-11-ssm-dr.yaml",
+      "monthly": 14600,
+      "upfront": 0
+     },
+     "code": "awsAppConfig"
+    },
+    "awsSystemsManagerParameterStore": {
+     "region": "us-east-2",
+     "template": "paramStoreThrouhputStandard",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 2190.51,
+     "upfront": 0.0,
+     "overrides": {
+      "sysManagerParamStore_numberOfStandardParameters": 100,
+      "sysManagerParamStore_numberOfAdvParameters": 10,
+      "sysManagerParamStore_numberOfAPIInteractions": {
+       "value": 1000,
+       "unit": "perMinute"
+      }
+     },
+     "summary": "Standard parameters (100), Advanced parameters (10), Frequency of API interactions per parameter (1000 per minute)",
+     "fixture": "examples/w23-awsSystemsManager-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-11-ssm-dr.yaml",
+      "monthly": 2190.51,
+      "upfront": 0
+     },
+     "code": "awsSystemsManagerParameterStore"
+    },
+    "awsSystemsManagerOnPremisesInstanceManagement": {
+     "region": "us-east-2",
+     "template": "smOnPremStandard",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 2.0,
+     "upfront": 0.0,
+     "overrides": {
+      "sysManagerOnPrem_numberOfOnPremInstancestoManage": 100
+     },
+     "summary": "",
+     "fixture": "examples/w23-awsSystemsManager-children.yaml",
+     "code": "awsSystemsManagerOnPremisesInstanceManagement"
+    },
+    "awsSystemsManagerDistributor": {
+     "region": "us-east-2",
+     "template": "smDistributor",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 9.59,
+     "upfront": 0.0,
+     "overrides": {
+      "sysManagerDist_numberOfNonAWSPackages": 100,
+      "sysManagerDist_nonAWSPackSize": {
+       "value": 10,
+       "unit": "mb|NA"
+      },
+      "sysManagerDist_numberOfGetDescAPIRequests": {
+       "value": 1000,
+       "unit": "perDay"
+      },
+      "sysManagerDist_numberOfInstalls": {
+       "value": 10,
+       "unit": "perMonth"
+      }
+     },
+     "summary": "Non-AWS/third-party software packages stored (100), Average size of non-AWS/third-party software packages (10 MB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per day), Frequency of out of region or on-premises installs (10 per month)",
+     "fixture": "examples/w23-awsSystemsManager-children.yaml",
+     "code": "awsSystemsManagerDistributor"
+    },
+    "awsSystemsManagerAutomation": {
+     "region": "us-east-2",
+     "template": "smAutomation",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 104.17,
+     "upfront": 0.0,
+     "overrides": {
+      "sysManagerAutomation_numberOfSteps": {
+       "value": 5000,
+       "unit": "perDay"
+      },
+      "sysManagerAutomation_numberOfAWSExecuteSteps": 100,
+      "sysManagerAutomation_stepDuration": {
+       "value": 30,
+       "unit": "sec"
+      },
+      "sysManagerAutomation_numberOfPlaybookAttachments": 10,
+      "sysManagerAutomation_playbookSize": {
+       "value": 100,
+       "unit": "kb|NA"
+      }
+     },
+     "summary": "Frequency of steps (5000 per day), aws:executeScript steps (100), Playbook attachments stored (10), Average size of playbook attachments (100 KB)",
+     "fixture": "examples/w23-awsSystemsManager-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-11-ssm-dr.yaml",
+      "monthly": 104.17,
+      "upfront": 0
+     },
+     "code": "awsSystemsManagerAutomation"
+    },
+    "justInTimeNodeAccess": {
+     "region": "us-east-2",
+     "template": "smJustInTimeNodeAccess",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 1.37,
+     "upfront": 0.0,
+     "overrides": {
+      "justInTime_numberOfhours": 100
+     },
+     "summary": "Number of System Manager managed node hours (100)",
+     "fixture": "examples/w23-awsSystemsManager-children.yaml",
+     "code": "justInTimeNodeAccess"
+    },
+    "awsSystemsManagerIncidentManager": {
+     "region": "us-east-2",
+     "template": "smIncidentManager",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 4.9,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfResponsePlans": 5,
+      "sysManagerIncidentResponse_hours": {
+       "value": 100,
+       "unit": "perMonth"
+      }
+     },
+     "summary": "Response plans (5), Hours per response plan (100 per month)",
+     "fixture": "examples/w23-awsSystemsManager-children.yaml",
+     "code": "awsSystemsManagerIncidentManager"
+    }
+   },
+   "declaredChildren": [
+    "awsSystemsManagerOpsCenter",
+    "awsAppConfig",
+    "awsSystemsManagerParameterStore",
+    "awsSystemsManagerOnPremisesInstanceManagement",
+    "awsSystemsManagerDistributor",
+    "awsSystemsManagerAutomation",
+    "justInTimeNodeAccess",
+    "awsSystemsManagerIncidentManager"
+   ],
+   "servedChildren": [
+    "awsSystemsManagerOpsCenter",
+    "awsAppConfig",
+    "awsSystemsManagerParameterStore",
+    "awsSystemsManagerOnPremisesInstanceManagement",
+    "awsSystemsManagerDistributor",
+    "awsSystemsManagerAutomation",
+    "justInTimeNodeAccess",
+    "awsSystemsManagerIncidentManager"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 8,
+    "definitionSubServices": 8,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "amazonBedrockAgentCore": {
+   "priority": "P2",
+   "declared": 7,
+   "served": 7,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 7",
+   "selectorProvedAfter": "7 of 7",
+   "fixture": "examples/w23-amazonBedrockAgentCore-children.yaml",
+   "estimate": {
+    "monthly": 302.54,
+    "upfront": 0.0,
+    "total12m": 3630.48
+   },
+   "counts": {
+    "priced": 7,
+    "pricedWithZeroRow": 1,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 7 children return a row. agentCoreMemory is 0 with no substitutions: the short-term memory meter is priced 0.0000000000 and a required zero suppresses the monthly sum, which is live's own total (finding P-3).",
+   "code": "amazonBedrockAgentCore",
+   "children": {
+    "agentCoreRuntime": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 197.25,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_agentsessions_per_month": 10000,
+      "Average_session_duration_seconds": 300,
+      "IO_wait_time_percentage": 10,
+      "Average_vCPU_excluding_IO_wait": 2,
+      "Average_session_memory_GB": 8
+     },
+     "summary": "Number of agent sessions per month (10000), Average Session Duration (seconds) (300), I/O Wait Time (%) (0.1), Average vCPU excluding I/O wait time (2), Average Session Memory (in GB) (8)",
+     "fixture": "examples/w23-amazonBedrockAgentCore-children.yaml",
+     "code": "agentCoreRuntime"
+    },
+    "agentCoreGateway": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.32,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_agentsessions_per_month": 100,
+      "Total_number_of_tools": 100,
+      "Average_search_API_requests_per_session": 100,
+      "Average_tool_invocations_per_session": 100
+     },
+     "summary": "Number of agent sessions per month (100), Total Number of tools defined (100), Average number of Search API requests invoked per session (100), Average number of tool invocations per session (100)",
+     "fixture": "examples/w23-amazonBedrockAgentCore-children.yaml",
+     "code": "agentCoreGateway"
+    },
+    "agentCoreIdentity": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 10.1,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_agentsessions_per_month": 100,
+      "Average_tool_invocations_per_session": 100,
+      "Average_tokens_per_tool": 100,
+      "Average_tokens_per_user": 100
+     },
+     "summary": "Number of agent sessions per month (100), Average number of tool invocations per session (100), Average tokens requested per Tool use (100), Average tokens per user (100)",
+     "fixture": "examples/w23-amazonBedrockAgentCore-children.yaml",
+     "code": "agentCoreIdentity"
+    },
+    "agentCoreBrowserTools": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 5.92,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_agentsessions_per_month": 10000,
+      "Average_session_duration_seconds": 300,
+      "IO_wait_time_percentage": 10,
+      "vCPU_per_browser_session": 2,
+      "Memory_per_browser_session_GB": 8
+     },
+     "summary": "Number of agent sessions per month (10000), Average Session Duration (seconds) (300), I/O Wait Time (%) (0.1), vCPU per Browser Session (2), Memory per Browser Session (GB) (8)",
+     "fixture": "examples/w23-amazonBedrockAgentCore-children.yaml",
+     "code": "agentCoreBrowserTools"
+    },
+    "agentCoreCodeInterpreter": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 3.95,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_agentsessions_per_month": 10000,
+      "Average_session_duration_seconds": 300,
+      "IO_wait_time_percentage": 10,
+      "vCPU_per_code_interpreter_session": 2,
+      "Memory_per_code_interpreter_session_GB": 8
+     },
+     "summary": "Number of agent sessions per month (10000), Average Session Duration (seconds) (300), I/O Wait Time (%) (0.1), vCPU per Code Interpreter Session (2), Memory per Code Interpreter Session (GB) (8)",
+     "fixture": "examples/w23-amazonBedrockAgentCore-children.yaml",
+     "code": "agentCoreCodeInterpreter"
+    },
+    "agentCoreMemory": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_agentsessions_per_month": 10000,
+      "Average_turns_per_session": 5,
+      "Average_session_duration_seconds": 300
+     },
+     "summary": "Number of agent sessions per month (10000), Average number of turns per session (real time) (5), Average Session Duration (seconds) (300)",
+     "fixture": "examples/w23-amazonBedrockAgentCore-children.yaml",
+     "zeroRow": true,
+     "note": "Prices 0 with no substitutions: the short-term memory price meter is 0.0000000000 in the bedrockagentcore price data and a required zero operand suppresses the monthly sum, so live's own total is 0. A live-matching zero, not a substitution.",
+     "code": "agentCoreMemory"
+    },
+    "agentCoreObservability": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 85.0,
+     "upfront": 0.0,
+     "overrides": {
+      "sizeOfVendedLogsDataIngested": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "Number_of_spans_per_month": {
+       "value": 100,
+       "unit": "gb|NA"
+      }
+     },
+     "summary": "Observability vended logs ingested (GB/month) (100 GB per month), Observability spans ingested (GB/month) (100 GB per month)",
+     "fixture": "examples/w23-amazonBedrockAgentCore-children.yaml",
+     "code": "agentCoreObservability"
+    }
+   },
+   "declaredChildren": [
+    "agentCoreRuntime",
+    "agentCoreGateway",
+    "agentCoreIdentity",
+    "agentCoreBrowserTools",
+    "agentCoreCodeInterpreter",
+    "agentCoreMemory",
+    "agentCoreObservability"
+   ],
+   "servedChildren": [
+    "agentCoreRuntime",
+    "agentCoreGateway",
+    "agentCoreIdentity",
+    "agentCoreBrowserTools",
+    "agentCoreCodeInterpreter",
+    "agentCoreMemory",
+    "agentCoreObservability"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 7,
+    "definitionSubServices": 7,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "locationService": {
+   "priority": "P2",
+   "declared": 6,
+   "served": 6,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 6",
+   "selectorProvedAfter": "6 of 6",
+   "fixture": "examples/w23-locationService-children.yaml",
+   "estimate": {
+    "monthly": 659340.0,
+    "upfront": 0.0,
+    "total12m": 7912080.0
+   },
+   "counts": {
+    "priced": 6,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 6 children price. locationServiceRouting emits a 650,000 RoutingConvert monthly display row, which is why the selector total is 659,340 (PREPARED_c bundle 26 note).",
+   "code": "locationService",
+   "children": {
+    "locationServiceMaps": {
+     "region": "us-east-2",
+     "template": "MapsService",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 575.0,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfDynamicMapTiles": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfStaticMapTiles": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfOpenMapTiles": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      }
+     },
+     "summary": "Dynamic Maps (1000 thousand per month), Static Maps (1000 thousand per month), Open Data Dynamic Maps (1000 thousand per month)",
+     "fixture": "examples/w23-locationService-children.yaml",
+     "code": "locationServiceMaps"
+    },
+    "locationServicePlaces": {
+     "region": "us-east-2",
+     "template": "PlacesService",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 4180.0,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfAutocompleteLabelRequests": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfAutocompleteCoreRequests": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfSuggestLabelRequests": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfSuggestCoreRequests": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfGeocodeCore": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfGeocodeAdvanced": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfGeocodeStored": {
+       "value": 10,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfReverseCore": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfReverseAdvanced": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfReverseStored": {
+       "value": 10,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfGetPlaceCore": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfGetPlaceAdvanced": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfGetPlaceStored": {
+       "value": 10,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfSearchTextCore": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfSearchTextAdvanced": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfSearchTextStored": {
+       "value": 10,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfSearchNearbyCore": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfSearchNearbyAdvanced": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfSearchNearbyStored": {
+       "value": 10,
+       "unit": "thousandPerMonth"
+      }
+     },
+     "summary": "Autocomplete - Label (1000 thousand per month), Autocomplete - Core (1000 thousand per month), Suggest - Label (100 thousand per month), Suggest - Core (100 thousand per month), Geocode - Core (1000 thousand per month), Geocode - Advanced (100 thousand per month), Geocode - Stored (10 thousand per month), Reverse Geocode - Core (1000 thousand per month), Reverse Geocode - Advanced (100 thousand per month), Reverse Geocode - Stored (10 thousand per month), GetPlace - Core (1000 thousand per month), GetPlace - Advanced (100 thousand per month), GetPlace - Stored (10 thousand per month), Search Text - Core (1000 thousand per month), Search Text - Advanced (100 thousand per month), Search Text - Stored (10 thousand per month), Search Nearby - Core (1000 thousand per month), Search Nearby - Advanced (100 thousand per month), Search Nearby - Stored (10 thousand per month)",
+     "fixture": "examples/w23-locationService-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-06-network-location.yaml",
+      "monthly": 4180,
+      "upfront": 0
+     },
+     "code": "locationServicePlaces"
+    },
+    "locationServiceRouting": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 651260.0,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfOrigins": 10,
+      "numberOfdestinations": 100,
+      "numberOfCoreRouteCalls": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfAdvancedRouteCalls": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfCoreRoutes": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfAdvancedRoutes": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfPremiumRoutes": {
+       "value": 10,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfRoadAdvanced": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfPremiumRequests": {
+       "value": 10,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfOptimizeAdvanced": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfOptimizePremium": {
+       "value": 10,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfIsolinesAdvanced": {
+       "value": 100,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfIsolinesPremium": {
+       "value": 10,
+       "unit": "thousandPerMonth"
+      }
+     },
+     "summary": "Number of origins (10), Number of destinations (100), Route Calls: Core (1000 thousand per month), Route Calls: Advanced (100 thousand per month), Routes Calculated - Core (1000 thousand per month), Routes Calculated - Advanced (100 thousand per month), Routes Calculated - Premium (10 thousand per month), Snap to Road Requests - Advanced (100 thousand per month), Snap to Road Requests - Premium (10 thousand per month), Optimize Waypoints Requests - Advanced (100 thousand per month), Optimize Waypoints Requests - Premium (10 thousand per month), Isolines Calculated - Advanced (100 thousand per month), Isolines Calculated - Premium (10 thousand per month)",
+     "fixture": "examples/w23-locationService-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-26-location-routes.yaml",
+      "monthly": 651260,
+      "upfront": 0
+     },
+     "code": "locationServiceRouting"
+    },
+    "locationServiceTracking": {
+     "region": "us-east-2",
+     "template": "TrackingService",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 1142.5,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfPositionsWritten": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfPositionsRead": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfDevicesDeleted": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "Device_Integrity_evaluated": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      }
+     },
+     "summary": "Positions written (1000 thousand per month), Positions read (1000 thousand per month), Devices deleted (1000 thousand per month), Position integrity evaluated (1000 thousand per month)",
+     "fixture": "examples/w23-locationService-children.yaml",
+     "code": "locationServiceTracking"
+    },
+    "locationServiceGeofencing": {
+     "region": "us-east-2",
+     "template": "GeofencingService",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 2172.5,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfPositionsEvaluated": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfGeofencesCreatedDeletedDescribed": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfGeofenceListRequests": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "numberOfGeofenceMonthsStored": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      },
+      "Forecasted_geofence_events": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      }
+     },
+     "summary": "Positions evaluated* (1000 thousand per month), Geofences created, deleted or described (1000 thousand per month), Geofence list requests (1000 thousand per month), Geofence-months stored (1000 thousand per month), Geofence event forecast requested (1000 thousand per month)",
+     "fixture": "examples/w23-locationService-children.yaml",
+     "code": "locationServiceGeofencing"
+    },
+    "locationServiceServiceResources": {
+     "region": "us-east-2",
+     "template": "ServiceResourcesgService",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 10.0,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfServiceResource": {
+       "value": 1000,
+       "unit": "thousandPerMonth"
+      }
+     },
+     "summary": "Resource create, read, update, delete, or list requests (1000 thousand per month)",
+     "fixture": "examples/w23-locationService-children.yaml",
+     "code": "locationServiceServiceResources"
+    }
+   },
+   "declaredChildren": [
+    "locationServiceMaps",
+    "locationServicePlaces",
+    "locationServiceRouting",
+    "locationServiceTracking",
+    "locationServiceGeofencing",
+    "locationServiceServiceResources"
+   ],
+   "servedChildren": [
+    "locationServiceMaps",
+    "locationServicePlaces",
+    "locationServiceRouting",
+    "locationServiceTracking",
+    "locationServiceGeofencing",
+    "locationServiceServiceResources"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 6,
+    "definitionSubServices": 6,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "amazonComprehendMedical": {
+   "priority": "P2",
+   "declared": 5,
+   "served": 5,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 5",
+   "selectorProvedAfter": "5 of 5",
+   "fixture": "examples/w23-amazonComprehendMedical-children.yaml",
+   "estimate": {
+    "monthly": 1.97,
+    "upfront": 0.0,
+    "total12m": 23.64
+   },
+   "counts": {
+    "priced": 5,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 5 children price with no substitutions; the totals are small (1.97 for the bundle) because the per-character prices are fractions of a cent.",
+   "code": "amazonComprehendMedical",
+   "children": {
+    "medicalNamedEntityAndRelationshipExtractionNeReApi": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 1.0,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_text_(utf-8)_documents": 100,
+      "Average_characters_in_a_document": 100,
+      "Number_of_text_(utf-8)_documents_a": 100,
+      "Average_characters_in_a_document_a": 100
+     },
+     "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (100)",
+     "fixture": "examples/w23-amazonComprehendMedical-children.yaml",
+     "code": "medicalNamedEntityAndRelationshipExtractionNeReApi"
+    },
+    "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.14,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_text_(utf-8)_documents": 100,
+      "Average_characters_in_a_document": 100,
+      "Number_of_text_(utf-8)_documents_a": 100,
+      "Average_characters_in_a_document_a": 100
+     },
+     "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (100)",
+     "fixture": "examples/w23-amazonComprehendMedical-children.yaml",
+     "code": "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi"
+    },
+    "medicalIcd10CmOntologyLinkingApi": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.05,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_text_(utf-8)_documents": 100,
+      "Average_characters_in_a_document": 100,
+      "Number_of_text_(utf-8)_documents_a": 100,
+      "Average_characters_in_a_document_a": 100
+     },
+     "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (100)",
+     "fixture": "examples/w23-amazonComprehendMedical-children.yaml",
+     "code": "medicalIcd10CmOntologyLinkingApi"
+    },
+    "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.75,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_text_(utf-8)_documents": 100,
+      "Average_characters_in_a_document": 100,
+      "Number_of_text_(utf-8)_documents_a": 100,
+      "Average_characters_in_a_document_a": 100
+     },
+     "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (100)",
+     "fixture": "examples/w23-amazonComprehendMedical-children.yaml",
+     "code": "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi"
+    },
+    "medicalRxNormOntologyLinkingApi": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.03,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_text_(utf-8)_documents": 100,
+      "Average_characters_in_a_document": 100,
+      "Number_of_text_(utf-8)_documents_a": 100,
+      "Average_characters_in_a_document_a": 100
+     },
+     "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (100)",
+     "fixture": "examples/w23-amazonComprehendMedical-children.yaml",
+     "code": "medicalRxNormOntologyLinkingApi"
+    }
+   },
+   "declaredChildren": [
+    "medicalNamedEntityAndRelationshipExtractionNeReApi",
+    "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi",
+    "medicalIcd10CmOntologyLinkingApi",
+    "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi",
+    "medicalRxNormOntologyLinkingApi"
+   ],
+   "servedChildren": [
+    "medicalNamedEntityAndRelationshipExtractionNeReApi",
+    "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi",
+    "medicalIcd10CmOntologyLinkingApi",
+    "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi",
+    "medicalRxNormOntologyLinkingApi"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 5,
+    "definitionSubServices": 5,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "amazonRekognition": {
+   "priority": "P2",
+   "declared": 5,
+   "served": 5,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 5",
+   "selectorProvedAfter": "5 of 5",
+   "fixture": "examples/w23-amazonRekognition-children.yaml",
+   "estimate": {
+    "monthly": 818.83,
+    "upfront": 0.0,
+    "total12m": 9825.96
+   },
+   "counts": {
+    "priced": 5,
+    "pricedWithZeroRow": 1,
+    "substituted": 1,
+    "cannotPrice": 0
+   },
+   "notes": "5 of 5 return a row. rekognitionStreamingVideoEvents only prices in us-east-1 (the live-stream meter is absent from us-east-2) and rekognitionFaceLiveness is 0 with substituted:3 (finding P-6).",
+   "code": "amazonRekognition",
+   "children": {
+    "rekognitionImage": {
+     "region": "us-east-2",
+     "template": "amazonRekognitionCustom",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 12.01,
+     "upfront": 0.0,
+     "overrides": {
+      "labelsAPI": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "contentModerationAPI": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "detectTextAPI": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "celebrityAPI": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "PPEAPI": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "detectFacesAPI": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "compareFacesAPI": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "indexFacesAPI": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "searchFacesAPI": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "facesStored": {
+       "value": 1000,
+       "unit": "perMonth"
+      }
+     },
+     "summary": "Number of images processed with labels API calls per month (1000 per month), Number of images processed with content moderation API calls per month (1000 per month), Number of images processed with detect text API calls per month (1000 per month), Number of images processed with celebrity API calls per month (1000 per month), Number of images processed with PPE detection API calls per month (1000 per month), Number of images processed with Image Properties API calls per month (0 per month), Number of DetectFaces API calls per month (1000 per month), Number of CompareFaces API calls per month (1000 per month), Number of IndexFaces API calls per month (1000 per month), Number of AssociateFaces API calls per month (0 per month), Number of SearchUsers API calls per month (0 per month), Number of SearchUsersByImage API calls per month (0 per month), Number of SearchFaces API calls per month (1000 per month), Number of SearchFacesByImage API calls per month (0 per month), Number of faces stored in a collection (1000 per month), Number of users stored in a collection (0 per month)",
+     "fixture": "examples/w23-amazonRekognition-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-08-rekognition.yaml",
+      "monthly": 12.01,
+      "upfront": 0
+     },
+     "code": "rekognitionImage"
+    },
+    "rekognitionVideo": {
+     "region": "us-east-2",
+     "template": "amazonRekognitionVideo",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 80.0,
+     "upfront": 0.0,
+     "overrides": {
+      "labelDetectionMin": 100,
+      "contentModerationMin": 100,
+      "textDetectionMin": 100,
+      "faceDetectionMin": 100,
+      "celebrityRecognitionMin": 100,
+      "faceSearchMin": 100,
+      "personPathingMin": 100,
+      "shotDetectionMin": 100,
+      "techCuesDetectionMin": 100
+     },
+     "summary": "Minutes of video processed with label detection API per month (100), Minutes of video processed with content moderation API per month (100), Minutes of video processed with text detection API per month (100), Minutes of video processed with face detection API per month (100), Minutes of video processed with celebrity recognition API per month (100), Minutes of video processed with face search API per month (100), Minutes of video processed with person pathing API per month (100), Minutes of video processed with shot detection API per month (100), Minutes of video processed with technical cues detection API per month (100)",
+     "fixture": "examples/w23-amazonRekognition-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-08-rekognition.yaml",
+      "monthly": 80,
+      "upfront": 0
+     },
+     "code": "rekognitionVideo"
+    },
+    "rekognitionStreamingVideoEvents": {
+     "region": "us-east-1",
+     "template": "amazonRekognitionVideo",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 12.82,
+     "upfront": 0.0,
+     "overrides": {
+      "StreaminglabelDetectionMin": 100,
+      "StreamingFaceSearchMin": 100
+     },
+     "summary": "Minutes of streaming video processed with label detection API per month (100), Minutes of streaming video processed with face search API per month (100)",
+     "fixture": "examples/w23-amazonRekognition-children.yaml",
+     "code": "rekognitionStreamingVideoEvents"
+    },
+    "rekognitionCustomLabels": {
+     "region": "us-east-2",
+     "template": "amazonRekognitionCustom",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 714.0,
+     "upfront": 0.0,
+     "overrides": {
+      "durationTraining": 10,
+      "durationInference": 8,
+      "inferenceUnits": 1,
+      "inferenceUsage": 22
+     },
+     "summary": "Estimate based on (Number of inference hours per month), Number of model training hours (one-time) (10), Number of inference hours per day (8), Number of inference units (1), Inference processed for number of days  per month (22)",
+     "fixture": "examples/w23-amazonRekognition-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-08-rekognition.yaml",
+      "monthly": 714,
+      "upfront": 0
+     },
+     "code": "rekognitionCustomLabels"
+    },
+    "rekognitionFaceLiveness": {
+     "region": "us-east-2",
+     "template": "amazonFaceLiveness",
+     "status": "priced",
+     "runtime": "substituted:3",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {
+      "Numberoffacelivenesscheckspermonth": 10000
+     },
+     "summary": "Number of face liveness checks per month (10000)",
+     "fixture": "examples/w23-amazonRekognition-children.yaml",
+     "substitutions": [
+      {
+       "reason": "tier-fallback",
+       "componentId": "rekognitionFaceLiveness",
+       "region": "faceLivenessPricing",
+       "meter": "US East (Ohio)",
+       "mapping": "Rekognition API Requests 500000 per API Calls"
+      },
+      {
+       "reason": "tier-fallback",
+       "componentId": "rekognitionFaceLiveness",
+       "region": "faceLivenessPricing",
+       "meter": "US East (Ohio)",
+       "mapping": "Rekognition API Requests 3000000 per API Calls"
+      },
+      {
+       "reason": "tier-fallback",
+       "componentId": "rekognitionFaceLiveness",
+       "region": "faceLivenessPricing",
+       "meter": "US East (Ohio)",
+       "mapping": "Rekognition API Requests per API Calls"
+      }
+     ],
+     "zeroRow": true,
+     "note": "Prices 0 through three tier-fallback substitutions: the tier meters \"Rekognition API Requests ... per API Calls\" are absent from the rekognition price map, and live's tieredPricing bills an absent tier at 0.",
+     "code": "rekognitionFaceLiveness"
+    }
+   },
+   "declaredChildren": [
+    "rekognitionImage",
+    "rekognitionVideo",
+    "rekognitionStreamingVideoEvents",
+    "rekognitionCustomLabels",
+    "rekognitionFaceLiveness"
+   ],
+   "servedChildren": [
+    "rekognitionImage",
+    "rekognitionVideo",
+    "rekognitionStreamingVideoEvents",
+    "rekognitionCustomLabels",
+    "rekognitionFaceLiveness"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 5,
+    "definitionSubServices": 5,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "awsAppSync": {
+   "priority": "P2",
+   "declared": 5,
+   "served": 5,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 5",
+   "selectorProvedAfter": "5 of 5",
+   "fixture": "examples/w23-awsAppSync-children.yaml",
+   "estimate": {
+    "monthly": 138.58,
+    "upfront": 0.0,
+    "total12m": 1662.96
+   },
+   "counts": {
+    "priced": 5,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 5 children price. appSyncApiCall needs an explicit request count (the frequency default carries a unit but no value), and appsyncDataTransfer needs the saved dataTransferV2 row shape.",
+   "code": "awsAppSync",
+   "children": {
+    "appSyncApiCall": {
+     "region": "us-east-2",
+     "template": "apiquerydatamodification",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 4.0,
+     "upfront": 0.0,
+     "overrides": {
+      "noOfSearches": {
+       "value": 1000000,
+       "unit": "perMonth"
+      }
+     },
+     "summary": "Number of API Requests (1000000 exact number)",
+     "fixture": "examples/w23-awsAppSync-children.yaml",
+     "code": "appSyncApiCall"
+    },
+    "appSyncRealTime": {
+     "region": "us-east-2",
+     "template": "apiquerydatamodification",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.86,
+     "upfront": 0.0,
+     "overrides": {
+      "realTimeActiveUsers": 1000,
+      "applicationUsageDuration": {
+       "value": 10000,
+       "unit": "perMonth"
+      },
+      "noOfMessageSent": {
+       "value": 10000,
+       "unit": "perMonth"
+      },
+      "noOfMessageRecieved": {
+       "value": 10000,
+       "unit": "perMonth"
+      }
+     },
+     "summary": "Number Of Subscribed Clients (1000), Average Active Duration per Subscribed Clients (10000 per month), Number of Inbound Messages (i.e. GraphQL Mutations) (10000 per month), Number of Outbound Messages (10000 per month)",
+     "fixture": "examples/w23-awsAppSync-children.yaml",
+     "code": "appSyncRealTime"
+    },
+    "appSyncCaching": {
+     "region": "us-east-2",
+     "template": "cacheSpeed",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 32.12,
+     "upfront": 0.0,
+     "overrides": {},
+     "summary": "Cache memory size (GB) (cache.small (vCPU: 1, Memory: 1.55 GB))",
+     "fixture": "examples/w23-awsAppSync-children.yaml",
+     "code": "appSyncCaching"
+    },
+    "appsyncDataTransfer": {
+     "region": "us-east-2",
+     "template": "awsDatatransfer",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 92.16,
+     "upfront": 0.0,
+     "overrides": {
+      "dataTransfer": {
+       "value": [
+        {
+         "entryType": "OUTBOUND",
+         "value": 1,
+         "unit": "tb_month",
+         "toRegion": "External"
+        }
+       ]
+      }
+     },
+     "summary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+     "fixture": "examples/w23-awsAppSync-children.yaml",
+     "code": "appsyncDataTransfer"
+    },
+    "appSyncEventApi": {
+     "region": "us-east-2",
+     "template": "appSyncEventAPI_calcs",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 9.44,
+     "upfront": 0.0,
+     "overrides": {
+      "Numberofconnectedclients": 1000,
+      "Inboundmessages_backend": {
+       "value": 1000,
+       "unit": "perDay"
+      },
+      "Inboundmessages_client": {
+       "value": 100,
+       "unit": "perDay"
+      },
+      "Outboundmessages_client": {
+       "value": 100,
+       "unit": "perDay"
+      },
+      "ConnectionRequests_client": {
+       "value": 10,
+       "unit": "perDay"
+      },
+      "SubscriptionRequests_client": {
+       "value": 10,
+       "unit": "perDay"
+      },
+      "UnsubscribeRequests_client": {
+       "value": 10,
+       "unit": "perDay"
+      },
+      "EventHandlerInvocations": {
+       "value": 100,
+       "unit": "perDay"
+      },
+      "ConnectionMinutes_client": {
+       "value": 1000,
+       "unit": "perDay"
+      }
+     },
+     "summary": "Number of connected clients (1000), Inbound messages published from backend (1000 per day), Inbound messages published per client (100 per day), Oubound messages received per client (100 per day), Connection requests per client (10 per day), Subscription requests per client (10 per day), Unsubscribe requests per client (10 per day), Event handler invocations (100 per day), Connection minutes per client (1000 per day)",
+     "fixture": "examples/w23-awsAppSync-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-05-iot-messaging.yaml",
+      "monthly": 9.44,
+      "upfront": 0
+     },
+     "code": "appSyncEventApi"
+    }
+   },
+   "declaredChildren": [
+    "appSyncApiCall",
+    "appSyncRealTime",
+    "appSyncCaching",
+    "appsyncDataTransfer",
+    "appSyncEventApi"
+   ],
+   "servedChildren": [
+    "appSyncApiCall",
+    "appSyncRealTime",
+    "appSyncCaching",
+    "appsyncDataTransfer",
+    "appSyncEventApi"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 5,
+    "definitionSubServices": 5,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "aWSTransferForSFTP": {
+   "priority": "P2",
+   "declared": 5,
+   "served": 5,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 5",
+   "selectorProvedAfter": "5 of 5",
+   "fixture": "examples/w23-aWSTransferForSFTP-children.yaml",
+   "estimate": {
+    "monthly": 6092.1,
+    "upfront": 0.0,
+    "total12m": 73105.2
+   },
+   "counts": {
+    "priced": 5,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 5 children price. webApps is capped at 4 web app units by its own validation (4 units = 1460.00).",
+   "code": "aWSTransferForSFTP",
+   "children": {
+    "as2": {
+     "region": "us-east-2",
+     "template": "awsTransferForAS2",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 2.0,
+     "upfront": 0.0,
+     "overrides": {
+      "msgSentUnder": 100,
+      "msgReceivedUnder": 100
+     },
+     "summary": "Total number of endpoints with AS2 enabled (0), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)",
+     "fixture": "examples/w23-aWSTransferForSFTP-children.yaml",
+     "code": "as2"
+    },
+    "sftp": {
+     "region": "us-east-2",
+     "template": "awsTransferForSFTP",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 232.1,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfResources": 1,
+      "sizeOfDataUpload": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "sizeOfDataDownload": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "Uploaded_data_to_be_decrypted_per_month_over_SFTP": {
+       "value": 10,
+       "unit": "gb|NA"
+      },
+      "numberOfconnectorcalls": 100,
+      "sizeOfDatasentorRetrieved": {
+       "value": 10,
+       "unit": "gb|NA"
+      }
+     },
+     "summary": "Total number of server endpoints with SFTP enabled (1), Data uploaded per month over SFTP server endpoints (100 GB), Data downloaded per month over SFTP server endpoints (100 GB), Data uploaded per month over SFTP to be decrypted using PGP (10 GB), Number of connector calls (100), Data sent or retrieved per month using SFTP connectors (10 GB)",
+     "fixture": "examples/w23-aWSTransferForSFTP-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-05-iot-messaging.yaml",
+      "monthly": 232.1,
+      "upfront": 0
+     },
+     "code": "sftp"
+    },
+    "ftps": {
+     "region": "us-east-2",
+     "template": "awsTransferForFTPS",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 2199.0,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfResources": 10,
+      "sizeOfDataUpload": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "sizeOfDataDownload": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "Uploaded_data_to_be_decrypted_per_month_over_FTPS": {
+       "value": 10,
+       "unit": "gb|NA"
+      }
+     },
+     "summary": "Total number of endpoints with FTPS enabled (10), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB), Data uploaded per month over FTPS to be decrypted using PGP (10 GB)",
+     "fixture": "examples/w23-aWSTransferForSFTP-children.yaml",
+     "code": "ftps"
+    },
+    "ftp": {
+     "region": "us-east-2",
+     "template": "awsTransferForFTP",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 2199.0,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfResources": 10,
+      "sizeOfDataUpload": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "sizeOfDataDownload": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "Uploaded_data_to_be_decrypted_per_month_over_FTP": {
+       "value": 10,
+       "unit": "gb|NA"
+      }
+     },
+     "summary": "Total number of endpoints with FTP enabled (10), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB), Data uploaded per month over FTP to be decrypted using PGP (10 GB)",
+     "fixture": "examples/w23-aWSTransferForSFTP-children.yaml",
+     "code": "ftp"
+    },
+    "webApps": {
+     "region": "us-east-2",
+     "template": "awsTransferForWebApps",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 1460.0,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfWebApps": 4
+     },
+     "summary": "Total number of web app units (4)",
+     "fixture": "examples/w23-aWSTransferForSFTP-children.yaml",
+     "code": "webApps"
+    }
+   },
+   "declaredChildren": [
+    "as2",
+    "sftp",
+    "ftps",
+    "ftp",
+    "webApps"
+   ],
+   "servedChildren": [
+    "as2",
+    "sftp",
+    "ftps",
+    "ftp",
+    "webApps"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 5,
+    "definitionSubServices": 5,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "amazonPolly": {
+   "priority": "P2",
+   "declared": 4,
+   "served": 4,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 4",
+   "selectorProvedAfter": "4 of 4",
+   "fixture": "examples/w23-amazonPolly-children.yaml",
+   "estimate": {
+    "monthly": 15.0,
+    "upfront": 0.0,
+    "total12m": 180.0
+   },
+   "counts": {
+    "priced": 4,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 4 children price, but neuralTextToSpeech, longFormTextToSpeech and generativeTextToSpeech only price in us-east-1: their per-character meters are absent from the us-east-2 polly map.",
+   "code": "amazonPolly",
+   "children": {
+    "neuralTextToSpeech": {
+     "region": "us-east-1",
+     "template": "pollyNSST",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 1.6,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_requests_ntts": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "Number_of_characters_per_request_ntts": 100
+     },
+     "summary": "Number of requests (Neural Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+     "fixture": "examples/w23-amazonPolly-children.yaml",
+     "code": "neuralTextToSpeech"
+    },
+    "standardTextToSpeechTts": {
+     "region": "us-east-2",
+     "template": "pollySST",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.4,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_requests": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "Number_of_characters_per_request": 100
+     },
+     "summary": "Number of requests (Standard Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+     "fixture": "examples/w23-amazonPolly-children.yaml",
+     "code": "standardTextToSpeechTts"
+    },
+    "longFormTextToSpeech": {
+     "region": "us-east-1",
+     "template": "pollySST",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 10.0,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_requests": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "Number_of_characters_per_request": 100
+     },
+     "summary": "Number of requests (Long-form Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+     "fixture": "examples/w23-amazonPolly-children.yaml",
+     "code": "longFormTextToSpeech"
+    },
+    "generativeTextToSpeech": {
+     "region": "us-east-1",
+     "template": "pollyGen",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 3.0,
+     "upfront": 0.0,
+     "overrides": {
+      "Number_of_requests": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "Number_of_characters_per_request": 100
+     },
+     "summary": "Number of requests (Generative Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+     "fixture": "examples/w23-amazonPolly-children.yaml",
+     "code": "generativeTextToSpeech"
+    }
+   },
+   "declaredChildren": [
+    "neuralTextToSpeech",
+    "standardTextToSpeechTts",
+    "longFormTextToSpeech",
+    "generativeTextToSpeech"
+   ],
+   "servedChildren": [
+    "neuralTextToSpeech",
+    "standardTextToSpeechTts",
+    "longFormTextToSpeech",
+    "generativeTextToSpeech"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 4,
+    "definitionSubServices": 4,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "elasticLoadBalancing": {
+   "priority": "P2",
+   "declared": 4,
+   "served": 4,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 4",
+   "selectorProvedAfter": "4 of 4",
+   "fixture": "examples/w23-elasticLoadBalancing-children.yaml",
+   "estimate": {
+    "monthly": 2498.44,
+    "upfront": 0.0,
+    "total12m": 29981.28
+   },
+   "counts": {
+    "priced": 4,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "All 4 children price; 3 of them are carried from PREPARED_c and classicLoadBalancer is new.",
+   "code": "elasticLoadBalancing",
+   "children": {
+    "applicationLoadBalancer": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 746.43,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfApplicationLoadBalancers": 1,
+      "sizeOfBytesProcessedForLambdaFunctionTargets": {
+       "value": 10,
+       "unit": "gb"
+      },
+      "sizeOfDataProcessedForEC2InstanceAndIPAddressTargets": {
+       "value": 100,
+       "unit": "gb"
+      },
+      "averageNumberOfNewConnectionsPerALB": {
+       "value": 100,
+       "unit": "perSecond"
+      },
+      "averageConnectionDuration": {
+       "value": 300,
+       "unit": "sec"
+      },
+      "averageNumberOfRequestsPerALBPerSecond": 100,
+      "averageNumberOfRuleEvaluationsPerRequest": 2
+     },
+     "summary": "Number of Application Load Balancers (1)",
+     "fixture": "examples/w23-elasticLoadBalancing-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-06-network-location.yaml",
+      "monthly": 746.43,
+      "upfront": 0
+     },
+     "code": "applicationLoadBalancer"
+    },
+    "networkLoadBalancer": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 585.83,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfNetworkLoadBalancers": 1,
+      "sizeOfProcessedDataPerNLBForTCP": {
+       "value": 100,
+       "unit": "gb"
+      },
+      "averageNumberOfNewTCPConnections": {
+       "value": 100,
+       "unit": "perSecond"
+      },
+      "averageTCPConnectionDuration": {
+       "value": 300,
+       "unit": "sec"
+      },
+      "sizeOfDataProcessedPerNLBForUDP": {
+       "value": 10,
+       "unit": "gb"
+      },
+      "averageNumberOfNewUDPFlows": {
+       "value": 10,
+       "unit": "perSecond"
+      },
+      "averageUDPFlowduration": {
+       "value": 300,
+       "unit": "sec"
+      },
+      "sizeOfDataProcessedPerNLBForTLS": {
+       "value": 10,
+       "unit": "gb"
+      },
+      "averageNumberOfNewTLSConnections": {
+       "value": 10,
+       "unit": "perSecond"
+      },
+      "averageDurationForTLSConnection": {
+       "value": 300,
+       "unit": "sec"
+      },
+      "sizeOfDataProcessedPerNLBForMTLS": {
+       "value": 10,
+       "unit": "gb"
+      },
+      "averageNumberOfNewMTLSConnections": {
+       "value": 10,
+       "unit": "perSecond"
+      },
+      "averageDurationForMTLSConnection": {
+       "value": 300,
+       "unit": "sec"
+      }
+     },
+     "summary": "Number of Network Load Balancers (1), Processed bytes per NLB for TCP (100 GB per hour), Average number of new TCP connections (100 per second), Average TCP connection duration (300 seconds), Processed bytes per NLB for UDP (10 GB per hour), Average number of new UDP Flows (10 per second), Average UDP Flow duration (300 seconds), Processed bytes per NLB for TLS (10 GB per hour), Average number of new TLS connections (10 per second), Average TLS connection duration (300 seconds), Processed bytes per NLB for Mutual TLS (10 GB per hour), Average number of new Mutual TLS connections (10 per second), Average Mutual TLS connection duration (300 seconds)",
+     "fixture": "examples/w23-elasticLoadBalancing-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-06-network-location.yaml",
+      "monthly": 585.83,
+      "upfront": 0
+     },
+     "code": "networkLoadBalancer"
+    },
+    "gatewayLoadBalancer": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 563.93,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfGatewayAZs": 1,
+      "sizeOfProcessedDataPerGLB": {
+       "value": 100,
+       "unit": "gb"
+      },
+      "averageNumberOfNewGLBConnections": {
+       "value": 100,
+       "unit": "perSecond"
+      },
+      "averageGLBConnectionDuration": {
+       "value": 300,
+       "unit": "sec"
+      },
+      "numberOfGatewayLoadBalancerEndpoints": 1
+     },
+     "summary": "Number of Availability Zones that Gateway Load Balancer is deployed to (1), Total processed bytes (100 GB per hour), Average number of new connections/flows (100 per second), Average connection/flow duration (300 seconds), Number of Gateway Load Balancer Endpoints (1)",
+     "fixture": "examples/w23-elasticLoadBalancing-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-06-network-location.yaml",
+      "monthly": 563.93,
+      "upfront": 0
+     },
+     "code": "gatewayLoadBalancer"
+    },
+    "classicLoadBalancer": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 602.25,
+     "upfront": 0.0,
+     "overrides": {
+      "sizeOfDataProcessedPerCLB": {
+       "value": 100,
+       "unit": "gb|hour"
+      }
+     },
+     "summary": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)",
+     "fixture": "examples/w23-elasticLoadBalancing-children.yaml",
+     "code": "classicLoadBalancer"
+    }
+   },
+   "declaredChildren": [
+    "applicationLoadBalancer",
+    "networkLoadBalancer",
+    "gatewayLoadBalancer",
+    "classicLoadBalancer"
+   ],
+   "servedChildren": [
+    "applicationLoadBalancer",
+    "networkLoadBalancer",
+    "gatewayLoadBalancer",
+    "classicLoadBalancer"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 4,
+    "definitionSubServices": 4,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "awsIoTCore": {
+   "priority": "P2",
+   "declared": 3,
+   "served": 3,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 3",
+   "selectorProvedAfter": "3 of 3",
+   "fixture": "examples/w23-awsIoTCore-children.yaml",
+   "estimate": {
+    "monthly": 0.57,
+    "upfront": 0.0,
+    "total12m": 6.84
+   },
+   "counts": {
+    "priced": 3,
+    "pricedWithZeroRow": 1,
+    "substituted": 1,
+    "cannotPrice": 0
+   },
+   "notes": "3 of 3 return a row. awsIoTCoreMqtt and awsIoTCoreHttp need us-east-1 for the location tier meter; awsIoTCoreLoRaWan is 0 with substituted:6 and used to refuse to price before a79ca78 (finding P-7).",
+   "code": "awsIoTCore",
+   "children": {
+    "awsIoTCoreMqtt": {
+     "region": "us-east-1",
+     "template": "iotAllPricing",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.46,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfDevices": 100,
+      "numberOfMessages": 1000,
+      "numberOfShadowOperations": 100,
+      "numberOfRegRequests": 100,
+      "numberOfRules": 10
+     },
+     "summary": "Number of devices (MQTT) (100), Average number of connection minutes for a device (0), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+     "fixture": "examples/w23-awsIoTCore-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-05-iot-messaging.yaml",
+      "monthly": 0.46,
+      "upfront": 0
+     },
+     "code": "awsIoTCoreMqtt"
+    },
+    "awsIoTCoreHttp": {
+     "region": "us-east-1",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.11,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfDevices": 100,
+      "numberOfMessages": 1000,
+      "numberOfShadowOperations": 100,
+      "numberOfRegRequests": 100,
+      "numberOfRules": 10
+     },
+     "summary": "Number of devices (HTTP) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+     "fixture": "examples/w23-awsIoTCore-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-05-iot-messaging.yaml",
+      "monthly": 0.11,
+      "upfront": 0
+     },
+     "code": "awsIoTCoreHttp"
+    },
+    "awsIoTCoreLoRaWan": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "substituted:6",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {
+      "averageNumberOfLocationUpdates_lora": {
+       "value": 1000,
+       "unit": "perMonth"
+      }
+     },
+     "summary": "Number of devices (LoRaWAN) (1), Number of Shadow operations for a device (0), Average size of each record (1 KB), Number of Registry requests (0), Average size of each record (1 KB), Average number of rules triggered by a message (0), Average number of actions executed per rule (1), Average size of each message (1 KB)",
+     "fixture": "examples/w23-awsIoTCore-children.yaml",
+     "substitutions": [
+      {
+       "reason": "tier-fallback",
+       "componentId": "awsIoTCoreLoRaWan",
+       "region": "tieredMessagePricingLoRaWAN",
+       "meter": "US East (Ohio)",
+       "mapping": "LoRaWAN Messages Up to 1B"
+      },
+      {
+       "reason": "tier-fallback",
+       "componentId": "awsIoTCoreLoRaWan",
+       "region": "tieredMessagePricingLoRaWAN",
+       "meter": "US East (Ohio)",
+       "mapping": "LoRaWAN Messages Next 4B"
+      },
+      {
+       "reason": "tier-fallback",
+       "componentId": "awsIoTCoreLoRaWan",
+       "region": "tieredMessagePricingLoRaWAN",
+       "meter": "US East (Ohio)",
+       "mapping": "LoRaWAN Messages Over 5B"
+      },
+      {
+       "reason": "tier-fallback",
+       "componentId": "awsIoTCoreLoRaWan",
+       "region": "tieredLocationPricing_lora",
+       "meter": "US East (Ohio)",
+       "mapping": "Position 0 to 1000000"
+      },
+      {
+       "reason": "tier-fallback",
+       "componentId": "awsIoTCoreLoRaWan",
+       "region": "tieredLocationPricing_lora",
+       "meter": "US East (Ohio)",
+       "mapping": "Position 1000000 to 5000000"
+      },
+      {
+       "reason": "tier-fallback",
+       "componentId": "awsIoTCoreLoRaWan",
+       "region": "tieredLocationPricing_lora",
+       "meter": "US East (Ohio)",
+       "mapping": "Position 5000000 to Inf"
+      }
+     ],
+     "zeroRow": true,
+     "note": "Prices 0 through six tier-fallback substitutions: the LoRaWAN tier labels in the definition are absent from the iot price map in every region. Before a79ca78 this child refused to price at all (PREPARED_c finding C-2).",
+     "code": "awsIoTCoreLoRaWan"
+    }
+   },
+   "declaredChildren": [
+    "awsIoTCoreMqtt",
+    "awsIoTCoreHttp",
+    "awsIoTCoreLoRaWan"
+   ],
+   "servedChildren": [
+    "awsIoTCoreMqtt",
+    "awsIoTCoreHttp",
+    "awsIoTCoreLoRaWan"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 3,
+    "definitionSubServices": 3,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "amazonQuickSight": {
+   "priority": "P2",
+   "declared": 2,
+   "served": 2,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 2",
+   "selectorProvedAfter": "2 of 2",
+   "fixture": "examples/w23-amazonQuickSight-children.yaml",
+   "estimate": {
+    "monthly": 96.45,
+    "upfront": 0.0,
+    "total12m": 1157.4
+   },
+   "counts": {
+    "priced": 2,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "2 of 2 price, but amazonQuickSightReadersAuthorsSpice only prices in us-east-1 (the pro reader session meter is absent from us-east-2). Its PREPARED_c bundle priced it in us-east-2 and no longer runs.",
+   "code": "amazonQuickSight",
+   "children": {
+    "amazonQuickSightReadersAuthorsSpice": {
+     "region": "us-east-1",
+     "template": "userPricing",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 96.4,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfReaders": 10,
+      "numberOfAuthors": 2,
+      "spiceGBs": 100
+     },
+     "summary": "Number of Readers (10), Number of Reader Pros (0), Number of Authors (2), Number of Author Pros (0), SPICE capacity in gigabytes (GB) (100)",
+     "fixture": "examples/w23-amazonQuickSight-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-25-quicksight.yaml",
+      "monthly": 96.4,
+      "upfront": 0
+     },
+     "code": "amazonQuickSightReadersAuthorsSpice"
+    },
+    "amazonQuickSightAnomalyDetection": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.05,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfMetrics": {
+       "value": 100,
+       "unit": "perMonth"
+      }
+     },
+     "summary": "Number of Metrics (100 per month)",
+     "fixture": "examples/w23-amazonQuickSight-children.yaml",
+     "code": "amazonQuickSightAnomalyDetection"
+    }
+   },
+   "declaredChildren": [
+    "amazonQuickSightReadersAuthorsSpice",
+    "amazonQuickSightAnomalyDetection"
+   ],
+   "servedChildren": [
+    "amazonQuickSightReadersAuthorsSpice",
+    "amazonQuickSightAnomalyDetection"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 2,
+    "definitionSubServices": 2,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "awsElasticDisasterRecovery": {
+   "priority": "P2",
+   "declared": 2,
+   "served": 2,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 2",
+   "selectorProvedAfter": "2 of 2",
+   "fixture": "examples/w23-awsElasticDisasterRecovery-children.yaml",
+   "estimate": {
+    "monthly": 219.65,
+    "upfront": 0.0,
+    "total12m": 2635.8
+   },
+   "counts": {
+    "priced": 2,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "2 of 2 price. awsDrsRecoveryReplication needs an explicit EBS volume type because the definition's \"auto\" default is used as a metered unit that no price map carries (finding P-2).",
+   "code": "awsElasticDisasterRecovery",
+   "children": {
+    "awsDrsRecoveryReplication": {
+     "region": "us-east-2",
+     "template": "template1",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 217.65,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOnPremiseServerReplicated": 10,
+      "numberOfDisk": 20,
+      "avgChangeRateOfDisk": 5,
+      "storageAmount": {
+       "value": 100,
+       "unit": "gb|NA"
+      },
+      "ebsVolumeType": "Storage General Purpose gp3 GB Mo",
+      "percentOfHigherPerformance": 50,
+      "numberOfRetentionDays": 7
+     },
+     "summary": "Number of source servers replicated per month (10), Number of disks (20), Average change rate on disks per day (0.05), Storage on all disks and all servers (100 GB), EBS volume type (Faster, general purpose SSD (gp3)), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)",
+     "fixture": "examples/w23-awsElasticDisasterRecovery-children.yaml",
+     "note": "The definition's ebsVolumeType dropdown defaults to the literal id \"auto\" and the maths uses that id as the metered unit. \"auto\" is not a key in the ebs-calculator price map, so the default configuration is missing-price; selecting the explicit gp3 option prices the child. Live's page offers the dropdown, so the explicit selection is live-valid; the default is the engine defect.",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-11-ssm-dr.yaml",
+      "monthly": 213.65,
+      "upfront": 0
+     },
+     "code": "awsDrsRecoveryReplication"
+    },
+    "awsDrsDrill": {
+     "region": "us-east-2",
+     "template": "template2",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 2.0,
+     "upfront": 0.0,
+     "overrides": {},
+     "summary": "",
+     "fixture": "examples/w23-awsElasticDisasterRecovery-children.yaml",
+     "code": "awsDrsDrill"
+    }
+   },
+   "declaredChildren": [
+    "awsDrsRecoveryReplication",
+    "awsDrsDrill"
+   ],
+   "servedChildren": [
+    "awsDrsRecoveryReplication",
+    "awsDrsDrill"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 2,
+    "definitionSubServices": 2,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "awsSnowball": {
+   "priority": "P2",
+   "declared": 2,
+   "served": 2,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 2",
+   "selectorProvedAfter": "2 of 2",
+   "fixture": "examples/w23-awsSnowball-children.yaml",
+   "estimate": {
+    "monthly": 0.0,
+    "upfront": 44105.0,
+    "total12m": 44105.0
+   },
+   "counts": {
+    "priced": 2,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "2 of 2 price, both upfront-only. The totals are larger than PREPARED_c recorded (44,105 vs 12,789) because bcad131 now resolves the empty \"Select Dimension\" default to the first option, so the device DisplayPrice rows bill (finding P-9).",
+   "code": "awsSnowball",
+   "children": {
+    "snowballEdgeComputeOptimizedWithEc2ComputeInstances": {
+     "region": "us-east-1",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.0,
+     "upfront": 41032.0,
+     "overrides": {
+      "numberOfDevices_monthly": 1,
+      "storageAmount": {
+       "value": 100,
+       "unit": "tb|NA"
+      }
+     },
+     "summary": "Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Select Dimension (Up to 104 vCPUs), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 TB)",
+     "fixture": "examples/w23-awsSnowball-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-10-snowball.yaml",
+      "monthly": 0,
+      "upfront": 3072
+     },
+     "code": "snowballEdgeComputeOptimizedWithEc2ComputeInstances"
+    },
+    "snowballEdgeStorageOptimized210TbDataTransferOnly": {
+     "region": "us-east-1",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.0,
+     "upfront": 3073.0,
+     "overrides": {
+      "numberOfDays": 15,
+      "numberOfDevices_onDemand": 1,
+      "numberOfDevicesmorethan100TB_onDemand": 1,
+      "storageAmount": {
+       "value": 100,
+       "unit": "tb|NA"
+      }
+     },
+     "summary": "Device type (Snowball Edge Storage Optimized 210TB), Number of days device is required (15), Number of devices (1), Number of devices with more than 100TB (1), Export storage amount (100 TB)",
+     "fixture": "examples/w23-awsSnowball-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-10-snowball.yaml",
+      "monthly": 0,
+      "upfront": 3073
+     },
+     "code": "snowballEdgeStorageOptimized210TbDataTransferOnly"
+    }
+   },
+   "declaredChildren": [
+    "snowballEdgeComputeOptimizedWithEc2ComputeInstances",
+    "snowballEdgeStorageOptimized210TbDataTransferOnly"
+   ],
+   "servedChildren": [
+    "snowballEdgeComputeOptimizedWithEc2ComputeInstances",
+    "snowballEdgeStorageOptimized210TbDataTransferOnly"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 2,
+    "definitionSubServices": 2,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "awsStepFunctions": {
+   "priority": "P2",
+   "declared": 2,
+   "served": 2,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 2",
+   "selectorProvedAfter": "2 of 2",
+   "fixture": "examples/w23-awsStepFunctions-children.yaml",
+   "estimate": {
+    "monthly": 3.92,
+    "upfront": 0.0,
+    "total12m": 47.04
+   },
+   "counts": {
+    "priced": 2,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "2 of 2 price. stepFunctionExpress needs an explicit request count (the frequency default is a unit without a value).",
+   "code": "awsStepFunctions",
+   "children": {
+    "stepFunctionStandard": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 2.4,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfExecutions": {
+       "value": 1000,
+       "unit": "perMonth"
+      },
+      "stateTransition": 100
+     },
+     "summary": "Workflow requests (1000 per month), State transitions per workflow (100)",
+     "fixture": "examples/w23-awsStepFunctions-children.yaml",
+     "code": "stepFunctionStandard"
+    },
+    "stepFunctionExpress": {
+     "region": "us-east-2",
+     "template": "template_0",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 1.52,
+     "upfront": 0.0,
+     "overrides": {
+      "MonthlyWorkflowReqs": {
+       "value": 1000000,
+       "unit": "perMonth"
+      },
+      "Average duration of workflow": 500,
+      "stateMachineDefinitionSize": {
+       "value": 64,
+       "unit": "mb|NA"
+      }
+     },
+     "summary": "Workflow requests (1000000 per month), Duration of each workflow (500), Memory consumed by each workflow (64 MB)",
+     "fixture": "examples/w23-awsStepFunctions-children.yaml",
+     "code": "stepFunctionExpress"
+    }
+   },
+   "declaredChildren": [
+    "stepFunctionStandard",
+    "stepFunctionExpress"
+   ],
+   "servedChildren": [
+    "stepFunctionStandard",
+    "stepFunctionExpress"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 2,
+    "definitionSubServices": 2,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "amazonSimpleNotificationService": {
+   "priority": "P2",
+   "declared": 2,
+   "served": 2,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 1,
+   "selectorProvedBefore": "1 of 2",
+   "selectorProvedAfter": "2 of 2",
+   "fixture": "examples/w23-amazonSimpleNotificationService-children.yaml",
+   "estimate": {
+    "monthly": 35.13,
+    "upfront": 0.0,
+    "total12m": 421.56
+   },
+   "counts": {
+    "priced": 2,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "2 of 2 price. standardTopics needs explicit per-channel request counts in millions; its frequency ids are hundreds of millions, not per-unit counts.",
+   "code": "amazonSimpleNotificationService",
+   "children": {
+    "standardTopics": {
+     "region": "us-east-2",
+     "template": "sns_t1",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 25.02,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfRequests": {
+       "value": 10,
+       "unit": "millionPerMonth"
+      },
+      "numberOfHTTPNotifications": {
+       "value": 1,
+       "unit": "millionPerMonth"
+      },
+      "numberOfEmailNotifications": {
+       "value": 1,
+       "unit": "millionPerMonth"
+      },
+      "numberOfSQSNotifications": {
+       "value": 1,
+       "unit": "millionPerMonth"
+      },
+      "aws_Lambda": {
+       "value": 1,
+       "unit": "millionPerMonth"
+      }
+     },
+     "summary": "Requests (10 million per month), HTTP/HTTPS Notifications (1 million per month), EMAIL/EMAIL-JSON Notifications (1 million per month), SQS Notifications (1 million per month), Amazon Web Services Lambda (1 million per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+     "fixture": "examples/w23-amazonSimpleNotificationService-children.yaml",
+     "code": "standardTopics"
+    },
+    "fifoTopics": {
+     "region": "us-east-2",
+     "template": "sns_t2",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 10.11,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfRequests": {
+       "value": 10,
+       "unit": "millionPerMonth"
+      },
+      "Average_message_size": {
+       "value": 4,
+       "unit": "kb|NA"
+      },
+      "Number_of_subscriptions": 10,
+      "retentionperiod": {
+       "value": 4,
+       "unit": "day"
+      },
+      "The_amount_of_outbound_payload_data_scanned_per_month": {
+       "value": 10,
+       "unit": "gb|NA"
+      }
+     },
+     "summary": "Requests (10 million per month), Average message size (4 KB), Number of subscriptions (10), Retention Period (4 days), The amount of outbound payload data scanned per month (10 GB)",
+     "fixture": "examples/w23-amazonSimpleNotificationService-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-05-iot-messaging.yaml",
+      "monthly": 10.11,
+      "upfront": 0
+     },
+     "code": "fifoTopics"
+    }
+   },
+   "declaredChildren": [
+    "standardTopics",
+    "fifoTopics"
+   ],
+   "servedChildren": [
+    "standardTopics",
+    "fifoTopics"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 2,
+    "definitionSubServices": 2,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "awsProfessionalServices": {
+   "priority": "P3",
+   "declared": 5,
+   "served": 5,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 5",
+   "selectorProvedAfter": "5 of 5",
+   "fixture": "examples/w23-awsProfessionalServices-children.yaml",
+   "estimate": {
+    "monthly": 0.0,
+    "upfront": 0.0,
+    "total12m": 0.0
+   },
+   "counts": {
+    "priced": 5,
+    "pricedWithZeroRow": 5,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "5 of 5 children return a row and each year subtotal is 16,652, but the estimate total is 0.00 because the children emit custom cost types Year 1..5 that the estimator does not fold into monthly/upfront (PREPARED_c finding C-4). Publishing this fixture proves the children price; it does not produce a nonzero receipt total.",
+   "code": "awsProfessionalServices",
+   "children": {
+    "proServeYear1Cost": {
+     "region": "us-east-2",
+     "template": "proServeYear1",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {
+      "proServeY1_numberOfUnits": 1
+     },
+     "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+     "fixture": "examples/w23-awsProfessionalServices-children.yaml",
+     "zeroRow": true,
+     "note": "Emits its cost as the custom cost type \"Year N\", which the estimator does not fold into monthly/upfront (PREPARED_c finding C-4); the per-year subtotal is 16652 for one unit.",
+     "code": "proServeYear1Cost"
+    },
+    "proServeYear2Cost": {
+     "region": "us-east-2",
+     "template": "proServeYear2",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {
+      "proServeY2_numberOfUnits": 1
+     },
+     "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+     "fixture": "examples/w23-awsProfessionalServices-children.yaml",
+     "zeroRow": true,
+     "note": "Emits its cost as the custom cost type \"Year N\", which the estimator does not fold into monthly/upfront (PREPARED_c finding C-4); the per-year subtotal is 16652 for one unit.",
+     "code": "proServeYear2Cost"
+    },
+    "proServeYear3Cost": {
+     "region": "us-east-2",
+     "template": "proServeYear3",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {
+      "proServeY3_numberOfUnits": 1
+     },
+     "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+     "fixture": "examples/w23-awsProfessionalServices-children.yaml",
+     "zeroRow": true,
+     "note": "Emits its cost as the custom cost type \"Year N\", which the estimator does not fold into monthly/upfront (PREPARED_c finding C-4); the per-year subtotal is 16652 for one unit.",
+     "code": "proServeYear3Cost"
+    },
+    "proServeYear4Cost": {
+     "region": "us-east-2",
+     "template": "proServeYear4",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {
+      "proServeY4_numberOfUnits": 1
+     },
+     "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+     "fixture": "examples/w23-awsProfessionalServices-children.yaml",
+     "zeroRow": true,
+     "note": "Emits its cost as the custom cost type \"Year N\", which the estimator does not fold into monthly/upfront (PREPARED_c finding C-4); the per-year subtotal is 16652 for one unit.",
+     "code": "proServeYear4Cost"
+    },
+    "proServeYear5Cost": {
+     "region": "us-east-2",
+     "template": "proServeYear5",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 0.0,
+     "upfront": 0.0,
+     "overrides": {
+      "proServeY5_numberOfUnits": 1
+     },
+     "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+     "fixture": "examples/w23-awsProfessionalServices-children.yaml",
+     "zeroRow": true,
+     "note": "Emits its cost as the custom cost type \"Year N\", which the estimator does not fold into monthly/upfront (PREPARED_c finding C-4); the per-year subtotal is 16652 for one unit.",
+     "code": "proServeYear5Cost"
+    }
+   },
+   "declaredChildren": [
+    "proServeYear1Cost",
+    "proServeYear2Cost",
+    "proServeYear3Cost",
+    "proServeYear4Cost",
+    "proServeYear5Cost"
+   ],
+   "servedChildren": [
+    "proServeYear1Cost",
+    "proServeYear2Cost",
+    "proServeYear3Cost",
+    "proServeYear4Cost",
+    "proServeYear5Cost"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 5,
+    "definitionSubServices": 5,
+    "match": true,
+    "unserved": []
+   }
+  },
+  "amazonChime": {
+   "priority": "P3",
+   "declared": 2,
+   "served": 2,
+   "unserved": [],
+   "phantomChildren": [],
+   "provedBefore": 0,
+   "selectorProvedBefore": "0 of 2",
+   "selectorProvedAfter": "2 of 2",
+   "fixture": "examples/w23-amazonChime-children.yaml",
+   "estimate": {
+    "monthly": 916.15,
+    "upfront": 0.0,
+    "total12m": 10993.8
+   },
+   "counts": {
+    "priced": 2,
+    "pricedWithZeroRow": 0,
+    "substituted": 0,
+    "cannotPrice": 0
+   },
+   "notes": "2 of 2 price, both column-form country selectors set explicitly to United States of America.",
+   "code": "amazonChime",
+   "children": {
+    "chimeCostAnalysis": {
+     "region": "us-east-1",
+     "template": "Template1",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 884.13,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfUsers": 100,
+      "percentUsers5PlusDaysPerMonth": 20,
+      "percentUsers4DaysPerMonth": 20,
+      "percentUsers3DaysPerMonth": 20,
+      "percentUsers2DaysPerMonth": 20,
+      "percentUsers1DaysPerMonth": 10,
+      "percentUsers0DayPerMonth": 10,
+      "numberOfUSTollFreeAudioConfMins": 1000,
+      "numberOfUSTollAudioConfMins": 1000,
+      "columnFormIPM_inbound_TollFree": {
+       "Country": "United States of America"
+      },
+      "columnFormIPM_inbound": {
+       "Country": "United States of America"
+      }
+     },
+     "summary": "Number of users (100), Select country (Toll-free) (United States of America), Number of toll-free audio conferencing minutes per month (1000), Select country (Toll) (United States of America), Number of toll inbound audio conferencing minutes per month (1000)",
+     "fixture": "examples/w23-amazonChime-children.yaml",
+     "sliceCPrior": {
+      "fixture": "examples/prep-c-07-chime.yaml",
+      "monthly": 884.13,
+      "upfront": 0
+     },
+     "code": "chimeCostAnalysis"
+    },
+    "chimeBusinessCallingAnalysis": {
+     "region": "us-east-1",
+     "template": "Template3",
+     "status": "priced",
+     "runtime": "ok",
+     "monthly": 32.02,
+     "upfront": 0.0,
+     "overrides": {
+      "numberOfPhoneNumbersForBusinessCalling": 10,
+      "numberOfInboundUSAudioMinsForBusinessCalling": 1000,
+      "numberOfOutboundUSAudioMinsForBusinessCalling": 1000,
+      "NumberOfUSTextMessagesSent": 1000,
+      "columnFormIPM_Outbound": {
+       "ToCountry": "United States of America"
+      },
+      "columnFormIPM_send_text": {
+       "ToCountry": "United States of America"
+      }
+     },
+     "summary": "Number of phone numbers required (for Business Calling) (10), Number of inbound audio minutes (for Business Calling) (1000), Select country For outbound Calling (United States of America), Number of outbound audio minutes (for Business Calling) (1000), Select country for sending text (United States of America), Number of US text messages sent (for Business Calling) (1000)",
+     "fixture": "examples/w23-amazonChime-children.yaml",
+     "code": "chimeBusinessCallingAnalysis"
+    }
+   },
+   "declaredChildren": [
+    "chimeCostAnalysis",
+    "chimeBusinessCallingAnalysis"
+   ],
+   "servedChildren": [
+    "chimeCostAnalysis",
+    "chimeBusinessCallingAnalysis"
+   ],
+   "liveCatalogCheck": {
+    "manifestTemplates": 2,
+    "definitionSubServices": 2,
+    "match": true,
+    "unserved": []
+   }
+  }
+ },
+ "publishOrder": [
+  "examples/w23-awsBackup-children.yaml",
+  "examples/w23-amazonSimpleStorageServiceGroup-children.yaml",
+  "examples/w23-amazonBedrock-children.yaml",
+  "examples/w23-amazonComprehend-children.yaml",
+  "examples/w23-awsGlue-children.yaml",
+  "examples/w23-awsSystemsManager-children.yaml",
+  "examples/w23-amazonBedrockAgentCore-children.yaml",
+  "examples/w23-locationService-children.yaml",
+  "examples/w23-amazonComprehendMedical-children.yaml",
+  "examples/w23-amazonRekognition-children.yaml",
+  "examples/w23-awsAppSync-children.yaml",
+  "examples/w23-aWSTransferForSFTP-children.yaml",
+  "examples/w23-amazonPolly-children.yaml",
+  "examples/w23-elasticLoadBalancing-children.yaml",
+  "examples/w23-awsIoTCore-children.yaml",
+  "examples/w23-amazonQuickSight-children.yaml",
+  "examples/w23-awsElasticDisasterRecovery-children.yaml",
+  "examples/w23-awsSnowball-children.yaml",
+  "examples/w23-awsStepFunctions-children.yaml",
+  "examples/w23-amazonSimpleNotificationService-children.yaml",
+  "examples/w23-awsProfessionalServices-children.yaml",
+  "examples/w23-amazonChime-children.yaml"
+ ],
+ "publisherNotes": [
+  "Publish the fixtures in publishOrder. One fixture is one estimate and one publish; 22 fixtures take 22 of the 25 daily publishes.",
+  "A selector fixture renders every priced child as its own row and is diffed row by row; the selector parent itself is never a row of the estimate, exactly like the verified W10 selector-children receipt.",
+  "Rows in a substituted:N fixture must be accepted with their label. If the rendered page matches the native numbers, the row is proved but not clean, and the receipt has to record the substitution count.",
+  "Do not publish the three blocked S3 repro fixtures; they only exist to reproduce finding P-1.",
+  "If a bundle mismatches on one row, split that row into its own fixture rather than republishing a known-bad bundle."
+ ],
+ "blockedChildren": [
+  {
+   "code": "amazonS3IntelligentTiering",
+   "selector": "amazonSimpleStorageServiceGroup",
+   "runtime": "missing-price",
+   "reason": "missing-price: the definition carries an unconditional legacy pricing component (\"..._generated_3_old\") whose composed meter \"Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests\" is not a key in the s3-intelligent-tiering price map; the current per-service lifecycle meter is a sibling component, so the engine has no live-matching zero reason to substitute.",
+   "fixture": "examples/w23-blocked-amazonS3IntelligentTiering.yaml",
+   "error": "no price for metered unit \"Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests\" in US East (Ohio) (mapping definition \"s3-intelligent-tiering\"); component \"s3IntelligentTiering_generated_24_old\" in amazonS3IntelligentTiering/s3IntelligentTiering requires it"
+  },
+  {
+   "code": "amazonS3StandardInfrequentAccess",
+   "selector": "amazonSimpleStorageServiceGroup",
+   "runtime": "missing-price",
+   "reason": "missing-price: same legacy \"..._generated_3_old\" composed meter, not a key in the s3-standard-infrequent price map. The current per-service meter \"Lifecycle Transition Requests into Standard Infrequent Access per Requests\" exists, so this is a stale-name line rather than absent price data.",
+   "fixture": "examples/w23-blocked-amazonS3StandardInfrequentAccess.yaml",
+   "error": "no price for metered unit \"Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests\" in US East (Ohio) (mapping definition \"s3-standard-infrequent\"); component \"s3StandardInfrequentAccess_generated_3_old\" in amazonS3StandardInfrequentAccess/s3StandardInfrequentAccess requires it"
+  },
+  {
+   "code": "s3OneZoneInfrequentAccess",
+   "selector": "amazonSimpleStorageServiceGroup",
+   "runtime": "missing-price",
+   "reason": "missing-price: same legacy \"..._generated_3_old\" composed meter, not a key in the s3-onezone-infrequent price map.",
+   "fixture": "examples/w23-blocked-s3OneZoneInfrequentAccess.yaml",
+   "error": "no price for metered unit \"Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests\" in US East (Ohio) (mapping definition \"s3-onezone-infrequent\"); component \"s3OneZoneInfrequentAccess_generated_3_old\" in s3OneZoneInfrequentAccess/s3OneZoneInfrequentAccess requires it"
+  }
+ ],
+ "zeroRowChildren": [
+  {
+   "code": "lumaAi",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "note": "Every pricing input (modelSelection, requestsPerBatch) sits on a card hidden by the served route/tier branch, so the child prices 0 with substituted:2. Not configurable through a live-valid form; keep as a live-verification finding."
+  },
+  {
+   "code": "stabilityAi",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "note": "Every pricing input (modelSelection, requestsPerBatch) sits on a card hidden by the served route/tier branch, so the child prices 0 with substituted:2. Not configurable through a live-valid form; keep as a live-verification finding."
+  },
+  {
+   "code": "twelveLabs",
+   "selector": "amazonBedrock",
+   "runtime": "ok",
+   "note": "The definition has no inputs at all (one template, zero input components), so the live page offers nothing and the child prices 0 with no substitutions."
+  },
+  {
+   "code": "agentCoreMemory",
+   "selector": "amazonBedrockAgentCore",
+   "runtime": "ok",
+   "note": "Prices 0 with no substitutions: the short-term memory price meter is 0.0000000000 in the bedrockagentcore price data and a required zero operand suppresses the monthly sum, so live's own total is 0. A live-matching zero, not a substitution."
+  },
+  {
+   "code": "rekognitionFaceLiveness",
+   "selector": "amazonRekognition",
+   "runtime": "substituted:3",
+   "note": "Prices 0 through three tier-fallback substitutions: the tier meters \"Rekognition API Requests ... per API Calls\" are absent from the rekognition price map, and live's tieredPricing bills an absent tier at 0."
+  },
+  {
+   "code": "awsIoTCoreLoRaWan",
+   "selector": "awsIoTCore",
+   "runtime": "substituted:6",
+   "note": "Prices 0 through six tier-fallback substitutions: the LoRaWAN tier labels in the definition are absent from the iot price map in every region. Before a79ca78 this child refused to price at all (PREPARED_c finding C-2)."
+  },
+  {
+   "code": "proServeYear1Cost",
+   "selector": "awsProfessionalServices",
+   "runtime": "ok",
+   "note": "Emits its cost as the custom cost type \"Year N\", which the estimator does not fold into monthly/upfront (PREPARED_c finding C-4); the per-year subtotal is 16652 for one unit."
+  },
+  {
+   "code": "proServeYear2Cost",
+   "selector": "awsProfessionalServices",
+   "runtime": "ok",
+   "note": "Emits its cost as the custom cost type \"Year N\", which the estimator does not fold into monthly/upfront (PREPARED_c finding C-4); the per-year subtotal is 16652 for one unit."
+  },
+  {
+   "code": "proServeYear3Cost",
+   "selector": "awsProfessionalServices",
+   "runtime": "ok",
+   "note": "Emits its cost as the custom cost type \"Year N\", which the estimator does not fold into monthly/upfront (PREPARED_c finding C-4); the per-year subtotal is 16652 for one unit."
+  },
+  {
+   "code": "proServeYear4Cost",
+   "selector": "awsProfessionalServices",
+   "runtime": "ok",
+   "note": "Emits its cost as the custom cost type \"Year N\", which the estimator does not fold into monthly/upfront (PREPARED_c finding C-4); the per-year subtotal is 16652 for one unit."
+  },
+  {
+   "code": "proServeYear5Cost",
+   "selector": "awsProfessionalServices",
+   "runtime": "ok",
+   "note": "Emits its cost as the custom cost type \"Year N\", which the estimator does not fold into monthly/upfront (PREPARED_c finding C-4); the per-year subtotal is 16652 for one unit."
+  }
+ ],
+ "substitutedChildren": [
+  {
+   "code": "ai21",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 864.0,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "amazon",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 125.28,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "anthropic",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 504.0,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "cohere",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 288.0,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "deepseek",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 315.36,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "lumaAi",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 0.0,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "meta",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:3",
+   "monthly": 69.84,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "mistral",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 36.0,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "openAi",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 1008.0,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "qwen",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 95.04,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "stabilityAi",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 0.0,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "writer",
+   "selector": "amazonBedrock",
+   "runtime": "substituted:2",
+   "monthly": 1080.0,
+   "upfront": 0.0,
+   "reasons": [
+    "variant-mapping"
+   ]
+  },
+  {
+   "code": "rekognitionFaceLiveness",
+   "selector": "amazonRekognition",
+   "runtime": "substituted:3",
+   "monthly": 0.0,
+   "upfront": 0.0,
+   "reasons": [
+    "tier-fallback"
+   ]
+  },
+  {
+   "code": "awsIoTCoreLoRaWan",
+   "selector": "awsIoTCore",
+   "runtime": "substituted:6",
+   "monthly": 0.0,
+   "upfront": 0.0,
+   "reasons": [
+    "tier-fallback"
+   ]
+  }
+ ],
+ "staleSliceC": {
+  "summary": "Eight of the 26 PREPARED_c fixtures no longer price on main a79ca78. Its numbers were computed on develop 187c062, which billed an absent single price point at 0; c30cd72 (fail closed on an absent meter) is in a79ca78 and not in 187c062, so those rows now refuse. A second change, bcad131, resolves a dropdown default that is empty or unoffered to the first option, which is why the Snowball totals moved without any fixture edit.",
+  "fixtures": [
+   {
+    "fixture": "examples/prep-c-01-backup-storage.yaml",
+    "reason": "no price for metered unit \"Per GB-Mo Persistent Lustre Storage with Throughput Capacity\" (the four FSx rows PREPARED_c recorded as silent 0, finding C-3)"
+   },
+   {
+    "fixture": "examples/prep-c-04-s3-classes.yaml",
+    "reason": "no price for the legacy composed lifecycle-transition meter (the same finding as P-1)"
+   },
+   {
+    "fixture": "examples/prep-c-06-network-location.yaml",
+    "reason": "no price for metered unit \"geospatial notebook usage charges\" in US West (Oregon)"
+   },
+   {
+    "fixture": "examples/prep-c-07-chime.yaml",
+    "reason": "no price for metered unit \"AmazonChime\" in US East (N. Virginia)"
+   },
+   {
+    "fixture": "examples/prep-c-11-ssm-dr.yaml",
+    "reason": "no price for metered unit \"auto\" (ebs-calculator), the same finding as P-2"
+   },
+   {
+    "fixture": "examples/prep-c-15-bedrock-models.yaml",
+    "reason": "no price for a Bedrock model meter in us-east-2 (novaLite row)"
+   },
+   {
+    "fixture": "examples/prep-c-25-quicksight.yaml",
+    "reason": "no price for the QuickSight pro reader session meter in us-east-2; the child prices in us-east-1 (see w23-amazonQuickSight-children.yaml)"
+   },
+   {
+    "fixture": "examples/prep-c-10-snowball.yaml",
+    "reason": "still runs, but the same fixture now prices 44,105 upfront instead of 12,789 because the device DisplayPrice rows bill (bcad131)"
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "P-1",
+   "service": "amazonS3IntelligentTiering, amazonS3StandardInfrequentAccess, s3OneZoneInfrequentAccess",
+   "defect": "missing-price on a legacy composed lifecycle-transition meter",
+   "detail": "Each definition still carries an unconditional pricing component whose id ends _generated_3_old and whose metered unit is \"Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests\". The price maps carry only the per-service names (\"... into Standard Infrequent Access per Requests\"), so the old line misses in every region and c30cd72 fails closed. The current per-service line is a sibling component in the same card.",
+   "impact": "Three of the 16 S3 children cannot price, so the selector tops out at 13 of 16. The zero-substitution reasons introduced on a79ca78 do not cover a legacy name that a sibling mapping line serves; that is the gap to close next (or the definition line to drop)."
+  },
+  {
+   "id": "P-2",
+   "service": "awsElasticDisasterRecovery / awsDrsRecoveryReplication",
+   "defect": "a dropdown id is used as a metered unit",
+   "detail": "The ebsVolumeType dropdown defaults to the literal id \"auto\" and the maths passes that id as the metered unit into the ebs-calculator mapping. No price map carries a meter named \"auto\", so the default configuration is missing-price. Selecting the explicit gp3 option prices the child at 217.65.",
+   "impact": "The default configuration cannot price; the selector is proved with the explicit selection. Live's page exposes the dropdown, so the fixture is live-valid; the default branch is an engine defect."
+  },
+  {
+   "id": "P-3",
+   "service": "amazonBedrockAgentCore / agentCoreMemory",
+   "defect": "live-matching zero, not a substitution",
+   "detail": "The short-term memory price meter (TDuSCdPba...) is 0.0000000000 in the bedrockagentcore price data, and the maths marks the price operand required, so a zero value suppresses the addition and the display row reads 0. The other three meters resolve.",
+   "impact": "The child prices at 0 with runtime ok. It is weak evidence: a publish proves the row matches, not that it is nonzero."
+  },
+  {
+   "id": "P-4",
+   "service": "amazonBedrock / lumaAi, stabilityAi, twelveLabs",
+   "defect": "no configurable pricing surface",
+   "detail": "lumaAi and stabilityAi expose only the route (In Region) and tier (On Demand - Standard) dropdowns; modelSelection and requestsPerBatch sit on a card hidden by that branch, so any value set on them would not survive the live editor. Both price 0 with substituted:2. twelveLabs has a single template with zero input components, so it prices 0 with no substitutions.",
+   "impact": "All three return rows, but a 0 row cannot prove a nonzero price. Needs a live look at the rendered page before it is claimed."
+  },
+  {
+   "id": "P-5",
+   "service": "amazonBedrock (12 of 13 children)",
+   "defect": "children price through the variant-mapping zero",
+   "detail": "Every provider page that prices (ai21, amazon, anthropic, cohere, deepseek, meta, mistral, openAi, qwen, writer) carries 2 to 3 variant-mapping substitutions; lumaAi and stabilityAi carry 2 with a zero total.",
+   "impact": "Reported separately from the clean rows: these children price, and their runtime label says why. A receipt that matches live still has to record substituted:N."
+  },
+  {
+   "id": "P-6",
+   "service": "amazonRekognition / rekognitionFaceLiveness",
+   "defect": "tier meters absent from the rekognition price map",
+   "detail": "The definition's faceLivenessPricing tiers (\"Rekognition API Requests 500000 per API Calls\", \"... 3000000 ...\", \"... per API Calls\") are absent, so the tier-fallback reason fires three times and the row is 0.",
+   "impact": "Prices, labelled substituted:3. Weak evidence until the tiers are loaded."
+  },
+  {
+   "id": "P-7",
+   "service": "awsIoTCore / awsIoTCoreLoRaWan",
+   "defect": "now prices with substitutions where it used to refuse",
+   "detail": "The definition's LoRaWAN tier labels are absent from the iot price map in every region, so six tier-fallback substitutions fire. PREPARED_c finding C-2 recorded this child as failing closed at every region on 187c062; on a79ca78 it returns a row priced 0.",
+   "impact": "This is the class the task asked to report separately: it prices, and the label says why. A receipt would prove the row matches live at 0."
+  },
+  {
+   "id": "P-8",
+   "service": "awsProfessionalServices",
+   "defect": "custom cost types are not summed (carried from PREPARED_c C-4)",
+   "detail": "The five children emit costType Year 1..5 with a 16,652 subtotal each; sumCosts only adds Monthly and Upfront, so both the child rows and the estimate total read 0.",
+   "impact": "The selector reaches 5 of 5 by row count but the receipt total is 0.00. Either map Year N cost types or accept a row-only proof."
+  },
+  {
+   "id": "P-9",
+   "service": "PREPARED_c fixtures",
+   "defect": "eight of the 26 prepared slice-C fixtures are stale on main",
+   "detail": "See staleSliceC. Two engine changes since develop 187c062 explain it: c30cd72 fails closed where 187c062 billed an absent single price point at 0, and bcad131 resolves empty/unoffered dropdown defaults to the first option.",
+   "impact": "Publishing slice C as prepared would fail on 7 fixtures and would publish different Snowball totals on an 8th. This wave does not touch receipts; the next wave has to regenerate those fixtures."
+  }
+ ]
+}

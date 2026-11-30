@@ -1,0 +1,20 @@
+# W23 selector child proof: amazonQuickSight.
+# One estimate carrying 2 of the selector's 2 served children as
+# their own rows, so each child's native monthly and upfront is read straight
+# from `cost --full`. Nothing here is published.
+name: axi-e2e W23 amazonQuickSight children
+currency: USD
+locale: en_US
+services:
+  - code: amazonQuickSightReadersAuthorsSpice
+    region: us-east-1
+    set:
+      numberOfReaders: 10
+      numberOfAuthors: 2
+      spiceGBs: 100
+  - code: amazonQuickSightAnomalyDetection
+    region: us-east-2
+    set:
+      numberOfMetrics:
+        value: 100
+        unit: perMonth

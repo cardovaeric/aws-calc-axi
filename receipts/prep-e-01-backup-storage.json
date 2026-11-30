@@ -1,0 +1,387 @@
+{
+  "estimate": "axi-e2e prep E 01 backup storage",
+  "specHash": "8daaf4466706c77f",
+  "payloadHash": "d6224463d553c8d8",
+  "url": "https://calculator.aws/#/estimate?id=aa09af57a089aad02838e8305b960f1622114cde",
+  "savedKey": "aa09af57a089aad02838e8305b960f1622114cde",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:50:02.727Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 468.77,
+    "upfront": 0,
+    "total12m": 5625.24,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonDocumentDbBackup",
+        "template": "DocumentDBBackup",
+        "region": "us-east-2",
+        "monthly": 6.75,
+        "upfront": 0,
+        "summary": "Total DocumentDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "code": "amazonNeptuneBackup",
+        "template": "NeptuneBackup",
+        "region": "us-east-2",
+        "monthly": 6.75,
+        "upfront": 0,
+        "summary": "Total Neptune storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "code": "amazonDynamoDbBackup",
+        "template": "DynamoDBBackup",
+        "region": "us-east-2",
+        "monthly": 32.14,
+        "upfront": 0,
+        "summary": "Total DynamoDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (0 Days), Daily - Transition to cold storage (0 Days), Weekly - Transition to cold storage (0 Days), Monthly - Transition to cold storage (0 Days)"
+      },
+      {
+        "code": "amazonEbsBackup",
+        "template": "EBSBackup",
+        "region": "us-east-2",
+        "monthly": 41.86,
+        "upfront": 0,
+        "summary": "Total EBS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "code": "amazonRdsBackup",
+        "template": "RDSBackup",
+        "region": "us-east-2",
+        "monthly": 70.04,
+        "upfront": 0,
+        "summary": "Total RDS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "code": "amazonS3Backup",
+        "template": "S3Backup",
+        "region": "us-east-2",
+        "monthly": 41.86,
+        "upfront": 0,
+        "summary": "Total S3 storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "code": "amazonStorageGatewayBackup",
+        "template": "StorageGatewayBackup",
+        "region": "us-east-2",
+        "monthly": 41.86,
+        "upfront": 0,
+        "summary": "Total Storage Gateway storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "code": "amazonVMwareBackup",
+        "template": "VMwareBackup",
+        "region": "us-east-2",
+        "monthly": 227.51,
+        "upfront": 0,
+        "summary": "Total VMware storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (30 Days), Daily - Transition to cold storage (90 Days), Weekly - Transition to cold storage (26 Weeks), Monthly - Transition to cold storage (6 Months)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonDocumentDbBackup",
+        "monthly": 6.75,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonNeptuneBackup",
+        "monthly": 6.75,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonDynamoDbBackup",
+        "monthly": 32.14,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonEbsBackup",
+        "monthly": 41.86,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonRdsBackup",
+        "monthly": 70.04,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonS3Backup",
+        "monthly": 41.86,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonStorageGatewayBackup",
+        "monthly": 41.86,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonVMwareBackup",
+        "monthly": 227.51,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 468.77,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=aa09af57a089aad02838e8305b960f1622114cde",
+    "title": "axi-e2e prep E 01 backup storage",
+    "monthly": "468.77 USD",
+    "upfront": "0.00 USD",
+    "annual": "5,625.24 USD",
+    "monthlyValue": 468.77,
+    "upfrontValue": 0,
+    "annualValue": 5625.24,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "aa09af57a089aad02838e8305b960f1622114cde",
+    "services": [
+      {
+        "name": "DocumentDB",
+        "upfront": "0.00 USD",
+        "monthly": "6.75 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total DocumentDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+        "status": null
+      },
+      {
+        "name": "Neptune",
+        "upfront": "0.00 USD",
+        "monthly": "6.75 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total Neptune storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+        "status": null
+      },
+      {
+        "name": "DynamoDB",
+        "upfront": "0.00 USD",
+        "monthly": "32.14 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total DynamoDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (0 Days), Daily - Transition to cold storage (0 Days), Weekly - Transition to cold storage (0 Days), Monthly - Transition to cold storage (0 Days)",
+        "status": null
+      },
+      {
+        "name": "EBS",
+        "upfront": "0.00 USD",
+        "monthly": "41.86 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total EBS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+        "status": null
+      },
+      {
+        "name": "RDS",
+        "upfront": "0.00 USD",
+        "monthly": "70.04 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total RDS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+        "status": null
+      },
+      {
+        "name": "S3",
+        "upfront": "0.00 USD",
+        "monthly": "41.86 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total S3 storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+        "status": null
+      },
+      {
+        "name": "Storage Gateway",
+        "upfront": "0.00 USD",
+        "monthly": "41.86 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total Storage Gateway storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+        "status": null
+      },
+      {
+        "name": "VMware",
+        "upfront": "0.00 USD",
+        "monthly": "227.51 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total VMware storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (30 Days), Daily - Transition to cold storage (90 Days), Weekly - Transition to cold storage (26 Weeks), Monthly - Transition to cold storage (6 Months)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:50:08.519Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=aa09af57a089aad02838e8305b960f1622114cde",
+    "savedKey": "aa09af57a089aad02838e8305b960f1622114cde",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=aa09af57a089aad02838e8305b960f1622114cde",
+      "title": "axi-e2e prep E 01 backup storage",
+      "monthly": "468.77 USD",
+      "upfront": "0.00 USD",
+      "annual": "5,625.24 USD",
+      "monthlyValue": 468.77,
+      "upfrontValue": 0,
+      "annualValue": 5625.24,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 468.77,
+      "loadedEstimateId": "aa09af57a089aad02838e8305b960f1622114cde",
+      "services": [
+        {
+          "name": "DocumentDB",
+          "upfront": "0.00 USD",
+          "monthly": "6.75 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total DocumentDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+          "status": "-"
+        },
+        {
+          "name": "Neptune",
+          "upfront": "0.00 USD",
+          "monthly": "6.75 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total Neptune storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+          "status": "-"
+        },
+        {
+          "name": "DynamoDB",
+          "upfront": "0.00 USD",
+          "monthly": "32.14 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total DynamoDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+          "status": "-"
+        },
+        {
+          "name": "EBS",
+          "upfront": "0.00 USD",
+          "monthly": "41.86 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total EBS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+          "status": "-"
+        },
+        {
+          "name": "RDS",
+          "upfront": "0.00 USD",
+          "monthly": "70.04 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total RDS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+          "status": "-"
+        },
+        {
+          "name": "S3",
+          "upfront": "0.00 USD",
+          "monthly": "41.86 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total S3 storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+          "status": "-"
+        },
+        {
+          "name": "Storage Gateway",
+          "upfront": "0.00 USD",
+          "monthly": "41.86 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total Storage Gateway storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+          "status": "-"
+        },
+        {
+          "name": "VMware",
+          "upfront": "0.00 USD",
+          "monthly": "227.51 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total VMware storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (30 Days), Daily - Transition to cold storage (90 Days), Weekly - Transition to cold storage (26 Weeks), Monthly - Transition to cold storage (6 Months)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:50:09.615Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 468.77,
+      "serviceRowsMonthly": 468.77,
+      "stateTotalMonthly": 468.77,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep E 01 backup storage",
+    "monthly": 468.77,
+    "upfront": 0,
+    "annual": 5625.24,
+    "services": [
+      {
+        "name": "DocumentDB",
+        "monthly": 6.75,
+        "region": "US East (Ohio)",
+        "configSummary": "Total DocumentDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "name": "Neptune",
+        "monthly": 6.75,
+        "region": "US East (Ohio)",
+        "configSummary": "Total Neptune storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "name": "DynamoDB",
+        "monthly": 32.14,
+        "region": "US East (Ohio)",
+        "configSummary": "Total DynamoDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (0 Days), Daily - Transition to cold storage (0 Days), Weekly - Transition to cold storage (0 Days), Monthly - Transition to cold storage (0 Days)"
+      },
+      {
+        "name": "EBS",
+        "monthly": 41.86,
+        "region": "US East (Ohio)",
+        "configSummary": "Total EBS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "name": "RDS",
+        "monthly": 70.04,
+        "region": "US East (Ohio)",
+        "configSummary": "Total RDS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "name": "S3",
+        "monthly": 41.86,
+        "region": "US East (Ohio)",
+        "configSummary": "Total S3 storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "name": "Storage Gateway",
+        "monthly": 41.86,
+        "region": "US East (Ohio)",
+        "configSummary": "Total Storage Gateway storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      },
+      {
+        "name": "VMware",
+        "monthly": 227.51,
+        "region": "US East (Ohio)",
+        "configSummary": "Total VMware storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (30 Days), Daily - Transition to cold storage (90 Days), Weekly - Transition to cold storage (26 Weeks), Monthly - Transition to cold storage (6 Months)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

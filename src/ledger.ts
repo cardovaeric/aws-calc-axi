@@ -1681,6 +1681,22 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "slice D bundle 05: the two heaviest forms (Braket, Prometheus) and the data transfer table; Braket has no us-east-2 meter, so that row is us-west-2 and the fixture sets it",
   },
+  {
+    id: "prep-e-01-backup-storage-use2",
+    service:
+      "amazonDocumentDbBackup + amazonNeptuneBackup + amazonDynamoDbBackup + amazonEbsBackup + amazonRdsBackup + amazonS3Backup + amazonStorageGatewayBackup + amazonVMwareBackup",
+    template:
+      "DocumentDBBackup, NeptuneBackup, DynamoDBBackup, EBSBackup, RDSBackup, S3Backup, StorageGatewayBackup, VMwareBackup",
+    region: "us-east-2",
+    fixture: "prep E 01: the eight backup children of awsBackup, one nonzero data size each, 468.77 monthly",
+    specPath: "examples/prep-e-01-backup-storage.yaml",
+    receiptPath: "receipts/prep-e-01-backup-storage.json",
+    expectedMonthlyCents: 46877,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice E bundle 01: the backup storage children as their own rows so each child's data-size and retention reading is visible; all eight are nonzero and the render agrees row by row",
+  },
 ];
 
 /**

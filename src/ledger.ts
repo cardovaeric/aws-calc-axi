@@ -1763,6 +1763,35 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "slice F bundle 01: the preparer ranked this the most likely failure, because the live Flat Rate template prices its nine plan cards from maths constants and the ten CDN geo cards share identical labels. Both rows render and the editor recompute agrees on 25,630.00 and 1,260.02, so the shared labels do not hide a region fallback here",
   },
+  {
+    id: "prep-f-02-efs-use2",
+    service: "amazonEFS (regional and One Zone storage/throughput)",
+    template: "elasticFileSystem + elasticFileSystemOneZone",
+    region: "us-east-2",
+    fixture: "prep F 02: four EFS rows, standard and One Zone storage plus throughput modes, 1,504.06 monthly",
+    specPath: "examples/prep-f-02-efs.yaml",
+    receiptPath: "receipts/prep-f-02-efs.json",
+    expectedMonthlyCents: 150406,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 02: the preparer expected this one not to move, and it does not; EFS archive storage is hidden by the definition in us-east-2, so that surface stays unproven by design",
+  },
+  {
+    id: "prep-f-03-fsx-ontap-use2",
+    service: "amazonFSxForNetAppOntap",
+    template: "singleAZDeployment_2N",
+    region: "us-east-2",
+    fixture:
+      "prep F 03: four FSx ONTAP single-AZ rows over storage capacity and throughput capacity, 2,670.72 monthly",
+    specPath: "examples/prep-f-03-fsx-ontap.yaml",
+    receiptPath: "receipts/prep-f-03-fsx-ontap.json",
+    expectedMonthlyCents: 267072,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 03: four single-AZ ONTAP cards so each storage and throughput capacity reading shows as its own row",
+  },
 ];
 
 /**

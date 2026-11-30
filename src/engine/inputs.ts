@@ -44,6 +44,13 @@ import {
 } from "./ec2.ts";
 import type { Ec2Term } from "../data/ec2-pricing.ts";
 import type { Ec2Prefetch } from "./ec2-loader.ts";
+import type { WindowsPrefetch } from "./windows-loader.ts";
+import {
+  conditionalOptionValue,
+  matchConditionalOption,
+  type WindowsMachine,
+  type WindowsVolume,
+} from "./windows-workloads.ts";
 import { CURRENCY } from "../endpoints.ts";
 import type { CalculationComponentValue } from "../contract.ts";
 import type { EngineValue } from "./expression.ts";
@@ -53,7 +60,9 @@ export interface InputComponentResult {
   saved?: CalculationComponentValue;
   configSummary?: string;
   /** Additional values other components reference (IPM calculation ids). */
-  extraValues?: Record<string, number | string>;
+  extraValues?: Record<string, EngineValue>;
+  /** Additional saved components (an input that owns more than its own state). */
+  extraSaved?: Record<string, CalculationComponentValue>;
   /** False when the input carries no value (left empty), so nothing is saved. */
   present: boolean;
 }
@@ -238,6 +247,8 @@ interface InputContext {
   get?: (id: string) => EngineValue;
   /** Prefetched EC2 instance index for the template's ec2PriceFetcher. */
   ec2?: Ec2Prefetch;
+  /** Prefetched windowsWorkloads state (tenancy, machines, price sets). */
+  windows?: WindowsPrefetch;
 }
 
 /**
@@ -829,6 +840,209 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
       };
     }
 
+    case "conditionalCheckboxes": {
+      // Live `Wn` (bundle 647702) stores each option as its own boolean
+      // component; the container saves `{checkedStates}` (`Gn`, 647020). The
+      // prefetch already resolved the defaults and overrides in licence order.
+      const options = Array.isArray(component["options"])
+        ? (component["options"] as Array<Record<string, unknown>>)
+        : [];
+      const license = context.windows?.license;
+      const checkedStates: Record<string, boolean> = {};
+      const extraValues: Record<string, boolean> = {};
+      for (const option of options) {
+        const id = option["id"];
+        if (typeof id !== "string") continue;
+        let checked: boolean;
+        if (license) {
+          checked =
+            id === "bringWindowsLicense"
+              ? license.bringWindowsLicense
+              : id === "bringSQLLicense"
+                ? license.bringSQLLicense
+                : id === "haveSoftwareAssurance"
+                  ? license.haveSoftwareAssurance
+                  : false;
+        } else {
+          const overridden = overrideValue(context.overrides, id);
+          checked =
+            overridden === undefined ? option["prechecked"] === true : Boolean(overridden);
+        }
+        checkedStates[id] = checked;
+        extraValues[id] = checked;
+      }
+      const extraSaved: Record<string, CalculationComponentValue> = {};
+      for (const [id, checked] of Object.entries(checkedStates)) {
+        extraSaved[id] = { value: checked };
+      }
+      return {
+        value: { checkedStates },
+        present: true,
+        saved: { checkedStates } as unknown as CalculationComponentValue,
+        extraValues,
+        extraSaved,
+      };
+    }
+
+    case "workloadsConditionalComponent": {
+      const storeVariable =
+        typeof component["storeVariable"] === "string"
+          ? (component["storeVariable"] as string)
+          : undefined;
+      if (!storeVariable) {
+        // Alert/text options write no component value (live `Zi`, 682880).
+        return { value: null, present: false };
+      }
+      const windows = context.windows;
+      let value: string | null = null;
+      if (windows) {
+        if (storeVariable === "workflow") {
+          value = windows.workflow;
+        } else if (storeVariable === "windowsLicensePurchaseDate") {
+          value = windows.license.windowsLicensePurchaseDate;
+        } else if (storeVariable === "sqlLicensePurchaseDate") {
+          value = windows.license.sqlLicensePurchaseDate;
+        }
+      }
+      if (!windows) {
+        const refers = Array.isArray(component["refer"])
+          ? (component["refer"] as unknown[])
+          : [];
+        const values: Record<string, unknown> = {};
+        for (const id of refers) {
+          if (typeof id !== "string") continue;
+          values[id] = context.get?.(id);
+        }
+        const option = matchConditionalOption(component, values);
+        value = option ? (conditionalOptionValue(option) ?? null) : null;
+      }
+      return {
+        value,
+        present: true,
+        saved: { value },
+        extraValues: { [storeVariable]: value },
+        extraSaved: { [storeVariable]: { value } },
+      };
+    }
+
+    case "inputField": {
+      const machine = windowsMachine(context, component.id);
+      const value =
+        overrideValue(context.overrides, component.id) !== undefined
+          ? String(overrideValue(context.overrides, component.id))
+          : machine
+            ? machine.description
+            : `${String(component["value"] ?? "")} ${sequenceOf(component.id, context)}`.trim();
+      return {
+        value,
+        present: true,
+        saved: { value },
+        ...(displayInSummary ? { configSummary: `${label} (${value})` } : {}),
+      };
+    }
+
+    case "workloadDropdown": {
+      const machine = requireWindowsMachine(context, component, label);
+      const selected = workloadDropdownSelection(context, component, machine, label);
+      const attributeId = component["attributeId"];
+      const value: Record<string, unknown> = { selectedId: selected.id, selectedLabel: selected.label };
+      if (typeof attributeId === "string") value["attributeId"] = attributeId;
+      if (component["dynamicOptions"] === true) {
+        value["newOptions"] = selected.options.map((option) => ({
+          id: option.id,
+          label: option.label,
+        }));
+        value["newInitialState"] = selected.id;
+      }
+      return {
+        value,
+        present: true,
+        saved: { value },
+        ...(displayInSummary ? { configSummary: `${label} (${selected.label})` } : {}),
+      };
+    }
+
+    case "windowsWorkloadStorage": {
+      const machine = requireWindowsMachine(context, component, label);
+      const entries = storageEntries(machine.storage);
+      const summary = displayInSummary
+        ? machine.storage
+            .map(
+              (volume, index) =>
+                `Volume #${index + 1} : ${storageVolumeSummary(volume)}`
+            )
+            .join(", ")
+        : null;
+      return {
+        value: entries,
+        present: true,
+        saved: { value: entries },
+        ...(summary ? { configSummary: `${summary}` } : {}),
+      };
+    }
+
+    case "sqlPassiveNode": {
+      const machine = windowsMachine(context, component.id);
+      const value = machine
+        ? machine.passiveNodes
+        : (numericOverride(context.overrides, component.id) ?? 0);
+      // Live `Ho` only dispatches on mount when the default value is truthy
+      // (`componentDidMount`: `e && this.onInput(...)`), so a zero passive
+      // count writes no config summary.
+      return {
+        value,
+        present: true,
+        saved: { value },
+        ...(displayInSummary && value !== 0 ? { configSummary: `${label} (${value})` } : {}),
+      };
+    }
+
+    case "workflowInstruction": {
+      // Static instructions plus the Excel template download; it writes no
+      // calculation component (live `sa`, bundle 728033).
+      return { value: 0, present: false };
+    }
+
+    case "uploadTable": {
+      // The uploaded spreadsheet feeds the dedicated-host recommendation job
+      // (`Aa`, bundle 748190). It writes no calculation component.
+      return { value: 0, present: false };
+    }
+
+    case "workloadsInstanceSearch": {
+      const machine = requireWindowsMachine(context, component, label);
+      return {
+        value: machine.instance as unknown as EngineValue,
+        present: true,
+        saved: { instanceType: machine.instance.instanceType } as unknown as CalculationComponentValue,
+        // Live only dispatches this component when the advanced-view table is
+        // rendered and a row is selected.
+        ...(machine.selectionChoice === "advancedView"
+          ? { configSummary: `${label} (${machine.instance.instanceType})` }
+          : {}),
+      };
+    }
+
+    case "dedicatedHostsReviewTable":
+    case "dedicatedHostsCostTable": {
+      // Both read `dhRecommendationWorkflow`, which live fills from the
+      // WSPCDedicatedHost recommendation job (`Sa`, bundle 740000). The job's
+      // grouping algorithm is not in the bundle, so the dedicated-host path
+      // fails closed instead of inventing a host layout.
+      throw new EngineError(
+        `"${component.subType}" needs the dedicated-host recommendation job ` +
+          `(WSPCDedicatedHost, analysis/bundle.js 740000/748190); its grouping ` +
+          `algorithm is server-side and cannot be reproduced from the bundle`,
+        "UNSUPPORTED_COMPONENT",
+        { componentId: component.id, subType: component.subType }
+      );
+    }
+
+    case "workloadPriceSetFetcher": {
+      const windows = requireWindows(context);
+      return { value: { priceByOs: windows.priceByOs }, present: false };
+    }
+
     case "pricingStrategy": {
       const groups = Array.isArray(component["radioGroups"])
         ? (component["radioGroups"] as Array<Record<string, unknown>>)
@@ -851,7 +1065,9 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
       const model = chosen[0]?.selected ?? "instanceSavings";
       const term = chosen[1]?.selected ?? "1yr";
       const payment = chosen[2]?.selected ?? "NoUpfront";
-      const attributeId = `${model}:${term}:${payment}`;
+      // Live `S` (bundle 728560) maps the Standard Reserved option to the
+      // `standard` plan key; every other model keeps its own value.
+      const attributeId = `${model === "reserved" ? "standard" : model}:${term}:${payment}`;
       const value = { attributeId, model, term, payment, initialState: [model, term, payment] };
       const modelLabel = chosen[0]?.options.find((entry) => String(entry["value"]) === model)?.["label"];
       return {
@@ -1293,4 +1509,179 @@ function resolvePath(value: unknown, path: string): unknown {
     current = (current as Record<string, unknown>)[segment];
   }
   return current;
+}
+
+/* ------------------------------------------------------------------------- *
+ * windowsWorkloads helpers
+ * ------------------------------------------------------------------------- */
+
+function overrideValue(overrides: Record<string, unknown>, id: string): unknown {
+  const raw = overrides[id];
+  if (typeof raw === "object" && raw !== null && !Array.isArray(raw) && "value" in raw) {
+    return (raw as Record<string, unknown>)["value"];
+  }
+  return raw;
+}
+
+function numericOverride(overrides: Record<string, unknown>, id: string): number | undefined {
+  const value = overrideValue(overrides, id);
+  if (value === undefined || value === null || value === "") return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+function requireWindows(context: InputContext): WindowsPrefetch {
+  if (!context.windows) {
+    throw new EngineError(
+      `windowsWorkloads component needs the prefetched workload state in ` +
+        `${context.serviceCode}/${context.templateId}`,
+      "UNSUPPORTED_COMPONENT",
+      { componentId: "windowsWorkloads" }
+    );
+  }
+  return context.windows;
+}
+
+/** The machine card a suffixed component belongs to (`<base>_<cardId>`). */
+function windowsMachine(context: InputContext, componentId: string): WindowsMachine | undefined {
+  const windows = context.windows;
+  if (!windows) return undefined;
+  const index = componentId.lastIndexOf("_");
+  if (index < 0) return undefined;
+  return windows.machines.get(componentId.slice(index + 1));
+}
+
+function requireWindowsMachine(
+  context: InputContext,
+  component: Component,
+  label: string
+): WindowsMachine {
+  requireWindows(context);
+  const machine = windowsMachine(context, component.id);
+  if (!machine) {
+    throw new EngineError(
+      `windowsWorkloads machine "${component.id}" (${label}) has no resolved machine ` +
+        `in ${context.serviceCode}/${context.templateId}`,
+      "MISSING_INPUT",
+      { componentId: component.id }
+    );
+  }
+  return machine;
+}
+
+function sequenceOf(componentId: string, context: InputContext): number {
+  const windows = context.windows;
+  const index = componentId.lastIndexOf("_");
+  const cardId = index < 0 ? "" : componentId.slice(index + 1);
+  const position = windows?.machineIds.indexOf(cardId) ?? -1;
+  return position >= 0 ? position + 1 : 1;
+}
+
+interface DropdownChoice {
+  id: string;
+  label: string;
+  options: Array<{ id: string; label: string }>;
+}
+
+/** The live default/override pick for the machine's OS, SQL edition or vCPUs. */
+function workloadDropdownSelection(
+  context: InputContext,
+  component: Component,
+  machine: WindowsMachine,
+  label: string
+): DropdownChoice {
+  if (component.id.startsWith("machineSpecificationOperatingSystem")) {
+    const options = flattenDropdownOptions(component);
+    const override = overrideValue(context.overrides, component.id);
+    const id = typeof override === "string" && override !== "" ? override : machine.operatingSystem;
+    return { id, label: labelOf(options, id, label), options };
+  }
+  if (component.id.startsWith("machineSpecificationSQLServerVersion")) {
+    const options = flattenDropdownOptions(component);
+    const override = overrideValue(context.overrides, component.id);
+    const id =
+      typeof override === "string" && override !== ""
+        ? override
+        : machine.sqlServerVersion;
+    return { id, label: labelOf(options, id, label), options };
+  }
+  if (component.id.startsWith("optimizeCpus")) {
+    const navigator = context.windows?.navigator.get(machine.instance.instanceType);
+    const offered = instanceOptions(machine, navigator);
+    return {
+      id: String(machine.optimizeCpus),
+      label: String(machine.optimizeCpus),
+      options: offered.map((value) => ({ id: String(value), label: String(value) })),
+    };
+  }
+  return { id: "", label: "", options: [] };
+}
+
+function instanceOptions(
+  machine: WindowsMachine,
+  navigator: { cores: number[]; threads: number[] } | undefined
+): number[] {
+  const values = new Set<number>();
+  const vcpu = Number.parseInt(machine.instance.attributes["aws:ec2:vcpu"] ?? "", 10);
+  if (Number.isFinite(vcpu)) values.add(vcpu);
+  for (const thread of navigator?.threads ?? []) {
+    for (const core of navigator?.cores ?? []) {
+      const product = Number(thread) * Number(core);
+      if (Number.isFinite(product)) values.add(product);
+    }
+  }
+  return [...values].sort((left, right) => left - right);
+}
+
+function flattenDropdownOptions(
+  component: Component
+): Array<{ id: string; label: string }> {
+  const options = Array.isArray(component["options"])
+    ? (component["options"] as Array<Record<string, unknown>>)
+    : [];
+  const flat: Array<{ id: string; label: string }> = [];
+  for (const option of options) {
+    if (Array.isArray(option["options"])) {
+      for (const nested of option["options"] as Array<Record<string, unknown>>) {
+        const id = optionId(nested);
+        if (id) flat.push({ id, label: optionLabel(nested) });
+      }
+      continue;
+    }
+    const id = optionId(option);
+    if (id) flat.push({ id, label: optionLabel(option) });
+  }
+  return flat;
+}
+
+function labelOf(
+  options: Array<{ id: string; label: string }>,
+  id: string,
+  fallback: string
+): string {
+  return options.find((option) => option.id === id)?.label ?? (id === "" ? fallback : id);
+}
+
+/** The live storage repeater entries (`Fi`, bundle 679300). */
+function storageEntries(volumes: WindowsVolume[]): Record<string, unknown> {
+  const entries: Record<string, unknown> = {};
+  for (const volume of volumes) {
+    entries[volume.id] = {
+      volumeType: { value: volume.volumeType },
+      provisionedIops: { value: volume.provisionedIops },
+      volumeSize: { value: volume.volumeSize },
+      volumeThroughput: { value: volume.volumeThroughput },
+    };
+  }
+  return entries;
+}
+
+function storageVolumeSummary(volume: WindowsVolume): string {
+  if (
+    volume.volumeType === "Provisioned IOPS" ||
+    volume.volumeType === "Provisioned IOPS (io2)"
+  ) {
+    return `${volume.volumeType} with ${volume.provisionedIops} provisioned iops and ${volume.volumeSize} GB`;
+  }
+  return `${volume.volumeType} with ${volume.volumeSize} GB`;
 }

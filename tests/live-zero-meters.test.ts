@@ -76,6 +76,24 @@ function singlePricePoint(
   });
 }
 
+/**
+ * A card live would render. The card strategies hide a card whose only metered
+ * unit is absent, so a second present meter keeps the card visible and the
+ * missing-price path (the subject of these tests) reachable.
+ */
+function visibleCard(mapping: string, meter: string): ServiceDefinition {
+  const definition = singlePricePoint(mapping, meter);
+  const card = definition.templates?.[0]?.cards?.[0];
+  card?.inputSection?.components?.push({
+    type: "pricing",
+    subType: "singlePricePoint",
+    id: "presentLine",
+    mappingDefinitionName: mapping,
+    meteredUnit: { allRegions: "Some Other Meter" },
+  } as unknown as Component);
+  return definition;
+}
+
 /** A loaded region whose map is present but lacks `meter`. */
 function mapWithout(mapping: string, meter: string, price?: string) {
   return resolverFor({
@@ -137,7 +155,7 @@ test("the exemption matches the exact meter, so a neighbour licence string still
   const licence =
     "Application Bundle Standard Plus License Included Windows Server 2019 Basic utilities plus 64bit Office 2021 Pro Plus AlwaysOn";
   assert.equal(liveZeroMeter("workspaces", licence), undefined);
-  const result = () => evaluate(singlePricePoint("workspaces", licence), mapWithout("workspaces", licence));
+  const result = () => evaluate(visibleCard("workspaces", licence), mapWithout("workspaces", licence));
   assert.throws(result, /no price for metered unit "Application Bundle Standard Plus/);
 });
 
@@ -146,14 +164,14 @@ test("the exemption is scoped to its mapping", () => {
   assert.ok(entry);
   assert.equal(liveZeroMeter("other-mapping", entry.meter), undefined);
   assert.throws(
-    () => evaluate(singlePricePoint("other-mapping", entry.meter), mapWithout("other-mapping", entry.meter)),
+    () => evaluate(visibleCard("other-mapping", entry.meter), mapWithout("other-mapping", entry.meter)),
     /no price for metered unit/
   );
 });
 
 test("an unlisted absent meter still fails closed, so the list cannot hide new zeros", () => {
   const result = () =>
-    evaluate(singlePricePoint("mediaconnect", "DataProcessedReserved50Mbps1Yr"), mapWithout("mediaconnect", "DataProcessedReserved50Mbps1Yr"));
+    evaluate(visibleCard("mediaconnect", "DataProcessedReserved50Mbps1Yr"), mapWithout("mediaconnect", "DataProcessedReserved50Mbps1Yr"));
   assert.throws(result, /no price for metered unit "DataProcessedReserved50Mbps1Yr"/);
 });
 

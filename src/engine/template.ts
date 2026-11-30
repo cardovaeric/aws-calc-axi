@@ -27,6 +27,7 @@ import {
 } from "./pricing-engine.ts";
 import type { ZeroSubstitution } from "./zero-substitutions.ts";
 import { EngineError, UnsupportedComponentError } from "./errors.ts";
+import { cardHiddenForMissingPrices } from "./card-visibility.ts";
 import { componentLabel, type EvaluatedTemplate, type Subtotal } from "./types.ts";
 import {
   advancePricingFromState,
@@ -134,7 +135,12 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
 
   for (const { card, inputs, maths } of templateComponents(template).cards) {
     const cardVisible = evaluateDisplayIf(card.displayIf, exprContext(runtime, prices));
-    if (cardVisible) runtime.cards.push(card.title ?? template.id);
+    // Live's card strategies: a card whose metered units are absent from the
+    // region's price data is hidden outright, inputs and maths included. FSx
+    // backups and IoT LoRaWAN/Device Location depend on this; see
+    // `card-visibility.ts` for the rule and the bundle evidence.
+    const cardHidden = cardVisible && cardHiddenForMissingPrices(card, regionCode, prices);
+    if (cardVisible && !cardHidden) runtime.cards.push(card.title ?? template.id);
 
     // Live rehydrates every input (including the values a column form exports)
     // before it evaluates any `displayIf`, so an input gated on an export such
@@ -142,12 +148,12 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
     // is declared later in the card. Pre-evaluate inputs in dependency order
     // (everything that does not read a form export, then the form's dependents)
     // and apply their saved values and summaries in definition order below.
-    const precomputed = cardVisible
+    const precomputed = cardVisible && !cardHidden
       ? precomputeInputs(inputs, runtime, card, context, pricingContext)
       : new Map<string, ReturnType<typeof evaluateInput>>();
 
     for (const component of [...inputs, ...maths]) {
-      if (!cardVisible) {
+      if (!cardVisible || cardHidden) {
         setHidden(runtime, component);
         continue;
       }

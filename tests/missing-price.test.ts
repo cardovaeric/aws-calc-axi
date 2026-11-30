@@ -135,6 +135,16 @@ test("case 2: singlePricePoint names the meter, component, and region when the m
         mappingDefinitionName: "test",
         meteredUnit: { allRegions: "Storage ONTAP" },
       } as unknown as Component,
+      // A second, present meter keeps the card visible: live hides a card
+      // whose only metered unit is absent (FSx backups), and this test is
+      // about the error a visible card raises.
+      {
+        type: "pricing",
+        subType: "singlePricePoint",
+        id: "presentLine",
+        mappingDefinitionName: "test",
+        meteredUnit: { allRegions: "Some Other Meter" },
+      } as unknown as Component,
     ],
   });
   const error = catchError(() => evaluate(definition, prices));

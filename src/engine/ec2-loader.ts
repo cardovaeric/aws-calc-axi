@@ -19,13 +19,13 @@ import { EngineError } from "./errors.ts";
 import {
   ec2OperatingSystem,
   ec2Tenancy,
+  modelOfOption,
   paymentLabel,
   planOf,
   resolvePricingStrategy,
   spotOsFamily,
   termLabel,
   termsOfRadio,
-  type Ec2Model,
   type Ec2PricingStrategy,
 } from "./ec2.ts";
 import { CURRENCY } from "../endpoints.ts";
@@ -186,14 +186,6 @@ async function resolveStrategy(
             "instance-savings"
         )
       : "instance-savings";
-    if (value === "cost-optimized") {
-      throw new EngineError(
-        'the EC2 "cost-optimized" pricing strategy mixes Reserved and On-Demand ' +
-          "hours; this engine does not price it",
-        "UNSUPPORTED_INPUT",
-        { strategy: value }
-      );
-    }
     return legacyStrategy(value);
   }
   const anyFetcher = inputs.find((component) => component.subType === "ec2PriceFetcher");
@@ -202,29 +194,6 @@ async function resolveStrategy(
     "BAD_DEFINITION",
     { componentId: anyFetcher?.id ?? "" }
   );
-}
-
-function modelOfOption(value: string): Ec2Model {
-  switch (value) {
-    case "instanceSavings":
-    case "instance-savings":
-      return "instanceSavings";
-    case "computeSavings":
-    case "compute-savings":
-      return "computeSavings";
-    case "reserved":
-    case "standard":
-      return "standard";
-    case "convertible":
-      return "convertible";
-    case "ondemand":
-    case "on-demand":
-      return "onDemand";
-    case "spot":
-      return "spot";
-    default:
-      return "computeSavings";
-  }
 }
 
 /** `pricingStrategy`: three radio groups (model, term, payment). */

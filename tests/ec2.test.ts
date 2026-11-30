@@ -12,6 +12,8 @@ import {
   breakevenHours,
   ec2OperatingSystem,
   ec2Tenancy,
+  modelOfOption,
+  normalizeWorkload,
   planOf,
   resolvePricingStrategy,
   splitWorkload,
@@ -42,6 +44,7 @@ function t4gNano(): Ec2Instance {
       "instanceSavings:1yr:NoUpfront": savingsPlanRate(0.0026, "1yr", "No Upfront"),
       "instanceSavings:3yr:NoUpfront": savingsPlanRate(0.0018, "3yr", "No Upfront"),
       "standard:1yr:AllUpfront": reservedRate(0, 22, "1yr")!,
+      "standard:1yr:NoUpfront": reservedRate(0.0018, 0, "1yr")!,
       "standard:3yr:NoUpfront": reservedRate(0.0018, undefined, "3yr")!,
       "convertible:3yr:NoUpfront": reservedRate(0.0021, undefined, "3yr")!,
     },
@@ -85,10 +88,426 @@ test("consistent workload splits into reserved hours per instance", () => {
   assert.equal(split.onDemandHours, 0);
 });
 
-test("unsupported workload patterns fail closed instead of guessing hours", () => {
+test("an unknown workload pattern fails closed instead of guessing hours", () => {
   assert.throws(
-    () => splitWorkload({ workloadType: "daily", data: [] }, "computeSavings"),
+    () => splitWorkload({ workloadType: "hourly" as never, data: [] }, "computeSavings"),
     /not implemented/
+  );
+});
+
+// The expected values below were produced by executing the live splitter
+// (`sn.b`, analysis/bundle.js offset 861600) on the same workload objects.
+const dailyItem = (overrides: Record<string, unknown> = {}): Record<string, unknown> => ({
+  id: "0f7b1a4e",
+  baseline: "1",
+  peak: "2",
+  hours: "8",
+  minutes: "30",
+  days: Object.fromEntries(
+    ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"].map((day) => [
+      day,
+      { value: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].includes(day), disabled: false },
+    ])
+  ),
+  ...overrides,
+});
+
+const spike = (values: string[], type: "weekly" | "monthly") => ({
+  workloadType: type,
+  data: Object.fromEntries(
+    ["baseline", "peak", "days", "hours", "minutes"].map((key, index) => [
+      key,
+      { value: values[index], isInError: false },
+    ])
+  ),
+});
+
+function splitOf(
+  workload: Parameters<typeof splitWorkload>[0],
+  breakeven = 0
+): Record<string, number> {
+  const split = splitWorkload(workload, "computeSavings", breakeven);
+  return {
+    reservedCount: split.reservedCount,
+    ondemandCount: split.ondemandCount,
+    reservedHours: split.reservedHours,
+    onDemandHours: split.onDemandHours,
+  };
+}
+
+test("daily spike traffic bills baseline slots all day and peak slots for the peak duration", () => {
+  const workload = { workloadType: "daily" as const, data: [dailyItem()] };
+  assert.deepEqual(splitOf(workload), {
+    reservedCount: 2,
+    ondemandCount: 0,
+    reservedHours: 706.1012,
+    onDemandHours: 0,
+  });
+  // Slot 1 (baseline) is 24h x 5 days x 4.345238095238095 = 521.4286 hours;
+  // slot 2 (peak) is 8.5h x 5 days = 42.5h/week = 184.6726 hours/month.
+  assert.deepEqual(splitOf(workload, 312.8571), {
+    reservedCount: 1,
+    ondemandCount: 1,
+    reservedHours: 521.4286,
+    onDemandHours: 184.6726,
+  });
+  // The comparison is strict: at exactly the breakeven the slot is on-demand.
+  assert.deepEqual(splitOf(workload, 521.4286), {
+    reservedCount: 0,
+    ondemandCount: 2,
+    reservedHours: 0,
+    onDemandHours: 706.1012,
+  });
+});
+
+test("daily patterns combine per weekday, with the last pattern owning a shared day", () => {
+  const second = dailyItem({
+    baseline: "0",
+    peak: "3",
+    hours: "2",
+    minutes: "0",
+    days: {
+      Sunday: { value: true, disabled: false },
+      Monday: { value: true, disabled: false },
+      Tuesday: { value: false, disabled: false },
+      Wednesday: { value: false, disabled: false },
+      Thursday: { value: false, disabled: false },
+      Friday: { value: false, disabled: false },
+      Saturday: { value: false, disabled: false },
+    },
+  });
+  // Sunday/Monday: slot 1 is baseline 0 of the second pattern, so it bills the
+  // peak 2h; Tuesday-Friday: slot 1 bills 24h; slot 2 bills 8.5h on Tue-Fri and
+  // 2h on Sunday/Monday.
+  assert.deepEqual(splitOf({ workloadType: "daily", data: [dailyItem(), second] }, 200), {
+    reservedCount: 1,
+    ondemandCount: 2,
+    reservedHours: 434.5238,
+    onDemandHours: 182.5,
+  });
+});
+
+test("weekly traffic normalizes the peak duration by the average weeks in a month", () => {
+  const workload = spike(["1", "2", "3", "0", "0"], "weekly");
+  // Peak duration 3 days = 72h/week; peak count 1 x 72 x 4.345238095238095.
+  assert.deepEqual(splitOf(workload), {
+    reservedCount: 2,
+    ondemandCount: 0,
+    reservedHours: 1042.8571,
+    onDemandHours: 0,
+  });
+  assert.deepEqual(splitOf(workload, 320), {
+    reservedCount: 1,
+    ondemandCount: 1,
+    reservedHours: 730,
+    onDemandHours: 312.8571,
+  });
+  // The baseline row is reserved only while the monthly breakeven is under 730.
+  assert.deepEqual(splitOf(workload, 800), {
+    reservedCount: 0,
+    ondemandCount: 2,
+    reservedHours: 0,
+    onDemandHours: 1042.8571,
+  });
+});
+
+test("weekly adds both row counts while monthly overwrites the count with the peak row", () => {
+  const weekly = spike(["2", "5", "7", "0", "0"], "weekly");
+  assert.deepEqual(splitOf(weekly), {
+    reservedCount: 5,
+    ondemandCount: 0,
+    reservedHours: 3650,
+    onDemandHours: 0,
+  });
+  const monthly = spike(["1", "2", "3", "0", "0"], "monthly");
+  // Monthly: baseline 1 x 730 = 730 hours, peak 1 x 72 = 72 hours. The live
+  // reducer assigns the count instead of adding it, so the final reservedCount
+  // is the peak row's count (1), not the baseline's.
+  assert.deepEqual(splitOf(monthly), {
+    reservedCount: 1,
+    ondemandCount: 0,
+    reservedHours: 802,
+    onDemandHours: 0,
+  });
+  assert.deepEqual(splitOf(monthly, 100), {
+    reservedCount: 1,
+    ondemandCount: 1,
+    reservedHours: 730,
+    onDemandHours: 72,
+  });
+  assert.deepEqual(splitOf(monthly, 800), {
+    reservedCount: 1,
+    ondemandCount: 1,
+    reservedHours: 730,
+    onDemandHours: 72,
+  });
+});
+
+test("reserved strategies take the pattern's peak instance count", () => {
+  const daily = splitWorkload({ workloadType: "daily", data: [dailyItem()] }, "standard");
+  assert.equal(daily.reservedCount, 3);
+  const weekly = splitWorkload(spike(["1", "2", "3", "0", "0"], "weekly"), "convertible");
+  assert.equal(weekly.reservedCount, 3);
+  const monthly = splitWorkload(spike(["2", "5", "7", "0", "0"], "monthly"), "standard");
+  assert.equal(monthly.reservedCount, 7);
+});
+
+test("the workload input saves the live display shape and reports the live summary", () => {
+  const context = {
+    ...inputContext,
+    overrides: {},
+    ec2: prefetch(),
+    get: (id: string) => (id === "workloadSelection" ? "daily" : undefined),
+  };
+  const component = {
+    type: "input",
+    id: "workload",
+    subType: "workload",
+    label: "Advance workloads",
+    displayInConfigSummary: true,
+  } as Component;
+  const result = evaluateInput(component, {
+    ...context,
+    overrides: { workload: { workloadType: "daily", data: [dailyItem()] } },
+  });
+  const value = result.value as Record<string, unknown>;
+  // Runtime value: raw editor state, `days` is a weekday -> {value} map.
+  assert.deepEqual(value["workloadType"], "daily");
+  const rawItems = value["data"] as Array<Record<string, unknown>>;
+  assert.deepEqual((rawItems[0]!["days"] as Record<string, unknown>)["Monday"], {
+    value: true,
+    disabled: false,
+  });
+  // Saved value: display shape, `days` is the selected day names.
+  const saved = (result.saved as { value: Record<string, unknown> }).value;
+  const savedItems = saved["data"] as Array<Record<string, unknown>>;
+  assert.deepEqual(savedItems[0]!["days"], [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+  ]);
+  assert.deepEqual(saved["selectedDays"], [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+  ]);
+  assert.equal(
+    result.configSummary,
+    "Workload (Daily, (Workload days: Monday, Tuesday, Wednesday, Thursday, Friday, " +
+      "Baseline: 1, Peak: 2, Duration of peak: 8 Hr 30 Min))"
+  );
+});
+
+test("weekly and monthly workloads save their baseline/peak/duration item", () => {
+  const context = {
+    ...inputContext,
+    overrides: {},
+    ec2: prefetch(),
+    get: (id: string) => (id === "workloadSelection" ? "weekly" : undefined),
+  };
+  const component = {
+    type: "input",
+    id: "workload",
+    subType: "workload",
+    label: "Advance workloads",
+    displayInConfigSummary: true,
+  } as Component;
+  const result = evaluateInput(component, {
+    ...context,
+    overrides: { workload: spike(["1", "2", "3", "0", "0"], "weekly") },
+  });
+  const value = result.value as Record<string, unknown>;
+  assert.deepEqual(value["data"], spike(["1", "2", "3", "0", "0"], "weekly").data);
+  assert.deepEqual(result.saved, { value });
+  assert.equal(
+    result.configSummary,
+    "Workload (Weekly, Baseline: 1, Peak: 2, Duration of peak: 3 Day 0 Hr 0 Min)"
+  );
+
+  const monthly = evaluateInput(component, {
+    ...context,
+    overrides: { workload: spike(["2", "5", "7", "12", "45"], "monthly") },
+  });
+  assert.equal(
+    monthly.configSummary,
+    "Workload (Monthly, Baseline: 2, Peak: 5, Duration of peak: 7 Day 12 Hr 45 Min)"
+  );
+});
+
+test("malformed graph workloads fail closed instead of billing zero", () => {
+  assert.throws(
+    () => normalizeWorkload({ workloadType: "weekly", data: { baseline: { value: "1" } } }),
+    /needs a numeric "peak" value/
+  );
+  assert.throws(
+    () => normalizeWorkload({ workloadType: "daily", data: [{ baseline: "1" }] }),
+    /needs a numeric "peak" value/
+  );
+  assert.throws(
+    () => normalizeWorkload({ workloadType: "daily", data: [dailyItem({ days: undefined })] }),
+    /needs a "days" map/
+  );
+  assert.throws(() => normalizeWorkload({ workloadType: "hourly" }), /not implemented/);
+});
+
+test("the daily display shape rehydrates to the raw shape", () => {
+  const display = {
+    workloadType: "daily",
+    data: [dailyItem({ days: ["Sunday", "Saturday"] })],
+    selectedDays: ["Saturday", "Sunday"],
+  };
+  const { raw } = normalizeWorkload(display);
+  const rawItem = (raw["data"] as Array<Record<string, unknown>>)[0]!;
+  assert.deepEqual(rawItem["days"], {
+    Sunday: { value: true, disabled: false },
+    Monday: { value: false, disabled: false },
+    Tuesday: { value: false, disabled: false },
+    Wednesday: { value: false, disabled: false },
+    Thursday: { value: false, disabled: false },
+    Friday: { value: false, disabled: false },
+    Saturday: { value: true, disabled: false },
+  });
+  // The explicit selectedDays order is preserved for the editor state.
+  assert.deepEqual(raw["selectedDays"], ["Saturday", "Sunday"]);
+});
+
+test("the option map knows the legacy cost-optimized plan", () => {
+  assert.equal(modelOfOption("cost-optimized"), "costOptimized");
+  assert.equal(modelOfOption("reserved"), "standard");
+  assert.equal(modelOfOption("on-demand"), "onDemand");
+  assert.deepEqual(
+    planOf({
+      selectedOption: "cost-optimized",
+      term: "1 Year",
+      upfrontPayment: "None",
+      model: "costOptimized",
+      spotDiscount: -1,
+      utilization: { value: 100, unit: "percentagePerMonth", hours: 730 },
+    }),
+    { model: "standard", term: "1yr", payment: "No Upfront" }
+  );
+});
+
+test("cost-optimized mixes reserved and on-demand hours at the selected plan's breakeven", () => {
+  // standard 1yr No Upfront for t4g.nano: 0.0018/h, so the breakeven is
+  // 0.0018 / 0.0042 x 730 = 312.8571 hours. The daily default splits into one
+  // reserved slot (521.4286h) and one on-demand slot (184.6726h).
+  const split = splitWorkload(
+    { workloadType: "daily", data: [dailyItem()] },
+    "costOptimized",
+    312.8571
+  );
+  assert.equal(split.reservedCount, 1);
+  assert.equal(split.onDemandHours, 184.6726);
+  const values = advancePricingFromState(
+    {
+      radioValue: "cost-optimized",
+      model: "costOptimized",
+      term: "1 Year",
+      payment: "None",
+      instanceType: "t4g.nano",
+      onDemandRate: 0.0042,
+      onDemandHours: 706.1012,
+      spotDiscount: -1,
+      workload: { workloadType: "daily", data: [dailyItem()] },
+      split,
+      selectedResOption: { singleUpfrontCost: 0, singleMonthlyCost: 1.314 },
+    },
+    "Shared"
+  );
+  // Live `y` writes `monthlyCost` for cost-optimized (pricingModel.cost), and
+  // the sibling savings-plan fields stay zero.
+  assert.equal(values.monthlyCost, 1.314);
+  assert.equal(values.instanceSavingsCost, 0);
+  assert.equal(values.computeSavingsCost, 0);
+  near(values.onDemandCost, 0.77562492, "on-demand share");
+  assert.equal(values.upfrontCost, 0);
+  // 1 x 730 + 184.6726 rounded to whole instance hours (live `toFixed(0)`).
+  assert.equal(values.totalInstanceHours, 915);
+});
+
+test("the legacy cost-optimized input prices the default 1yr no-upfront row", () => {
+  const component = {
+    type: "input",
+    id: "pricingStrategy",
+    subType: "ec2AdvPricingStrategy",
+    label: "Advance pricing strategy",
+    displayInConfigSummary: true,
+    refers: [
+      { variableId: "instanceType", path: "value" },
+      { variableId: "workload", path: "value" },
+      { variableId: "pricingStrategySelection", path: "value" },
+    ],
+  } as Component;
+  const result = evaluateInput(component, {
+    ...inputContext,
+    overrides: {},
+    ec2: prefetch(),
+    get: (id) =>
+      id === "instanceType"
+        ? "t4g.nano"
+        : id === "workload"
+          ? { workloadType: "daily", data: [dailyItem()] }
+          : id === "pricingStrategySelection"
+            ? "cost-optimized"
+            : undefined,
+  });
+  const state = result.value as Record<string, unknown>;
+  assert.equal(state["model"], "costOptimized");
+  const split = state["split"] as Record<string, number>;
+  assert.equal(split["reservedCount"], 1);
+  assert.equal(split["onDemandHours"], 184.6726);
+  const selected = state["selectedResOption"] as Record<string, number>;
+  assert.equal(selected["singleMonthlyCost"], 1.314);
+  assert.equal(selected["singleUpfrontCost"], 0);
+  assert.deepEqual(result.saved, {
+    value: { term: "1 Year", model: "standard", upfrontPayment: "None" },
+  });
+  assert.equal(
+    result.configSummary,
+    "Pricing strategy (On-Demand and Reserved 1 Year  None upfront)"
+  );
+  const values = advancePricingFromState(state as Ec2StrategyState, "Shared");
+  assert.equal(values.monthlyCost, 1.314);
+  near(values.onDemandCost, 0.77562492, "on-demand share");
+});
+
+test("cost-optimized fails closed when the reserved rate is missing", () => {
+  const withoutStandard = t4gNano();
+  delete withoutStandard.price["standard:1yr:NoUpfront"];
+  const ec2 = prefetch();
+  ec2.data.instances.set("t4g.nano", withoutStandard);
+  const component = {
+    type: "input",
+    id: "pricingStrategy",
+    subType: "ec2AdvPricingStrategy",
+    label: "Advance pricing strategy",
+    refers: [
+      { variableId: "instanceType", path: "value" },
+      { variableId: "workload", path: "value" },
+      { variableId: "pricingStrategySelection", path: "value" },
+    ],
+  } as Component;
+  assert.throws(
+    () =>
+      evaluateInput(component, {
+        ...inputContext,
+        overrides: {},
+        ec2,
+        get: (id) =>
+          id === "instanceType"
+            ? "t4g.nano"
+            : id === "workload"
+              ? { workloadType: "daily", data: [dailyItem()] }
+              : id === "pricingStrategySelection"
+                ? "cost-optimized"
+                : undefined,
+      }),
+    /no standard 1yr No Upfront rate for t4g\.nano/
   );
 });
 

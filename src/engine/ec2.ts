@@ -4,12 +4,16 @@
  * The live components are `ec2AdvPricingStrategyMath` (offset 143000-145700 in
  * `analysis/bundle.js`, `E.generateAdvancePricingValues` plus the free functions
  * `v` on-demand, `b` reserved, `y` break-even savings plans, `g` spot) and the
- * workload splitter in module 171 (`sn.b`, offset 861300). `ec2Variable` and
+ * workload splitter in module 171 (`sn.b`, offset 861600). `ec2Variable` and
  * `ec2PriceDisplay` are thin readers of `value[path]` on the strategy result.
  *
- * Only the `consistent` workload pattern is implemented. `daily`, `weekly` and
- * `monthly` are separate interactive editors with their own baselines, peaks and
- * duration tables; they stay fail-closed rather than guess the hours they bill.
+ * All four workload graphs are implemented. The editors that produce the value
+ * live between offsets 566000-603000: the daily attribute editor
+ * (`calculateWorkload("daily", {items, formattedItems, selectedDays})`), the
+ * weekly and monthly baseline/peak/duration forms, and the consistent count.
+ * The splitter at 856500-862400 turns that value into reserved and on-demand
+ * instance hours; the maths at 861100 are the breakeven hours the cost-optimized
+ * mix compares each bucket against.
  */
 import { Decimal } from "decimal.js";
 import { EngineError } from "./errors.ts";
@@ -30,9 +34,68 @@ export const EC2_PER_REGION_FEE = 2;
 
 export type Ec2WorkloadType = "consistent" | "daily" | "weekly" | "monthly";
 
+/** The order the live workload radio tiles and weekday checkbox grid use. */
+export const EC2_WORKDAYS = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
+
+/** The live units module (`analysis/bundle.js` offset 114400). */
+export const HOURS_IN_DAY = 24;
+export const MINUTES_IN_HOUR = 60;
+export const HOURS_PER_WEEK = 168;
+export const AVG_WEEKS_IN_MONTH = 4.345238095238095;
+
+/** One daily spike pattern, in the live editor's raw (redux) shape. */
+export interface Ec2DailyItem {
+  id?: string;
+  baseline: string;
+  peak: string;
+  hours: string;
+  minutes: string;
+  days: Record<string, { value?: boolean; disabled?: boolean }>;
+}
+
+/** One weekly/monthly baseline/peak/duration entry, live `this.state.item`. */
+export interface Ec2SpikeEntry {
+  value: string;
+  isInError?: boolean;
+}
+
+export interface Ec2SpikeWorkloadData {
+  baseline: Ec2SpikeEntry;
+  peak: Ec2SpikeEntry;
+  days: Ec2SpikeEntry;
+  hours: Ec2SpikeEntry;
+  minutes: Ec2SpikeEntry;
+  [key: string]: unknown;
+}
+
 export interface Ec2Workload {
+  [key: string]: unknown;
   workloadType: Ec2WorkloadType;
   data: unknown;
+  selectedDays?: string[];
+}
+
+/**
+ * The two shapes live keeps for a workload.
+ *
+ * The redux `value` (what the strategy maths reads in a live session) is the raw
+ * editor state: daily `data[].days` is a `{Sunday: {value, disabled}, ...}` map.
+ * The saved `calculationComponents[id].value` is the display shape, because
+ * `convertToSaveFormat` is called with `initialState`: daily `data[].days` is an
+ * array of selected day names. `We` (offset 3010731) converts the saved shape
+ * back to the raw one on rehydration.
+ */
+export interface Ec2WorkloadShapes {
+  raw: Ec2Workload;
+  display: Ec2Workload;
 }
 
 export type Ec2Model =
@@ -40,6 +103,7 @@ export type Ec2Model =
   | "instanceSavings"
   | "standard"
   | "convertible"
+  | "costOptimized"
   | "onDemand"
   | "spot";
 
@@ -71,14 +135,33 @@ export interface Ec2PricingValues {
   computeSavingsCost: number;
 }
 
-const MODEL_BY_OPTION: Record<string, Ec2Model> = {
-  "compute-savings": "computeSavings",
-  "instance-savings": "instanceSavings",
-  standard: "standard",
-  convertible: "convertible",
-  "on-demand": "onDemand",
-  spot: "spot",
-};
+/** The live radio value -> model map (`legacyStrategy` and the V2 resolver). */
+export function modelOfOption(value: string): Ec2Model {
+  switch (value) {
+    case "compute-savings":
+    case "computeSavings":
+      return "computeSavings";
+    case "instance-savings":
+    case "instanceSavings":
+      return "instanceSavings";
+    case "reserved":
+    case "standard":
+      return "standard";
+    case "convertible":
+      return "convertible";
+    case "cost-optimized":
+    case "costOptimized":
+      return "costOptimized";
+    case "on-demand":
+    case "ondemand":
+    case "onDemand":
+      return "onDemand";
+    case "spot":
+      return "spot";
+    default:
+      return "computeSavings";
+  }
+}
 
 /** The live OS id -> price selector pair (`Object(w.a)` in the bundle). */
 export function ec2OperatingSystem(id: string): {
@@ -148,6 +231,7 @@ export const OPTION_BY_MODEL: Record<Ec2Model, string> = {
   instanceSavings: "instance-savings",
   standard: "standard",
   convertible: "convertible",
+  costOptimized: "cost-optimized",
   onDemand: "on-demand",
   spot: "spot",
 };
@@ -239,7 +323,7 @@ export function resolvePricingStrategy(
       ? (rawRecord["value"] as Record<string, unknown>)
       : rawRecord;
   const selectedOption = String(record["selectedOption"] ?? defaultOption);
-  const model = MODEL_BY_OPTION[selectedOption] ?? "computeSavings";
+  const model = modelOfOption(selectedOption);
   const term = termOf(record["term"]) ?? "3yr";
   const payment = paymentOf(record["upfrontPayment"]) ?? "No Upfront";
   const discount = Number(record["spotDiscountPercentage"]);
@@ -261,12 +345,17 @@ export function planOf(
   | { model: "computeSavings" | "instanceSavings" | "standard" | "convertible"; term: Ec2Term; payment: Ec2Payment }
   | undefined {
   const model = strategy.model;
-  if (
-    model !== "computeSavings" &&
-    model !== "instanceSavings" &&
-    model !== "standard" &&
-    model !== "convertible"
-  ) {
+  if (model === "costOptimized") {
+    // The legacy cost-optimized table is the reserved plan. Its default row is
+    // the first row whose term is 1 Year, payment is None and model is "No":
+    // live `getSelectedItem` (offset 143454) seeds the selection with
+    // `{term:"1 Year", payment:"None", model:"No"}` when the previous
+    // selection is nil/empty, then keeps a row only when
+    // `!!isNil(row.model) || equals(row.model, "No")`. Standard rows carry
+    // "No" and convertible rows "Yes", so the default is standard 1yr.
+    return { model: "standard", term: "1yr", payment: "No Upfront" };
+  }
+  if (model !== "computeSavings" && model !== "instanceSavings" && model !== "standard" && model !== "convertible") {
     return undefined;
   }
   const term = termOf(strategy.term);
@@ -293,11 +382,260 @@ export function rateFor(
   return instance.price[rateKey(model, term, payment)];
 }
 
+function asRecord(value: unknown): Record<string, unknown> | undefined {
+  return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : undefined;
+}
+
+/** A weekly/monthly field's numeric text, live `x.value`. */
+function entryValue(value: unknown): unknown {
+  return asRecord(value)?.["value"] ?? value;
+}
+
+/** True when a daily item's `days` map (raw) or day-name list (saved) selects a day. */
+function daySelected(days: unknown, day: string): boolean {
+  if (Array.isArray(days)) return days.map(String).includes(day);
+  const record = asRecord(days);
+  if (!record) return false;
+  const entry = record[day];
+  if (typeof entry === "object" && entry !== null) return Boolean((entry as Record<string, unknown>)["value"]);
+  return Boolean(entry);
+}
+
+function dayNames(days: unknown): string[] {
+  return EC2_WORKDAYS.filter((day) => daySelected(days, day));
+}
+
+function textField(
+  record: Record<string, unknown>,
+  key: string,
+  componentId: string
+): string {
+  const raw = record[key];
+  // The live editors are `type: "number"` inputs, so a pattern always carries a
+  // numeric string. Anything else is a malformed spec: fail closed instead of
+  // letting Number() turn it into NaN hours.
+  if ((typeof raw === "number" && Number.isFinite(raw)) || (typeof raw === "string" && raw.trim() !== "" && Number.isFinite(Number(raw)))) {
+    return String(raw);
+  }
+  throw new EngineError(
+    `the EC2 workload pattern "${String(record["workloadType"] ?? "daily")}" needs a ` +
+      `numeric "${key}" value for every pattern in its data`,
+    "UNSUPPORTED_INPUT",
+    { componentId, field: key }
+  );
+}
+
+function spikeField(
+  data: Record<string, unknown>,
+  key: string,
+  workloadType: string,
+  componentId: string
+): Ec2SpikeEntry {
+  const entry = asRecord(data[key]);
+  const raw = entry ? entry["value"] : data[key];
+  const numeric =
+    (typeof raw === "number" && Number.isFinite(raw)) ||
+    (typeof raw === "string" && raw.trim() !== "" && Number.isFinite(Number(raw)));
+  if (!numeric) {
+    throw new EngineError(
+      `the EC2 "${workloadType}" workload pattern needs a numeric "${key}" value`,
+      "UNSUPPORTED_INPUT",
+      { componentId, field: key }
+    );
+  }
+  return { value: String(raw), isInError: entry?.["isInError"] === true };
+}
+
 /**
- * Workload splitter, live `sn.b` (`analysis/bundle.js` offset 861300).
+ * Read a workload override (or the saved value) into the two live shapes.
  *
- * Reserved-style strategies only need the instance count. The other strategies
- * use the pattern editor's hourly split; only `consistent` is implemented here.
+ * A bare scalar is the `consistent` instance count, matching what the consistent
+ * editor saves. Unknown pattern ids fail closed instead of guessing hours.
+ */
+export function normalizeWorkload(value: unknown, componentId = ""): Ec2WorkloadShapes {
+  if (value === undefined || value === null || value === "") {
+    const consistent: Ec2Workload = { workloadType: "consistent", data: "1" };
+    return { raw: consistent, display: consistent };
+  }
+  if (typeof value === "string" || typeof value === "number") {
+    const consistent: Ec2Workload = { workloadType: "consistent", data: String(value) };
+    return { raw: consistent, display: consistent };
+  }
+  const record = asRecord(value);
+  if (!record) {
+    throw new EngineError("the EC2 workload value must be an object or a scalar", "UNSUPPORTED_INPUT", {
+      componentId,
+    });
+  }
+  const wrapped = asRecord(record["value"]);
+  const fields = record["workloadType"] === undefined && wrapped ? wrapped : record;
+  const workloadType = String(fields["workloadType"] ?? "consistent");
+  if (
+    workloadType !== "consistent" &&
+    workloadType !== "daily" &&
+    workloadType !== "weekly" &&
+    workloadType !== "monthly"
+  ) {
+    throw unsupportedPattern(workloadType, "computeSavings");
+  }
+  if (workloadType === "consistent") {
+    const data = fields["data"] ?? "1";
+    if (typeof data === "object" && data !== null) {
+      throw new EngineError(
+        `the EC2 "consistent" workload pattern needs a scalar instance count`,
+        "UNSUPPORTED_INPUT",
+        { componentId }
+      );
+    }
+    const consistent: Ec2Workload = { workloadType, data: String(data) };
+    return { raw: consistent, display: consistent };
+  }
+  if (workloadType === "daily") {
+    const items = fields["data"];
+    if (!Array.isArray(items)) {
+      throw new EngineError(
+        'the EC2 "daily" workload pattern needs a data array of spike patterns',
+        "UNSUPPORTED_INPUT",
+        { componentId }
+      );
+    }
+    const rawItems: Ec2DailyItem[] = [];
+    const displayItems: Array<Record<string, unknown>> = [];
+    for (const entry of items) {
+      const item = asRecord(entry);
+      if (!item) {
+        throw new EngineError(
+          'the EC2 "daily" workload pattern has a non-object data entry',
+          "UNSUPPORTED_INPUT",
+          { componentId }
+        );
+      }
+      const baseline = textField(item, "baseline", componentId);
+      const peak = textField(item, "peak", componentId);
+      const hours = textField(item, "hours", componentId);
+      const minutes = textField(item, "minutes", componentId);
+      const daysRaw = item["days"];
+      if (daysRaw === undefined || daysRaw === null) {
+        throw new EngineError(
+          'the EC2 "daily" workload pattern needs a "days" map for every pattern',
+          "UNSUPPORTED_INPUT",
+          { componentId }
+        );
+      }
+      const selected = dayNames(daysRaw);
+      const rawDays: Record<string, { value: boolean; disabled: boolean }> = {};
+      for (const day of EC2_WORKDAYS) {
+        const dayEntry = asRecord(asRecord(daysRaw)?.[day]);
+        rawDays[day] = {
+          value: selected.includes(day),
+          disabled: dayEntry?.["disabled"] === true,
+        };
+      }
+      const id = typeof item["id"] === "string" ? item["id"] : undefined;
+      rawItems.push({
+        ...(id === undefined ? {} : { id }),
+        baseline,
+        peak,
+        hours,
+        minutes,
+        days: rawDays,
+      });
+      displayItems.push({
+        ...(id === undefined ? {} : { id }),
+        baseline,
+        peak,
+        hours,
+        minutes,
+        days: selected,
+      });
+    }
+    const explicitDays = Array.isArray(fields["selectedDays"])
+      ? (fields["selectedDays"] as unknown[]).map(String).filter(isWorkday)
+      : undefined;
+    const union = new Set<string>();
+    for (const item of rawItems) {
+      for (const day of dayNames(item.days)) union.add(day);
+    }
+    const selectedDays = explicitDays ?? EC2_WORKDAYS.filter((day) => union.has(day));
+    const raw: Ec2Workload = { workloadType, data: rawItems };
+    const display: Ec2Workload = { workloadType, data: displayItems };
+    if (selectedDays.length > 0) {
+      raw.selectedDays = selectedDays;
+      display.selectedDays = selectedDays;
+    }
+    return { raw, display };
+  }
+  // weekly and monthly share the baseline/peak/duration item shape.
+  const data = asRecord(fields["data"]);
+  if (!data) {
+    throw new EngineError(
+      `the EC2 "${workloadType}" workload pattern needs a baseline/peak/duration object`,
+      "UNSUPPORTED_INPUT",
+      { componentId }
+    );
+  }
+  const item: Ec2SpikeWorkloadData = {
+    baseline: spikeField(data, "baseline", workloadType, componentId),
+    peak: spikeField(data, "peak", workloadType, componentId),
+    days: spikeField(data, "days", workloadType, componentId),
+    hours: spikeField(data, "hours", workloadType, componentId),
+    minutes: spikeField(data, "minutes", workloadType, componentId),
+  };
+  const workload: Ec2Workload = { workloadType, data: item };
+  return { raw: workload, display: workload };
+}
+
+function isWorkday(value: string): boolean {
+  return (EC2_WORKDAYS as readonly string[]).includes(value);
+}
+
+/**
+ * The live `getConfigSummaryString` (`analysis/bundle.js` offset 598567).
+ *
+ * It runs on the display shape (daily `days` is a day-name array), which is why
+ * daily prints `Workload days: Monday, ...` and weekly/monthly read `.value`.
+ */
+export function workloadSummary(workload: Ec2Workload): string {
+  const workloadType = workload.workloadType;
+  const capitalized = workloadType.charAt(0).toUpperCase() + workloadType.slice(1);
+  let detail: string;
+  // Live branches on `isNaN(Number(data))`, not on the pattern id. That is why
+  // an empty daily array (Number([]) === 0) prints "Number of instances: ".
+  if (!Number.isNaN(Number(workload.data))) {
+    detail = `Number of instances: ${String(workload.data)}`;
+  } else if (workloadType === "daily") {
+    const items = Array.isArray(workload.data) ? workload.data : [];
+    detail = items
+      .map((entry) => {
+        const item = asRecord(entry) ?? {};
+        return (
+          `(Workload days: ${dayNames(item["days"]).join(", ")}, ` +
+          `Baseline: ${String(item["baseline"] ?? "")}, ` +
+          `Peak: ${String(item["peak"] ?? "")}, ` +
+          `Duration of peak: ${String(item["hours"] ?? "")} Hr ` +
+          `${String(item["minutes"] ?? "")} Min)`
+        );
+      })
+      .join("");
+  } else {
+    const data = asRecord(workload.data) ?? {};
+    const value = (key: string): string => String(entryValue(data[key]) ?? "");
+    detail =
+      `Baseline: ${value("baseline")}, Peak: ${value("peak")}, ` +
+      `Duration of peak: ${value("days")} Day ${value("hours")} Hr ${value("minutes")} Min`;
+  }
+  return `Workload (${capitalized}, ${detail})`;
+}
+
+/**
+ /**
+ * Workload splitter, live `sn.b` (`analysis/bundle.js` offset 861600).
+ *
+ * Reserved-style strategies only need the instance count (`reservedCount`);
+ * every other strategy uses the pattern editor's hourly split. The graph
+ * functions are live `a` (daily, 856620), `c` (weekly, 860500), `s` (monthly,
+ * 859100) and `l` (consistent, 861330); each bucket is compared against the
+ * breakeven hours the caller passes (live `h`, 861100).
  */
 export function splitWorkload(
   workload: Ec2Workload,
@@ -306,11 +644,7 @@ export function splitWorkload(
 ): Ec2WorkloadSplit {
   const workloadType = workload.workloadType;
   if (strategy === "standard" || strategy === "convertible") {
-    let reservedCount = 0;
-    if (workloadType === "consistent") reservedCount = Number(workload.data);
-    else {
-      throw unsupportedPattern(workloadType, strategy);
-    }
+    const reservedCount = reservedInstanceCount(workload);
     return {
       reservedCount: Number.isFinite(reservedCount) ? reservedCount : 0,
       ondemandCount: 0,
@@ -319,23 +653,208 @@ export function splitWorkload(
       workloadType,
     };
   }
-  if (workloadType !== "consistent") throw unsupportedPattern(workloadType, strategy);
-  const count = Number(workload.data);
-  const hours = (Number.isFinite(count) ? count : 0) * HOURS_IN_MONTH;
-  return {
-    reservedCount: Number.isFinite(count) ? count : 0,
-    ondemandCount: 0,
-    reservedHours: hours,
-    onDemandHours: 0,
-    breakeven,
-    workloadType,
-  };
+  switch (workloadType) {
+    case "consistent": {
+      const count = Number(workload.data);
+      const hours = (Number.isFinite(count) ? count : 0) * HOURS_IN_MONTH;
+      return {
+        reservedCount: Number.isFinite(count) ? count : 0,
+        ondemandCount: 0,
+        reservedHours: hours,
+        onDemandHours: 0,
+        breakeven,
+        workloadType,
+      };
+    }
+    case "daily":
+      return { ...dailySplit(workload, breakeven), breakeven, workloadType };
+    case "weekly":
+      return { ...spikeSplit(workload, "weekly", breakeven), breakeven, workloadType };
+    case "monthly":
+      return { ...spikeSplit(workload, "monthly", breakeven), breakeven, workloadType };
+    default:
+      throw unsupportedPattern(workloadType, strategy);
+  }
 }
 
-function unsupportedPattern(workloadType: Ec2WorkloadType, strategy: Ec2Model): EngineError {
+/** Live `reservedCount` for a reserved-style strategy (offset 861630). */
+function reservedInstanceCount(workload: Ec2Workload): number {
+  switch (workload.workloadType) {
+    case "consistent":
+      return Number(workload.data);
+    case "daily": {
+      const items = Array.isArray(workload.data) ? workload.data : [];
+      return items.reduce<number>((max, entry) => {
+        const item = asRecord(entry) ?? {};
+        const count = Number(item["baseline"]) + Number(item["peak"]);
+        return count > max ? count : max;
+      }, 0);
+    }
+    case "weekly":
+    case "monthly": {
+      const data = asRecord(workload.data) ?? {};
+      return Number(entryValue(data["peak"])) + Number(entryValue(data["baseline"]));
+    }
+    default:
+      return 0;
+  }
+}
+
+function round4(value: number): number {
+  return Number(value.toFixed(4));
+}
+
+/** One instance slot's weekday hours, live `p` inside `a` (offset 857700). */
+function slotHours(
+  slot: number,
+  day: { baseline: number; totalInstance: number; totalHours: number }
+): number {
+  if (slot <= day.baseline) return HOURS_IN_DAY;
+  if (slot <= day.totalInstance) return day.totalHours;
+  return 0;
+}
+
+/**
+ * Live `a` (daily spike traffic, offset 856620).
+ *
+ * The editor's items become one "instance slot" per baseline/peak count: slots
+ * up to the baseline run all day, slots up to the peak run the entered peak
+ * duration, and each slot's weekly hours are normalized by
+ * `AVG_WEEKS_IN_MONTH` and capped at 730. A slot is reserved when its monthly
+ * hours exceed the breakeven.
+ */
+function dailySplit(
+  workload: Ec2Workload,
+  breakeven: number
+): Pick<Ec2WorkloadSplit, "reservedCount" | "ondemandCount" | "reservedHours" | "onDemandHours"> {
+  const items = Array.isArray(workload.data) ? workload.data : [];
+  const days: Record<string, { baseline: number; totalInstance: number; totalHours: number }> = {};
+  for (const day of EC2_WORKDAYS) {
+    days[day] = { baseline: 0, totalInstance: 0, totalHours: 0 };
+  }
+  let maxCount = 0;
+  for (const entry of items) {
+    const item = asRecord(entry) ?? {};
+    const totalMinutes = Number(item["hours"]) + Number(item["minutes"]) / MINUTES_IN_HOUR;
+    const totalHours = Number.isFinite(totalMinutes) ? round4(totalMinutes) : 0;
+    const totalInstance = Math.max(Number(item["peak"]), Number(item["baseline"]));
+    const baseline = Number(item["baseline"]);
+    if (totalInstance > maxCount) maxCount = totalInstance;
+    const selected = item["days"];
+    for (const day of EC2_WORKDAYS) {
+      if (!daySelected(selected, day)) continue;
+      days[day] = { baseline, totalInstance, totalHours };
+    }
+  }
+
+  let reservedCount = 0;
+  let ondemandCount = 0;
+  let reservedHours = 0;
+  let onDemandHours = 0;
+  for (let slot = 1; slot <= maxCount; slot++) {
+    let week = 0;
+    for (const day of EC2_WORKDAYS) {
+      week += slotHours(slot, days[day]!);
+    }
+    const perWeek = round4(week);
+    const perMonth = Math.min(round4(perWeek * AVG_WEEKS_IN_MONTH), HOURS_IN_MONTH);
+    if (perMonth <= 0) continue;
+    if (perMonth > breakeven) {
+      reservedHours += perMonth;
+      reservedCount += 1;
+    } else {
+      onDemandHours += perMonth;
+      ondemandCount += 1;
+    }
+  }
+  return { reservedCount, ondemandCount, reservedHours, onDemandHours };
+}
+
+/**
+ * Live `s` (monthly, offset 859100) and `c` (weekly, offset 860500).
+ *
+ * Both forms bill the baseline count for a whole month and the peak count for
+ * the entered duration. The monthly form caps the duration at 730 hours and the
+ * weekly form at 168 hours, then normalizes by `AVG_WEEKS_IN_MONTH`. The two
+ * live reducers differ in one detail that is reproduced here: weekly adds each
+ * row's count, monthly overwrites the count with the last row's count.
+ */
+function spikeSplit(
+  workload: Ec2Workload,
+  pattern: "weekly" | "monthly",
+  breakeven: number
+): Pick<Ec2WorkloadSplit, "reservedCount" | "ondemandCount" | "reservedHours" | "onDemandHours"> {
+  const data = asRecord(workload.data) ?? {};
+  const baseline = Number(entryValue(data["baseline"]));
+  const peak = Number(entryValue(data["peak"]));
+  const rawDuration =
+    Number(entryValue(data["days"])) * HOURS_IN_DAY +
+    Number(entryValue(data["hours"])) +
+    Number(entryValue(data["minutes"])) / MINUTES_IN_HOUR;
+  // Live: `... || 0` then `Math.min(isNaN(u) ? 0 : u, cap)`.
+  const durationHours = Math.min(
+    Number.isNaN(rawDuration) ? 0 : rawDuration || 0,
+    pattern === "weekly" ? HOURS_PER_WEEK : HOURS_IN_MONTH
+  );
+  const delta = peak - baseline;
+  const peakMonthlyHours =
+    pattern === "weekly" ? durationHours * AVG_WEEKS_IN_MONTH : durationHours;
+  const peakInstanceHours = delta * peakMonthlyHours;
+  const peakType =
+    peakMonthlyHours > breakeven ? "Reserved" : "On-Demand";
+  const rows =
+    pattern === "weekly"
+      ? [
+          {
+            count: baseline,
+            instanceHours: baseline * HOURS_IN_MONTH,
+            type: HOURS_IN_MONTH > breakeven ? "Reserved" : "On-Demand",
+            accumulate: true,
+          },
+          {
+            count: delta,
+            instanceHours: round4(peakInstanceHours),
+            type: peakMonthlyHours > 0 ? peakType : "",
+            accumulate: true,
+          },
+        ]
+      : [
+          {
+            count: baseline,
+            instanceHours: baseline * HOURS_IN_MONTH,
+            type: "Reserved",
+            accumulate: false,
+          },
+          {
+            count: delta,
+            instanceHours: round4(peakInstanceHours),
+            type: peakType,
+            accumulate: false,
+          },
+        ];
+
+  let reservedCount = 0;
+  let ondemandCount = 0;
+  let reservedHours = 0;
+  let onDemandHours = 0;
+  for (const row of rows) {
+    const count = Math.trunc(row.count) || 0;
+    if (row.type === "Reserved") {
+      reservedHours += row.instanceHours;
+      reservedCount = row.accumulate ? reservedCount + count : count;
+    } else {
+      // Live routes a `""` type (weekly zero-peak row) into the on-demand bucket.
+      onDemandHours += row.instanceHours;
+      ondemandCount = row.accumulate ? ondemandCount + count : count;
+    }
+  }
+  return { reservedCount, ondemandCount, reservedHours, onDemandHours };
+}
+
+function unsupportedPattern(workloadType: string, strategy: Ec2Model): EngineError {
   return new EngineError(
     `the EC2 "${workloadType}" workload pattern is not implemented; ` +
-      `only "consistent" can be priced for the "${strategy}" strategy`,
+      `choose consistent, daily, weekly or monthly for the "${strategy}" strategy`,
     "UNSUPPORTED_INPUT",
     { workloadType, strategy }
   );
@@ -403,6 +922,7 @@ export function advancePricingFromState(
   if (state.model === "standard" || state.model === "convertible") {
     return reservedValues(values, state, tenancy);
   }
+  if (state.model === "costOptimized") return costOptimizedValues(values, state, tenancy);
   return savingsPlanValues(values, state, tenancy);
 }
 
@@ -458,7 +978,8 @@ function reservedValues(
   tenancy: Ec2Tenancy
 ): Ec2PricingValues {
   const count = state.split.reservedCount + state.split.ondemandCount;
-  const totalHours = new Decimal(count).times(HOURS_IN_MONTH).toNumber();
+  // Live `b` writes `new Decimal(v).mul(730).toFixed(0)`: whole instance hours.
+  const totalHours = Number(new Decimal(count).times(HOURS_IN_MONTH).toFixed(0));
   const hourly = new Decimal(state.selectedResOption.singleMonthlyCost)
     .dividedBy(HOURS_IN_MONTH)
     .toNumber();
@@ -476,9 +997,44 @@ function reservedValues(
 function savingsPlanValues(
   values: Ec2PricingValues,
   state: Ec2StrategyState,
+  tenancy: Ec2Tenancy
+): Ec2PricingValues {
+  return breakEvenValues(
+    values,
+    state,
+    tenancy,
+    state.model === "instanceSavings" ? "instanceSavingsCost" : "computeSavingsCost"
+  );
+}
+
+/**
+ * The cost-optimized plan is the live break-even mix (`y`, offset 129468) with
+ * `pricingModel["cost-optimized"].cost = "monthlyCost"` (offset 137020): the
+ * reserved share lands in the `monthlyCost` field the "Reserved instances cost"
+ * row reads, the on-demand share in `onDemandCost`, and the sibling savings-plan
+ * fields stay 0.
+ */
+function costOptimizedValues(
+  values: Ec2PricingValues,
+  state: Ec2StrategyState,
+  tenancy: Ec2Tenancy
+): Ec2PricingValues {
+  return breakEvenValues(values, state, tenancy, "monthlyCost");
+}
+
+/**
+ * Live `y` (offset 129468): the reserved count times the row's monthly rate is
+ * the plan's monthly cost, and the split's on-demand hours times the on-demand
+ * rate is the rest. `costField` is the `pricingModel[plan].cost` field the plan
+ * owns; the sibling displays read 0.
+ */
+function breakEvenValues(
+  values: Ec2PricingValues,
+  state: Ec2StrategyState,
   // Live `y` adds the dedicated per-region fee only to the break-even display,
   // not to the plan's monthly cost.
-  _tenancy: Ec2Tenancy
+  _tenancy: Ec2Tenancy,
+  costField: "monthlyCost" | "instanceSavingsCost" | "computeSavingsCost"
 ): Ec2PricingValues {
   const reservedCount = state.split.reservedCount || 0;
   const onDemandHours = state.split.onDemandHours || 0;
@@ -492,22 +1048,19 @@ function savingsPlanValues(
   const upfront = new Decimal(reservedCount)
     .times(state.selectedResOption.singleUpfrontCost)
     .toNumber();
-  // Live `y` writes only the field its plan owns (`e[F] = I`): the sibling
-  // `ec2PriceDisplay` rows for the other plans read 0.
-  if (state.model === "instanceSavings") values.instanceSavingsCost = reservedMonthly;
-  else values.computeSavingsCost = reservedMonthly;
+  values[costField] = reservedMonthly;
   values.upfrontCost = upfront;
   values.onDemandCost = onDemandCost;
-  values.totalInstanceHours = new Decimal(reservedCount)
-    .times(HOURS_IN_MONTH)
-    .add(onDemandHours)
-    .toNumber();
+  // Live `y` writes `new Decimal(reserved*730 + onDemandHours).toFixed(0)`.
+  values.totalInstanceHours = Number(
+    new Decimal(reservedCount).times(HOURS_IN_MONTH).add(onDemandHours).toFixed(0)
+  );
   return values;
 }
 
 /**
  * Effective hourly rate the live `calculateCosts` uses as the break-even hours
- * (`analysis/bundle.js` offset 861180): `(upfront/months + rate*730) /
+ * (`analysis/bundle.js` offset 861365): `(upfront/months + rate*730) /
  * (onDemand*730) * 730`.
  */
 export function breakevenHours(options: {

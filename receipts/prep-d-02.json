@@ -1,11 +1,11 @@
 {
   "estimate": "axi-e2e prep D 02 low-component services that need a region or a table",
   "specHash": "17b03dba3ff35b8d",
-  "payloadHash": "1a03d68de39236ab",
-  "url": "https://calculator.aws/#/estimate?id=af45ea0784edffe3a88b037f522d95c5d07bd547",
-  "savedKey": "af45ea0784edffe3a88b037f522d95c5d07bd547",
+  "payloadHash": "4cd240ff9b70508b",
+  "url": "https://calculator.aws/#/estimate?id=35d0e5966d42039bd78b631bd67f7322a4b9a5df",
+  "savedKey": "35d0e5966d42039bd78b631bd67f7322a4b9a5df",
   "origin": "published",
-  "publishedAt": "2026-11-30T08:47:32.691Z",
+  "publishedAt": "2026-11-30T09:11:46.134Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 923.12,
@@ -67,7 +67,7 @@
         "region": "us-east-2",
         "monthly": 23.64,
         "upfront": 0,
-        "summary": "Number of IoT devices (monthly) (100), Data generation by each device (100 KB), Number of data pipelines (monthly) (1), Data queried per month (100 GB), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)"
+        "summary": "Number of IoT devices (monthly) (100), Data generation by each device (100 KB per month), Number of data pipelines (monthly) (1), Data queried per month (100 GB per month), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)"
       },
       {
         "code": "amazonPinpoint",
@@ -154,7 +154,7 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=af45ea0784edffe3a88b037f522d95c5d07bd547",
+    "url": "https://calculator.aws/#/estimate?id=35d0e5966d42039bd78b631bd67f7322a4b9a5df",
     "title": "axi-e2e prep D 02 low-component services that need a region or a table",
     "monthly": "923.12 USD",
     "upfront": "0.00 USD",
@@ -166,7 +166,7 @@
     "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
     "stateTotalMonthly": null,
-    "loadedEstimateId": "af45ea0784edffe3a88b037f522d95c5d07bd547",
+    "loadedEstimateId": "35d0e5966d42039bd78b631bd67f7322a4b9a5df",
     "services": [
       {
         "name": "Amazon Lookout for Equipment",
@@ -228,7 +228,7 @@
         "monthly": "23.64 USD",
         "description": "-",
         "region": "US East (Ohio)",
-        "configSummary": "Number of IoT devices (monthly) (100), Data generation by each device (100 KB), Number of data pipelines (monthly) (1), Data queried per month (100 GB), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)",
+        "configSummary": "Number of IoT devices (monthly) (100), Data generation by each device (100 KB per month), Number of data pipelines (monthly) (1), Data queried per month (100 GB per month), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)",
         "status": null
       },
       {
@@ -261,26 +261,26 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T08:47:40.021Z"
+    "capturedAt": "2026-11-30T09:11:48.248Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=af45ea0784edffe3a88b037f522d95c5d07bd547",
-    "savedKey": "af45ea0784edffe3a88b037f522d95c5d07bd547",
+    "url": "https://calculator.aws/#/estimate?id=35d0e5966d42039bd78b631bd67f7322a4b9a5df",
+    "savedKey": "35d0e5966d42039bd78b631bd67f7322a4b9a5df",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=af45ea0784edffe3a88b037f522d95c5d07bd547",
+      "url": "https://calculator.aws/#/estimate?id=35d0e5966d42039bd78b631bd67f7322a4b9a5df",
       "title": "axi-e2e prep D 02 low-component services that need a region or a table",
-      "monthly": "900.11 USD",
+      "monthly": "923.11 USD",
       "upfront": "0.00 USD",
-      "annual": "10,801.32 USD",
-      "monthlyValue": 900.11,
+      "annual": "11,077.32 USD",
+      "monthlyValue": 923.11,
       "upfrontValue": 0,
-      "annualValue": 10801.32,
+      "annualValue": 11077.32,
       "estimateDate": "Estimate date: November 30, 2026",
       "banner": null,
       "readOnlyNotice": false,
       "stateTotalMonthly": 923.12,
-      "loadedEstimateId": "af45ea0784edffe3a88b037f522d95c5d07bd547",
+      "loadedEstimateId": "35d0e5966d42039bd78b631bd67f7322a4b9a5df",
       "services": [
         {
           "name": "Amazon Lookout for Equipment",
@@ -339,11 +339,11 @@
         {
           "name": "AWS IoT Analytics",
           "upfront": "0.00 USD",
-          "monthly": "0.63 USD",
+          "monthly": "23.64 USD",
           "description": "-",
           "region": "US East (Ohio)",
-          "configSummary": "Number of IoT devices (monthly) (100), Data generation by each device (100 undefined), Number of data pipelines (monthly) (1), Data queried per month (100 undefined), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)",
-          "status": "Cost updated"
+          "configSummary": "Number of IoT devices (monthly) (100), Data generation by each device (100 KB per month), Number of data pipelines (monthly) (1), Data queried per month (100 GB per month), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)",
+          "status": "-"
         },
         {
           "name": "Amazon Pinpoint",
@@ -375,31 +375,26 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T08:47:42.388Z"
+      "capturedAt": "2026-11-30T09:11:49.265Z"
     },
     "mismatches": [
       {
         "field": "monthly",
         "expected": "923.12",
-        "actual": "900.11"
+        "actual": "923.11"
       },
       {
         "field": "annual",
         "expected": "11077.44",
-        "actual": "10801.32"
-      },
-      {
-        "field": "service:AWS IoT Analytics:monthly",
-        "expected": "23.64",
-        "actual": "0.63"
+        "actual": "11077.32"
       }
     ],
     "verdict": "fail",
     "banner": {
-      "bannerMonthly": 900.11,
-      "serviceRowsMonthly": 900.11,
+      "bannerMonthly": 923.11,
+      "serviceRowsMonthly": 923.12,
       "stateTotalMonthly": 923.12,
-      "bannerMatchesServiceRows": true
+      "bannerMatchesServiceRows": false
     }
   },
   "expectation": {
@@ -448,7 +443,7 @@
         "name": "AWS IoT Analytics",
         "monthly": 23.64,
         "region": "US East (Ohio)",
-        "configSummary": "Number of IoT devices (monthly) (100), Data generation by each device (100 KB), Number of data pipelines (monthly) (1), Data queried per month (100 GB), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)"
+        "configSummary": "Number of IoT devices (monthly) (100), Data generation by each device (100 KB per month), Number of data pipelines (monthly) (1), Data queried per month (100 GB per month), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)"
       },
       {
         "name": "Amazon Pinpoint",
@@ -474,5 +469,5 @@
   },
   "mismatches": [],
   "verdict": "fail",
-  "verdictReason": "oracle: monthly, annual, service:AWS IoT Analytics:monthly"
+  "verdictReason": "oracle: monthly, annual; oracle banner: 923.11 vs service rows 923.12 (state total 923.12)"
 }

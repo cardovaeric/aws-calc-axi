@@ -869,6 +869,72 @@ test("a hidden input is absent from state, not zero, so required subtraction is 
   assert.equal(result.values.get("cost"), 0);
 });
 
+test("a hidden maths component is absent from state, not zero, so it cannot satisfy a required subtraction", () => {
+  // MGN's free-tier shape in miniature: `allowance = count x 100` is hidden by
+  // `displayIf`, and `billable = usage - allowance` is gated on usage exceeding
+  // the allowance so it still runs. Live deletes the hidden allowance (bundle
+  // 2011241) and the maths container drops hidden operands (2017750), so the
+  // required subtrahend is missing and the subtraction is suppressed to 0.
+  // Zeroing the allowance instead billed `usage x rate` inside the free tier.
+  const definition = templateFor({
+    inputs: [
+      input({ id: "count", subType: "numericInput", defaultValue: 2 }),
+      input({ id: "perUnit", subType: "numericInput", defaultValue: 10 }),
+    ],
+    maths: [
+      {
+        type: "maths",
+        subType: "basicMaths",
+        operation: "multiplication",
+        id: "usage",
+        operands: [
+          { variableId: "count", required: true },
+          { variableId: "perUnit", required: true },
+        ],
+      },
+      {
+        type: "maths",
+        subType: "basicMaths",
+        operation: "multiplication",
+        id: "allowance",
+        displayIf: { ">": [{ type: "component", id: "perUnit" }, 100] },
+        operands: [{ variableId: "count", required: true }, { constant: 100 }],
+      },
+      {
+        type: "maths",
+        subType: "basicMaths",
+        operation: "subtraction",
+        id: "billable",
+        displayIf: {
+          ">": [
+            { type: "component", id: "usage" },
+            { type: "component", id: "allowance" },
+          ],
+        },
+        operands: [
+          { variableId: "usage", required: true },
+          { variableId: "allowance", required: true },
+        ],
+      },
+      {
+        type: "maths",
+        subType: "basicMaths",
+        operation: "multiplication",
+        id: "cost",
+        operands: [
+          { variableId: "billable", required: true },
+          { constant: 0.5 },
+        ],
+      },
+    ],
+  });
+  const result = evaluate(definition);
+  assert.equal(result.values.get("cost"), 0);
+  assert.equal(result.values.get("usage"), 20);
+  assert.equal(result.values.get("allowance"), undefined);
+  assert.equal(result.values.get("billable"), 0);
+});
+
 test("a hidden dropdown leaves pricingComboV2 at zero instead of failing closed", () => {
   // MediaConvert's Professional add-on dropdowns are hidden on Basic, and
   // their price components have no displayIf of their own. Live reads the

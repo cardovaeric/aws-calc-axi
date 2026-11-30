@@ -764,10 +764,10 @@ test("the Snowball device meter composes from the hidden dimension default", () 
   assert.deepEqual(result.serviceCost, { monthly: 0, upfront: 37960 });
 });
 
-test("pricingComboV2 fails closed on a derived meter that the loaded region lacks", () => {
-  // This used to assert 0 "like the live engine". A silent zero here became a
-  // receipt that looked plausible, so the loader's missing-price error is now
-  // the contract; the three cases are pinned in tests/missing-price.test.ts.
+test("pricingComboV2 prices a derived meter that the loaded region lacks as 0, like live", () => {
+  // Live's lookup is `map[meter] || 0` (bundle offset 497900), for the composed
+  // name as well. The zero is recorded as a substitution so the row reads
+  // `substituted:N`; tests/missing-price.test.ts pins all three cases.
   const prices = resolverFor({
     "mediaconnect": { regions: { "US East (Ohio)": {} } },
   });
@@ -788,9 +788,11 @@ test("pricingComboV2 fails closed on a derived meter that the loaded region lack
       } as unknown as Component,
     ],
   });
-  assert.throws(
-    () => evaluate(definition, prices),
-    /no price for metered unit "DataProcessedReservedMbps1Yr" in US East \(Ohio\)/
+  const result = evaluate(definition, prices);
+  assert.equal(result.values.get("price"), 0);
+  assert.deepEqual(
+    result.zeroSubstitutions.map((entry) => [entry.reason, entry.meter]),
+    [["absent-meter", "DataProcessedReservedMbps1Yr"]]
   );
 });
 

@@ -65,6 +65,24 @@ Examples:
   aws-calc-axi publish estimate.yaml --name "axi-e2e S3 Standard"
 `;
 
+/**
+ * The banner and the rows it is supposed to sum, from one rendered snapshot.
+ *
+ * A live editor banner can be stale: the session that produced
+ * `receipts/w12-workload-graphs.json` showed 8.51 while its own four service
+ * rows and its redux `totalCost` both said 8.53. Recording all three numbers in
+ * the receipt keeps that finding reproducible instead of describing it only in
+ * prose.
+ */
+export interface OracleBannerEvidence {
+  bannerMonthly: number | null;
+  serviceRowsMonthly: number | null;
+  /** The running app's own estimate total (redux `totalCost.monthly`). */
+  stateTotalMonthly: number | null;
+  /** True only when the banner equals the sum of its own service rows. */
+  bannerMatchesServiceRows: boolean;
+}
+
 export interface PublicationReceipt {
   estimate: string;
   specHash: string;
@@ -93,6 +111,7 @@ export interface PublicationReceipt {
     recomputed: RenderedEstimate;
     mismatches: Mismatch[];
     verdict: "pass" | "fail";
+    banner?: OracleBannerEvidence;
   };
   stored: {
     services: Array<{ serviceCode: string; monthly: number; upfront: number }>;
@@ -101,7 +120,14 @@ export interface PublicationReceipt {
   rendered: RenderedEstimate;
   expectation: RenderedExpectation;
   mismatches: Mismatch[];
+  /**
+   * Pass only when the rendered page matched AND, when an oracle was taken, the
+   * live recompute agreed. This is the rule `src/ledger.ts` applies; a
+   * render-only pass with a failing oracle would be a quiet untruth.
+   */
   verdict: "pass" | "fail";
+  /** Named failing checks when `verdict` is `fail` (render, oracle, banner). */
+  verdictReason?: string;
 }
 
 export function expectationFrom(
@@ -195,6 +221,78 @@ async function previousReceipt(path: string): Promise<PublicationReceipt | undef
   } catch {
     return undefined;
   }
+}
+
+/** Parse the first `x.yy` amount in a rendered cell. */
+function moneyOfText(text: string | null): number | null {
+  if (!text) return null;
+  const match = /(-?[0-9][0-9,]*\.[0-9]{2})/.exec(text);
+  if (!match) return null;
+  const value = Number(match[1]!.replace(/,/g, ""));
+  return Number.isFinite(value) ? value : null;
+}
+
+/** Banner vs its own service rows vs the app state's estimate total. */
+export function oracleBannerEvidence(rendered: RenderedEstimate): OracleBannerEvidence {
+  const values = rendered.services
+    .map((row) => moneyOfText(row.monthly))
+    .filter((value): value is number => value !== null);
+  const serviceRowsMonthly = values.length
+    ? Math.round(values.reduce((sum, value) => sum + value, 0) * 100) / 100
+    : null;
+  const bannerMonthly = rendered.monthlyValue ?? null;
+  return {
+    bannerMonthly,
+    serviceRowsMonthly,
+    stateTotalMonthly: rendered.stateTotalMonthly ?? null,
+    bannerMatchesServiceRows:
+      bannerMonthly !== null &&
+      serviceRowsMonthly !== null &&
+      Math.abs(bannerMonthly - serviceRowsMonthly) < 0.005,
+  };
+}
+
+/**
+ * Apply the ledger's pass rule to a receipt: render pass AND oracle pass.
+ *
+ * The fields are recomputed from the recorded evidence, so this is also how an
+ * older receipt adopts the shape. `verdict` is not a new value (such as
+ * "stale-banner") because every consumer already branches on the ledger's
+ * binary pass/fail; the named reason lives in `verdictReason`.
+ */
+export function finalizePublicationReceipt(
+  draft: Omit<PublicationReceipt, "verdict"> & { verdict?: "pass" | "fail" }
+): PublicationReceipt {
+  const { verdictReason: _previousReason, ...rest } = draft;
+  const oracle = rest.oracle
+    ? {
+        ...rest.oracle,
+        banner: oracleBannerEvidence(rest.oracle.recomputed),
+        verdict: rest.oracle.mismatches.length === 0 ? ("pass" as const) : ("fail" as const),
+      }
+    : undefined;
+  const reasons: string[] = [];
+  if (rest.mismatches.length > 0) {
+    reasons.push(`render: ${rest.mismatches.map((entry) => entry.field).join(", ")}`);
+  }
+  if (oracle && oracle.verdict === "fail") {
+    reasons.push(`oracle: ${oracle.mismatches.map((entry) => entry.field).join(", ")}`);
+  }
+  if (oracle?.banner && !oracle.banner.bannerMatchesServiceRows) {
+    reasons.push(
+      `oracle banner: ${oracle.banner.bannerMonthly} vs service rows ` +
+        `${oracle.banner.serviceRowsMonthly}` +
+        (oracle.banner.stateTotalMonthly === null
+          ? ""
+          : ` (state total ${oracle.banner.stateTotalMonthly})`)
+    );
+  }
+  return {
+    ...rest,
+    ...(oracle ? { oracle } : {}),
+    verdict: reasons.length === 0 ? "pass" : "fail",
+    ...(reasons.length > 0 ? { verdictReason: reasons.join("; ") } : {}),
+  };
 }
 
 export async function runPublish(options: PublishOptions): Promise<{
@@ -293,7 +391,7 @@ export async function runPublish(options: PublishOptions): Promise<{
   const createdOn = stored.metaData.createdOn ?? publication.publishedAt;
   const expires = expiryOf(createdOn);
 
-  const receipt: PublicationReceipt = {
+  const draft: Omit<PublicationReceipt, "verdict"> = {
     estimate: spec.name,
     specHash,
     payloadHash,
@@ -317,8 +415,8 @@ export async function runPublish(options: PublishOptions): Promise<{
     ...(oracle ? { oracle } : {}),
     expectation,
     mismatches,
-    verdict: mismatches.length === 0 ? "pass" : "fail",
   };
+  const receipt = finalizePublicationReceipt(draft);
 
   if (options.receiptPath) {
     await mkdir(dirname(options.receiptPath), { recursive: true });
@@ -351,21 +449,36 @@ export function publishOutput(receipt: PublicationReceipt): Record<string, unkno
       upfront: receipt.rendered.upfrontValue,
       annual: receipt.rendered.annualValue,
       expires: receipt.expires,
-      render: receipt.verdict,
+      // `render` is the DOM comparison; `verdict` is the ledger rule and also
+      // requires the oracle to pass.
+      render: receipt.mismatches.length === 0 ? "pass" : "fail",
+      verdict: receipt.verdict,
       verified: receipt.verdict === "pass",
+      ...(receipt.verdictReason ? { verdictReason: receipt.verdictReason } : {}),
       ...(receipt.oracle
         ? { oracle: receipt.oracle.verdict, oracleUrl: receipt.oracle.url }
+        : {}),
+      ...(receipt.oracle?.banner && !receipt.oracle.banner.bannerMatchesServiceRows
+        ? { oracleBanner: receipt.oracle.banner }
         : {}),
       ...(receipt.rendered.banner ? { banner: receipt.rendered.banner } : {}),
     },
     ...(receipt.mismatches.length > 0 ? { mismatches: receipt.mismatches } : {}),
+    ...(receipt.oracle && receipt.oracle.mismatches.length > 0
+      ? { oracleMismatches: receipt.oracle.mismatches }
+      : {}),
     help:
       receipt.verdict === "pass"
         ? [
             `Open ${receipt.url} to review the published page`,
             `Run \`aws-calc-axi verify ${receipt.url}\` to re-read the rendered DOM`,
           ]
-        : ["Fix the mismatches above, then re-publish; the previous link keeps its old numbers"],
+        : [
+            receipt.verdictReason
+              ? `Not a pass: ${receipt.verdictReason}`
+              : "Not a pass: the render or the oracle disagreed",
+            "Keep the receipt as the finding; re-publish on a new day rather than working around it",
+          ],
   };
 }
 

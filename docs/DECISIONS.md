@@ -630,3 +630,29 @@ Mainframe Modernization `2,217.60`, Chime SDK `3,955.97`, Amazon Translate docum
 their ledger is incomplete, two become P3 because every child has a receipt); P2 139 -> 141 and
 P3 267 -> 269. P1 0 means no visible service is blocked or partial, not that every clean row is
 proven.
+
+## D-035: A receipt's top-level verdict follows the ledger rule (2026-11-30)
+
+`PublicationReceipt.verdict` used to reflect only the rendered-DOM diff. That let
+`receipts/w12-workload-graphs.json` say `verdict: "pass"` and `mismatches: []`
+while its own `oracle.verdict` was `"fail"` on the banner totals, even though
+`src/ledger.ts` already defines a pass as "the public page renders that value and
+the recompute probe agrees". The receipt and the ledger disagreed about the same
+evidence, which is the quiet untruth the tier exists to prevent.
+
+- `finalizePublicationReceipt` (in `src/commands/publish.ts`) now sets the
+  top-level verdict to `fail` unless the render matched and the oracle, when one
+  was taken, passed. `verdictReason` names each failing check (`render: ...`,
+  `oracle: ...`, `oracle banner: ...`). No third value such as `stale-banner`:
+  the CLI exit code, `src/ledger.ts` and the coverage table all branch on the
+  binary pass/fail, and a new value would fall through them silently.
+- The oracle carries `banner {bannerMonthly, serviceRowsMonthly,
+  stateTotalMonthly, bannerMatchesServiceRows}`. `src/verify.ts` reads the
+  running app's `totalCost.monthly` from the React tree during the editor
+  recompute, so a banner that disagrees with its own rows is evidence in the
+  receipt instead of a sentence in a report.
+- The w12 receipt therefore stays `fail` with the banner evidence recorded: the
+  live editor banner was 8.51 while its four rows and its redux `totalCost` were
+  8.53, reproducibly on 2026-11-30. No `src/ledger.ts` row was added, and no
+  fresh link was published (the UTC-day cap was 25/25 until
+  2026-12-01T00:00Z).

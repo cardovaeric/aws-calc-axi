@@ -1,10 +1,11 @@
 # W12: EC2 workload graphs and the cost-optimized mix
 
-Branch `cardovaeric/w12-workload-graphs`, based on `main` at `b75f0e5`. Not pushed,
-not merged. This report records the live evidence, the implementation, and what is
-still failing closed. Generated trackers (`analysis/COVERAGE_TABLE.md`,
-`analysis/coverage-matrix.csv`, `analysis/RECEIPT_QUEUE.md`) are left for the
-coordinator to regenerate after the allowlist change.
+Branch `cardovaeric/w12-workload-graphs`, based on `main` at `f7d421d` (the merge
+of the implementation; the first half of this report was written against
+`b75f0e5`). Not pushed, not merged. This report records the live evidence, the
+implementation, the receipt verdict rule, the allowlist and coverage delta, and
+what is still failing closed. The generated trackers are regenerated here and
+are stable on a second run.
 
 ## Live evidence
 
@@ -207,16 +208,28 @@ it is now written unconditionally, like the V2 component.
 | Cost-optimized plan, option map, saved shape, monthlyCost | `the option map knows...`, `cost-optimized mixes reserved and on-demand hours...`, `the legacy cost-optimized input prices...` |
 | Cost-optimized missing rate | `cost-optimized fails closed when the reserved rate is missing` |
 
-`npm run typecheck`, `npm run lint`, `npm test` (236 pass) and
+`npm run typecheck`, `npm run lint`, `npm test` (241 pass, including the five
+receipt-verdict tests in `tests/publish-verdict.test.ts`) and
 `npm run coverage -- --evaluate --offline` are clean.
 
 ## Receipt and live numbers
 
 Published editor-oracle receipt: `receipts/w12-workload-graphs.json`,
 https://calculator.aws/#/estimate?id=acd353800b0911484dfb6561cb763313c5ef2525,
-screenshot `receipts/screenshots/w12-workload-graphs.png`. Render verdict `pass`,
-no row mismatches. Publish budget: one link used; the shared counter was 24/25
-before it and is 25/25 after, so no second attempt was possible.
+screenshot `receipts/screenshots/w12-workload-graphs.png`. The render check is a
+pass with no row mismatches. The receipt's top-level `verdict` is **`fail`**,
+because the ledger rule is "render pass AND oracle pass" and the oracle failed on
+the banner. `verdictReason` names both checks:
+`oracle: monthly, annual; oracle banner: 8.51 vs service rows 8.53 (state total
+8.53)`.
+
+Publishing is a public mutation capped per UTC day. One link was used by this
+work; the shared counter was 24/25 before it and 25/25 after. The counter resets
+at 2026-12-01T00:00Z, about 19 hours after the last attempt, so a fresh publish
+was not possible in this session: the attempt answered
+`publish budget exhausted: 25/25 links today`. The same saved link was re-read on
+2026-11-30T04:58Z and the banner was still stale (8.51), so this is recorded as a
+live defect, not a transient, and no `src/ledger.ts` row was added.
 
 | Pattern | Reserved hours | On-demand hours | Monthly |
 | --- | ---: | ---: | ---: |
@@ -235,12 +248,43 @@ matched this engine digit for digit, including the daily `perMonth` table
 2.85 / 1.84. Its recomputed estimate object also holds
 `totalCost.monthly = 8.53` and those four `serviceCost` values.
 
-The receipt's `oracle.verdict` is nevertheless `fail`, on the banner totals only
-(`monthly` 8.53 vs 8.51, `annual` 102.36 vs 102.12). The editor banner is
-internally inconsistent: its own four rows sum to 8.53, its redux `totalCost` and
-`serviceCost` are 8.53, but the banner prop carries a stale 8.51 (and 8.51 x 12 =
-102.12). This engine does not reproduce the stale banner; doing so would make the
-estimate total disagree with its own rows.
+The editor banner is internally inconsistent: its own four rows sum to 8.53, its
+redux `totalCost` and `serviceCost` are 8.53, but the banner carries a stale 8.51
+(and 8.51 x 12 = 102.12). Those are the only two oracle mismatches
+(`monthly` 8.53 vs 8.51, `annual` 102.36 vs 102.12). This engine does not
+reproduce the stale banner; doing so would make the estimate total disagree with
+its own rows.
+
+The receipt now records that evidence itself. `src/verify.ts` extracts the
+running app's `totalCost.monthly` from the React tree when the editor recompute
+runs (the same walk that found `pricingStrategy.initialState`), and
+`finalizePublicationReceipt` in `src/commands/publish.ts` recomputes the banner
+evidence from the recorded rows and applies the ledger rule. The migrated
+receipt carries:
+
+```json
+"oracle": {
+  "mismatches": [
+    { "field": "monthly", "expected": "8.53", "actual": "8.51" },
+    { "field": "annual", "expected": "102.36", "actual": "102.12" }
+  ],
+  "banner": {
+    "bannerMonthly": 8.51,
+    "serviceRowsMonthly": 8.53,
+    "stateTotalMonthly": 8.53,
+    "bannerMatchesServiceRows": false
+  },
+  "verdict": "fail"
+}
+```
+
+`verdict` stays `fail` rather than gaining a new value such as `stale-banner`:
+every consumer (the CLI exit code, `src/ledger.ts`, the coverage table) already
+branches on the ledger's binary `pass`/`fail`, and a third value would silently
+fall through them. The named reason lives in `verdictReason`; the banner numbers
+live in `oracle.banner`. `publishOutput` now prints `render` (the DOM comparison)
+and `verdict` (the ledger rule) separately, plus `verdictReason`,
+`oracleMismatches` and `oracleBanner` when present.
 
 Cost-optimized native figures (`eC2Next` advance estimate, us-east-2, t4g.nano,
 daily default, standard 1yr No Upfront 0.0026/h, 30 GB gp3 + snapshot defaults):
@@ -249,17 +293,41 @@ monthly `13.90` = reserved share `1.898` + on-demand share `0.77562492` + EBS
 is no live editor to be its oracle; this row is implemented and unit-tested but
 not editor-proven.
 
-## Allowlist candidates
+## Allowlist and coverage delta
 
-- `input:workload` (ec2Enhancement): all four graphs implemented and proven by the
-  splitter tests, the workload input tests, the editor recompute above, and the
-  live-splitter differential run across every pattern, breakeven and
-  reserved-strategy case (all equal).
-- `input:ec2AdvPricingStrategy` (eC2Next): all six plans implemented, including
-  cost-optimized, proven by the legacy input test, the saved-shape/summary test,
-  and the missing-rate fail-closed test. Its live editor does not exist.
+`scripts/coverage.ts` now lists `workload` and `ec2AdvPricingStrategy` in
+`SUPPORTED_INPUT`, with the proving tests named next to them. The retired
+`closedOptions` note is gone: nothing in these two rows claims a closed pattern
+any more.
 
-With both allowlisted, `ec2Enhancement` goes to 94/94 and `eC2Next` to 106/106.
+| Proof | Test |
+| --- | --- |
+| `input:workload` | `daily spike traffic bills...`, `daily patterns combine...`, `weekly traffic normalizes...`, `weekly adds both row counts while monthly overwrites...`, `reserved strategies take the pattern's peak instance count`, the workload input/saved-shape/summary tests, and the malformed-pattern fail-closed test |
+| `input:ec2AdvPricingStrategy` | `the option map knows...`, `cost-optimized mixes reserved and on-demand hours...`, `the legacy cost-optimized input prices...`, `cost-optimized fails closed when the reserved rate is missing` |
+
+Regenerated with `npm run coverage -- --evaluate --offline` (stable across a
+second run):
+
+| Cell | Before | After |
+| --- | --- | --- |
+| `ec2Enhancement` | 93/94, 98.9%, `blocked:subtype` on `input:workload` | 94/94, 100%, `clean` |
+| `eC2Next` | 104/106, 98.1%, `blocked:subtype` on `workload` + `ec2AdvPricingStrategy` | 106/106, 100%, `clean` |
+| blocked:subtype | 3 | 1 |
+| clean | 438 | 440 |
+| P0 / P2 / P3 | 31 / 123 / 287 | 31 / 123 / 287 |
+| Plan phase | EC2 module 3, Done 133, Phase 1 certify 1 | EC2 module 1, Done 134, Phase 1 certify 2 |
+| Receipt queue | 305 clean-unproven, P0 1 | 306 clean-unproven, P0 2 |
+
+`windowsWorkloads` did **not** move: it still declares neither `workload` nor
+`ec2AdvPricingStrategy` (it has its own `workloadsConditionalComponent`,
+`workloadDropdown`, `workloadInstanceMath` and friends), so it stays 17/48,
+35.4%, `blocked:subtype` on its own 24 subtypes. The extra queue row is
+`eC2Next`: clean but with no live page and no ledger receipt, so it joins
+`amazonEc2DedicatedHosts` in the P0 clean-unproven queue with its `ec2Down`
+keep-native note. The only remaining `blocked:subtype` row is
+`windowsWorkloads`.
+
+No `src/ledger.ts` row was added for this receipt: it does not pass both tests.
 
 ## Remaining fail-closed surface
 
@@ -278,15 +346,17 @@ With both allowlisted, `ec2Enhancement` goes to 94/94 and `eC2Next` to 106/106.
 
 ## Deliberately not done
 
-- `scripts/coverage.ts` and `src/ledger.ts` were not touched, so both rows still
-  classify `blocked:subtype` until the coordinator allowlists the two subtypes.
-- The regenerated `analysis/COVERAGE_TABLE.md`, `analysis/coverage-matrix.csv`
-  and `analysis/RECEIPT_QUEUE.md` are not committed.
-- No second publish: the daily cap was reached by the single workload-graphs
-  link. The cost-optimized example was not published because `eC2Next` is
-  unserved.
-- Existing receipts and examples were not modified; only the two new example
-  files and the new receipt/screenshot were added.
+- No fresh publish: the UTC-day cap was reached (25/25) and resets about 19 hours
+  after this session; raising `AWSCALC_MAX_PUBLISHES_PER_DAY` was not considered.
+  The receipt therefore keeps the original link and a `fail` verdict instead of a
+  passing replacement.
+- No `src/ledger.ts` row for `p0-ec2-workload-graphs`; the ledger rule is not
+  satisfied and a row would claim a pass that the evidence does not support.
+- The cost-optimized example was not published because `eC2Next` is unserved
+  (`ec2Down`).
+- Existing receipts and examples were not modified beyond this task's receipt
+  migration; the two example files and the receipt/screenshot are the only new
+  evidence files.
 
 ## Reproduce the differential
 

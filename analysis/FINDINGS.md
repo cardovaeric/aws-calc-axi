@@ -1542,3 +1542,61 @@ Catalog-wide effect of the rule, in the two tracker regions: 86 runtime cells on
 children, Rekognition Face Liveness), the hidden-operand composites (MediaConvert and its two output
 configurations, Snowball and its EC2 variant), and the four `exempt-live-zero` rows. Every remaining
 `missing-price` row is an unexempted absent meter and stays loud on purpose.
+
+## 24. A price row can carry its amount in a named column (2026-11-30)
+
+The same class as the free-tier and zero-fallback defects: a number that looks plausible and is
+wrong by orders of magnitude. Snowball's two job-fee meters are `singlePricePoint` components with
+`"key": "Job Fee"`, and their rows carry `price: "1.0000000000"` as a placeholder while `Job Fee`
+holds 3,200 (>100TB) and 1,800 (<=100TB). The engine billed `price`, so a Snowball Edge job fee was
+short by 3,199.00 on every estimate.
+
+Live's rule, from `analysis/bundle.js` (sha256 `adbd5f41...`):
+
+- Editor recompute, offset 498506: `let v = n[resolveKey(key, variableKeyId)] || n.price`. The
+  helper at 498512 defaults the key to `price`, replaces it with
+  `calculationComponents[variableKeyId].value.selectedId || value` when `variableKeyId` is
+  declared and is not a magic word, and returns undefined when neither is declared.
+- Maths path, offset 2991348 (helper `d` at 2991007): the same resolution, then
+  `map[meter][column] || 0`. The `price` fallback exists only in the editor path; the editor is the
+  receipt oracle, so that is the rule the engine follows.
+- `"0"` is truthy, so a zero in the declared column is a real zero.
+
+The fix is in `src/data/pricing.ts` (`priceFromRecord`, plus an optional column on
+`PriceResolver.price`/`requirePrice`), resolved from the component by `priceColumn` in
+`src/engine/pricing-engine.ts`. It is data-driven, not a Snowball special case. Before/after:
+the 210TB child is 6,272.00 (was 3,073.00; live 6,272.00), the <=100TB case is 4,872.00 (was
+3,073.00), and `prep-c-10` is 53,948.00 (was 50,749.00; live editor 53,948.00).
+
+The scan (439 distinct published metered-unit maps, 1,486,246 rows, 2026-11-30) says the shape is
+Snowball-only today:
+
+- 41 services carry a row whose `price` is exactly `1.0000000000`.
+- Only five also carry a populated non-price numeric column: `ingestionservicesnowball`
+  (`Job Fee`, `Extra Day Fee`, `Free Days`, `1-Year Price`, `3-Year Price`), `rds` (`vCPU`),
+  `appstream` (`vCPU` and memory), `gamelift` (`vCPU`, `Memory`) and `es` (`vCPU`, `Memory`).
+  The four non-Snowball families are instance-shape attributes, not prices.
+- Across 441 published definitions, only two `singlePricePoint` components declare `key` (both
+  the 210TB job fees); 12 `pricingComboV2` refers declare a non-`price` `key` and 4 declare
+  `variableKeyId`. All of them are Snowball. The namespaced `PricePerUnit` columns in
+  gamelift/deadline/savings-plan maps are not bound by any flat pricing component; the three that
+  are bound (`amazonWorkSpaces`, `workSpacesCore`, `awsDirectConnect`) use PLC_2.0
+  `$overridePriceKeyWith`, already handled by the column-form path.
+
+Rehydration, investigated separately because the prep-c-10 editor recompute looked like it was
+not reproducing the saved row: it is. 6,272 = 3,072 data transfer + 3,200 job fee + 0 extra-day
+fee, where the extra-day term is `(15 - 15) * 250 * 1`. The saved payload carries
+`numberOfDays: 15`, `numberOfDevices_onDemand: 1`,
+`numberOfDevicesmorethan100TB_onDemand: 1`, the dropdown id and `{value:100,unit:"tb|NA"}`, and
+live's `Me` (offset 2992494) reads those shapes directly (`numericInput` at 2992707, dropdown at
+2993316). The job fee is not composed from the dropdown: both fixed meters are multiplied by the
+saved device counts and summed. The row is non-discriminating because 15/1/1 are the definition
+defaults, so a payload-shape defect would be invisible. A future fixture needs a non-default day
+count and threshold (20 days, 0 over-100TB gives stored 4,323, correct 6,122, defaults-only 6,272).
+
+Found but not changed: four Snowball `pricingComboV2` components use `variableKeyId: "termSelect"`
+(`1YrJobFee`, `3YrJobFee`) and our combo path ignores it, so a 3-year
+`snowballEdgeStorageOptimizedWithEc2ComputeInstances` bills 1.00 for the job fee instead of
+`3-Year Price` 38,325.00. That fix is in `src/engine/template.ts`, which the W26 worker changed on
+`main`; this branch reports it instead of colliding. Details, offsets and the scan table are in
+`analysis/W27_COLUMN_PRICES.md`.

@@ -1,0 +1,71 @@
+# Slice F fixture 3 of 10: Amazon FSx for NetApp ONTAP (233 components, 13 cards, 1 template).
+#
+# The template is a single `singleAZDeployment_2N`, but the `edition` dropdown swaps the whole
+# card set: each of the four deployment types has its own Storage Settings, IOPS/Throughput
+# and Backups cards with its own input ids (so only 4 of the 13 cards render at a time). One
+# row per deployment type is the only way to render every card, and four rows stay well under
+# the page's 10-row cap:
+#   row 1 - single-AZ   (live default), ids suffixed `_single2N`
+#   row 2 - multi-AZ,    unsuffixed ids
+#   row 3 - single-AZ-2, ids suffixed `_2`
+#   row 4 - multi-AZ-2,  ids suffixed `_multi2` (throughput is `throughputCapacity_multi2_`)
+# Every row uses the live defaults (20% SSD, 65% compression/deduplication, 1 MBps throughput
+# default, thousand-per-month requests) and one meaningful nonzero value: 2 TB of storage,
+# 1,000 additional SSD IOPS, 128 MBps throughput, 10 thousand read and write requests, 100 GB
+# of backup to a second file system.
+name: axi-e2e Prep F 03 FSx ONTAP
+currency: USD
+locale: en_US
+services:
+  # Row 1: Single-AZ 1 Deployment (live default edition).
+  - code: amazonFSxForNetAppOntap
+    region: us-east-2
+    set:
+      edition: single-AZ
+      desiredStorageCapacity_single2N: { value: 2048, unit: gb|NA }
+      percentDataSSD_single2N: 20
+      percentCompressionDedupSavings_single2N: 65
+      iopsSSD_single2N: 1000
+      throughputCapacity_multi2: 128
+      requestRead_single2N: { value: 10, unit: thousandPerMonth }
+      requestWrite_single2N: { value: 10, unit: thousandPerMonth }
+      backupStorage_single2N: { value: 100, unit: gb|NA }
+  # Row 2: Multi-AZ 1 Deployment.
+  - code: amazonFSxForNetAppOntap
+    region: us-east-2
+    set:
+      edition: multi-AZ
+      desiredStorageCapacity: { value: 2048, unit: gb|NA }
+      percentDataSSD: 20
+      percentCompressionDedupSavings: 65
+      iopsSSD: 1000
+      throughputCapacity_single2N: 128
+      requestRead: 10000
+      requestWrite: 10000
+      backupStorage: { value: 100, unit: gb|NA }
+  # Row 3: Single-AZ 2 Deployment.
+  - code: amazonFSxForNetAppOntap
+    region: us-east-2
+    set:
+      edition: single-AZ-2
+      desiredStorageCapacity_2: { value: 2048, unit: gb|NA }
+      percentDataSSD_2: 20
+      percentCompressionDedupSavings_2: 65
+      iopsSSD_2: 1000
+      throughputCapacity_2: 128
+      requestRead_2: { value: 10, unit: thousandPerMonth }
+      requestWrite_2: { value: 10, unit: thousandPerMonth }
+      backupStorage_2: { value: 100, unit: gb|NA }
+  # Row 4: Multi-AZ 2 Deployment.
+  - code: amazonFSxForNetAppOntap
+    region: us-east-2
+    set:
+      edition: multi-AZ-2
+      desiredStorageCapacity_multi2: { value: 2048, unit: gb|NA }
+      percentDataSSD_multi2: 20
+      percentCompressionDedupSavings_multi2: 65
+      iopsSSD_multi2: 1000
+      throughputCapacity_multi2_: 128
+      requestRead_multi2: { value: 10, unit: thousandPerMonth }
+      requestWrite_multi2: { value: 10, unit: thousandPerMonth }
+      backupStorage_multi2: { value: 100, unit: gb|NA }

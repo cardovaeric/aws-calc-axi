@@ -1,0 +1,94 @@
+# Slice F fixture 9 of 10: Amazon S3 selector, part 2 of 2 (features, transfer, analytics).
+#
+# The second half of `amazonSimpleStorageServiceGroup`, same shape and same 8-row split as
+# part 1 (the live page renders only the first 10 rows of an estimate). Part 2 covers:
+#   amazonS3StorageManagement, s3Annotations, s3Vector, s3ObjectLambda,
+#   awsS3DataTransfer, s3AccessGrants, s3Files, s3Tables
+# One meaningful nonzero value per input: 1 million Storage Lens objects, 10 batch jobs, 100 GB
+# encrypted, 5 general purpose buckets, 1,000 annotations, 1M vectors with 100,000 queries,
+# 1,000 Object Lambda GETs, 1 TB in and 1 TB out of S3, 100,000 Access Grants, a 1 TB S3 Files
+# bucket, and S3 Tables standard plus intelligent-tiering storage with the 70/20/10 tier split.
+name: axi-e2e Prep F 09 S3 part 2 features
+currency: USD
+locale: en_US
+services:
+  - code: amazonS3StorageManagement
+    region: us-east-2
+    set:
+      S3StorageLensObjects: { value: 1, unit: perMonth }
+      S3BatchJobs: { value: 10, unit: perMonth }
+      S3BatchOperationsObjects: { value: 1, unit: perMonth }
+      dataEncrypted: { value: 100, unit: gb|NA }
+      s3GeneralPurposeBuckets: { value: 5, unit: perMonth }
+      s3Inventory: { value: 1, unit: perMonth }
+      s3Analytics: { value: 1, unit: perMonth }
+      s3ObjectTagging: { value: 1000, unit: perMonth }
+      metadataExistingObjects: 1000
+      metadataUpdatePercent: 10
+      metadataLiveInventory: "yes"
+  - code: s3Annotations
+    region: us-east-2
+    set:
+      annotationsStored: 1000
+      annotationsAvgSizeKB: { value: 4, unit: kb|NA }
+      annotationsTableEnabled: "yes"
+  - code: s3Vector
+    region: us-east-2
+    set:
+      number_of_indexes: 1
+      number_of_vectors: 1000000
+      vector_dimensions: 1024
+      filterable_metadata: { value: 1, unit: kb|NA }
+      non_filterable_metadata: { value: 2, unit: kb|NA }
+      key_size: { value: 0.2, unit: kb|NA }
+      percent_vectors_replaced: 16.7
+      number_of_queries: { value: 100000, unit: perMonth }
+  - code: s3ObjectLambda
+    region: us-east-2
+    set:
+      GET_requests_from_S3_Object_Lambda: 1000000
+      durationOfEachRequest_s3: 200
+      sizeOfMemoryAllocated_s3: { value: 512, unit: mb|NA }
+      Size_of_data_returned_by_Lambda_function: { value: 10, unit: kb|NA }
+  - code: awsS3DataTransfer
+    region: us-east-2
+    set:
+      dataTransfer:
+        value:
+          - entryType: INBOUND
+            value: 1
+            unit: tb_month
+            fromRegion: External
+          - entryType: OUTBOUND
+            value: 1
+            unit: tb_month
+            toRegion: External
+  - code: s3AccessGrants
+    region: us-east-2
+    set:
+      numberofrequests_S3: 100000
+  - code: s3Files
+    region: us-east-2
+    set:
+      bucketSizeGB: { value: 1024, unit: gb|NA }
+      hotDataPct: 5
+      smallObjectsPct: 10
+      totalWriteGB: { value: 100, unit: gb|NA }
+  - code: s3Tables
+    region: us-east-2
+    set:
+      s3TablesStdStorage: { value: 100, unit: gb|month }
+      s3TablesIntStorage: { value: 100, unit: gb|month }
+      s3TablesIntFAPercent: 70
+      s3TablesIntIAPercent: 20
+      s3TablesIntAIAPercent: 10
+      s3TablesStdTier1Requests: 1000
+      s3TablesStdTier2Requests: 10000
+      s3TablesIntTier1Requests: 100
+      s3TablesIntTier2Requests: 1000
+      s3TablesMonitoredObjects: 1000
+      s3TablesCompactedObjects: 100
+      s3TablesProcessedBytes: { value: 10, unit: gb|NA }
+      s3TablesSortCompactedObjects: 50
+      s3TablesSortProcessedBytes: { value: 5, unit: gb|NA }
+      s3TablesReplicationUpdates: 10

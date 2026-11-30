@@ -1,0 +1,24 @@
+name: axi-e2e windowsWorkloads shared tenancy
+currency: USD
+locale: en_US
+services:
+  - code: windowsWorkloads
+    region: us-east-2
+    template: sharedTenancy
+    set:
+      machines:
+        - machineSpecificationDescription: web tier
+          machineSpecificationOperatingSystem: windows-li
+          machineSpecificationSQLServerVersion: std-li
+          cpuInput: 8
+          memoryInput: 32
+          machineSpecificationQuantity: 2
+          instanceSelectionChoice: quickView
+          machineSpecificationStorage:
+            v1:
+              volumeType: General Purpose (gp3)
+              volumeSize: 500
+              provisionedIops: 4000
+              volumeThroughput: 250
+      haveSoftwareAssurance: false
+      sqlLicensePurchaseDate: after

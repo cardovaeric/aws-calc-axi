@@ -4,8 +4,8 @@
   "payloadHash": "cc2e6b71767539ee",
   "url": "https://calculator.aws/#/estimate?id=1a5d372f0dd6f0f420e182d72e661a1d489901fb",
   "savedKey": "1a5d372f0dd6f0f420e182d72e661a1d489901fb",
-  "origin": "published",
-  "publishedAt": "2026-11-30T08:53:04.529Z",
+  "origin": "existing-link",
+  "publishedAt": "2026-11-30T08:53:04.190Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 4912.11,
@@ -151,7 +151,7 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T08:53:06.499Z"
+    "capturedAt": "2026-11-30T09:11:28.111Z"
   },
   "oracle": {
     "kind": "editor-recompute",
@@ -220,7 +220,7 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T08:53:07.394Z"
+      "capturedAt": "2026-11-30T09:11:29.232Z"
     },
     "mismatches": [],
     "verdict": "pass",
@@ -271,33 +271,6 @@
     "groups": [],
     "groupRows": []
   },
-  "mismatches": [
-    {
-      "field": "service:Amazon Simple Email Service (SES):configSummary",
-      "expected": "Number of Open Ingress Endpoint(s) (1 per month), Number of Emails processed by Mail Manager (1000 per month), Email messages sent from EC2 (10000 per month), Email messages sent from email client (10000 per month), Gigabytes Inserted & Indexed (10 per month), Gigabytes Already Stored (100 per month)",
-      "actual": "Number of Open Ingress Endpoint(s) (1 per month), Number of Emails processed by Mail Manager (1000 per month), Email messages sent from EC2 (10000 per month), Email messages sent from email client (10000 per month), Gigabytes Inserted &amp; Indexed (10 per month), Gigabytes Already Stored (100 per month)"
-    },
-    {
-      "field": "service:Amazon Simple Email Service (SES):configSummary",
-      "expected": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted & Indexed (10 per month), Gigabytes Already Stored (100 per month)",
-      "actual": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted &amp; Indexed (10 per month), Gigabytes Already Stored (100 per month)"
-    },
-    {
-      "field": "service:Amazon Simple Email Service (SES):configSummary",
-      "expected": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted & Indexed (10 per month), Gigabytes Already Stored (100 per month)",
-      "actual": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted &amp; Indexed (10 per month), Gigabytes Already Stored (100 per month)"
-    },
-    {
-      "field": "service:Amazon Simple Email Service (SES):configSummary",
-      "expected": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted & Indexed (10 per month), Gigabytes Already Stored (100 per month)",
-      "actual": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted &amp; Indexed (10 per month), Gigabytes Already Stored (100 per month)"
-    },
-    {
-      "field": "service:Amazon Simple Email Service (SES):configSummary",
-      "expected": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted & Indexed (10 per month), Gigabytes Already Stored (100 per month)",
-      "actual": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted &amp; Indexed (10 per month), Gigabytes Already Stored (100 per month)"
-    }
-  ],
-  "verdict": "fail",
-  "verdictReason": "render: service:Amazon Simple Email Service (SES):configSummary, service:Amazon Simple Email Service (SES):configSummary, service:Amazon Simple Email Service (SES):configSummary, service:Amazon Simple Email Service (SES):configSummary, service:Amazon Simple Email Service (SES):configSummary"
+  "mismatches": [],
+  "verdict": "pass"
 }

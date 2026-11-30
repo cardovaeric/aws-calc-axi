@@ -2001,6 +2001,50 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "The editor banner reads 923.11 against our 923.12: the page adds each price subtotal already rounded to cents into its banner (AWS IoT Analytics is 23.002412 + 0.634764, so the banner adds 23.00 + 0.63), while its rows and its own estimate total round each service once, so one cent is the whole difference. src/verify.ts allows exactly that cent, only when every row matches, the page's own estimate total matches our 923.12, the annual follows the page's banner, the upfront matches exactly and no support plan is attached; the receipt records the allowance with both figures. Five services have no us-east-2 meter and keep the us-east-1 the fixture sets, and amazonPinpoint keeps its one live-matching absent-meter zero (substituted:1)",
   },
+  {
+    id: "p0-s3-standard-use2",
+    service: "amazonSimpleStorageServiceGroup",
+    template: "simpleStorageServiceClassesGroup",
+    region: "us-east-2",
+    fixture: "100 GB of S3 Standard storage per month",
+    specPath: "examples/s3-standard.yaml",
+    receiptPath: "receipts/p0-s3-standard.json",
+    expectedMonthlyCents: 230,
+    path: "native",
+    oracle: "none",
+    notes:
+      "the P0 vertical-slice link: 100 GB of Standard storage renders 2.30 and the receipt records no oracle, so it is render evidence only. Kept as its own row because the audit found it undeclared; p1-s3-standard is the later link that carries the probe oracle",
+  },
+  {
+    id: "p1-lambda-oracle-use2",
+    service: "aWSLambda",
+    template: "lambdaWithFreeTier",
+    region: "us-east-2",
+    fixture: "10M requests at 512 MB with the free tier, published under the name axi-e2e Lambda oracle",
+    specPath: "examples/lambda.yaml",
+    receiptPath: "receipts/p1-lambda-oracle.json",
+    expectedMonthlyCents: 1180,
+    path: "native",
+    oracle: "probe",
+    notes:
+      "the independent second link for the lambda fixture, published to probe the same estimate: it renders 11.80 and its own probe oracle agrees, so the figure is proved twice from two separately published links rather than once",
+  },
+  {
+    id: "w27-snowball-rehydration-use1",
+    service: "snowballEdgeStorageOptimized210TbDataTransferOnly",
+    template: "template_0",
+    region: "us-east-1",
+    fixture:
+      "One 210TB Storage Optimized device for 20 days, no over-100TB device, 100 TB exported, so every saved value differs from a definition default (15 days, one over-100TB device) and the editor recompute has to use the saved ones",
+    specPath: "examples/w27-snowball-rehydration.yaml",
+    receiptPath: "receipts/w27-snowball-rehydration.json",
+    expectedMonthlyCents: 0,
+    expectedUpfrontCents: 612200,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "the rehydration probe: the old placeholder price with the saved values would read 4,323, the fixed column price with the saved values reads 6,122, and the same price with the definition defaults reads 6,272, so the editor agreeing on 6,122 is what proves the payload carries the saved values rather than falling back to the defaults",
+  },
 ];
 
 /**

@@ -9,7 +9,7 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 
 ## What is queued
 
-- **121** clean rows have no proof at all. They are the queue below.
+- **116** clean rows have no proof at all. They are the queue below.
 - **0** clean rows have a stored simulation as their only proof.
   They are listed separately under "Phase 1 - promote simulation": the fix is a
   per-service editor recompute, not another stored render of the same batch.
@@ -20,9 +20,9 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 | --- | ---: |
 | P0 | 2 |
 | P1 | 0 |
-| P2 | 60 |
-| P3 | 59 |
-| all | 121 |
+| P2 | 59 |
+| P3 | 55 |
+| all | 116 |
 
 ## Ordering
 
@@ -96,68 +96,63 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 | 57 | P2 | amazonCloudFront | service | 198 | - | Add fixtures and a rendered receipt |
 | 58 | P2 | amazonFSxForNetAppOntap | service | 233 | - | Add fixtures and a rendered receipt |
 | 59 | P2 | amazonSimpleEmailService | service | 365 | - | Add fixtures and a rendered receipt |
-| 60 | P2 | awsSnowball | selector | 97 | 0 of 2 | Verify all children with fixtures and a receipt |
-| 61 | P2 | amazonComprehend | selector | 270 | 0 of 12 | Verify all children with fixtures and a receipt |
-| 62 | P2 | amazonSimpleStorageServiceGroup | selector | 608 | 6 of 16 | Verify all children with fixtures and a receipt |
-| 63 | P3 | amazonDevOpsGuru | service | 1 | - | Add fixtures and a rendered receipt |
-| 64 | P3 | awsOutposts | service | 1 | - | Add fixtures and a rendered receipt |
-| 65 | P3 | awsSnowmobile | service | 1 | - | Add fixtures and a rendered receipt |
-| 66 | P3 | modularDataCenter | service | 1 | - | Add fixtures and a rendered receipt |
-| 67 | P3 | awsCodeCommit | service | 6 | - | Add fixtures and a rendered receipt |
-| 68 | P3 | amazonS3 | service | 7 | - | Add fixtures and a rendered receipt |
-| 69 | P3 | targetedSentiment | service | 10 | - | Add fixtures and a rendered receipt |
-| 70 | P3 | containsPii | service | 11 | - | Add fixtures and a rendered receipt |
-| 71 | P3 | awsBudgets | service | 12 | - | Add fixtures and a rendered receipt |
-| 72 | P3 | comprehendTopicModeling | service | 12 | - | Add fixtures and a rendered receipt |
-| 73 | P3 | eventDetectionPerEventType | service | 13 | - | Add fixtures and a rendered receipt |
-| 74 | P3 | codeGuruReviewer | service | 15 | - | Add fixtures and a rendered receipt |
-| 75 | P3 | amazonElasticIP | service | 20 | - | Add fixtures and a rendered receipt |
-| 76 | P3 | amazonTechnic | service | 21 | - | Add fixtures and a rendered receipt |
-| 77 | P3 | entityRecognition | service | 22 | - | Add fixtures and a rendered receipt |
-| 78 | P3 | languageDetection | service | 22 | - | Add fixtures and a rendered receipt |
-| 79 | P3 | piiDetection | service | 22 | - | Add fixtures and a rendered receipt |
-| 80 | P3 | sentimentAnalysis | service | 22 | - | Add fixtures and a rendered receipt |
-| 81 | P3 | syntaxAnalysis | service | 22 | - | Add fixtures and a rendered receipt |
-| 82 | P3 | awsDeviceFarm | service | 23 | - | Add fixtures and a rendered receipt |
-| 83 | P3 | amazonDocumentDbBackup | service | 24 | - | Add fixtures and a rendered receipt |
-| 84 | P3 | amazonNeptuneBackup | service | 24 | - | Add fixtures and a rendered receipt |
-| 85 | P3 | keyPhraseExtraction | service | 26 | - | Add fixtures and a rendered receipt |
-| 86 | P3 | snowballEdgeStorageOptimizedWithEc2ComputeInstances | service | 27 | - | Add fixtures and a rendered receipt |
-| 87 | P3 | sagemakerGeospatialCapabilities | service | 28 | - | Add fixtures and a rendered receipt |
-| 88 | P3 | snowballEdgeStorageOptimized210TbDataTransferOnly | service | 29 | - | Add fixtures and a rendered receipt |
-| 89 | P3 | s3GlacierInstantRetrieval | service | 30 | - | Add fixtures and a rendered receipt |
-| 90 | P3 | amazonS3StandardInfrequentAccess | service | 31 | - | Add fixtures and a rendered receipt |
-| 91 | P3 | s3OneZoneInfrequentAccess | service | 31 | - | Add fixtures and a rendered receipt |
-| 92 | P3 | amazonEbsBackup | service | 35 | - | Add fixtures and a rendered receipt |
-| 93 | P3 | amazonFSxLustreBackup | service | 35 | - | Add fixtures and a rendered receipt |
-| 94 | P3 | amazonFSxNetAppOntapBackup | service | 35 | - | Add fixtures and a rendered receipt |
-| 95 | P3 | amazonFSxOpenZfsBackup | service | 35 | - | Add fixtures and a rendered receipt |
-| 96 | P3 | amazonFSxWindowsBackup | service | 35 | - | Add fixtures and a rendered receipt |
-| 97 | P3 | amazonRdsBackup | service | 35 | - | Add fixtures and a rendered receipt |
-| 98 | P3 | amazonS3Backup | service | 35 | - | Add fixtures and a rendered receipt |
-| 99 | P3 | amazonStorageGatewayBackup | service | 35 | - | Add fixtures and a rendered receipt |
-| 100 | P3 | multimodalEmbeddings | service | 35 | - | Add fixtures and a rendered receipt |
-| 101 | P3 | s3Annotations | service | 35 | - | Add fixtures and a rendered receipt |
-| 102 | P3 | express | service | 37 | - | Add fixtures and a rendered receipt |
-| 103 | P3 | lite | service | 37 | - | Add fixtures and a rendered receipt |
-| 104 | P3 | novaMicro | service | 37 | - | Add fixtures and a rendered receipt |
-| 105 | P3 | novaPro | service | 37 | - | Add fixtures and a rendered receipt |
-| 106 | P3 | amazonS3GlacierDeepArhive | service | 42 | - | Add fixtures and a rendered receipt |
-| 107 | P3 | comprehendCustomClassification | service | 44 | - | Add fixtures and a rendered receipt |
-| 108 | P3 | comprehendCustomEntities | service | 44 | - | Add fixtures and a rendered receipt |
-| 109 | P3 | snowballEdgeComputeOptimizedGpuWithEc2ComputeInstances | service | 47 | - | Add fixtures and a rendered receipt |
-| 110 | P3 | amazonS3Glacier | service | 52 | - | Add fixtures and a rendered receipt |
-| 111 | P3 | s3Vector | service | 59 | - | Add fixtures and a rendered receipt |
-| 112 | P3 | amazonDynamoDbBackup | service | 66 | - | Add fixtures and a rendered receipt |
-| 113 | P3 | imageGenerator | service | 66 | - | Add fixtures and a rendered receipt |
-| 114 | P3 | snowballEdgeComputeOptimizedWithEc2ComputeInstances | service | 68 | - | Add fixtures and a rendered receipt |
-| 115 | P3 | s3Tables | service | 70 | - | Add fixtures and a rendered receipt |
-| 116 | P3 | amazonChimeTCO | service | 76 | - | Add fixtures and a rendered receipt |
-| 117 | P3 | amazonVMwareBackup | service | 77 | - | Add fixtures and a rendered receipt |
-| 118 | P3 | amazonS3StorageManagement | service | 78 | - | Add fixtures and a rendered receipt |
-| 119 | P3 | amazonS3IntelligentTiering | service | 80 | - | Add fixtures and a rendered receipt |
-| 120 | P3 | chimeSdk | service | 80 | - | Add fixtures and a rendered receipt |
-| 121 | P3 | amazonIVS | service | 333 | - | Add fixtures and a rendered receipt |
+| 60 | P2 | amazonComprehend | selector | 270 | 0 of 12 | Verify all children with fixtures and a receipt |
+| 61 | P2 | amazonSimpleStorageServiceGroup | selector | 608 | 6 of 16 | Verify all children with fixtures and a receipt |
+| 62 | P3 | amazonDevOpsGuru | service | 1 | - | Add fixtures and a rendered receipt |
+| 63 | P3 | awsOutposts | service | 1 | - | Add fixtures and a rendered receipt |
+| 64 | P3 | awsSnowmobile | service | 1 | - | Add fixtures and a rendered receipt |
+| 65 | P3 | modularDataCenter | service | 1 | - | Add fixtures and a rendered receipt |
+| 66 | P3 | awsCodeCommit | service | 6 | - | Add fixtures and a rendered receipt |
+| 67 | P3 | amazonS3 | service | 7 | - | Add fixtures and a rendered receipt |
+| 68 | P3 | targetedSentiment | service | 10 | - | Add fixtures and a rendered receipt |
+| 69 | P3 | containsPii | service | 11 | - | Add fixtures and a rendered receipt |
+| 70 | P3 | awsBudgets | service | 12 | - | Add fixtures and a rendered receipt |
+| 71 | P3 | comprehendTopicModeling | service | 12 | - | Add fixtures and a rendered receipt |
+| 72 | P3 | eventDetectionPerEventType | service | 13 | - | Add fixtures and a rendered receipt |
+| 73 | P3 | codeGuruReviewer | service | 15 | - | Add fixtures and a rendered receipt |
+| 74 | P3 | amazonElasticIP | service | 20 | - | Add fixtures and a rendered receipt |
+| 75 | P3 | amazonTechnic | service | 21 | - | Add fixtures and a rendered receipt |
+| 76 | P3 | entityRecognition | service | 22 | - | Add fixtures and a rendered receipt |
+| 77 | P3 | languageDetection | service | 22 | - | Add fixtures and a rendered receipt |
+| 78 | P3 | piiDetection | service | 22 | - | Add fixtures and a rendered receipt |
+| 79 | P3 | sentimentAnalysis | service | 22 | - | Add fixtures and a rendered receipt |
+| 80 | P3 | syntaxAnalysis | service | 22 | - | Add fixtures and a rendered receipt |
+| 81 | P3 | awsDeviceFarm | service | 23 | - | Add fixtures and a rendered receipt |
+| 82 | P3 | amazonDocumentDbBackup | service | 24 | - | Add fixtures and a rendered receipt |
+| 83 | P3 | amazonNeptuneBackup | service | 24 | - | Add fixtures and a rendered receipt |
+| 84 | P3 | keyPhraseExtraction | service | 26 | - | Add fixtures and a rendered receipt |
+| 85 | P3 | sagemakerGeospatialCapabilities | service | 28 | - | Add fixtures and a rendered receipt |
+| 86 | P3 | s3GlacierInstantRetrieval | service | 30 | - | Add fixtures and a rendered receipt |
+| 87 | P3 | amazonS3StandardInfrequentAccess | service | 31 | - | Add fixtures and a rendered receipt |
+| 88 | P3 | s3OneZoneInfrequentAccess | service | 31 | - | Add fixtures and a rendered receipt |
+| 89 | P3 | amazonEbsBackup | service | 35 | - | Add fixtures and a rendered receipt |
+| 90 | P3 | amazonFSxLustreBackup | service | 35 | - | Add fixtures and a rendered receipt |
+| 91 | P3 | amazonFSxNetAppOntapBackup | service | 35 | - | Add fixtures and a rendered receipt |
+| 92 | P3 | amazonFSxOpenZfsBackup | service | 35 | - | Add fixtures and a rendered receipt |
+| 93 | P3 | amazonFSxWindowsBackup | service | 35 | - | Add fixtures and a rendered receipt |
+| 94 | P3 | amazonRdsBackup | service | 35 | - | Add fixtures and a rendered receipt |
+| 95 | P3 | amazonS3Backup | service | 35 | - | Add fixtures and a rendered receipt |
+| 96 | P3 | amazonStorageGatewayBackup | service | 35 | - | Add fixtures and a rendered receipt |
+| 97 | P3 | multimodalEmbeddings | service | 35 | - | Add fixtures and a rendered receipt |
+| 98 | P3 | s3Annotations | service | 35 | - | Add fixtures and a rendered receipt |
+| 99 | P3 | express | service | 37 | - | Add fixtures and a rendered receipt |
+| 100 | P3 | lite | service | 37 | - | Add fixtures and a rendered receipt |
+| 101 | P3 | novaMicro | service | 37 | - | Add fixtures and a rendered receipt |
+| 102 | P3 | novaPro | service | 37 | - | Add fixtures and a rendered receipt |
+| 103 | P3 | amazonS3GlacierDeepArhive | service | 42 | - | Add fixtures and a rendered receipt |
+| 104 | P3 | comprehendCustomClassification | service | 44 | - | Add fixtures and a rendered receipt |
+| 105 | P3 | comprehendCustomEntities | service | 44 | - | Add fixtures and a rendered receipt |
+| 106 | P3 | amazonS3Glacier | service | 52 | - | Add fixtures and a rendered receipt |
+| 107 | P3 | s3Vector | service | 59 | - | Add fixtures and a rendered receipt |
+| 108 | P3 | amazonDynamoDbBackup | service | 66 | - | Add fixtures and a rendered receipt |
+| 109 | P3 | imageGenerator | service | 66 | - | Add fixtures and a rendered receipt |
+| 110 | P3 | s3Tables | service | 70 | - | Add fixtures and a rendered receipt |
+| 111 | P3 | amazonChimeTCO | service | 76 | - | Add fixtures and a rendered receipt |
+| 112 | P3 | amazonVMwareBackup | service | 77 | - | Add fixtures and a rendered receipt |
+| 113 | P3 | amazonS3StorageManagement | service | 78 | - | Add fixtures and a rendered receipt |
+| 114 | P3 | amazonS3IntelligentTiering | service | 80 | - | Add fixtures and a rendered receipt |
+| 115 | P3 | chimeSdk | service | 80 | - | Add fixtures and a rendered receipt |
+| 116 | P3 | amazonIVS | service | 333 | - | Add fixtures and a rendered receipt |
 
 ## Phase 1 - promote simulation
 

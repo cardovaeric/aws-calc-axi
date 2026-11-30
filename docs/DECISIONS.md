@@ -656,3 +656,29 @@ evidence, which is the quiet untruth the tier exists to prevent.
   8.53, reproducibly on 2026-11-30. No `src/ledger.ts` row was added, and no
   fresh link was published (the UTC-day cap was 25/25 until
   2026-12-01T00:00Z).
+
+## D-036: Definitions use the live fallbacks for empty and unoffered defaults (2026-11-30)
+
+Three defaults a preparation pass had to work around are now resolved the way live resolves them
+(`analysis/bundle.js`, sha256 `adbd5f41...`; evidence and numbers in
+`analysis/W19_DEFECTS_REPORT.md`).
+
+- **`fileSize` looks its default up in the option list it builds first.** Live builds
+  `<size>|<frequency>` pairs, or `<size>|NA` when the component has no `dropDownFrequency`
+  (`y`, 2177350), then finds the default in that list and falls back to the first option
+  (`_getDefaultOption`, 2177602). amazonLookoutForEquipment declares
+  `{size: "gb", frequency: "month"}` with no frequency dropdown, so live selects `gb|NA`; the
+  engine read the declared default straight into the selection and threw on the service's own
+  definition. Overrides naming a frequency the component does not offer still fail closed.
+- **An empty `defaultDropDownItem` is not a pick.** Live tests the field for truthiness
+  (`_getDefaultOption`, 487319), so `""` falls through to `options[0]` exactly like a missing key.
+  Reading it as a declared selection dropped awsSnowball's hidden `dimensionMeasures`, which broke
+  the composed meter and billed the device line at 0.00 instead of the live 37,960. `noDefaultItem`
+  still keeps a dropdown empty.
+- **`conditionalCheckboxes` answers settle at live's fixed point.** Live recomputes each option's
+  `visible` from the referer's current answer and forces a hidden option to `null` (`Vn`, 646167),
+  saving `{checkedStates}` with those `null`s (`Wn` 647702, `Gn` 647020). The engine computed
+  visibility from the pre-override answers, so unchecking SQL BYOL left `haveSoftwareAssurance`
+  true and no tenancy option matched - a configuration live prices. The answers now resolve to the
+  same fixed point, `WindowsLicenseState` carries the raw map, and a *checked* answer for an option
+  the answers hide fails closed because live cannot hold it.

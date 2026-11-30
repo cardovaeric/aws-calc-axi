@@ -209,6 +209,74 @@ test("conditional options compare raw values, not truthiness", () => {
   );
 });
 
+test("unchecking SQL BYOL hides Software Assurance and keeps shared tenancy", () => {
+  // Live `Vn` (bundle 646167) forces an option that stops being visible to
+  // `null` instead of leaving its prechecked answer behind. Keeping `true` here
+  // made the tenancy matcher miss every option (a checked, hidden answer is
+  // truthy for the shared `[]` condition) and the service failed closed on a
+  // configuration the live editor prices.
+  const state = license({ bringSQLLicense: false });
+  assert.equal(state.bringSQLLicense, false);
+  assert.equal(state.checkedStates.haveSoftwareAssurance, null);
+  assert.equal(state.haveSoftwareAssurance, false);
+  assert.equal(state.sqlLicensePurchaseDate, null);
+  assert.equal(resolveWorkflow(TENANCY, state, {}).workflow, "shared");
+});
+
+test("a checked answer for an option the licence answers hide fails closed", () => {
+  // Live cannot hold that answer: the checkbox is not rendered and its state is
+  // `null`. Pricing it would switch the tenancy the user asked for.
+  assert.throws(
+    () => license({ bringSQLLicense: false, haveSoftwareAssurance: true }),
+    /cannot be checked for these licence answers/
+  );
+});
+
+test("the licence cards save a hidden checkbox as null, like live", () => {
+  const definition = {
+    serviceCode: "windowsWorkloads",
+    version: "1.0.35",
+    templates: [],
+    mappingDefinitions: [],
+  } as unknown as ServiceDefinition;
+  const template = {
+    id: "licensing",
+    cards: [
+      {
+        title: "Licensing",
+        inputSection: { components: [WINDOWS_CHECKBOXES, SQL_CHECKBOXES] },
+      },
+    ],
+  } as unknown as Template;
+  const evaluated = evaluateTemplate({
+    definition,
+    template,
+    regionCode: "us-east-2",
+    regionName: "US East (Ohio)",
+    prices: resolverFor({}),
+    overrides: { bringSQLLicense: false },
+    ...regionMaps(),
+    columnForms: new Map(),
+    windows: {
+      ...prefetch(machine()),
+      license: resolveLicenseState(
+        [WINDOWS_CHECKBOXES, SQL_CHECKBOXES],
+        [SQL_DATE, TENANCY],
+        { bringSQLLicense: false }
+      ),
+    },
+  });
+  // Live `Wn` saves the container as `{checkedStates}` and each option as its
+  // own component (`Gn`, bundle 647020).
+  assert.deepEqual(evaluated.calculationComponents["sqlLicenseCheckboxes"], {
+    checkedStates: { bringSQLLicense: false, haveSoftwareAssurance: null },
+  });
+  assert.deepEqual(evaluated.calculationComponents["haveSoftwareAssurance"], {
+    value: null,
+  });
+  assert.deepEqual(evaluated.calculationComponents["bringSQLLicense"], { value: false });
+});
+
 /* ------------------------------------------------------------------ *
  * dropdown / OS mapping
  * ------------------------------------------------------------------ */
@@ -878,6 +946,11 @@ function prefetch(resolved: WindowsMachine): WindowsPrefetch {
     navigator: new Map(),
     strategy: RESERVED,
     license: {
+      checkedStates: {
+        bringWindowsLicense: false,
+        bringSQLLicense: true,
+        haveSoftwareAssurance: true,
+      },
       bringWindowsLicense: false,
       bringSQLLicense: true,
       haveSoftwareAssurance: true,

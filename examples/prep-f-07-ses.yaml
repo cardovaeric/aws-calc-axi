@@ -1,0 +1,137 @@
+# Slice F fixture 7 of 10: Amazon SES (365 components, 16 cards, 5 templates).
+#
+# SES is the largest definition in this slice after S3, and every template is a different
+# product surface with its own input ids, so one row per template, five rows in one estimate:
+#   row 1 - simpleEmailService, "A la carte legacy (Read-Only)" (the live default template)
+#   row 2 - sesAlaCarte, the current a-la-carte form
+#   row 3 - sesEssentials plan
+#   row 4 - sesPro plan
+#   row 5 - sesEnterprise plan
+# Live defaults kept (per-month unit selects); one meaningful nonzero value per input: 10,000
+# messages, 1 GB of attachment data, 1,000 validations / add-on messages / Mail Manager
+# messages, 10 standard dedicated IPs, 5 tenants, 10 GB inserted and 100 GB stored in the
+# archive. Every add-on and deliverability dropdown is switched on ("1") so its meter renders.
+name: axi-e2e Prep F 07 SES
+currency: USD
+locale: en_US
+services:
+  # Row 1: A la carte legacy (Read-Only), live default template.
+  - code: amazonSimpleEmailService
+    region: us-east-2
+    set:
+      number_of_endpoints: { value: 1, unit: perMonth }
+      number_of_emails: { value: 1000, unit: perMonth }
+      numberOfEmailMessagesSentFromEC2: { value: 10000, unit: perMonth }
+      averageSizeOfEmailAttachmentSentFromEC2: { value: 1, unit: gb|month }
+      numberOfEmailMessagesSentFromEmailClient: { value: 10000, unit: perMonth }
+      averageSizeOfEmailAttachmentSentFromEmailClient: { value: 1, unit: gb|month }
+      numberOfEmailMessagesReceived: { value: 1000, unit: perMonth }
+      averageSizeOfEmailReceived: { value: 100, unit: kb|NA }
+      numberOfEmailSentDedicatedIPs: { value: 10000, unit: perMonth }
+      numberOfDedicatedIPAddresses: { value: 10, unit: perMonth }
+      virtualDeliveryManagerOption: "1"
+      number_of_GB_inserted_and_indexed: { value: 10, unit: perMonth }
+      number_of_GB_stored: { value: 100, unit: perMonth }
+  # Row 2: current a-la-carte form.
+  - code: amazonSimpleEmailService
+    region: us-east-2
+    template: sesAlaCarte
+    set:
+      number_of_endpoints: { value: 1, unit: perMonth }
+      number_of_emails: { value: 1000, unit: perMonth }
+      numberOfEmailMessagesSentFromEC2: { value: 10000, unit: perMonth }
+      averageSizeOfEmailAttachmentSentFromEC2: { value: 1, unit: gb|month }
+      numberOfEmailMessagesSentFromEmailClient: { value: 10000, unit: perMonth }
+      averageSizeOfEmailAttachmentSentFromEmailClient: { value: 1, unit: gb|month }
+      numberOfEmailMessagesReceived: { value: 1000, unit: perMonth }
+      averageSizeOfEmailReceived: { value: 100, unit: perMonth }
+      numberOfEmailSentDedicatedIPs: "1"
+      numberOfDedicatedIPAddresses: 10
+      virtualDeliveryManagerOption: "1"
+      alc_new_1i: "1"
+      alc_new_2i: "1"
+      alc_new_3i: { value: 1000, unit: perMonth }
+      alc_new_4i: "1"
+      alc_new_5i: "1"
+      alc_new_6i: 5
+      alc_new_7i: { value: 1000, unit: perMonth }
+      alc_new_8i: { value: 1000, unit: perMonth }
+      alc_new_9i: { value: 1000, unit: perMonth }
+      alc_new_10i: { value: 1000, unit: perMonth }
+      number_of_GB_inserted_and_indexed: { value: 10, unit: perMonth }
+      number_of_GB_stored: { value: 100, unit: perMonth }
+  # Row 3: Essentials plan.
+  - code: amazonSimpleEmailService
+    region: us-east-2
+    template: sesEssentials
+    set:
+      sesEssentials__f1i: { value: 10000, unit: perMonth }
+      sesEssentials__f2i: { value: 1, unit: gb|month }
+      sesEssentials__f3i: "1"
+      sesEssentials__f4i: "1"
+      sesEssentials__f5i: "1"
+      sesEssentials__f6i: "1"
+      sesEssentials__f7i: { value: 1000, unit: perMonth }
+      sesEssentials__f8i: "1"
+      sesEssentials__f9i: "1"
+      sesEssentials__f10i: 5
+      sesEssentials__f11i: 10
+      sesEssentials__f12i: { value: 1000, unit: perMonth }
+      sesEssentials__f13i: { value: 100, unit: perMonth }
+      sesEssentials__f14i: { value: 1, unit: perMonth }
+      sesEssentials__f15i: { value: 1000, unit: perMonth }
+      sesEssentials__f16i: { value: 1000, unit: perMonth }
+      sesEssentials__f17i: { value: 1000, unit: perMonth }
+      sesEssentials__f18i: { value: 1000, unit: perMonth }
+      sesEssentials__number_of_GB_inserted_and_indexed: { value: 10, unit: perMonth }
+      sesEssentials__number_of_GB_stored: { value: 100, unit: perMonth }
+  # Row 4: Pro plan.
+  - code: amazonSimpleEmailService
+    region: us-east-2
+    template: sesPro
+    set:
+      sesPro__f1i: { value: 10000, unit: perMonth }
+      sesPro__f2i: { value: 1, unit: gb|month }
+      sesPro__f3i: "1"
+      sesPro__f4i: "1"
+      sesPro__f5i: "1"
+      sesPro__f6i: "1"
+      sesPro__f7i: { value: 1000, unit: perMonth }
+      sesPro__f8i: "1"
+      sesPro__f9i: "1"
+      sesPro__f10i: 5
+      sesPro__f11i: 10
+      sesPro__f12i: { value: 1000, unit: perMonth }
+      sesPro__f13i: { value: 100, unit: perMonth }
+      sesPro__f14i: { value: 1, unit: perMonth }
+      sesPro__f15i: { value: 1000, unit: perMonth }
+      sesPro__f16i: { value: 1000, unit: perMonth }
+      sesPro__f17i: { value: 1000, unit: perMonth }
+      sesPro__f18i: { value: 1000, unit: perMonth }
+      sesPro__number_of_GB_inserted_and_indexed: { value: 10, unit: perMonth }
+      sesPro__number_of_GB_stored: { value: 100, unit: perMonth }
+  # Row 5: Enterprise plan.
+  - code: amazonSimpleEmailService
+    region: us-east-2
+    template: sesEnterprise
+    set:
+      sesEnterprise__f1i: { value: 10000, unit: perMonth }
+      sesEnterprise__f2i: { value: 1, unit: gb|month }
+      sesEnterprise__f3i: "1"
+      sesEnterprise__f4i: "1"
+      sesEnterprise__f5i: "1"
+      sesEnterprise__f6i: "1"
+      sesEnterprise__f7i: { value: 1000, unit: perMonth }
+      sesEnterprise__f8i: "1"
+      sesEnterprise__f9i: "1"
+      sesEnterprise__f10i: 5
+      sesEnterprise__f11i: 10
+      sesEnterprise__f12i: { value: 1000, unit: perMonth }
+      sesEnterprise__f13i: { value: 100, unit: perMonth }
+      sesEnterprise__f14i: { value: 1, unit: perMonth }
+      sesEnterprise__f15i: { value: 1000, unit: perMonth }
+      sesEnterprise__f16i: { value: 1000, unit: perMonth }
+      sesEnterprise__f17i: { value: 1000, unit: perMonth }
+      sesEnterprise__f18i: { value: 1000, unit: perMonth }
+      sesEnterprise__number_of_GB_inserted_and_indexed: { value: 10, unit: perMonth }
+      sesEnterprise__number_of_GB_stored: { value: 100, unit: perMonth }

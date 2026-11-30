@@ -1,0 +1,809 @@
+{
+  "slice": "F",
+  "sliceName": "The nine largest remaining P2 services, one estimate each",
+  "sliceSource": "/Users/cardova/.orca/bots/firstmate/scratch/slice-f-big.json",
+  "base": "main 9291463 (Regenerate the tracker with the ten re-minted receipts), 361/361 green",
+  "branch": "cardovaeric/prep-f",
+  "preparedAt": "2026-11-30T08:49:46.880Z",
+  "publishNote": "Nothing here is published and no receipt is written: publishing is a separate task. Every number below is this repo's native engine, computed with `node bin/aws-calc-axi.js cost <fixture> --full` against the live definition and pricing data (cache 1,117 responses, doctor healthy).",
+  "howToReproduce": "node bin/aws-calc-axi.js cost <fixture> --full, from the repo root.",
+  "method": {
+    "oneEstimatePerService": "One estimate per service, not one bundle for all nine: ten fixtures in total, and the only service with two is S3, whose selector serves 16 children while the page renders only the first 10 rows.",
+    "rowsPerRenderingSurface": "Where a service's definition hides cards behind a template or edition selector, the estimate carries one row per rendering surface instead of one row overall. The live page renders duplicate service names fine (the verifier matches on config summary, then first unused row), and `cost --full` reports each row separately, so a failing row cannot hide another. Row counts: CloudFront 2, EFS 4, ONTAP 4, OpenZFS 4, Kinesis 3, Route 53 1, SES 5, S3 8+8, Textract 1 - every estimate is inside the 10-row cap.",
+    "values": "Live defaults where the form supplies one, plus at least one meaningful nonzero value per input, and every dropdown/unit id was read from the live definition (`aws-calc-axi schema <code> --full`) before use. No template id, input id or option value in these fixtures was guessed.",
+    "regions": "us-east-2 for every row: every one of the nine definitions offers it and every meter these fixtures touch resolves there except the three S3 lifecycle-transition meters listed under substitutions."
+  },
+  "counts": {
+    "services": 9,
+    "fixtures": 10,
+    "rows": 40,
+    "sliceComponents": 2047,
+    "servicesWithSingleRow": 2,
+    "servicesSplitByTemplateOrEdition": 6,
+    "servicesSplitByRowCap": 1,
+    "servicesRefused": 0,
+    "rowsWithZeroNativeCost": 0,
+    "rowsWithReportedZeroSubstitution": 3,
+    "templatesCoveredByTheFirstEight": 19,
+    "s3ChildTemplatesCovered": 16,
+    "selectorChildrenCovered": 16
+  },
+  "services": {
+    "amazonCloudFront": {
+      "code": "amazonCloudFront",
+      "region": "us-east-2",
+      "regionName": "US East (Ohio)",
+      "kind": "service",
+      "componentsTotal": 198,
+      "cardsInDefinition": 13,
+      "templates": [
+        "productPackd1 (Flat Rate, live default)",
+        "CDN (Pay as you go)"
+      ],
+      "childrenCovered": [],
+      "childrenNotCovered": [],
+      "notes": "Two rows, one per template, because the live default template hides every data-transfer card: productPackd1 renders only the nine plan cards. The Flat Rate row prices from the template's own maths constants (0/15/200/1,000/1,450/2,250/3,500/6,000/10,000 per month); the card's single priceCF singlePricePoint (600 USD, cloudfront/U_zUuL6...) is not referenced by any plan maths, so it contributes nothing. The CDN row is 10 geo cards x 3 inputs; the definition's 30 labels are identical per geo (no continent in the label), so the config summary cannot distinguish the cards.",
+      "fixtures": [
+        {
+          "fixture": "examples/prep-f-01-cloudfront.yaml",
+          "estimate": "axi-e2e Prep F 01 CloudFront",
+          "costCommand": "node bin/aws-calc-axi.js cost examples/prep-f-01-cloudfront.yaml --full",
+          "monthly": 26890.02,
+          "upfront": 0,
+          "total12m": 322680.24,
+          "rows": [
+            {
+              "row": 1,
+              "code": "amazonCloudFront",
+              "template": "productPackd1",
+              "monthly": 25630,
+              "upfront": 0,
+              "configuration": "Free Plan (1), Pro Plan (2), Business Plan (2), Premium Plan (2), Premium (750M / 75TB) Plan (1), Premium (1.25B / 125TB) Plan (1), Premium (2B / 200TB) Plan (1), Premium (3.5B / 350TB) Plan (1), Premium (6B / 600TB) Plan (1)"
+            },
+            {
+              "row": 2,
+              "code": "amazonCloudFront",
+              "template": "CDN",
+              "monthly": 1260.02,
+              "upfront": 0,
+              "configuration": "Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month), Data transfer out to internet (1 TB per month), Data transfer out to origin (100 GB per month), Number of requests (HTTPS) (10 million per month)"
+            }
+          ],
+          "zeroSubstitutions": []
+        }
+      ],
+      "rowsTotal": 2,
+      "monthlyTotal": 26890.02,
+      "upfrontTotal": 0
+    },
+    "amazonEFS": {
+      "code": "amazonEFS",
+      "region": "us-east-2",
+      "regionName": "US East (Ohio)",
+      "kind": "service",
+      "componentsTotal": 113,
+      "cardsInDefinition": 5,
+      "templates": [
+        "elasticFileSystem (Standard, live default)",
+        "elasticFileSystemOneZone (One Zone)"
+      ],
+      "childrenCovered": [],
+      "childrenNotCovered": [],
+      "notes": "Four rows: Standard/Elastic (default throughput mode, with the Elastic read and write data meters set), Standard/Provisioned (100 MB/s), One Zone/Provisioned, One Zone/Elastic (with read and write data). The archive inputs (Archive_storage_Percentage..., Archive_Access_Tiering, Archive_Access_Read) are hidden by the definition in us-east-2 on both templates, so the three archive meters are not exercised by any row. The Elastic_Throughput_iso throughput option and its _iso data inputs are a second 'Elastic Throughput' variant and are also left unset.",
+      "fixtures": [
+        {
+          "fixture": "examples/prep-f-02-efs.yaml",
+          "estimate": "axi-e2e Prep F 02 EFS",
+          "costCommand": "node bin/aws-calc-axi.js cost examples/prep-f-02-efs.yaml --full",
+          "monthly": 1504.06,
+          "upfront": 0,
+          "total12m": 18048.72,
+          "rows": [
+            {
+              "row": 1,
+              "code": "amazonEFS",
+              "template": "elasticFileSystem",
+              "monthly": 260.04,
+              "upfront": 0,
+              "configuration": "Desired Storage Capacity (1024 GB per month), Infrequent Access Tiering (100 GB per month), Infrequent Access Read (100 GB per month), Read Data Transferred (100 GB per month), Write Data Transferred (100 GB per month)"
+            },
+            {
+              "row": 2,
+              "code": "amazonEFS",
+              "template": "elasticFileSystem",
+              "monthly": 607.12,
+              "upfront": 0,
+              "configuration": "Desired Storage Capacity (1024 GB per month), Infrequent Access Tiering (100 GB per month), Infrequent Access Read (100 GB per month), Provisioned Throughput (100 MB/s per month)"
+            },
+            {
+              "row": 3,
+              "code": "amazonEFS",
+              "template": "elasticFileSystemOneZone",
+              "monthly": 583.23,
+              "upfront": 0,
+              "configuration": "Desired Storage Capacity (1024 GB per month), Infrequent Access requests (100 GB per month), Provisioned Throughput (100 MB/s per month)"
+            },
+            {
+              "row": 4,
+              "code": "amazonEFS",
+              "template": "elasticFileSystemOneZone",
+              "monthly": 53.67,
+              "upfront": 0,
+              "configuration": "Desired Storage Capacity (1024 GB per month), Infrequent Access requests (100 GB per month), Elastic Throughput (100 GB per month), Enter the amount of data (including metadata) that you expect to write from your file system per month (100 GB per month)"
+            }
+          ],
+          "zeroSubstitutions": []
+        }
+      ],
+      "rowsTotal": 4,
+      "monthlyTotal": 1504.06,
+      "upfrontTotal": 0
+    },
+    "amazonFSxForNetAppOntap": {
+      "code": "amazonFSxForNetAppOntap",
+      "region": "us-east-2",
+      "regionName": "US East (Ohio)",
+      "kind": "service",
+      "componentsTotal": 233,
+      "cardsInDefinition": 13,
+      "templates": [
+        "singleAZDeployment_2N (one template, four editions behind the `edition` dropdown)"
+      ],
+      "childrenCovered": [],
+      "childrenNotCovered": [],
+      "notes": "Four rows, one per edition (single-AZ, multi-AZ, single-AZ-2, multi-AZ-2). The card set is swapped by displayIf on the `edition` input, so only 3 of the 13 cards render per row; the 4 rows between them render all 13. Input ids differ per edition and two of them are misleading: single-AZ reads its throughput from `throughputCapacity_multi2` and multi-AZ-2 reads `throughputCapacity_multi2_` (trailing underscore).",
+      "fixtures": [
+        {
+          "fixture": "examples/prep-f-03-fsx-ontap.yaml",
+          "estimate": "axi-e2e Prep F 03 FSx ONTAP",
+          "costCommand": "node bin/aws-calc-axi.js cost examples/prep-f-03-fsx-ontap.yaml --full",
+          "monthly": 2670.72,
+          "upfront": 0,
+          "total12m": 32048.64,
+          "rows": [
+            {
+              "row": 1,
+              "code": "amazonFSxForNetAppOntap",
+              "template": "singleAZDeployment_2N",
+              "monthly": 234.52,
+              "upfront": 0,
+              "configuration": "Choose Deployment Type (Single-AZ 1 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage  (100 GB)"
+            },
+            {
+              "row": 2,
+              "code": "amazonFSxForNetAppOntap",
+              "template": "singleAZDeployment_2N",
+              "monthly": 436.52,
+              "upfront": 0,
+              "configuration": "Choose Deployment Type (Multi-AZ 1 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10000), Write requests to capacity pool storage (10000), Backup storage (100 GB)"
+            },
+            {
+              "row": 3,
+              "code": "amazonFSxForNetAppOntap",
+              "template": "singleAZDeployment_2N",
+              "monthly": 756.76,
+              "upfront": 0,
+              "configuration": "Choose Deployment Type (Single-AZ 2 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage (100 GB)"
+            },
+            {
+              "row": 4,
+              "code": "amazonFSxForNetAppOntap",
+              "template": "singleAZDeployment_2N",
+              "monthly": 1242.92,
+              "upfront": 0,
+              "configuration": "Choose Deployment Type (Multi-AZ 2 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage (100 GB)"
+            }
+          ],
+          "zeroSubstitutions": []
+        }
+      ],
+      "rowsTotal": 4,
+      "monthlyTotal": 2670.72,
+      "upfrontTotal": 0
+    },
+    "amazonFSxForOpenZfs": {
+      "code": "amazonFSxForOpenZfs",
+      "region": "us-east-2",
+      "regionName": "US East (Ohio)",
+      "kind": "service",
+      "componentsTotal": 164,
+      "cardsInDefinition": 12,
+      "templates": [
+        "SingleAZ2 (live default)",
+        "SSD Storage (Single-AZ HA)",
+        "Multi-AZ",
+        "Multi-AZ_IntelligentTiering"
+      ],
+      "childrenCovered": [],
+      "childrenNotCovered": [],
+      "notes": "Four rows, one per template (3 cards each, 12 cards). The Intelligent-Tiering row sets the SSD read-cache dropdown to '1' (User-provisioned, 100 GB) and the 20/20/60 tier split, which sums to exactly 100%.",
+      "fixtures": [
+        {
+          "fixture": "examples/prep-f-04-fsx-openzfs.yaml",
+          "estimate": "axi-e2e Prep F 04 FSx OpenZFS",
+          "costCommand": "node bin/aws-calc-axi.js cost examples/prep-f-04-fsx-openzfs.yaml --full",
+          "monthly": 1024.06,
+          "upfront": 0,
+          "total12m": 12288.72,
+          "rows": [
+            {
+              "row": 1,
+              "code": "amazonFSxForOpenZfs",
+              "template": "SingleAZ2",
+              "monthly": 131.78,
+              "upfront": 0,
+              "configuration": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)"
+            },
+            {
+              "row": 2,
+              "code": "amazonFSxForOpenZfs",
+              "template": "SSD Storage",
+              "monthly": 214.98,
+              "upfront": 0,
+              "configuration": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)"
+            },
+            {
+              "row": 3,
+              "code": "amazonFSxForOpenZfs",
+              "template": "Multi-AZ",
+              "monthly": 373.06,
+              "upfront": 0,
+              "configuration": "Desired storage capacity (1024 GB), Desired aggregate throughput (320 MB/s), Desired aggregate IOPS (1000), Backup storage (100 GB)"
+            },
+            {
+              "row": 4,
+              "code": "amazonFSxForOpenZfs",
+              "template": "Multi-AZ_IntelligentTiering",
+              "monthly": 304.24,
+              "upfront": 0,
+              "configuration": "Intelligent-Tiering Storage used (1024 GB), Desired aggregate throughput (320 MB/s), SSD Read Cache (User-provisioned), User-Provisioned SSD Read Cache (100 GB per month), Average read requests (1000 per day), Average write requests (1000 per day), Backup storage (100 GB)"
+            }
+          ],
+          "zeroSubstitutions": []
+        }
+      ],
+      "rowsTotal": 4,
+      "monthlyTotal": 1024.06,
+      "upfrontTotal": 0
+    },
+    "amazonKinesisDataStreams": {
+      "code": "amazonKinesisDataStreams",
+      "region": "us-east-2",
+      "regionName": "US East (Ohio)",
+      "kind": "service",
+      "componentsTotal": 125,
+      "cardsInDefinition": 3,
+      "templates": [
+        "amazonKinesisDataStreamsOnDemand (live default)",
+        "amazonKinesisDataStreamsOnDemandAdvantage",
+        "amazonKinesisDataStreams (Provisioned Mode)"
+      ],
+      "childrenCovered": [],
+      "childrenNotCovered": [],
+      "notes": "Three rows, one per mode. The Advantage row is pinned to the definition's minimum: its record count validation is applied to the converted per-month value (max 10,000,000), so 3 records/s (the live default) is the largest simple entry; the mode then bills a 64,161 GB/month minimum ingest/retrieval (25 MB/s) and charges extended retention on that minimum, which is why the row is 215,580.96 for a 0.6 MB/s stream. That floor plus 7 days of retention is the least representative number in this slice.",
+      "fixtures": [
+        {
+          "fixture": "examples/prep-f-05-kinesis.yaml",
+          "estimate": "axi-e2e Prep F 05 Kinesis Data Streams",
+          "costCommand": "node bin/aws-calc-axi.js cost examples/prep-f-05-kinesis.yaml --full",
+          "monthly": 222005.41,
+          "upfront": 0,
+          "total12m": 2664064.92,
+          "rows": [
+            {
+              "row": 1,
+              "code": "amazonKinesisDataStreams",
+              "template": "amazonKinesisDataStreamsOnDemand",
+              "monthly": 5242.21,
+              "upfront": 0,
+              "configuration": "Number of records (1000 per second), Number of Consumer Applications (2), Number of days for data retention (1 days)"
+            },
+            {
+              "row": 2,
+              "code": "amazonKinesisDataStreams",
+              "template": "amazonKinesisDataStreamsOnDemandAdvantage",
+              "monthly": 215580.96,
+              "upfront": 0,
+              "configuration": "Number of records (3 per second), Number of Consumer Applications (3), Data retention needed (7 days)"
+            },
+            {
+              "row": 3,
+              "code": "amazonKinesisDataStreams",
+              "template": "amazonKinesisDataStreams",
+              "monthly": 1182.24,
+              "upfront": 0,
+              "configuration": "Baseline number of records (1000 per second), Peak number of records (2000 per second), Number of Consumer Applications (2), Duration of data retention (1 days)"
+            }
+          ],
+          "zeroSubstitutions": []
+        }
+      ],
+      "rowsTotal": 3,
+      "monthlyTotal": 222005.41,
+      "upfrontTotal": 0
+    },
+    "amazonRoute53": {
+      "code": "amazonRoute53",
+      "region": "us-east-2",
+      "regionName": "US East (Ohio)",
+      "kind": "service",
+      "componentsTotal": 118,
+      "cardsInDefinition": 7,
+      "templates": [
+        "Route53 (one template)"
+      ],
+      "childrenCovered": [],
+      "childrenNotCovered": [],
+      "notes": "One row, all 36 inputs including the 10 `...MVP` duplicate inputs of the alternate Hosted Zones / Health Checks card variant. Only one variant of each renders, so the MVP inputs are set but not priced. Route 53 serves no sub-services in the catalog (selector: false), so there is nothing to split.",
+      "fixtures": [
+        {
+          "fixture": "examples/prep-f-06-route53.yaml",
+          "estimate": "axi-e2e Prep F 06 Route 53",
+          "costCommand": "node bin/aws-calc-axi.js cost examples/prep-f-06-route53.yaml --full",
+          "monthly": 871.11,
+          "upfront": 0,
+          "total12m": 10453.32,
+          "rows": [
+            {
+              "row": 1,
+              "code": "amazonRoute53",
+              "template": "Route53",
+              "monthly": 871.11,
+              "upfront": 0,
+              "configuration": "Hosted Zones (10), Additional Records in Hosted Zones (1000), IP (CIDR) blocks (5), Basic Checks Within AWS (10), Number of Elastic Network Interfaces (2), Number of domains stored (10), Number of VPCs associated to the rule group (2)"
+            }
+          ],
+          "zeroSubstitutions": []
+        }
+      ],
+      "rowsTotal": 1,
+      "monthlyTotal": 871.11,
+      "upfrontTotal": 0
+    },
+    "amazonSimpleEmailService": {
+      "code": "amazonSimpleEmailService",
+      "region": "us-east-2",
+      "regionName": "US East (Ohio)",
+      "kind": "service",
+      "componentsTotal": 365,
+      "cardsInDefinition": 16,
+      "templates": [
+        "simpleEmailService (A la carte legacy, Read-Only - live default)",
+        "sesAlaCarte",
+        "sesEssentials",
+        "sesPro",
+        "sesEnterprise"
+      ],
+      "childrenCovered": [],
+      "childrenNotCovered": [],
+      "notes": "Five rows, one per template (16 cards: 4 + 3 + 3 + 3 + 3). The live default template is the legacy read-only a-la-carte form, not the current one. Every add-on toggle (Virtual Deliverability Manager on both cards, auto-validation, dedicated IPs managed, global endpoints, tenants, and the four mail-filter add-on counts) is switched on (\"1\") and given a nonzero count so its meter prices. SES serves no sub-services in the catalog; the five templates are its only split.",
+      "fixtures": [
+        {
+          "fixture": "examples/prep-f-07-ses.yaml",
+          "estimate": "axi-e2e Prep F 07 SES",
+          "costCommand": "node bin/aws-calc-axi.js cost examples/prep-f-07-ses.yaml --full",
+          "monthly": 4912.11,
+          "upfront": 0,
+          "total12m": 58945.32,
+          "rows": [
+            {
+              "row": 1,
+              "code": "amazonSimpleEmailService",
+              "template": "simpleEmailService",
+              "monthly": 358.19,
+              "upfront": 0,
+              "configuration": "Number of Open Ingress Endpoint(s) (1 per month), Number of Emails processed by Mail Manager (1000 per month), Email messages sent from EC2 (10000 per month), Email messages sent from email client (10000 per month), Gigabytes Inserted & Indexed (10 per month), Gigabytes Already Stored (100 per month)"
+            },
+            {
+              "row": 2,
+              "code": "amazonSimpleEmailService",
+              "template": "sesAlaCarte",
+              "monthly": 1617.61,
+              "upfront": 0,
+              "configuration": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted & Indexed (10 per month), Gigabytes Already Stored (100 per month)"
+            },
+            {
+              "row": 3,
+              "code": "amazonSimpleEmailService",
+              "template": "sesEssentials",
+              "monthly": 1617.52,
+              "upfront": 0,
+              "configuration": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted & Indexed (10 per month), Gigabytes Already Stored (100 per month)"
+            },
+            {
+              "row": 4,
+              "code": "amazonSimpleEmailService",
+              "template": "sesPro",
+              "monthly": 462.09,
+              "upfront": 0,
+              "configuration": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted & Indexed (10 per month), Gigabytes Already Stored (100 per month)"
+            },
+            {
+              "row": 5,
+              "code": "amazonSimpleEmailService",
+              "template": "sesEnterprise",
+              "monthly": 856.7,
+              "upfront": 0,
+              "configuration": "Email messages sent (10000 per month), Email Validation – API Validations (1000 per month), Number of Emails processed by Mail Manager (1000 per month), Average size of email processed (in chunks) by Mail Manager (100 per month), Number of Open or mTLS Ingress Endpoint(s) (1 per month), Number of Emails processed by Vade add-on (1000 per month), Number of Emails processed by Trend add-on (1000 per month), Number of Emails processed by Abusix add-on (1000 per month), Number of Emails processed by Spamhaus add-on (1000 per month), Gigabytes Inserted & Indexed (10 per month), Gigabytes Already Stored (100 per month)"
+            }
+          ],
+          "zeroSubstitutions": []
+        }
+      ],
+      "rowsTotal": 5,
+      "monthlyTotal": 4912.11,
+      "upfrontTotal": 0
+    },
+    "amazonSimpleStorageServiceGroup": {
+      "code": "amazonSimpleStorageServiceGroup",
+      "region": "us-east-2",
+      "regionName": "US East (Ohio)",
+      "kind": "selector",
+      "componentsTotal": 608,
+      "cardsInDefinition": 26,
+      "templates": [
+        "16 child definitions, each with its own template(s)"
+      ],
+      "childrenCovered": [
+        "amazonS3Standard",
+        "amazonS3IntelligentTiering",
+        "amazonS3StandardInfrequentAccess",
+        "s3OneZoneInfrequentAccess",
+        "amazonS3Glacier",
+        "amazonS3GlacierDeepArhive",
+        "s3GlacierInstantRetrieval",
+        "s3ExpressOneZone",
+        "amazonS3StorageManagement",
+        "s3Annotations",
+        "s3Vector",
+        "s3ObjectLambda",
+        "awsS3DataTransfer",
+        "s3AccessGrants",
+        "s3Files",
+        "s3Tables"
+      ],
+      "childrenNotCovered": [],
+      "notes": "Two estimates of eight children each, because the live page renders only the first 10 rows (receipts prep-a-07-use2 and w23-s3-children-use2 failed on exactly that: rows 11+ were simply absent). Each child is a top-level row, the shape that already rendered and verified for W10/PREPARED_C selector children, so every child carries its own monthly and upfront. The parent selector's own card is not rendered by these two estimates; that shape is already proven by receipts/p2-groups-support.json (parent + one child). Six of the 16 children already hold ledger receipts (amazonS3Standard, s3ObjectLambda, awsS3DataTransfer, s3ExpressOneZone, s3AccessGrants, s3Files); the other ten are proved here for the first time.",
+      "fixtures": [
+        {
+          "fixture": "examples/prep-f-08-s3-part-1-storage-classes.yaml",
+          "estimate": "axi-e2e Prep F 08 S3 part 1 storage classes",
+          "costCommand": "node bin/aws-calc-axi.js cost examples/prep-f-08-s3-part-1-storage-classes.yaml --full",
+          "childrenCovered": [
+            "amazonS3Standard",
+            "amazonS3IntelligentTiering",
+            "amazonS3StandardInfrequentAccess",
+            "s3OneZoneInfrequentAccess",
+            "amazonS3Glacier",
+            "amazonS3GlacierDeepArhive",
+            "s3GlacierInstantRetrieval",
+            "s3ExpressOneZone"
+          ],
+          "monthly": 120.54,
+          "upfront": 0.82,
+          "total12m": 1447.3,
+          "rows": [
+            {
+              "row": 1,
+              "code": "amazonS3Standard",
+              "template": "s3Standard",
+              "monthly": 2.34,
+              "upfront": 0.03,
+              "configuration": "S3 Standard storage (100 GB per month), S3 Standard Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Standard (1000), GET, SELECT, and all other requests from S3 Standard (10000), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+            },
+            {
+              "row": 2,
+              "code": "amazonS3IntelligentTiering",
+              "template": "s3IntelligentTiering",
+              "monthly": 2.05,
+              "upfront": 0.03,
+              "configuration": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+            },
+            {
+              "row": 3,
+              "code": "amazonS3StandardInfrequentAccess",
+              "template": "s3StandardInfrequentAccess",
+              "monthly": 1.49,
+              "upfront": 0.06,
+              "configuration": "S3 Standard-IA storage (100 GB per month), S3 Standard-IA Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+            },
+            {
+              "row": 4,
+              "code": "s3OneZoneInfrequentAccess",
+              "template": "s3OneZoneInfrequentAccess",
+              "monthly": 1.24,
+              "upfront": 0.06,
+              "configuration": "S3 One Zone-IA storage (100 GB per month), S3 One Zone-IA Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+            },
+            {
+              "row": 5,
+              "code": "amazonS3Glacier",
+              "template": "S3Glacier",
+              "monthly": 100.9,
+              "upfront": 0.19,
+              "configuration": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Restore requests (Expedited) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Expedited) (10 GB per month), Data retrievals (Bulk) (10 GB per month), Provisioned Capacity Units (1)"
+            },
+            {
+              "row": 6,
+              "code": "amazonS3GlacierDeepArhive",
+              "template": "s3GlacierDeepArhive",
+              "monthly": 0.38,
+              "upfront": 0.32,
+              "configuration": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Bulk) (10 GB per month)"
+            },
+            {
+              "row": 7,
+              "code": "s3GlacierInstantRetrieval",
+              "template": "s3GlacierInstantRetrieval",
+              "monthly": 1.14,
+              "upfront": 0.13,
+              "configuration": "S3 Glacier Instant Retrieval storage (100 GB per month), S3 Glacier Instant Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+            },
+            {
+              "row": 8,
+              "code": "s3ExpressOneZone",
+              "template": "s3expressonezone",
+              "monthly": 11,
+              "upfront": 0,
+              "configuration": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (1000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (100 KB), GET request size (100 KB)"
+            }
+          ],
+          "zeroSubstitutions": [
+            {
+              "service": "amazonS3IntelligentTiering",
+              "reason": "absent-meter",
+              "serviceCode": "amazonS3IntelligentTiering",
+              "componentId": "s3IntelligentTiering_generated_24_old",
+              "region": "US East (Ohio)",
+              "meter": "Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests",
+              "mapping": "s3-intelligent-tiering"
+            },
+            {
+              "service": "amazonS3StandardInfrequentAccess",
+              "reason": "absent-meter",
+              "serviceCode": "amazonS3StandardInfrequentAccess",
+              "componentId": "s3StandardInfrequentAccess_generated_3_old",
+              "region": "US East (Ohio)",
+              "meter": "Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests",
+              "mapping": "s3-standard-infrequent"
+            },
+            {
+              "service": "s3OneZoneInfrequentAccess",
+              "reason": "absent-meter",
+              "serviceCode": "s3OneZoneInfrequentAccess",
+              "componentId": "s3OneZoneInfrequentAccess_generated_3_old",
+              "region": "US East (Ohio)",
+              "meter": "Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests",
+              "mapping": "s3-onezone-infrequent"
+            }
+          ]
+        },
+        {
+          "fixture": "examples/prep-f-09-s3-part-2-features.yaml",
+          "estimate": "axi-e2e Prep F 09 S3 part 2 features",
+          "costCommand": "node bin/aws-calc-axi.js cost examples/prep-f-09-s3-part-2-features.yaml --full",
+          "childrenCovered": [
+            "amazonS3StorageManagement",
+            "s3Annotations",
+            "s3Vector",
+            "s3ObjectLambda",
+            "awsS3DataTransfer",
+            "s3AccessGrants",
+            "s3Files",
+            "s3Tables"
+          ],
+          "monthly": 125.43,
+          "upfront": 1.38,
+          "total12m": 1506.54,
+          "rows": [
+            {
+              "row": 1,
+              "code": "amazonS3StorageManagement",
+              "template": "s3StorageManagementFeatures",
+              "monthly": 4.75,
+              "upfront": 0,
+              "configuration": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (5 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)"
+            },
+            {
+              "row": 2,
+              "code": "s3Annotations",
+              "template": "template_0",
+              "monthly": 0.01,
+              "upfront": 0,
+              "configuration": "Number of annotations stored per month (1000), Average annotation size (4 KB), Enable Annotations Table (Yes)"
+            },
+            {
+              "row": 3,
+              "code": "s3Vector",
+              "template": "template_0",
+              "monthly": 1.97,
+              "upfront": 1.38,
+              "configuration": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (1 KB), Non-filterable metadata (KB) per vector (2 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.167), Total number of queries per month (across all indexes) (100000 per month)"
+            },
+            {
+              "row": 4,
+              "code": "s3ObjectLambda",
+              "template": "template_0",
+              "monthly": 2.31,
+              "upfront": 0,
+              "configuration": "GET requests from S3 (1000000), Duration that the Lambda function is set to execute per request (in ms) (200), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (10 KB)"
+            },
+            {
+              "row": 5,
+              "code": "awsS3DataTransfer",
+              "template": "awsS3DataTransfer",
+              "monthly": 92.16,
+              "upfront": 0,
+              "configuration": "DT Inbound: Internet (1 TB per month), DT Outbound: Internet (1 TB per month)"
+            },
+            {
+              "row": 6,
+              "code": "s3AccessGrants",
+              "template": "template_0",
+              "monthly": 3,
+              "upfront": 0,
+              "configuration": "Number of AccessGrants Requests (100000)"
+            },
+            {
+              "row": 7,
+              "code": "s3Files",
+              "template": "s3files",
+              "monthly": 16.25,
+              "upfront": 0,
+              "configuration": "Your S3 bucket (or prefix) size (1024 GB), % of bucket read (total read throughput) (0.05), % objects read smaller than 128 KiB (0.1), Total Write Throughput in month (100 GB)"
+            },
+            {
+              "row": 8,
+              "code": "s3Tables",
+              "template": "s3Tables",
+              "monthly": 4.98,
+              "upfront": 0,
+              "configuration": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (100 GB per month), Percentage in Frequent Access tier (0.7), Percentage in Infrequent Access tier (not accessed in 30 days) (0.2), Percentage in Archive Instant Access tier (not accessed in 90 days) (0.1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)"
+            }
+          ],
+          "zeroSubstitutions": []
+        }
+      ],
+      "rowsTotal": 16,
+      "monthlyTotal": 245.97,
+      "upfrontTotal": 2.2
+    },
+    "amazonTextract": {
+      "code": "amazonTextract",
+      "region": "us-east-2",
+      "regionName": "US East (Ohio)",
+      "kind": "service",
+      "componentsTotal": 123,
+      "cardsInDefinition": 1,
+      "templates": [
+        "amazonTextract (one template)"
+      ],
+      "childrenCovered": [],
+      "childrenNotCovered": [],
+      "notes": "One row, one card, 24 percent inputs set: 40% of 10,000 pages on DetectDocumentText and 2% on each of the 23 optional Analyze APIs, so the shares total 86% and every API meter prices 200 pages. Textract's config summary only carries `Number of pages`, so a receipt cannot discriminate the percent inputs from the summary alone.",
+      "fixtures": [
+        {
+          "fixture": "examples/prep-f-10-textract.yaml",
+          "estimate": "axi-e2e Prep F 10 Textract",
+          "costCommand": "node bin/aws-calc-axi.js cost examples/prep-f-10-textract.yaml --full",
+          "monthly": 181.5,
+          "upfront": 0,
+          "total12m": 2178,
+          "rows": [
+            {
+              "row": 1,
+              "code": "amazonTextract",
+              "template": "amazonTextract",
+              "monthly": 181.5,
+              "upfront": 0,
+              "configuration": "Number of pages (10000)"
+            }
+          ],
+          "zeroSubstitutions": []
+        }
+      ],
+      "rowsTotal": 1,
+      "monthlyTotal": 181.5,
+      "upfrontTotal": 0
+    }
+  },
+  "substitutions": [
+    {
+      "fixture": "examples/prep-f-08-s3-part-1-storage-classes.yaml",
+      "service": "amazonS3IntelligentTiering, amazonS3StandardInfrequentAccess, s3OneZoneInfrequentAccess",
+      "reason": "absent-meter",
+      "meter": "Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests",
+      "mapping": "s3-intelligent-tiering, s3-standard-infrequent, s3-onezone-infrequent",
+      "effect": "The 100 lifecycle transitions each row asks for are priced at zero and reported as a substitution (no silent zero). At live's 0.01 USD per 1,000 transitions that is 0.001 USD per row, below the 2-decimal comparison the verifier uses, so this should not move a receipt - but the meter really is missing from the price data."
+    }
+  ],
+  "refusals": [],
+  "refusalNote": "No row was refused. Every one of the 40 rows priced with a nonzero monthly or upfront, so there is no meter, mapping, region or component failure to record. The two services the task flagged for earlier card-hiding and region-fallback findings - CloudFront and the S3 selector - both priced: CloudFront on both templates and all 16 S3 children.",
+  "deferredSurfaces": [
+    {
+      "surface": "EFS archive storage",
+      "why": "Archive_storage_Percentage_of_data_that_is_accessed_once_a_year, Archive_Access_Tiering and Archive_Access_Read are `hidden: true` on both EFS templates in us-east-2, so no fixture can render the three archive meters there."
+    },
+    {
+      "surface": "EFS Elastic_Throughput_iso mode",
+      "why": "The third throughputModeSS option is a second 'Elastic Throughput' with its own _iso data inputs; not exercised, the two standard modes are."
+    },
+    {
+      "surface": "S3 parent selector card",
+      "why": "The two S3 estimates prove the 16 children as top-level rows, not the parent card. The parent shape draws one page row with the children inside it, and is already proven by receipts/p2-groups-support.json."
+    },
+    {
+      "surface": "Route 53 `...MVP` alternate cards",
+      "why": "The 10 MVP inputs feed the alternate Hosted Zones / Health Checks card variant that renders only where the newer meters are absent; in us-east-2 the newer variant wins, so those inputs are set but not priced."
+    },
+    {
+      "surface": "S3 average object size inputs",
+      "why": "Every S3 child keeps the live default 16 MB instead of an explicit value; the fields are required but defaulted, so the fixtures inherit live's default rather than invent one."
+    }
+  ],
+  "liveFailurePredictions": [
+    {
+      "rank": 1,
+      "service": "amazonCloudFront",
+      "fixture": "examples/prep-f-01-cloudfront.yaml",
+      "expectation": "most likely of the nine to fail",
+      "why": "Two independent risks. (1) The live default template is the new Flat Rate plan card: its maths prices the nine plans from hardcoded constants and never reads the card's single 600 USD priceCF meter, so if live has moved to a price-point-driven plan (or a different constant table) the 25,630.00 row is wrong in every line. (2) The CDN row's ten geo cards carry identical labels, so a region-fallback mistake, or live prefixing the continent into the row summary, shows up as a config-summary mismatch rather than a visible money difference. This is the service where earlier waves found card-hiding and region-fallback behaviour, and it is the one I would watch."
+    },
+    {
+      "rank": 2,
+      "service": "amazonKinesisDataStreams",
+      "fixture": "examples/prep-f-05-kinesis.yaml",
+      "expectation": "likely to fail on the Advantage row only",
+      "why": "The On-Demand Advantage row is 215,580.96 for a 0.6 MB/s stream because the definition bills a 64,161 GB/month minimum (25 MB/s) and then charges 7 days of extended retention on that minimum. Either live's minimum differs, or its retention window is computed against a different GB base (ours multiplies the minimum by the extended hours at 0.023/GB-hr), and that single row moves by orders of magnitude. The On-Demand and Provisioned rows are ordinary and should pass."
+    },
+    {
+      "rank": 3,
+      "service": "amazonSimpleStorageServiceGroup",
+      "fixture": "examples/prep-f-08-s3-part-1-storage-classes.yaml",
+      "expectation": "medium risk on part 1, low on part 2",
+      "why": "Part 1 carries the three absent-meter lifecycle-transition substitutions, and no receipt has ever been minted for an S3 IA / One Zone IA / Intelligent-Tiering row (prep-c-04, the twin of this fixture, was never published). The money delta is under a cent, but the substitution also means those three rows advertise a meter live may price. Part 1's PUT-to-storage-class dropdowns are a second live-only variable: our summaries do not mention the transition method at all."
+    },
+    {
+      "rank": 4,
+      "service": "amazonSimpleEmailService",
+      "fixture": "examples/prep-f-07-ses.yaml",
+      "expectation": "medium risk on the plan rows, low on the legacy row",
+      "why": "Five templates, sixteen cards, and every add-on switched on at once. If live gates a plan add-on behind a prerequisite (managed dedicated IPs needing a subscription, tenants needing the right plan tier) or charges a plan subscription fee our row maths does not, the four plan rows move. The default template being the read-only legacy form is itself a risk: live may refuse to rehydrate a read-only card with our values."
+    },
+    {
+      "rank": 5,
+      "service": "amazonFSxForNetAppOntap",
+      "fixture": "examples/prep-f-03-fsx-ontap.yaml",
+      "expectation": "moderate risk on the two second-generation editions",
+      "why": "single-AZ reads throughput from `throughputCapacity_multi2` and multi-AZ-2 from `throughputCapacity_multi2_`; if live's own field wiring differs by edition, those two rows drift. Storage, IOPS and backup maths are plain and the four rows are otherwise ordinary configurations."
+    },
+    {
+      "rank": 6,
+      "service": "amazonTextract",
+      "fixture": "examples/prep-f-10-textract.yaml",
+      "expectation": "low risk, blind spot in verification",
+      "why": "The percent inputs are not in the config summary, so a receipt compares pages only (10000) and the total. A live mismatch in one Analyze API share would be hard to attribute, but nothing in the fixture is unusual: 40% text plus 2% on each of 23 APIs."
+    },
+    {
+      "rank": 7,
+      "service": "amazonFSxForOpenZfs",
+      "fixture": "examples/prep-f-04-fsx-openzfs.yaml",
+      "expectation": "low risk",
+      "why": "All four templates are plain storage/throughput/IOPS cards, the tier split is exactly 20/20/60, and the read-cache dropdown value '1' is one of three declared options. The only live-only variable is whether the user-provisioned cache is billable per GB in the same way."
+    },
+    {
+      "rank": 8,
+      "service": "amazonEFS",
+      "fixture": "examples/prep-f-02-efs.yaml",
+      "expectation": "low risk",
+      "why": "Four rows, two templates, all live defaults except storage, IA share, provisioned throughput and the elastic read/write meters. The provisioned-throughput baseline follows the definition (a frequent-storage GB-hour allowance), so live computing the same formula is the only assumption."
+    },
+    {
+      "rank": 9,
+      "service": "amazonRoute53",
+      "fixture": "examples/prep-f-06-route53.yaml",
+      "expectation": "least likely to fail",
+      "why": "One row, one card set, plain tiered query and health-check maths; the only unusual thing is the 10 MVP duplicate inputs, which do not render in us-east-2."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# Slice F fixture 2 of 10: Amazon EFS (113 components, 5 cards, 2 templates).
+#
+# One estimate, four rows, because the storage class and the throughput mode are
+# separate live templates/cards and a single row can only render one of them:
+#   row 1 - Standard storage, Elastic throughput (the live default mode)
+#   row 2 - Standard storage, Provisioned throughput (the mode the default row hides)
+#   row 3 - One Zone storage with Provisioned Throughput (the second template,
+#           `elasticFileSystemOneZone`, which has its own storage and throughput input ids)
+#   row 4 - One Zone storage with Elastic Throughput and the read/write data meters
+# All values are live defaults (compression-free: none here), plus 1 TB of storage, 20% of
+# data in Infrequent Access and 100 GB of IA tiering/reads, which are the only nonzero
+# values the form needs to price every visible meter.
+name: axi-e2e Prep F 02 EFS
+currency: USD
+locale: en_US
+services:
+  # Row 1: Standard storage, live default throughput mode (Elastic Throughput).
+  - code: amazonEFS
+    region: us-east-2
+    set:
+      throughputModeSS: pPg1vmtASUb_DcOGFyxPNa8abU3NDsNcdbBc06f_K_U
+      standardStorageSize: { value: 1024, unit: gb|NA }
+      Infrequent_Access_storage_Percentage_of_data_that_is_accessed_multiple_times_within_a_few_months: 20
+      Infrequent_Access_Tiering: { value: 100, unit: gb|NA }
+      Infrequent_Access_Read: { value: 100, unit: gb|NA }
+      elasticThroughputReadDataInputSS: { value: 100, unit: gb|month }
+      elasticThroughputWriteDataInputSS: { value: 100, unit: gb|month }
+  # Row 2: Standard storage, Provisioned Throughput mode, 100 MB/s.
+  - code: amazonEFS
+    region: us-east-2
+    set:
+      throughputModeSS: MZhxZ128LZkzZzPCf_xdDLyiBqsSImj5MkvX7SDIS8c
+      standardStorageSize: { value: 1024, unit: gb|NA }
+      Infrequent_Access_storage_Percentage_of_data_that_is_accessed_multiple_times_within_a_few_months: 20
+      Infrequent_Access_Tiering: { value: 100, unit: gb|NA }
+      Infrequent_Access_Read: { value: 100, unit: gb|NA }
+      provisionedThroughput: { value: 100, unit: mbps }
+  # Row 3: One Zone storage, Provisioned Throughput mode, 100 MB/s.
+  - code: amazonEFS
+    region: us-east-2
+    template: elasticFileSystemOneZone
+    set:
+      standardStorageSizeOneZone: { value: 1024, unit: gb|NA }
+      percentFrequentStorageOneZone: 20
+      infrequentAccessRequestsSizeOneZone: { value: 100, unit: gb|NA }
+      throughputModeOZS: provisionedThroughputModeOZS
+      provisionedThroughput: { value: 100, unit: mbps }
+  # Row 4: One Zone storage, Elastic throughput mode with 100 GB read and written.
+  - code: amazonEFS
+    region: us-east-2
+    template: elasticFileSystemOneZone
+    set:
+      standardStorageSizeOneZone: { value: 1024, unit: gb|NA }
+      percentFrequentStorageOneZone: 20
+      infrequentAccessRequestsSizeOneZone: { value: 100, unit: gb|NA }
+      throughputModeOZS: elasticThroughputModeOZS
+      elasticThroughputReadDataInputOZS: { value: 100, unit: gb|month }
+      elasticThroughputWriteDataInputOZS: { value: 100, unit: gb|month }

@@ -1,0 +1,276 @@
+{
+  "estimate": "axi-e2e W23 awsProfessionalServices children",
+  "specHash": "d3fb75fa0980edaa",
+  "payloadHash": "5d393fdf0dd51452",
+  "url": "https://calculator.aws/#/estimate?id=53ad5a568377be3039e092ec4b2ace3b609408a2",
+  "savedKey": "53ad5a568377be3039e092ec4b2ace3b609408a2",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:24.130Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 0,
+    "upfront": 0,
+    "total12m": 0,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "proServeYear1Cost",
+        "template": "proServeYear1",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      },
+      {
+        "code": "proServeYear2Cost",
+        "template": "proServeYear2",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      },
+      {
+        "code": "proServeYear3Cost",
+        "template": "proServeYear3",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      },
+      {
+        "code": "proServeYear4Cost",
+        "template": "proServeYear4",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      },
+      {
+        "code": "proServeYear5Cost",
+        "template": "proServeYear5",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "proServeYear1Cost",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "proServeYear2Cost",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "proServeYear3Cost",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "proServeYear4Cost",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "proServeYear5Cost",
+        "monthly": 0,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 0,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=53ad5a568377be3039e092ec4b2ace3b609408a2",
+    "title": "axi-e2e W23 awsProfessionalServices children",
+    "monthly": "0.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "0.00 USD",
+    "monthlyValue": 0,
+    "upfrontValue": 0,
+    "annualValue": 0,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "53ad5a568377be3039e092ec4b2ace3b609408a2",
+    "services": [
+      {
+        "name": "ProServe Year 1 Price",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+        "status": null
+      },
+      {
+        "name": "ProServe Year 2 Price",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+        "status": null
+      },
+      {
+        "name": "ProServe Year 3 Price",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+        "status": null
+      },
+      {
+        "name": "ProServe Year 4 Price",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+        "status": null
+      },
+      {
+        "name": "ProServe Year 5 Price",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:26.193Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=53ad5a568377be3039e092ec4b2ace3b609408a2",
+    "savedKey": "53ad5a568377be3039e092ec4b2ace3b609408a2",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=53ad5a568377be3039e092ec4b2ace3b609408a2",
+      "title": "axi-e2e W23 awsProfessionalServices children",
+      "monthly": "0.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "0.00 USD",
+      "monthlyValue": 0,
+      "upfrontValue": 0,
+      "annualValue": 0,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 0,
+      "loadedEstimateId": "53ad5a568377be3039e092ec4b2ace3b609408a2",
+      "services": [
+        {
+          "name": "ProServe Year 1 Price",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 USD/Unit)), ProServe units (1)",
+          "status": "Cost updated"
+        },
+        {
+          "name": "ProServe Year 2 Price",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 USD/Unit)), ProServe units (1)",
+          "status": "Cost updated"
+        },
+        {
+          "name": "ProServe Year 3 Price",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 USD/Unit)), ProServe units (1)",
+          "status": "Cost updated"
+        },
+        {
+          "name": "ProServe Year 4 Price",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 USD/Unit)), ProServe units (1)",
+          "status": "Cost updated"
+        },
+        {
+          "name": "ProServe Year 5 Price",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 USD/Unit)), ProServe units (1)",
+          "status": "Cost updated"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:27.480Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 0,
+      "serviceRowsMonthly": 0,
+      "stateTotalMonthly": 0,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 awsProfessionalServices children",
+    "monthly": 0,
+    "upfront": 0,
+    "annual": 0,
+    "services": [
+      {
+        "name": "ProServe Year 1 Price",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      },
+      {
+        "name": "ProServe Year 2 Price",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      },
+      {
+        "name": "ProServe Year 3 Price",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      },
+      {
+        "name": "ProServe Year 4 Price",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      },
+      {
+        "name": "ProServe Year 5 Price",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

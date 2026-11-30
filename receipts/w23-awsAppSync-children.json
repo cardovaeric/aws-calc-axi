@@ -1,0 +1,276 @@
+{
+  "estimate": "axi-e2e W23 awsAppSync children",
+  "specHash": "0b0be2aff113c146",
+  "payloadHash": "35a221080e419050",
+  "url": "https://calculator.aws/#/estimate?id=767ca025ca5040f5995a55818c240bdf03a6cd72",
+  "savedKey": "767ca025ca5040f5995a55818c240bdf03a6cd72",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:33.904Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 138.58,
+    "upfront": 0,
+    "total12m": 1662.96,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "appSyncApiCall",
+        "template": "apiquerydatamodification",
+        "region": "us-east-2",
+        "monthly": 4,
+        "upfront": 0,
+        "summary": "Number of API Requests (1000000 exact number)"
+      },
+      {
+        "code": "appSyncRealTime",
+        "template": "apiquerydatamodification",
+        "region": "us-east-2",
+        "monthly": 0.86,
+        "upfront": 0,
+        "summary": "Number Of Subscribed Clients (1000), Average Active Duration per Subscribed Clients (10000 per month), Number of Inbound Messages (i.e. GraphQL Mutations) (10000 per month), Number of Outbound Messages (10000 per month)"
+      },
+      {
+        "code": "appSyncCaching",
+        "template": "cacheSpeed",
+        "region": "us-east-2",
+        "monthly": 32.12,
+        "upfront": 0,
+        "summary": "Cache memory size (GB) (cache.small (vCPU: 1, Memory: 1.55 GB))"
+      },
+      {
+        "code": "appsyncDataTransfer",
+        "template": "awsDatatransfer",
+        "region": "us-east-2",
+        "monthly": 92.16,
+        "upfront": 0,
+        "summary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "code": "appSyncEventApi",
+        "template": "appSyncEventAPI_calcs",
+        "region": "us-east-2",
+        "monthly": 9.44,
+        "upfront": 0,
+        "summary": "Number of connected clients (1000), Inbound messages published from backend (1000 per day), Inbound messages published per client (100 per day), Oubound messages received per client (100 per day), Connection requests per client (10 per day), Subscription requests per client (10 per day), Unsubscribe requests per client (10 per day), Event handler invocations (100 per day), Connection minutes per client (1000 per day)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "appSyncApiCall",
+        "monthly": 4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "appSyncRealTime",
+        "monthly": 0.86,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "appSyncCaching",
+        "monthly": 32.12,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "appsyncDataTransfer",
+        "monthly": 92.16,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "appSyncEventApi",
+        "monthly": 9.44,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 138.58,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=767ca025ca5040f5995a55818c240bdf03a6cd72",
+    "title": "axi-e2e W23 awsAppSync children",
+    "monthly": "138.58 USD",
+    "upfront": "0.00 USD",
+    "annual": "1,662.96 USD",
+    "monthlyValue": 138.58,
+    "upfrontValue": 0,
+    "annualValue": 1662.96,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "767ca025ca5040f5995a55818c240bdf03a6cd72",
+    "services": [
+      {
+        "name": "AppSync GraphQL API Requests",
+        "upfront": "0.00 USD",
+        "monthly": "4.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of API Requests (1000000 exact number)",
+        "status": null
+      },
+      {
+        "name": "AppSync GraphQL Real-Time",
+        "upfront": "0.00 USD",
+        "monthly": "0.86 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number Of Subscribed Clients (1000), Average Active Duration per Subscribed Clients (10000 per month), Number of Inbound Messages (i.e. GraphQL Mutations) (10000 per month), Number of Outbound Messages (10000 per month)",
+        "status": null
+      },
+      {
+        "name": "AppSync GraphQL Caching",
+        "upfront": "0.00 USD",
+        "monthly": "32.12 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Cache memory size (GB) (cache.small (vCPU: 1, Memory: 1.55 GB))",
+        "status": null
+      },
+      {
+        "name": "Appsync Data Transfer",
+        "upfront": "0.00 USD",
+        "monthly": "92.16 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      },
+      {
+        "name": "AppSync Events",
+        "upfront": "0.00 USD",
+        "monthly": "9.44 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of connected clients (1000), Inbound messages published from backend (1000 per day), Inbound messages published per client (100 per day), Oubound messages received per client (100 per day), Connection requests per client (10 per day), Subscription requests per client (10 per day), Unsubscribe requests per client (10 per day), Event handler invocations (100 per day), Connection minutes per client (1000 per day)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:36.552Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=767ca025ca5040f5995a55818c240bdf03a6cd72",
+    "savedKey": "767ca025ca5040f5995a55818c240bdf03a6cd72",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=767ca025ca5040f5995a55818c240bdf03a6cd72",
+      "title": "axi-e2e W23 awsAppSync children",
+      "monthly": "138.58 USD",
+      "upfront": "0.00 USD",
+      "annual": "1,662.96 USD",
+      "monthlyValue": 138.58,
+      "upfrontValue": 0,
+      "annualValue": 1662.96,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 138.58,
+      "loadedEstimateId": "767ca025ca5040f5995a55818c240bdf03a6cd72",
+      "services": [
+        {
+          "name": "AppSync GraphQL API Requests",
+          "upfront": "0.00 USD",
+          "monthly": "4.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of API Requests (1000000 exact number)",
+          "status": "-"
+        },
+        {
+          "name": "AppSync GraphQL Real-Time",
+          "upfront": "0.00 USD",
+          "monthly": "0.86 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number Of Subscribed Clients (1000), Average Active Duration per Subscribed Clients (10000 per month), Number of Inbound Messages (i.e. GraphQL Mutations) (10000 per month), Number of Outbound Messages (10000 per month)",
+          "status": "-"
+        },
+        {
+          "name": "AppSync GraphQL Caching",
+          "upfront": "0.00 USD",
+          "monthly": "32.12 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Cache memory size (GB) (cache.small (vCPU: 1, Memory: 1.55 GB))",
+          "status": "-"
+        },
+        {
+          "name": "Appsync Data Transfer",
+          "upfront": "0.00 USD",
+          "monthly": "92.16 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "DT Inbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month), DT Outbound: Internet (1 TB per month)",
+          "status": "-"
+        },
+        {
+          "name": "AppSync Events",
+          "upfront": "0.00 USD",
+          "monthly": "9.44 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of connected clients (1000), Inbound messages published from backend (1000 per day), Inbound messages published per client (100 per day), Oubound messages received per client (100 per day), Connection requests per client (10 per day), Subscription requests per client (10 per day), Unsubscribe requests per client (10 per day), Event handler invocations (100 per day), Connection minutes per client (1000 per day)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:37.861Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 138.58,
+      "serviceRowsMonthly": 138.58,
+      "stateTotalMonthly": 138.58,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 awsAppSync children",
+    "monthly": 138.58,
+    "upfront": 0,
+    "annual": 1662.96,
+    "services": [
+      {
+        "name": "AppSync GraphQL API Requests",
+        "monthly": 4,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of API Requests (1000000 exact number)"
+      },
+      {
+        "name": "AppSync GraphQL Real-Time",
+        "monthly": 0.86,
+        "region": "US East (Ohio)",
+        "configSummary": "Number Of Subscribed Clients (1000), Average Active Duration per Subscribed Clients (10000 per month), Number of Inbound Messages (i.e. GraphQL Mutations) (10000 per month), Number of Outbound Messages (10000 per month)"
+      },
+      {
+        "name": "AppSync GraphQL Caching",
+        "monthly": 32.12,
+        "region": "US East (Ohio)",
+        "configSummary": "Cache memory size (GB) (cache.small (vCPU: 1, Memory: 1.55 GB))"
+      },
+      {
+        "name": "Appsync Data Transfer",
+        "monthly": 92.16,
+        "region": "US East (Ohio)",
+        "configSummary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "name": "AppSync Events",
+        "monthly": 9.44,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of connected clients (1000), Inbound messages published from backend (1000 per day), Inbound messages published per client (100 per day), Oubound messages received per client (100 per day), Connection requests per client (10 per day), Subscription requests per client (10 per day), Unsubscribe requests per client (10 per day), Event handler invocations (100 per day), Connection minutes per client (1000 per day)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

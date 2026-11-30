@@ -1,0 +1,461 @@
+{
+  "estimate": "axi-e2e Prep B 01",
+  "specHash": "84a431efff44d4f2",
+  "payloadHash": "f1d5e07307e04add",
+  "url": "https://calculator.aws/#/estimate?id=ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+  "savedKey": "ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:57:51.817Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 765.79,
+    "upfront": 0,
+    "total12m": 9189.48,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "appSyncApiCall",
+        "template": "apiquerydatamodification",
+        "region": "us-east-2",
+        "monthly": 4,
+        "upfront": 0,
+        "summary": "Number of API Requests (1000000 exact number)"
+      },
+      {
+        "code": "novaReel",
+        "template": "template_bedrock",
+        "region": "us-east-1",
+        "monthly": 4.8,
+        "upfront": 0,
+        "summary": "Number of videos generated in a month (10)"
+      },
+      {
+        "code": "rekognitionFaceLiveness",
+        "template": "amazonFaceLiveness",
+        "region": "us-east-1",
+        "monthly": 15,
+        "upfront": 0,
+        "summary": "Number of face liveness checks per month (1000)"
+      },
+      {
+        "code": "s3AccessGrants",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 3,
+        "upfront": 0,
+        "summary": "Number of AccessGrants Requests (100000)"
+      },
+      {
+        "code": "justInTimeNodeAccess",
+        "template": "smJustInTimeNodeAccess",
+        "region": "us-east-2",
+        "monthly": 1.37,
+        "upfront": 0,
+        "summary": "Number of System Manager managed node hours (100)"
+      },
+      {
+        "code": "textEmbeddings",
+        "template": "template_bedrock",
+        "region": "us-east-1",
+        "monthly": 0.1,
+        "upfront": 0,
+        "summary": "Number of Input tokens (1 million per month)"
+      },
+      {
+        "code": "titanTextEmbeddingsV2",
+        "template": "template_bedrock",
+        "region": "us-east-2",
+        "monthly": 0.02,
+        "upfront": 0,
+        "summary": "Number of Input tokens (1 million per month)"
+      },
+      {
+        "code": "amazonQuickSightAnomalyDetection",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.5,
+        "upfront": 0,
+        "summary": "Number of Metrics (1000 per month)"
+      },
+      {
+        "code": "webApps",
+        "template": "awsTransferForWebApps",
+        "region": "us-east-2",
+        "monthly": 730,
+        "upfront": 0,
+        "summary": "Total number of web app units (2)"
+      },
+      {
+        "code": "awsSystemsManagerIncidentManager",
+        "template": "smIncidentManager",
+        "region": "us-east-2",
+        "monthly": 7,
+        "upfront": 0,
+        "summary": "Response plans (1), Hours per response plan (730 per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "appSyncApiCall",
+        "monthly": 4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "novaReel",
+        "monthly": 4.8,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "rekognitionFaceLiveness",
+        "monthly": 15,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3AccessGrants",
+        "monthly": 3,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "justInTimeNodeAccess",
+        "monthly": 1.37,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "textEmbeddings",
+        "monthly": 0.1,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "titanTextEmbeddingsV2",
+        "monthly": 0.02,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonQuickSightAnomalyDetection",
+        "monthly": 0.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "webApps",
+        "monthly": 730,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsSystemsManagerIncidentManager",
+        "monthly": 7,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 765.79,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+    "title": "axi-e2e Prep B 01",
+    "monthly": "765.79 USD",
+    "upfront": "0.00 USD",
+    "annual": "9,189.48 USD",
+    "monthlyValue": 765.79,
+    "upfrontValue": 0,
+    "annualValue": 9189.48,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+    "services": [
+      {
+        "name": "AppSync GraphQL API Requests",
+        "upfront": "0.00 USD",
+        "monthly": "4.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of API Requests (1000000 exact number)",
+        "status": null
+      },
+      {
+        "name": "Nova Reel",
+        "upfront": "0.00 USD",
+        "monthly": "4.80 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of videos generated in a month (10)",
+        "status": null
+      },
+      {
+        "name": "Rekognition Face Liveness",
+        "upfront": "0.00 USD",
+        "monthly": "15.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of face liveness checks per month (1000)",
+        "status": null
+      },
+      {
+        "name": "S3 Access Grants",
+        "upfront": "0.00 USD",
+        "monthly": "3.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of AccessGrants Requests (100000)",
+        "status": null
+      },
+      {
+        "name": "Just-in-time node access",
+        "upfront": "0.00 USD",
+        "monthly": "1.37 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of System Manager managed node hours (100)",
+        "status": null
+      },
+      {
+        "name": "Titan Text Embeddings",
+        "upfront": "0.00 USD",
+        "monthly": "0.10 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Input tokens (1 million per month)",
+        "status": null
+      },
+      {
+        "name": "Titan Text Embeddings V2",
+        "upfront": "0.00 USD",
+        "monthly": "0.02 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Input tokens (1 million per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon QuickSight Alerts & Anomaly Detection",
+        "upfront": "0.00 USD",
+        "monthly": "0.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Metrics (1000 per month)",
+        "status": null
+      },
+      {
+        "name": "Web apps",
+        "upfront": "0.00 USD",
+        "monthly": "730.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of web app units (2)",
+        "status": null
+      },
+      {
+        "name": "Incident Manager",
+        "upfront": "0.00 USD",
+        "monthly": "7.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Response plans (1), Hours per response plan (730 per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:57:54.112Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+    "savedKey": "ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+      "title": "axi-e2e Prep B 01",
+      "monthly": "765.79 USD",
+      "upfront": "0.00 USD",
+      "annual": "9,189.48 USD",
+      "monthlyValue": 765.79,
+      "upfrontValue": 0,
+      "annualValue": 9189.48,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 765.79,
+      "loadedEstimateId": "ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+      "services": [
+        {
+          "name": "AppSync GraphQL API Requests",
+          "upfront": "0.00 USD",
+          "monthly": "4.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of API Requests (1000000 exact number)",
+          "status": "-"
+        },
+        {
+          "name": "Nova Reel",
+          "upfront": "0.00 USD",
+          "monthly": "4.80 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of videos generated in a month (10)",
+          "status": "-"
+        },
+        {
+          "name": "Rekognition Face Liveness",
+          "upfront": "0.00 USD",
+          "monthly": "15.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of face liveness checks per month (1000)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Access Grants",
+          "upfront": "0.00 USD",
+          "monthly": "3.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of AccessGrants Requests (100000)",
+          "status": "-"
+        },
+        {
+          "name": "Just-in-time node access",
+          "upfront": "0.00 USD",
+          "monthly": "1.37 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of System Manager managed node hours (100)",
+          "status": "-"
+        },
+        {
+          "name": "Titan Text Embeddings",
+          "upfront": "0.00 USD",
+          "monthly": "0.10 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of Input tokens (1 million per month)",
+          "status": "-"
+        },
+        {
+          "name": "Titan Text Embeddings V2",
+          "upfront": "0.00 USD",
+          "monthly": "0.02 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Input tokens (1 million per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon QuickSight Alerts & Anomaly Detection",
+          "upfront": "0.00 USD",
+          "monthly": "0.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Metrics (1000 per month)",
+          "status": "-"
+        },
+        {
+          "name": "Web apps",
+          "upfront": "0.00 USD",
+          "monthly": "730.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of web app units (2)",
+          "status": "-"
+        },
+        {
+          "name": "Incident Manager",
+          "upfront": "0.00 USD",
+          "monthly": "7.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Response plans (1), Hours per response plan (730 per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:57:55.548Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 765.79,
+      "serviceRowsMonthly": 765.79,
+      "stateTotalMonthly": 765.79,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep B 01",
+    "monthly": 765.79,
+    "upfront": 0,
+    "annual": 9189.48,
+    "services": [
+      {
+        "name": "AppSync GraphQL API Requests",
+        "monthly": 4,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of API Requests (1000000 exact number)"
+      },
+      {
+        "name": "Nova Reel",
+        "monthly": 4.8,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of videos generated in a month (10)"
+      },
+      {
+        "name": "Rekognition Face Liveness",
+        "monthly": 15,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of face liveness checks per month (1000)"
+      },
+      {
+        "name": "S3 Access Grants",
+        "monthly": 3,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of AccessGrants Requests (100000)"
+      },
+      {
+        "name": "Just-in-time node access",
+        "monthly": 1.37,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of System Manager managed node hours (100)"
+      },
+      {
+        "name": "Titan Text Embeddings",
+        "monthly": 0.1,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Input tokens (1 million per month)"
+      },
+      {
+        "name": "Titan Text Embeddings V2",
+        "monthly": 0.02,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Input tokens (1 million per month)"
+      },
+      {
+        "name": "Amazon QuickSight Alerts & Anomaly Detection",
+        "monthly": 0.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Metrics (1000 per month)"
+      },
+      {
+        "name": "Web apps",
+        "monthly": 730,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of web app units (2)"
+      },
+      {
+        "name": "Incident Manager",
+        "monthly": 7,
+        "region": "US East (Ohio)",
+        "configSummary": "Response plans (1), Hours per response plan (730 per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

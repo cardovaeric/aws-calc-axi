@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e prep C amazon models",
+  "specHash": "5da717662a5d3bc5",
+  "payloadHash": "0e84212e84454077",
+  "url": "https://calculator.aws/#/estimate?id=50cfe2c49f2a49c09988ff0ce05d9c2939cdc473",
+  "savedKey": "50cfe2c49f2a49c09988ff0ce05d9c2939cdc473",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:38.021Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 125.28,
+    "upfront": 0,
+    "total12m": 1503.36,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazon",
+        "template": "Amazon",
+        "region": "us-east-2",
+        "monthly": 125.28,
+        "upfront": 0,
+        "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazon",
+        "monthly": 125.28,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 125.28,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=50cfe2c49f2a49c09988ff0ce05d9c2939cdc473",
+    "title": "axi-e2e prep C amazon models",
+    "monthly": "125.28 USD",
+    "upfront": "0.00 USD",
+    "annual": "1,503.36 USD",
+    "monthlyValue": 125.28,
+    "upfrontValue": 0,
+    "annualValue": 1503.36,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "50cfe2c49f2a49c09988ff0ce05d9c2939cdc473",
+    "services": [
+      {
+        "name": "Amazon",
+        "upfront": "0.00 USD",
+        "monthly": "125.28 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:42.001Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=50cfe2c49f2a49c09988ff0ce05d9c2939cdc473",
+    "savedKey": "50cfe2c49f2a49c09988ff0ce05d9c2939cdc473",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=50cfe2c49f2a49c09988ff0ce05d9c2939cdc473",
+      "title": "axi-e2e prep C amazon models",
+      "monthly": "125.28 USD",
+      "upfront": "0.00 USD",
+      "annual": "1,503.36 USD",
+      "monthlyValue": 125.28,
+      "upfrontValue": 0,
+      "annualValue": 1503.36,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 125.28,
+      "loadedEstimateId": "50cfe2c49f2a49c09988ff0ce05d9c2939cdc473",
+      "services": [
+        {
+          "name": "Amazon",
+          "upfront": "0.00 USD",
+          "monthly": "125.28 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Requests per batch (1), Number of documents per month (1), Average tokens per document (1000), Requests per batch (1), Number of documents per month (1), Average tokens per document (1000), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:43.251Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 125.28,
+      "serviceRowsMonthly": 125.28,
+      "stateTotalMonthly": 125.28,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep C amazon models",
+    "monthly": 125.28,
+    "upfront": 0,
+    "annual": 1503.36,
+    "services": [
+      {
+        "name": "Amazon",
+        "monthly": 125.28,
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

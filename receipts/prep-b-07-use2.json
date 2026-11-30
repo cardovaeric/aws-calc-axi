@@ -1,0 +1,425 @@
+{
+  "estimate": "axi-e2e Prep B 07",
+  "specHash": "a28c2517b08dd23c",
+  "payloadHash": "03092aabf3e4efb4",
+  "url": "https://calculator.aws/#/estimate?id=2001d7fb72176ca56a2ffdb61902f44c9686c291",
+  "savedKey": "2001d7fb72176ca56a2ffdb61902f44c9686c291",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:57:21.487Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 34.97,
+    "upfront": 303,
+    "total12m": 722.64,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "s3Files",
+        "template": "s3files",
+        "region": "us-east-2",
+        "monthly": 9.23,
+        "upfront": 0,
+        "summary": "Your S3 bucket (or prefix) size (1000 GB), % of bucket read (total read throughput) (0.1), % objects read smaller than 128 KiB (0.2), Total Write Throughput in month (10 GB)"
+      },
+      {
+        "code": "s3ExpressOneZone",
+        "template": "s3expressonezone",
+        "region": "us-east-2",
+        "monthly": 11.01,
+        "upfront": 0,
+        "summary": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (10000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (1 KB), GET request size (1 KB)"
+      },
+      {
+        "code": "s3ObjectLambda",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 4.9,
+        "upfront": 0,
+        "summary": "GET requests from S3 (10000), Duration that the Lambda function is set to execute per request (in ms) (100), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (100 MB)"
+      },
+      {
+        "code": "medicalIcd10CmOntologyLinkingApi",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.25,
+        "upfront": 0,
+        "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (500)"
+      },
+      {
+        "code": "medicalNamedEntityAndRelationshipExtractionNeReApi",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 5,
+        "upfront": 0,
+        "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (500)"
+      },
+      {
+        "code": "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.7,
+        "upfront": 0,
+        "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (500)"
+      },
+      {
+        "code": "medicalRxNormOntologyLinkingApi",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.13,
+        "upfront": 0,
+        "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (500)"
+      },
+      {
+        "code": "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 3.75,
+        "upfront": 0,
+        "summary": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (500)"
+      },
+      {
+        "code": "snowballEdgeStorageOptimizedDataTransferOnly",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 303,
+        "summary": "Device type (Snowball Edge Storage Optimized Data Transfer Only), Number of days device is required (10), Number of devices (1), Export storage amount (100 GB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "s3Files",
+        "monthly": 9.23,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3ExpressOneZone",
+        "monthly": 11.01,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3ObjectLambda",
+        "monthly": 4.9,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "medicalIcd10CmOntologyLinkingApi",
+        "monthly": 0.25,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "medicalNamedEntityAndRelationshipExtractionNeReApi",
+        "monthly": 5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi",
+        "monthly": 0.7,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "medicalRxNormOntologyLinkingApi",
+        "monthly": 0.13,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi",
+        "monthly": 3.75,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "snowballEdgeStorageOptimizedDataTransferOnly",
+        "monthly": 0,
+        "upfront": 303
+      }
+    ],
+    "totalCost": {
+      "monthly": 34.97,
+      "upfront": 303
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=2001d7fb72176ca56a2ffdb61902f44c9686c291",
+    "title": "axi-e2e Prep B 07",
+    "monthly": "34.97 USD",
+    "upfront": "303.00 USD",
+    "annual": "722.64 USD",
+    "monthlyValue": 34.97,
+    "upfrontValue": 303,
+    "annualValue": 722.64,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "2001d7fb72176ca56a2ffdb61902f44c9686c291",
+    "services": [
+      {
+        "name": "S3 Files",
+        "upfront": "0.00 USD",
+        "monthly": "9.23 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Your S3 bucket (or prefix) size (1000 GB), % of bucket read (total read throughput) (0.1), % objects read smaller than 128 KiB (0.2), Total Write Throughput in month (10 GB)",
+        "status": null
+      },
+      {
+        "name": "S3 Express One Zone",
+        "upfront": "0.00 USD",
+        "monthly": "11.01 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (10000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (1 KB), GET request size (1 KB)",
+        "status": null
+      },
+      {
+        "name": "S3 Object Lambda",
+        "upfront": "0.00 USD",
+        "monthly": "4.90 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "GET requests from S3 (10000), Duration that the Lambda function is set to execute per request (in ms) (100), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (100 MB)",
+        "status": null
+      },
+      {
+        "name": "Medical ICD-10-CM Ontology Linking API",
+        "upfront": "0.00 USD",
+        "monthly": "0.25 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (500)",
+        "status": null
+      },
+      {
+        "name": "Medical Named Entity and Relationship Extraction (NERe) API",
+        "upfront": "0.00 USD",
+        "monthly": "5.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (500)",
+        "status": null
+      },
+      {
+        "name": "Medical Protected Health Information Data Extraction and Identification (PHId) API",
+        "upfront": "0.00 USD",
+        "monthly": "0.70 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (500)",
+        "status": null
+      },
+      {
+        "name": "Medical RxNORM Ontology Linking API",
+        "upfront": "0.00 USD",
+        "monthly": "0.13 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (500)",
+        "status": null
+      },
+      {
+        "name": "Medical Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) API",
+        "upfront": "0.00 USD",
+        "monthly": "3.75 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (500)",
+        "status": null
+      },
+      {
+        "name": "Snowball Edge Storage Optimized Data Transfer Only",
+        "upfront": "303.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Device type (Snowball Edge Storage Optimized Data Transfer Only), Number of days device is required (10), Number of devices (1), Export storage amount (100 GB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:57:32.129Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=2001d7fb72176ca56a2ffdb61902f44c9686c291",
+    "savedKey": "2001d7fb72176ca56a2ffdb61902f44c9686c291",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=2001d7fb72176ca56a2ffdb61902f44c9686c291",
+      "title": "axi-e2e Prep B 07",
+      "monthly": "34.97 USD",
+      "upfront": "303.00 USD",
+      "annual": "722.64 USD",
+      "monthlyValue": 34.97,
+      "upfrontValue": 303,
+      "annualValue": 722.64,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 34.97,
+      "loadedEstimateId": "2001d7fb72176ca56a2ffdb61902f44c9686c291",
+      "services": [
+        {
+          "name": "S3 Files",
+          "upfront": "0.00 USD",
+          "monthly": "9.23 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Your S3 bucket (or prefix) size (1000 GB), % of bucket read (total read throughput) (0.1), % objects read smaller than 128 KiB (0.2), Total Write Throughput in month (10 GB)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Express One Zone",
+          "upfront": "0.00 USD",
+          "monthly": "11.01 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (10000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (1 KB), GET request size (1 KB)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Object Lambda",
+          "upfront": "0.00 USD",
+          "monthly": "4.90 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "GET requests from S3 (10000), Duration that the Lambda function is set to execute per request (in ms) (100), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (100 MB)",
+          "status": "-"
+        },
+        {
+          "name": "Medical ICD-10-CM Ontology Linking API",
+          "upfront": "0.00 USD",
+          "monthly": "0.25 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (500)",
+          "status": "-"
+        },
+        {
+          "name": "Medical Named Entity and Relationship Extraction (NERe) API",
+          "upfront": "0.00 USD",
+          "monthly": "5.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (500)",
+          "status": "-"
+        },
+        {
+          "name": "Medical Protected Health Information Data Extraction and Identification (PHId) API",
+          "upfront": "0.00 USD",
+          "monthly": "0.70 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (500)",
+          "status": "-"
+        },
+        {
+          "name": "Medical RxNORM Ontology Linking API",
+          "upfront": "0.00 USD",
+          "monthly": "0.13 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (500)",
+          "status": "-"
+        },
+        {
+          "name": "Medical Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) API",
+          "upfront": "0.00 USD",
+          "monthly": "3.75 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (500)",
+          "status": "-"
+        },
+        {
+          "name": "Snowball Edge Storage Optimized Data Transfer Only",
+          "upfront": "303.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Device type (Snowball Edge Storage Optimized Data Transfer Only), Number of days device is required (10), Number of devices (1), Export storage amount (100 GB)",
+          "status": "Cost updated"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:57:33.646Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 34.97,
+      "serviceRowsMonthly": 34.97,
+      "stateTotalMonthly": 34.97,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep B 07",
+    "monthly": 34.97,
+    "upfront": 303,
+    "annual": 722.64,
+    "services": [
+      {
+        "name": "S3 Files",
+        "monthly": 9.23,
+        "region": "US East (Ohio)",
+        "configSummary": "Your S3 bucket (or prefix) size (1000 GB), % of bucket read (total read throughput) (0.1), % objects read smaller than 128 KiB (0.2), Total Write Throughput in month (10 GB)"
+      },
+      {
+        "name": "S3 Express One Zone",
+        "monthly": 11.01,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (10000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (1 KB), GET request size (1 KB)"
+      },
+      {
+        "name": "S3 Object Lambda",
+        "monthly": 4.9,
+        "region": "US East (Ohio)",
+        "configSummary": "GET requests from S3 (10000), Duration that the Lambda function is set to execute per request (in ms) (100), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (100 MB)"
+      },
+      {
+        "name": "Medical ICD-10-CM Ontology Linking API",
+        "monthly": 0.25,
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (500)"
+      },
+      {
+        "name": "Medical Named Entity and Relationship Extraction (NERe) API",
+        "monthly": 5,
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (500)"
+      },
+      {
+        "name": "Medical Protected Health Information Data Extraction and Identification (PHId) API",
+        "monthly": 0.7,
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (500)"
+      },
+      {
+        "name": "Medical RxNORM Ontology Linking API",
+        "monthly": 0.13,
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (500)"
+      },
+      {
+        "name": "Medical Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) API",
+        "monthly": 3.75,
+        "region": "US East (Ohio)",
+        "configSummary": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (500)"
+      },
+      {
+        "name": "Snowball Edge Storage Optimized Data Transfer Only",
+        "monthly": 0,
+        "upfront": 303,
+        "region": "US East (Ohio)",
+        "configSummary": "Device type (Snowball Edge Storage Optimized Data Transfer Only), Number of days device is required (10), Number of devices (1), Export storage amount (100 GB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

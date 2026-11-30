@@ -1,0 +1,26 @@
+# AWS Elemental MediaConvert output pricing at 1,000 minutes per month on the
+# Basic and Professional tiers. The Basic tier used to fail because the hidden
+# Professional add-on dropdowns were deleted from state and their pricingComboV2
+# components still demanded a label.
+name: axi-e2e W11 MediaConvert tiers
+currency: USD
+locale: en_US
+services:
+  - code: outputConfiguration1
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Video Codec: AVC
+        Tier: Basic
+      outputUsageBasic:
+        value: 1000
+        unit: min
+  - code: outputConfiguration1
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Video Codec: AVC
+        Tier: Professional
+      outputUsagePro:
+        value: 1000
+        unit: min

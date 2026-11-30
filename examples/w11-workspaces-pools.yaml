@@ -1,0 +1,53 @@
+# The four served WorkSpaces children in one estimate, including WorkSpaces
+# Pools. Pools has no us-east-2 price map, so it stays in us-east-1 while the
+# Personal, Core Bundles, and Core Managed Instances rows keep the us-east-2
+# values from the existing utilization receipt. Live editor recompute:
+#   Personal Monthly 33.00; Personal Hourly 55.25; Core 29.00;
+#   Managed Instances 2,180.33; Pools (100 users, 5 days x 8 hours) 1,767.50.
+name: axi-e2e W11 WorkSpaces pools
+currency: USD
+locale: en_US
+services:
+  - code: amazonWorkspaces
+    region: us-east-2
+    template: workspaces
+    set:
+      columnFormIPM:
+        Operating System: Windows
+        Number of WorkSpaces: "1"
+  - code: amazonWorkspaces
+    region: us-east-2
+    template: workspaces
+    set:
+      columnFormIPM:
+        Operating System: Windows
+        Number of WorkSpaces: "1"
+        Running Mode:
+          unit: "160"
+          selectedId: Hourly
+  - code: workSpacesCore
+    region: us-east-2
+    template: workspaces
+    set:
+      columnFormIPM:
+        Operating System: WorkSpaces Core Windows
+        Number of WorkSpaces: "1"
+  - code: workSpacesInstances
+    region: us-east-2
+    template: workspacesInstances
+    set:
+      columnFormIPM:
+        EC2PlatformType: Windows
+        Number of instances: "1"
+  - code: workSpacesPools
+    region: us-east-1
+    set:
+      Pools_numberOfUsers: 100
+      Pools_numberOfWorkingHours: 8
+      percentBuffer: 10
+      daysInWD: 5
+      PoolsFleet_utilization1: 8
+      baselineUsersPerHourWD: 10
+      peakUsersPerHourWD: 100
+      daysInWE: 0
+      PoolsFleet_utilization2: 0

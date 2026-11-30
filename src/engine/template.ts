@@ -98,9 +98,24 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
     const cardVisible = evaluateDisplayIf(card.displayIf, exprContext(runtime, prices));
     if (cardVisible) runtime.cards.push(card.title ?? template.id);
 
+    // Live rehydrates every input (including the values a column form exports)
+    // before it evaluates any `displayIf`, so an input gated on an export such
+    // as MediaLive's "Active hours (On Demand)" is visible even when the form
+    // is declared later in the card. Pre-evaluate inputs in dependency order
+    // (everything that does not read a form export, then the form's dependents)
+    // and apply their saved values and summaries in definition order below.
+    const precomputed = cardVisible
+      ? precomputeInputs(inputs, runtime, card, context, pricingContext)
+      : new Map<string, ReturnType<typeof evaluateInput>>();
+
     for (const component of [...inputs, ...maths]) {
       if (!cardVisible) {
         setHidden(runtime, component);
+        continue;
+      }
+      const reused = precomputed.get(component.id);
+      if (reused) {
+        applyInputResult(runtime, component, reused);
         continue;
       }
       if (!evaluateDisplayIf(component["displayIf"], exprContext(runtime, prices))) {
@@ -146,8 +161,145 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** Inputs that produce a value; display-only subtypes are evaluated in place. */
+function isRealInput(component: Component): boolean {
+  return (
+    component.type === "input" &&
+    !DISPLAY_ONLY_SUBTYPES.has(component.subType ?? "") &&
+    component.subType !== "columnFormIPM"
+  );
+}
+
+function isColumnForm(component: Component): boolean {
+  return component.type === "input" && component.subType === "columnFormIPM";
+}
+
+function referencedIds(expr: unknown, into: Set<string>): void {
+  if (!expr || typeof expr !== "object") return;
+  if (Array.isArray(expr)) {
+    for (const item of expr) referencedIds(item, into);
+    return;
+  }
+  const record = expr as Record<string, unknown>;
+  for (const [key, value] of Object.entries(record)) {
+    if (key === "checkboxChecked" || key === "checkboxNotChecked") {
+      if (typeof value === "string") into.add(value);
+      continue;
+    }
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        if (item && typeof item === "object") {
+          const operand = item as Record<string, unknown>;
+          if (typeof operand["id"] === "string" && operand["type"] === "component") {
+            into.add(operand["id"]);
+          }
+          if (typeof operand["variableId"] === "string") {
+            into.add(operand["variableId"]);
+          }
+        }
+        referencedIds(item, into);
+      }
+      continue;
+    }
+    referencedIds(value, into);
+  }
+}
+
+/** Values a column form exports under another component id. */
+function columnFormExportIds(inputs: Component[]): Set<string> {
+  const ids = new Set<string>();
+  for (const component of inputs) {
+    if (!isColumnForm(component)) continue;
+    const rows = Array.isArray(component["row"]) ? (component["row"] as Array<Record<string, unknown>>) : [];
+    for (const row of rows) {
+      if (typeof row["exportValueAs"] === "string") ids.add(row["exportValueAs"] as string);
+    }
+    const calculationId = component["calculationId"];
+    if (calculationId && typeof calculationId === "object") {
+      for (const value of Object.values(calculationId)) {
+        if (typeof value === "string") ids.add(value);
+      }
+    }
+  }
+  return ids;
+}
+
+function readsColumnFormExport(component: Component, exports: Set<string>): boolean {
+  if (exports.size === 0) return false;
+  const ids = new Set<string>();
+  referencedIds(component["displayIf"], ids);
+  return [...ids].some((id) => exports.has(id));
+}
+
+/**
+ * Evaluate a card's inputs in live dependency order without committing their
+ * saved values or summaries. Live has every input value in state before it
+ * evaluates `displayIf`, including the values a column form exports, so an
+ * input gated on `formExport === "On Demand"` must not be hidden merely because
+ * the form is declared after it.
+ */
+function precomputeInputs(
+  inputs: Component[],
+  runtime: Runtime,
+  card: Card,
+  context: TemplateContext,
+  pricingContext: PricingContext
+): Map<string, ReturnType<typeof evaluateInput>> {
+  const exports = columnFormExportIds(inputs);
+  const precomputed = new Map<string, ReturnType<typeof evaluateInput>>();
+  const ordered = [
+    ...inputs.filter((component) => !readsColumnFormExport(component, exports)),
+    ...inputs.filter((component) => readsColumnFormExport(component, exports)),
+  ];
+  for (const component of ordered) {
+    if (!isRealInput(component) && !isColumnForm(component)) continue;
+    if (!evaluateDisplayIf(component["displayIf"], exprContext(runtime, pricingContext.prices))) {
+      continue;
+    }
+    const result = evaluateInput(component, {
+      serviceCode: context.definition.serviceCode,
+      templateId: context.template.id,
+      overrides: context.overrides,
+      regionName: context.regionName,
+      prices: context.prices,
+      regionNameByCode: context.regionNameByCode,
+      regionCodeByName: context.regionCodeByName,
+      columnForms: context.columnForms,
+    });
+    precomputed.set(component.id, result);
+    runtime.values.set(component.id, result.value);
+    for (const [id, value] of Object.entries(result.extraValues ?? {})) {
+      runtime.values.set(id, value);
+    }
+  }
+  return precomputed;
+}
+
+function applyInputResult(
+  runtime: Runtime,
+  component: Component,
+  result: ReturnType<typeof evaluateInput>
+): void {
+  runtime.values.set(component.id, result.value);
+  for (const [id, value] of Object.entries(result.extraValues ?? {})) {
+    runtime.values.set(id, value);
+  }
+  if (result.saved) runtime.saved[component.id] = result.saved;
+  if (result.configSummary) runtime.summary.push(result.configSummary);
+}
+
+/**
+ * A component hidden by `displayIf` is absent from the live state, not zero:
+ * a later maths component whose required operand is missing is suppressed
+ * instead of computing with 0. Hidden maths and variables are explicitly set to
+ * 0, which is what the live calculator loop does for them.
+ */
 function setHidden(runtime: Runtime, component: Component): void {
-  runtime.values.set(component.id, 0);
+  if (component.type === "maths" || component.type === "variable") {
+    runtime.values.set(component.id, 0);
+  } else {
+    runtime.values.delete(component.id);
+  }
 }
 
 function evaluateComponent(
@@ -324,20 +476,23 @@ function evaluatePricingComponent(
       return;
     }
     case "concatenate": {
+      // Live's concatenate component pushes each constant and each string
+      // operand that exists and joins with an empty separator; an operand that
+      // is absent from state (a dropdown hidden on the current tier) is simply
+      // skipped. Throwing here made MediaConvert's Basic tier fail on the
+      // hidden Professional add-on meters.
       const operands = (component["operands"] as Array<Record<string, unknown>> | undefined) ?? [];
-      const parts = operands.map((operand) => {
-        if (typeof operand["constant"] === "string") return String(operand["constant"]);
+      const parts: string[] = [];
+      for (const operand of operands) {
+        if (operand["constant"] !== undefined && operand["constant"] !== null) {
+          parts.push(String(operand["constant"]));
+          continue;
+        }
         const id = String(operand["variableId"] ?? "");
         const value = runtime.values.get(id);
-        if (value === undefined || value === null || value === "") {
-          throw new EngineError(
-            `concatenate "${component.id}" needs component "${id}"`,
-            "MISSING_INPUT",
-            { componentId: component.id, referencedId: id }
-          );
-        }
-        return String(value);
-      });
+        if (value === undefined || value === null) continue;
+        if (typeof value !== "object") parts.push(String(value));
+      }
       runtime.values.set(component.id, parts.join(""));
       return;
     }
@@ -347,11 +502,12 @@ function evaluatePricingComponent(
       const variableId = first ? String(first["variableId"] ?? "") : "";
       const label = variableId ? runtime.values.get(variableId) : undefined;
       if (typeof label !== "string" || label === "") {
-        throw new EngineError(
-          `pricingComboV2 "${component.id}" needs component "${variableId}" to select a meter`,
-          "MISSING_INPUT",
-          { componentId: component.id, referencedId: variableId }
-        );
+        // Live reads the referenced label out of state and falls back to 0
+        // when it is absent (`y.hasOwnProperty(a) ? ... : 0`). A dropdown
+        // hidden on the current tier (MediaConvert's Professional add-ons on
+        // Basic) is deleted from state, so its price component bills 0.
+        runtime.values.set(component.id, 0);
+        return;
       }
       const magic = magicPrice(label);
       if (magic !== undefined) {

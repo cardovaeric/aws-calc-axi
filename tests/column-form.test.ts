@@ -394,7 +394,11 @@ test("disableCalculation exposes rates without adding a subtotal", () => {
   assert.equal(result.extraValues["hourly_rate"], 0.255);
 });
 
-test("utilization rows are allowed and do not break pricing", () => {
+test("a utilization row without a selector id prices but does not export hours", () => {
+  // Live re-exports a row value only when it has a selector id to save under
+  // (`h[e.selectorId]`). RDS for SQL Server's utilization row has none, so its
+  // `utilizationOut` is absent after a save/reopen and the proxy and Database
+  // Insights maths that require it recompute to 0.
   const component: ColumnFormComponent = {
     ...DAX,
     row: [
@@ -403,6 +407,26 @@ test("utilization rows are allowed and do not break pricing", () => {
         label: "Utilization (On-Demand only)",
         type: "utilization",
         selectorId: "",
+        exportValueAs: "utilizationOut",
+      },
+    ],
+  };
+  const result = evaluateColumnForm(component, DAX_DATA, [{ "Instance Type": "r5.large" }]);
+  assert.equal(result.monthly, 558.45);
+  assert.equal(result.extraValues["utilizationOut"], undefined);
+});
+
+test("a utilization row with a selector id exports its hours", () => {
+  // EMR and WorkSpaces declare a selector id on the utilization row, so the
+  // saved row carries it and the value survives rehydration.
+  const component: ColumnFormComponent = {
+    ...DAX,
+    row: [
+      ...DAX.row,
+      {
+        label: "Utilization",
+        type: "utilization",
+        selectorId: "Utilization",
         exportValueAs: "utilizationOut",
       },
     ],

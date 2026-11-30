@@ -128,7 +128,7 @@ Upfront quantity 2 -> `totalMonthlyCost "204.98"`, `unitMonthlyCost "102.49"`,
 
 ### Tests
 
-`tests/windows-workloads.test.ts`, 30 tests: the tenancy matrix, the
+`tests/windows-workloads.test.ts`, 45 tests: the tenancy matrix, the
 radio defaults, the override contradictions that fail closed, `_o` and module
 330, the instance maths (reserved / on-demand / all-upfront / missing plan), the
 optimize-vCPU options, the recommendation filter (filtered prefixes, AMD,
@@ -136,13 +136,18 @@ arm64, comma-memory parse, tie order, savings-plan on-demand comparison), the
 storage groupings and each EBS branch (gp3 free tier, io1, io2 three tiers,
 gp2/st1, quantity, missing price), the SQL core deduction, the card expansion,
 and two template evaluations that assert the exact subtotals and saved shapes.
-`npm test` is 270/270, `npm run typecheck` and `npm run lint` are clean.
+On top of that, one proof per allowlisted subtype through `evaluateInput` or a
+full template evaluation, the five refused subtypes' fail-closed errors, and a
+tracker guard that asserts this row's numbers, class and `missing_subtypes`.
+`npm test` is 286/286, `npm run typecheck` and `npm run lint` are clean.
 
 ## Surface
 
-The tracker still reads **17/48 = 35.4%** because `scripts/coverage.ts` owns the
-addlist and this branch does not edit it. The evidence supports adding 19 of the
-24 subtypes (26 of the 31 instances):
+The 19 subtypes below are allowlisted in `scripts/coverage.ts` (landed with the
+follow-up), each with a handler-level proof in
+`tests/windows-workloads.test.ts`; the row reads **43/48 = 89.6%**,
+`blocked:subtype`, with exactly the five dedicated-host instances left. The
+allowlist is additive by nature, so the proof matters more than the listing:
 
 ```
 conditionalCheckboxes, workloadsConditionalComponent, workloadDropdown,
@@ -153,11 +158,12 @@ storageCostSummary, instanceCostSummaryTable, storageCostSummaryTable,
 sqlLicenseSummary, instanceRecommendation, workloadsInstanceSearch
 ```
 
-That is **43/48 = 89.6%**. The remaining 5 instances
+The five instances that stay listed
 (`dedicatedHostsReviewTable`, `dedicatedHostsCostTable`, `dedicatedHostsMath`,
-`sqlSummary`, `windowsSummary`) are on the dedicated-host cards and cannot be
-reached by a successful evaluation until the recommendation job is
-reproducible, so they should stay out of the addlist.
+`sqlSummary`, `windowsSummary`) are the dedicated-host cards. They cannot be
+reached by a successful evaluation until the recommendation job is reproducible,
+so they stay out of the addlist and the tracker's action names that wall
+(`analysis/FINDINGS.md` section 21, `docs/DECISIONS.md` D-036).
 
 ## Still failing closed (and why)
 
@@ -168,9 +174,10 @@ reproducible, so they should stay out of the addlist.
   `listDedicatedHostJobRecommendations`, `Sa` 740000). The bin-packing and
   licence-grouping algorithm is server-side and not in the bundle, so the engine
   raises an `UNSUPPORTED_COMPONENT` error naming the job instead of inventing a
-  host layout. The deterministic parts behind it (`dedicatedHostsMath` summing
-  the cost rows, the two licence summaries) are implemented for the day that
-  output is available.
+  host layout. `dedicatedHostsMath` keeps its cost-row summation as a tested
+  helper (`sumDedicatedHostCosts`) but refuses to run without the job's table,
+  and `sqlSummary`/`windowsSummary` now fail closed rather than reporting zeros:
+  with no job there is no licence mapping to summarise.
 - **Savings plans.** Live asks the price API for `pricingModel:
   ["OnDemand","Reserved"]` only (707166) and its savings-plan top-up path
   (`.../compute-instance-savings-plan-ec2-calc/<instance>/...`, 709900) answers

@@ -1,0 +1,17 @@
+{
+  "manifest": {
+    "serviceId": "applicationmigrationsvc",
+    "currencyCode": "USD",
+    "source": "applicationmigrationsvc"
+  },
+  "sets": {},
+  "regions": {
+    "US East (Ohio)": {
+      "Normal Server Migration": {
+        "rateCode": "5SSV226HCMEBP5JA.JRTCKXETXF.6YS6EN2CT7",
+        "price": "0.0420000000",
+        "RegionlessRateCode": "ZVfk6aXZK68PSnDCO4kjL6gHbHN9YX7vkhK7-rwblF8"
+      }
+    }
+  }
+}

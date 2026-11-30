@@ -327,17 +327,23 @@ function applyInputResult(
 }
 
 /**
- * A component hidden by `displayIf` is absent from the live state, not zero:
- * a later maths component whose required operand is missing is suppressed
- * instead of computing with 0. Hidden maths and variables are explicitly set to
- * 0, which is what the live calculator loop does for them.
+ * A component hidden by `displayIf` is absent from the live state, not zero.
+ *
+ * Live deletes a hidden input from state (`displayIfWrapper`, `analysis/bundle.js`
+ * 2011241) and its basicMaths container collects operands only when the
+ * component has a value and `displayState !== false` (2017750). A hidden
+ * component therefore never satisfies a required maths operand, whether it was
+ * deleted or merely marked hidden: the subtraction returns 0 (2440852)
+ * instead of subtracting 0.
+ *
+ * MGN is why this matters. Its free allowance is `freeHours = servers x 2,160`,
+ * gated on `hours per server > 2,160`, and it is the required subtrahend of
+ * `remainingHours = serviceUsage - freeHours`. Zeroing the hidden allowance
+ * billed `serviceUsage x rate` inside the free period; removing it suppresses
+ * the subtraction, exactly as live does.
  */
 function setHidden(runtime: Runtime, component: Component): void {
-  if (component.type === "maths" || component.type === "variable") {
-    runtime.values.set(component.id, 0);
-  } else {
-    runtime.values.delete(component.id);
-  }
+  runtime.values.delete(component.id);
 }
 
 function evaluateComponent(

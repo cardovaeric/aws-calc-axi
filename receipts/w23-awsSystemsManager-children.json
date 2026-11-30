@@ -1,0 +1,386 @@
+{
+  "estimate": "axi-e2e w23-awsSystemsManager-children",
+  "specHash": "803f60ac4b40cd70",
+  "payloadHash": "3ebbd602f5e402cc",
+  "url": "https://calculator.aws/#/estimate?id=31617a6bec5410b13503b53538596b10351922f5",
+  "savedKey": "31617a6bec5410b13503b53538596b10351922f5",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:29.162Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 16919.41,
+    "upfront": 0,
+    "total12m": 203032.92,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsSystemsManagerOpsCenter",
+        "template": "smOpsCenter",
+        "region": "us-east-2",
+        "monthly": 6.87,
+        "upfront": 0,
+        "summary": "Frequency of OpsItems (operational work items) (1000 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (100000 per month)"
+      },
+      {
+        "code": "awsAppConfig",
+        "template": "smAppConfig",
+        "region": "us-east-2",
+        "monthly": 14600,
+        "upfront": 0,
+        "summary": "Targets (100), Application configurations (10), Frequency of configuration requests (1000 per minute), Frequency of configurations received (10 per hour)"
+      },
+      {
+        "code": "awsSystemsManagerParameterStore",
+        "template": "paramStoreThrouhputStandard",
+        "region": "us-east-2",
+        "monthly": 2190.51,
+        "upfront": 0,
+        "summary": "Standard parameters (100), Advanced parameters (10), Frequency of API interactions per parameter (1000 per minute)"
+      },
+      {
+        "code": "awsSystemsManagerOnPremisesInstanceManagement",
+        "template": "smOnPremStandard",
+        "region": "us-east-2",
+        "monthly": 2,
+        "upfront": 0,
+        "summary": ""
+      },
+      {
+        "code": "awsSystemsManagerDistributor",
+        "template": "smDistributor",
+        "region": "us-east-2",
+        "monthly": 9.59,
+        "upfront": 0,
+        "summary": "Non-AWS/third-party software packages stored (100), Average size of non-AWS/third-party software packages (10 MB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per day), Frequency of out of region or on-premises installs (10 per month)"
+      },
+      {
+        "code": "awsSystemsManagerAutomation",
+        "template": "smAutomation",
+        "region": "us-east-2",
+        "monthly": 104.17,
+        "upfront": 0,
+        "summary": "Frequency of steps (5000 per day), aws:executeScript steps (100), Playbook attachments stored (10), Average size of playbook attachments (100 KB)"
+      },
+      {
+        "code": "justInTimeNodeAccess",
+        "template": "smJustInTimeNodeAccess",
+        "region": "us-east-2",
+        "monthly": 1.37,
+        "upfront": 0,
+        "summary": "Number of System Manager managed node hours (100)"
+      },
+      {
+        "code": "awsSystemsManagerIncidentManager",
+        "template": "smIncidentManager",
+        "region": "us-east-2",
+        "monthly": 4.9,
+        "upfront": 0,
+        "summary": "Response plans (5), Hours per response plan (100 per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsSystemsManagerOpsCenter",
+        "monthly": 6.87,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsAppConfig",
+        "monthly": 14600,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsSystemsManagerParameterStore",
+        "monthly": 2190.51,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsSystemsManagerOnPremisesInstanceManagement",
+        "monthly": 2,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsSystemsManagerDistributor",
+        "monthly": 9.59,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsSystemsManagerAutomation",
+        "monthly": 104.17,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "justInTimeNodeAccess",
+        "monthly": 1.37,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsSystemsManagerIncidentManager",
+        "monthly": 4.9,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 16919.41,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=31617a6bec5410b13503b53538596b10351922f5",
+    "title": "axi-e2e w23-awsSystemsManager-children",
+    "monthly": "16,919.41 USD",
+    "upfront": "0.00 USD",
+    "annual": "203,032.92 USD",
+    "monthlyValue": 16919.41,
+    "upfrontValue": 0,
+    "annualValue": 203032.92,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "31617a6bec5410b13503b53538596b10351922f5",
+    "services": [
+      {
+        "name": "OpsCenter",
+        "upfront": "0.00 USD",
+        "monthly": "6.87 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Frequency of OpsItems (operational work items) (1000 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (100000 per month)",
+        "status": null
+      },
+      {
+        "name": "AWS AppConfig",
+        "upfront": "0.00 USD",
+        "monthly": "14,600.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Targets (100), Application configurations (10), Frequency of configuration requests (1000 per minute), Frequency of configurations received (10 per hour)",
+        "status": null
+      },
+      {
+        "name": "Parameter Store",
+        "upfront": "0.00 USD",
+        "monthly": "2,190.51 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Standard parameters (100), Advanced parameters (10), Frequency of API interactions per parameter (1000 per minute)",
+        "status": null
+      },
+      {
+        "name": "On-Premises Instance Management",
+        "upfront": "0.00 USD",
+        "monthly": "2.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "-",
+        "status": null
+      },
+      {
+        "name": "Distributor",
+        "upfront": "0.00 USD",
+        "monthly": "9.59 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Non-AWS/third-party software packages stored (100), Average size of non-AWS/third-party software packages (10 MB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per day), Frequency of out of region or on-premises installs (10 per month)",
+        "status": null
+      },
+      {
+        "name": "Automation",
+        "upfront": "0.00 USD",
+        "monthly": "104.17 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Frequency of steps (5000 per day), aws:executeScript steps (100), Playbook attachments stored (10), Average size of playbook attachments (100 KB)",
+        "status": null
+      },
+      {
+        "name": "Just-in-time node access",
+        "upfront": "0.00 USD",
+        "monthly": "1.37 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of System Manager managed node hours (100)",
+        "status": null
+      },
+      {
+        "name": "Incident Manager",
+        "upfront": "0.00 USD",
+        "monthly": "4.90 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Response plans (5), Hours per response plan (100 per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:31.566Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=31617a6bec5410b13503b53538596b10351922f5",
+    "savedKey": "31617a6bec5410b13503b53538596b10351922f5",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=31617a6bec5410b13503b53538596b10351922f5",
+      "title": "axi-e2e w23-awsSystemsManager-children",
+      "monthly": "16,919.41 USD",
+      "upfront": "0.00 USD",
+      "annual": "203,032.92 USD",
+      "monthlyValue": 16919.41,
+      "upfrontValue": 0,
+      "annualValue": 203032.92,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 16919.41,
+      "loadedEstimateId": "31617a6bec5410b13503b53538596b10351922f5",
+      "services": [
+        {
+          "name": "OpsCenter",
+          "upfront": "0.00 USD",
+          "monthly": "6.87 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Frequency of OpsItems (operational work items) (1000 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (100000 per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS AppConfig",
+          "upfront": "0.00 USD",
+          "monthly": "14,600.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Targets (100), Application configurations (10), Frequency of configuration requests (1000 per minute), Frequency of configurations received (10 per hour)",
+          "status": "-"
+        },
+        {
+          "name": "Parameter Store",
+          "upfront": "0.00 USD",
+          "monthly": "2,190.51 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Standard parameters (100), Advanced parameters (10), Frequency of API interactions per parameter (1000 per minute)",
+          "status": "-"
+        },
+        {
+          "name": "On-Premises Instance Management",
+          "upfront": "0.00 USD",
+          "monthly": "2.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "-"
+        },
+        {
+          "name": "Distributor",
+          "upfront": "0.00 USD",
+          "monthly": "9.59 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Non-AWS/third-party software packages stored (100), Average size of non-AWS/third-party software packages (10 MB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per day), Frequency of out of region or on-premises installs (10 per month)",
+          "status": "-"
+        },
+        {
+          "name": "Automation",
+          "upfront": "0.00 USD",
+          "monthly": "104.17 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Frequency of steps (5000 per day), aws:executeScript steps (100), Playbook attachments stored (10), Average size of playbook attachments (100 KB)",
+          "status": "-"
+        },
+        {
+          "name": "Just-in-time node access",
+          "upfront": "0.00 USD",
+          "monthly": "1.37 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of System Manager managed node hours (100)",
+          "status": "-"
+        },
+        {
+          "name": "Incident Manager",
+          "upfront": "0.00 USD",
+          "monthly": "4.90 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Response plans (5), Hours per response plan (100 per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:32.755Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 16919.41,
+      "serviceRowsMonthly": 16919.41,
+      "stateTotalMonthly": 16919.41,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e w23-awsSystemsManager-children",
+    "monthly": 16919.41,
+    "upfront": 0,
+    "annual": 203032.92,
+    "services": [
+      {
+        "name": "OpsCenter",
+        "monthly": 6.87,
+        "region": "US East (Ohio)",
+        "configSummary": "Frequency of OpsItems (operational work items) (1000 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (100000 per month)"
+      },
+      {
+        "name": "AWS AppConfig",
+        "monthly": 14600,
+        "region": "US East (Ohio)",
+        "configSummary": "Targets (100), Application configurations (10), Frequency of configuration requests (1000 per minute), Frequency of configurations received (10 per hour)"
+      },
+      {
+        "name": "Parameter Store",
+        "monthly": 2190.51,
+        "region": "US East (Ohio)",
+        "configSummary": "Standard parameters (100), Advanced parameters (10), Frequency of API interactions per parameter (1000 per minute)"
+      },
+      {
+        "name": "On-Premises Instance Management",
+        "monthly": 2,
+        "region": "US East (Ohio)"
+      },
+      {
+        "name": "Distributor",
+        "monthly": 9.59,
+        "region": "US East (Ohio)",
+        "configSummary": "Non-AWS/third-party software packages stored (100), Average size of non-AWS/third-party software packages (10 MB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per day), Frequency of out of region or on-premises installs (10 per month)"
+      },
+      {
+        "name": "Automation",
+        "monthly": 104.17,
+        "region": "US East (Ohio)",
+        "configSummary": "Frequency of steps (5000 per day), aws:executeScript steps (100), Playbook attachments stored (10), Average size of playbook attachments (100 KB)"
+      },
+      {
+        "name": "Just-in-time node access",
+        "monthly": 1.37,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of System Manager managed node hours (100)"
+      },
+      {
+        "name": "Incident Manager",
+        "monthly": 4.9,
+        "region": "US East (Ohio)",
+        "configSummary": "Response plans (5), Hours per response plan (100 per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

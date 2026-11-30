@@ -94,7 +94,7 @@ test("ec2Enhancement prices dedicated-host tenancy from dedicatedhost-calc", asy
     hostOverrides({
       family: "c5",
       instances: 2,
-      strategy: { selectedOption: "on-demand", term: "1 year", utilizationUnit: "Hours/Week" },
+      strategy: { selectedOption: "on-demand", term: "1 year" },
     })
   );
   assert.ok(ec2, "the host template has an ec2PriceFetcher");
@@ -111,7 +111,7 @@ test("two c5 hosts on demand price the host half of live's 5,402.20 row", async 
     hostOverrides({
       family: "c5",
       instances: 2,
-      strategy: { selectedOption: "on-demand", term: "1 year", utilizationUnit: "Hours/Week" },
+      strategy: { selectedOption: "on-demand", term: "1 year" },
     })
   );
   assert.ok(ec2);
@@ -124,7 +124,7 @@ test("two c5 hosts on demand price the host half of live's 5,402.20 row", async 
     overrides: hostOverrides({
       family: "c5",
       instances: 2,
-      strategy: { selectedOption: "on-demand", term: "1 year", utilizationUnit: "Hours/Week" },
+      strategy: { selectedOption: "on-demand", term: "1 year" },
     }),
     ...regionMaps(),
     columnForms: new Map(),
@@ -193,7 +193,7 @@ test("a host family dedicatedhost-calc does not price refuses instead of pricing
       hostOverrides({
         family: "z99",
         instances: 1,
-        strategy: { selectedOption: "on-demand", term: "1 year", utilizationUnit: "Hours/Week" },
+        strategy: { selectedOption: "on-demand", term: "1 year" },
       })
     ),
     /dedicatedhost-calc has no host shape for family "z99"/
@@ -208,7 +208,7 @@ test("an unreachable price file refuses instead of pricing the host at zero", as
       hostOverrides({
         family: "c5",
         instances: 1,
-        strategy: { selectedOption: "on-demand", term: "1 year", utilizationUnit: "Hours/Week" },
+        strategy: { selectedOption: "on-demand", term: "1 year" },
       })
     )
   );

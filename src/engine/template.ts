@@ -261,10 +261,13 @@ function precomputeInputs(
       templateId: context.template.id,
       overrides: context.overrides,
       regionName: context.regionName,
+      regionCode: context.regionCode,
       prices: context.prices,
       regionNameByCode: context.regionNameByCode,
       regionCodeByName: context.regionCodeByName,
       columnForms: context.columnForms,
+      ...(context.ec2 ? { ec2: context.ec2 } : {}),
+      get: (id) => runtime.values.get(id) as EngineValue,
     });
     precomputed.set(component.id, result);
     runtime.values.set(component.id, result.value);

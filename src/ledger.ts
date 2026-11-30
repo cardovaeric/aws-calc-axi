@@ -995,6 +995,21 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "split out of the slice C bundle because the RoutingConvert row is a Monthly display row at 650,000 units, so it gets one estimate of its own; fixture is examples/prep-c-26-location-routes.yaml",
   },
+  {
+    id: "publish2-w23-awsGlue-children-use2",
+    service: "9 awsGlue children",
+    template: "template_0, glueDataCatalog, glueDataBrew, glueCrawlers, glueOptimization",
+    region: "us-east-2",
+    fixture:
+      "all 9 served Glue children as their own rows, 10 DPUs on the Spark ETL child, 1,000 crawl minutes on the crawler child",
+    specPath: "examples/w23-awsGlue-children.yaml",
+    receiptPath: "receipts/w23-awsGlue-children.json",
+    expectedMonthlyCents: 53780,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "w23 selector child proof: every served child of the awsGlue selector carries its own row, so the parent rollup is whole; fixture is examples/w23-awsGlue-children.yaml",
+  },
 ];
 
 /**

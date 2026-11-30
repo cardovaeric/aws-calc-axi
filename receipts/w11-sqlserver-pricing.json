@@ -1,0 +1,194 @@
+{
+  "estimate": "axi-e2e W11 RDS for SQL Server pricing",
+  "specHash": "5c3ee0cc766ad22e",
+  "payloadHash": "8cce2986100b444f",
+  "url": "https://calculator.aws/#/estimate?id=8fb0785d9f9aa3d8d8b3fb1810312ec135961afa",
+  "savedKey": "8fb0785d9f9aa3d8d8b3fb1810312ec135961afa",
+  "publishedAt": "2026-11-30T04:19:29.000Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 1474.64,
+    "upfront": 0,
+    "total12m": 17695.68,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonRDSForSQLServer",
+        "template": "rdsForOracle",
+        "region": "us-east-2",
+        "monthly": 724.71,
+        "upfront": 0,
+        "summary": "Nodes (1), Instance type (db.m5.large), Deployment option (Single-AZ), License (License included), Database edition (Standard), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (100 GB)"
+      },
+      {
+        "code": "amazonRDSForSQLServer",
+        "template": "rdsForOracle",
+        "region": "us-east-2",
+        "monthly": 715.51,
+        "upfront": 0,
+        "summary": "Nodes (1), Instance type (db.m5.large), Deployment option (Single-AZ), License (License included), Database edition (Standard), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (20 GB)"
+      },
+      {
+        "code": "amazonRDSForSQLServer",
+        "template": "rdsForOracle",
+        "region": "us-east-2",
+        "monthly": 34.42,
+        "upfront": 0,
+        "summary": "Nodes (1), Instance type (db.t3.small), Deployment option (Single-AZ), License (License included), Database edition (Express), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (20 GB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonRDSForSQLServer",
+        "monthly": 724.71,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonRDSForSQLServer",
+        "monthly": 715.51,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonRDSForSQLServer",
+        "monthly": 34.42,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 1474.64,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=8fb0785d9f9aa3d8d8b3fb1810312ec135961afa",
+    "title": "axi-e2e W11 RDS for SQL Server pricing",
+    "monthly": "1,474.64 USD",
+    "upfront": "0.00 USD",
+    "annual": "17,695.68 USD",
+    "monthlyValue": 1474.64,
+    "upfrontValue": 0,
+    "annualValue": 17695.68,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "Amazon RDS for SQL server",
+        "upfront": "0.00 USD",
+        "monthly": "724.71 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance type (db.m5.large), Deployment option (Single-AZ), License (License included), Database edition (Standard), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon RDS for SQL server",
+        "upfront": "0.00 USD",
+        "monthly": "715.51 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance type (db.m5.large), Deployment option (Single-AZ), License (License included), Database edition (Standard), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (20 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon RDS for SQL server",
+        "upfront": "0.00 USD",
+        "monthly": "34.42 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance type (db.t3.small), Deployment option (Single-AZ), License (License included), Database edition (Express), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (20 GB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:19:32.532Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=8fb0785d9f9aa3d8d8b3fb1810312ec135961afa",
+    "savedKey": "8fb0785d9f9aa3d8d8b3fb1810312ec135961afa",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=8fb0785d9f9aa3d8d8b3fb1810312ec135961afa",
+      "title": "axi-e2e W11 RDS for SQL Server pricing",
+      "monthly": "1,474.64 USD",
+      "upfront": "0.00 USD",
+      "annual": "17,695.68 USD",
+      "monthlyValue": 1474.64,
+      "upfrontValue": 0,
+      "annualValue": 17695.68,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "Amazon RDS for SQL server",
+          "upfront": "0.00 USD",
+          "monthly": "724.71 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Nodes (1), Instance type (db.m5.large), Deployment option (Single-AZ), License (License included), Database edition (Standard), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon RDS for SQL server",
+          "upfront": "0.00 USD",
+          "monthly": "715.51 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Nodes (1), Instance type (db.m5.large), Deployment option (Single-AZ), License (License included), Database edition (Standard), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (20 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon RDS for SQL server",
+          "upfront": "0.00 USD",
+          "monthly": "34.42 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Nodes (1), Instance type (db.t3.small), Deployment option (Single-AZ), License (License included), Database edition (Express), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (20 GB)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:19:59.706Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W11 RDS for SQL Server pricing",
+    "monthly": 1474.64,
+    "upfront": 0,
+    "annual": 17695.68,
+    "services": [
+      {
+        "name": "Amazon RDS for SQL server",
+        "monthly": 724.71,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance type (db.m5.large), Deployment option (Single-AZ), License (License included), Database edition (Standard), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (100 GB)"
+      },
+      {
+        "name": "Amazon RDS for SQL server",
+        "monthly": 715.51,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance type (db.m5.large), Deployment option (Single-AZ), License (License included), Database edition (Standard), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (20 GB)"
+      },
+      {
+        "name": "Amazon RDS for SQL server",
+        "monthly": 34.42,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance type (db.t3.small), Deployment option (Single-AZ), License (License included), Database edition (Express), Unbundled Licensing (FALSE), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (20 GB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

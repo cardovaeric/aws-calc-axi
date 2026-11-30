@@ -1,0 +1,154 @@
+{
+  "estimate": "axi-e2e W11 MediaConvert tiers",
+  "specHash": "c00b845102d5cafe",
+  "payloadHash": "96f29f0fc472f787",
+  "url": "https://calculator.aws/#/estimate?id=b20e1c7af1d4946c397a9ab2fb67ffb4bf03717e",
+  "savedKey": "b20e1c7af1d4946c397a9ab2fb67ffb4bf03717e",
+  "publishedAt": "2026-11-30T04:20:45.319Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 78,
+    "upfront": 0,
+    "total12m": 936,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "outputConfiguration1",
+        "template": "elementalMediaConvert_Outputs",
+        "region": "us-east-2",
+        "monthly": 30,
+        "upfront": 0,
+        "summary": "Video Codec (AVC), Video Quality Setting (Single pass), Video Resolution (4K), Video Frame Rate (<=30fps), Normalization_Ratio (4), Tier (Basic), Output basic usage (1000 Minutes per month)"
+      },
+      {
+        "code": "outputConfiguration1",
+        "template": "elementalMediaConvert_Outputs",
+        "region": "us-east-2",
+        "monthly": 48,
+        "upfront": 0,
+        "summary": "Video Codec (AVC), Video Quality Setting (Single pass), Video Resolution (4K), Video Frame Rate (<=30fps), Normalization_Ratio (4), Tier (Professional), Output professional usage (1000 Minutes per month), Audio Normalization (Disabled), Dolby (Disabled), Dolby Vision (Disabled), FrameFormer (Disabled), NexGuard Watermarking (Disabled), Nielsen Watermarking (Disabled)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "outputConfiguration1",
+        "monthly": 30,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "outputConfiguration1",
+        "monthly": 48,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 78,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=b20e1c7af1d4946c397a9ab2fb67ffb4bf03717e",
+    "title": "axi-e2e W11 MediaConvert tiers",
+    "monthly": "78.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "936.00 USD",
+    "monthlyValue": 78,
+    "upfrontValue": 0,
+    "annualValue": 936,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "Output Configuration 1",
+        "upfront": "0.00 USD",
+        "monthly": "30.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Video Codec (AVC), Video Quality Setting (Single pass), Video Resolution (4K), Video Frame Rate (<=30fps), Normalization_Ratio (4), Tier (Basic), Output basic usage (1000 Minutes per month)",
+        "status": null
+      },
+      {
+        "name": "Output Configuration 1",
+        "upfront": "0.00 USD",
+        "monthly": "48.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Video Codec (AVC), Video Quality Setting (Single pass), Video Resolution (4K), Video Frame Rate (<=30fps), Normalization_Ratio (4), Tier (Professional), Output professional usage (1000 Minutes per month), Audio Normalization (Disabled), Dolby (Disabled), Dolby Vision (Disabled), FrameFormer (Disabled), NexGuard Watermarking (Disabled), Nielsen Watermarking (Disabled)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:20:49.830Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=b20e1c7af1d4946c397a9ab2fb67ffb4bf03717e",
+    "savedKey": "b20e1c7af1d4946c397a9ab2fb67ffb4bf03717e",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=b20e1c7af1d4946c397a9ab2fb67ffb4bf03717e",
+      "title": "axi-e2e W11 MediaConvert tiers",
+      "monthly": "78.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "936.00 USD",
+      "monthlyValue": 78,
+      "upfrontValue": 0,
+      "annualValue": 936,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "Output Configuration 1",
+          "upfront": "0.00 USD",
+          "monthly": "30.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Video Codec (AVC), Video Quality Setting (Single pass), Video Resolution (4K), Video Frame Rate (<=30fps), Normalization_Ratio (4), Tier (Basic), Output basic usage (1000 Minutes per month)",
+          "status": "-"
+        },
+        {
+          "name": "Output Configuration 1",
+          "upfront": "0.00 USD",
+          "monthly": "48.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Video Codec (AVC), Video Quality Setting (Single pass), Video Resolution (4K), Video Frame Rate (<=30fps), Normalization_Ratio (4), Tier (Professional), Output professional usage (1000 Minutes per month), Audio Normalization (Disabled), Dolby (Disabled), Dolby Vision (Disabled), FrameFormer (Disabled), NexGuard Watermarking (Disabled), Nielsen Watermarking (Disabled)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:21:16.048Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W11 MediaConvert tiers",
+    "monthly": 78,
+    "upfront": 0,
+    "annual": 936,
+    "services": [
+      {
+        "name": "Output Configuration 1",
+        "monthly": 30,
+        "region": "US East (Ohio)",
+        "configSummary": "Video Codec (AVC), Video Quality Setting (Single pass), Video Resolution (4K), Video Frame Rate (<=30fps), Normalization_Ratio (4), Tier (Basic), Output basic usage (1000 Minutes per month)"
+      },
+      {
+        "name": "Output Configuration 1",
+        "monthly": 48,
+        "region": "US East (Ohio)",
+        "configSummary": "Video Codec (AVC), Video Quality Setting (Single pass), Video Resolution (4K), Video Frame Rate (<=30fps), Normalization_Ratio (4), Tier (Professional), Output professional usage (1000 Minutes per month), Audio Normalization (Disabled), Dolby (Disabled), Dolby Vision (Disabled), FrameFormer (Disabled), NexGuard Watermarking (Disabled), Nielsen Watermarking (Disabled)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

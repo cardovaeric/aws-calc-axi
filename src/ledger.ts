@@ -584,6 +584,66 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "replaces the shared sim-top-services evidence for seven RDS rows and adds RDS on Outposts; RDS for SQL Server is not in this receipt because its editor recompute mismatches the native license line",
   },
+  {
+    id: "w11-rds-sqlserver-pricing-use2",
+    service: "amazonRDSForSQLServer",
+    template: "rdsForOracle",
+    region: "us-east-2",
+    fixture:
+      "db.m5.large Standard with live defaults (724.71); the same row with proxy/insights off and 20 GB storage (715.51); db.t3.small Express (34.42)",
+    specPath: "examples/w11-sqlserver-pricing.yaml",
+    receiptPath: "receipts/w11-sqlserver-pricing.json",
+    expectedMonthlyCents: 147464,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "hidden inputs are absent from state so the gp3 baseline subtraction is suppressed, and a utilization row without a selector id does not export hours; both match the editor recompute and remove the negative licence/storage credit",
+  },
+  {
+    id: "w11-medialive-output-use2",
+    service: "mediaLiveInput1 + mediaLiveOutput1",
+    template: "emlInputs + emlOutputs1Template",
+    region: "us-east-2",
+    fixture:
+      "one AVC SD input; On Demand/AVC/Standard output at the SD 258.42 and HD 643.86 rows",
+    specPath: "examples/w11-medialive-output.yaml",
+    receiptPath: "receipts/w11-medialive-output.json",
+    expectedMonthlyCents: 98988,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "the form export is evaluated before an input declared earlier, so the On Demand active-hours row stays visible and each output bills price x 730",
+  },
+  {
+    id: "w11-mediaconvert-tiers-use2",
+    service: "outputConfiguration1",
+    template: "elementalMediaConvert_Outputs",
+    region: "us-east-2",
+    fixture: "1,000 minutes per month on the Basic tier (30.00) and the Professional tier (48.00)",
+    specPath: "examples/w11-mediaconvert-tiers.yaml",
+    receiptPath: "receipts/w11-mediaconvert-tiers.json",
+    expectedMonthlyCents: 7800,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "the hidden Professional add-on dropdowns are absent from state, so concatenate skips them and pricingComboV2 bills 0 instead of demanding a label",
+  },
+  {
+    id: "w11-workspaces-pools-use2-use1",
+    service:
+      "workSpacesPools + amazonWorkspaces + workSpacesCore + workSpacesInstances",
+    template: "WorkSpacesPools + workspaces + workspacesInstances",
+    region: "us-east-2 (WorkSpaces Pools in us-east-1)",
+    fixture:
+      "Personal Monthly 33.00 and Hourly 55.25, Core Bundles 29.00, Core Managed Instances 2,180.33, Pools 100 users over 5 days x 8 hours 1,767.50",
+    specPath: "examples/w11-workspaces-pools.yaml",
+    receiptPath: "receipts/w11-workspaces-pools.json",
+    expectedMonthlyCents: 406508,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "proves the fourth served WorkSpaces child so the parent rollup is whole; Pools has no us-east-2 price map, so that row uses us-east-1",
+  },
 ];
 
 /**

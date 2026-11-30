@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e prep-c-20-bedrock-openai",
+  "specHash": "0bed411a1b651818",
+  "payloadHash": "56d3a3b72d9c9563",
+  "url": "https://calculator.aws/#/estimate?id=bc36ea1475eeff9b535d3678cd5fef89f8c5f9d1",
+  "savedKey": "bc36ea1475eeff9b535d3678cd5fef89f8c5f9d1",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:57:17.822Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 1008,
+    "upfront": 0,
+    "total12m": 12096,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "openAi",
+        "template": "OpenAI",
+        "region": "us-east-2",
+        "monthly": 1008,
+        "upfront": 0,
+        "summary": "Select your inference route (Global), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "openAi",
+        "monthly": 1008,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 1008,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=bc36ea1475eeff9b535d3678cd5fef89f8c5f9d1",
+    "title": "axi-e2e prep-c-20-bedrock-openai",
+    "monthly": "1,008.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "12,096.00 USD",
+    "monthlyValue": 1008,
+    "upfrontValue": 0,
+    "annualValue": 12096,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "bc36ea1475eeff9b535d3678cd5fef89f8c5f9d1",
+    "services": [
+      {
+        "name": "OpenAI",
+        "upfront": "0.00 USD",
+        "monthly": "1,008.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Global), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:57:19.671Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=bc36ea1475eeff9b535d3678cd5fef89f8c5f9d1",
+    "savedKey": "bc36ea1475eeff9b535d3678cd5fef89f8c5f9d1",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=bc36ea1475eeff9b535d3678cd5fef89f8c5f9d1",
+      "title": "axi-e2e prep-c-20-bedrock-openai",
+      "monthly": "1,008.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "12,096.00 USD",
+      "monthlyValue": 1008,
+      "upfrontValue": 0,
+      "annualValue": 12096,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 1008,
+      "loadedEstimateId": "bc36ea1475eeff9b535d3678cd5fef89f8c5f9d1",
+      "services": [
+        {
+          "name": "OpenAI",
+          "upfront": "0.00 USD",
+          "monthly": "1,008.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select your inference route (Global), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:57:20.854Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 1008,
+      "serviceRowsMonthly": 1008,
+      "stateTotalMonthly": 1008,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep-c-20-bedrock-openai",
+    "monthly": 1008,
+    "upfront": 0,
+    "annual": 12096,
+    "services": [
+      {
+        "name": "OpenAI",
+        "monthly": 1008,
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Global), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

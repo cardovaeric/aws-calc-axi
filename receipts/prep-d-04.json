@@ -1,0 +1,461 @@
+{
+  "estimate": "axi-e2e prep D 04 multi-card forms",
+  "specHash": "76532ebcaf7de14b",
+  "payloadHash": "0ac1b9592e5a2305",
+  "url": "https://calculator.aws/#/estimate?id=885cffbd5f1d308b476df28ca52a35b459bd07f6",
+  "savedKey": "885cffbd5f1d308b476df28ca52a35b459bd07f6",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:48:30.228Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 4504.24,
+    "upfront": 0,
+    "total12m": 54050.88,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsFinSpace",
+        "template": "FinSpace",
+        "region": "us-east-2",
+        "monthly": 2340,
+        "upfront": 0,
+        "summary": "Number of users (10), Size of data to be stored (100 GB per month), Total time spent: Small cluster (across all users) (100 hours per month)"
+      },
+      {
+        "code": "awsFargate",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 6.12,
+        "upfront": 0,
+        "summary": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (1 per hour), Average duration (600 seconds), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+      },
+      {
+        "code": "amazonApiGateway",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 225,
+        "upfront": 0,
+        "summary": "HTTP API requests units (millions), Requests (50 per month), Average size of each request (34 KB), REST API request units (millions), Requests (50 per month), Cache memory size (GB) (None), WebSocket message units (thousands), Average message size (32 KB)"
+      },
+      {
+        "code": "amazonManagedWorkflowsForApacheAirflow",
+        "template": "mwaa",
+        "region": "us-east-2",
+        "monthly": 399.62,
+        "upfront": 0,
+        "summary": "Select an environment (Small), Minimum workers (1), Maximum workers (2), Hours at maximum workers (730 per month), Minimum web servers (2), Maximum web servers (3), Hours at maximum web servers (1 per day), Number of schedulers (2), Data storage size (1 GB)"
+      },
+      {
+        "code": "amazonKendra",
+        "template": "amazonKendra",
+        "region": "us-east-2",
+        "monthly": 821.25,
+        "upfront": 0,
+        "summary": "Amazon Kendra Edition (Amazon Kendra Developer Edition), Amazon Kendra Developer Edition Hours (Per Month) (730)"
+      },
+      {
+        "code": "amazonMQ",
+        "template": "singleInstanceBroker",
+        "region": "us-east-2",
+        "monthly": 81.9,
+        "upfront": 0,
+        "summary": "Broker type (Single-instance Broker), Number of Brokers running (1), Amazon MQ Broker Instance (mq.t2.micro), Storage per Broker (200 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "code": "awsAppRunner",
+        "template": "AppRunner",
+        "region": "us-east-2",
+        "monthly": 309,
+        "upfront": 0,
+        "summary": "Container compute size (1 vCPU), Container memory size (2 GB), Concurrency (100), Minimum provisioned container instances (1), Peak traffic hours (12), Number of requests during peak traffic (requests/second) (1000), Number of requests during off-peak traffic (requests/second) (100), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "code": "aWSStorageGateway",
+        "template": "fileGateway",
+        "region": "us-east-2",
+        "monthly": 10,
+        "upfront": 0,
+        "summary": "Data written to Amazon file storage by your gateway (1000 GB per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "code": "amazonPersonalize",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 274.25,
+        "upfront": 0,
+        "summary": "Average amount of data ingested per month (10 GB per month), Number of Users in dataset (1000), Number of hours recommender is active per month (730)"
+      },
+      {
+        "code": "amazonFSx",
+        "template": "singleAZDeployment",
+        "region": "us-east-2",
+        "monthly": 37.1,
+        "upfront": 0,
+        "summary": "Desired storage capacity (300 GB), Provisioned SSD IOPS (Automatic)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsFinSpace",
+        "monthly": 2340,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsFargate",
+        "monthly": 6.12,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonApiGateway",
+        "monthly": 225,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonManagedWorkflowsForApacheAirflow",
+        "monthly": 399.62,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonKendra",
+        "monthly": 821.25,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonMQ",
+        "monthly": 81.9,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsAppRunner",
+        "monthly": 309,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "aWSStorageGateway",
+        "monthly": 10,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonPersonalize",
+        "monthly": 274.25,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSx",
+        "monthly": 37.1,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 4504.24,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=885cffbd5f1d308b476df28ca52a35b459bd07f6",
+    "title": "axi-e2e prep D 04 multi-card forms",
+    "monthly": "4,504.24 USD",
+    "upfront": "0.00 USD",
+    "annual": "54,050.88 USD",
+    "monthlyValue": 4504.24,
+    "upfrontValue": 0,
+    "annualValue": 54050.88,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "885cffbd5f1d308b476df28ca52a35b459bd07f6",
+    "services": [
+      {
+        "name": "Amazon FinSpace Dataset Browser",
+        "upfront": "0.00 USD",
+        "monthly": "2,340.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of users (10), Size of data to be stored (100 GB per month), Total time spent: Small cluster (across all users) (100 hours per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Fargate",
+        "upfront": "0.00 USD",
+        "monthly": "6.12 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (1 per hour), Average duration (600 seconds), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon API Gateway",
+        "upfront": "0.00 USD",
+        "monthly": "225.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "HTTP API requests units (millions), Requests (50 per month), Average size of each request (34 KB), REST API request units (millions), Requests (50 per month), Cache memory size (GB) (None), WebSocket message units (thousands), Average message size (32 KB)",
+        "status": null
+      },
+      {
+        "name": "Amazon Managed Workflows for Apache Airflow",
+        "upfront": "0.00 USD",
+        "monthly": "399.62 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select an environment (Small), Minimum workers (1), Maximum workers (2), Hours at maximum workers (730 per month), Minimum web servers (2), Maximum web servers (3), Hours at maximum web servers (1 per day), Number of schedulers (2), Data storage size (1 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon Kendra",
+        "upfront": "0.00 USD",
+        "monthly": "821.25 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Amazon Kendra Edition (Amazon Kendra Developer Edition), Amazon Kendra Developer Edition Hours (Per Month) (730)",
+        "status": null
+      },
+      {
+        "name": "Amazon MQ",
+        "upfront": "0.00 USD",
+        "monthly": "81.90 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Broker type (Single-instance Broker), Number of Brokers running (1), Amazon MQ Broker Instance (mq.t2.micro), Storage per Broker (200 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      },
+      {
+        "name": "AWS App Runner",
+        "upfront": "0.00 USD",
+        "monthly": "309.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Container compute size (1 vCPU), Container memory size (2 GB), Concurrency (100), Minimum provisioned container instances (1), Peak traffic hours (12), Number of requests during peak traffic (requests/second) (1000), Number of requests during off-peak traffic (requests/second) (100), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Storage Gateway",
+        "upfront": "0.00 USD",
+        "monthly": "10.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Data written to Amazon file storage by your gateway (1000 GB per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon Personalize",
+        "upfront": "0.00 USD",
+        "monthly": "274.25 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Average amount of data ingested per month (10 GB per month), Number of Users in dataset (1000), Number of hours recommender is active per month (730)",
+        "status": null
+      },
+      {
+        "name": "Amazon FSx for Windows File Server",
+        "upfront": "0.00 USD",
+        "monthly": "37.10 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Desired storage capacity (300 GB), Provisioned SSD IOPS (Automatic)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:48:35.584Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=885cffbd5f1d308b476df28ca52a35b459bd07f6",
+    "savedKey": "885cffbd5f1d308b476df28ca52a35b459bd07f6",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=885cffbd5f1d308b476df28ca52a35b459bd07f6",
+      "title": "axi-e2e prep D 04 multi-card forms",
+      "monthly": "4,504.24 USD",
+      "upfront": "0.00 USD",
+      "annual": "54,050.88 USD",
+      "monthlyValue": 4504.24,
+      "upfrontValue": 0,
+      "annualValue": 54050.88,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 4504.24,
+      "loadedEstimateId": "885cffbd5f1d308b476df28ca52a35b459bd07f6",
+      "services": [
+        {
+          "name": "Amazon FinSpace Dataset Browser",
+          "upfront": "0.00 USD",
+          "monthly": "2,340.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of users (10), Size of data to be stored (100 GB per month), Total time spent: Small cluster (across all users) (100 hours per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Fargate",
+          "upfront": "0.00 USD",
+          "monthly": "6.12 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (1 per hour), Average duration (600 seconds), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon API Gateway",
+          "upfront": "0.00 USD",
+          "monthly": "225.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "HTTP API requests units (millions), Requests (50 per month), Average size of each request (34 KB), REST API request units (millions), Requests (50 per month), Cache memory size (GB) (None), WebSocket message units (thousands), Average message size (32 KB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Managed Workflows for Apache Airflow",
+          "upfront": "0.00 USD",
+          "monthly": "399.62 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select an environment (Small), Minimum workers (1), Maximum workers (2), Hours at maximum workers (730 per month), Minimum web servers (2), Maximum web servers (3), Hours at maximum web servers (1 per day), Number of schedulers (2), Data storage size (1 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Kendra",
+          "upfront": "0.00 USD",
+          "monthly": "821.25 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Amazon Kendra Edition (Amazon Kendra Developer Edition), Amazon Kendra Developer Edition Hours (Per Month) (730)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon MQ",
+          "upfront": "0.00 USD",
+          "monthly": "81.90 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Broker type (Single-instance Broker), Number of Brokers running (1), Amazon MQ Broker Instance (mq.t2.micro), Storage per Broker (200 GB), DT Inbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS App Runner",
+          "upfront": "0.00 USD",
+          "monthly": "309.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Container compute size (1 vCPU), Container memory size (2 GB), Concurrency (100), Minimum provisioned container instances (1), Peak traffic hours (12), Number of requests during peak traffic (requests/second) (1000), Number of requests during off-peak traffic (requests/second) (100), DT Inbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "upfront": "0.00 USD",
+          "monthly": "10.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Data written to Amazon file storage by your gateway (1000 GB per month), DT Inbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Personalize",
+          "upfront": "0.00 USD",
+          "monthly": "274.25 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Average amount of data ingested per month (10 GB per month), Number of Users in dataset (1000), Number of hours recommender is active per month (730)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon FSx for Windows File Server",
+          "upfront": "0.00 USD",
+          "monthly": "37.10 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Desired storage capacity (300 GB), Provisioned SSD IOPS (Automatic)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:48:37.089Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 4504.24,
+      "serviceRowsMonthly": 4504.24,
+      "stateTotalMonthly": 4504.24,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep D 04 multi-card forms",
+    "monthly": 4504.24,
+    "upfront": 0,
+    "annual": 54050.88,
+    "services": [
+      {
+        "name": "Amazon FinSpace Dataset Browser",
+        "monthly": 2340,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of users (10), Size of data to be stored (100 GB per month), Total time spent: Small cluster (across all users) (100 hours per month)"
+      },
+      {
+        "name": "AWS Fargate",
+        "monthly": 6.12,
+        "region": "US East (Ohio)",
+        "configSummary": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (1 per hour), Average duration (600 seconds), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+      },
+      {
+        "name": "Amazon API Gateway",
+        "monthly": 225,
+        "region": "US East (Ohio)",
+        "configSummary": "HTTP API requests units (millions), Requests (50 per month), Average size of each request (34 KB), REST API request units (millions), Requests (50 per month), Cache memory size (GB) (None), WebSocket message units (thousands), Average message size (32 KB)"
+      },
+      {
+        "name": "Amazon Managed Workflows for Apache Airflow",
+        "monthly": 399.62,
+        "region": "US East (Ohio)",
+        "configSummary": "Select an environment (Small), Minimum workers (1), Maximum workers (2), Hours at maximum workers (730 per month), Minimum web servers (2), Maximum web servers (3), Hours at maximum web servers (1 per day), Number of schedulers (2), Data storage size (1 GB)"
+      },
+      {
+        "name": "Amazon Kendra",
+        "monthly": 821.25,
+        "region": "US East (Ohio)",
+        "configSummary": "Amazon Kendra Edition (Amazon Kendra Developer Edition), Amazon Kendra Developer Edition Hours (Per Month) (730)"
+      },
+      {
+        "name": "Amazon MQ",
+        "monthly": 81.9,
+        "region": "US East (Ohio)",
+        "configSummary": "Broker type (Single-instance Broker), Number of Brokers running (1), Amazon MQ Broker Instance (mq.t2.micro), Storage per Broker (200 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "name": "AWS App Runner",
+        "monthly": 309,
+        "region": "US East (Ohio)",
+        "configSummary": "Container compute size (1 vCPU), Container memory size (2 GB), Concurrency (100), Minimum provisioned container instances (1), Peak traffic hours (12), Number of requests during peak traffic (requests/second) (1000), Number of requests during off-peak traffic (requests/second) (100), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "name": "AWS Storage Gateway",
+        "monthly": 10,
+        "region": "US East (Ohio)",
+        "configSummary": "Data written to Amazon file storage by your gateway (1000 GB per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "name": "Amazon Personalize",
+        "monthly": 274.25,
+        "region": "US East (Ohio)",
+        "configSummary": "Average amount of data ingested per month (10 GB per month), Number of Users in dataset (1000), Number of hours recommender is active per month (730)"
+      },
+      {
+        "name": "Amazon FSx for Windows File Server",
+        "monthly": 37.1,
+        "region": "US East (Ohio)",
+        "configSummary": "Desired storage capacity (300 GB), Provisioned SSD IOPS (Automatic)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

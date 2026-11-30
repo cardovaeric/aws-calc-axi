@@ -1,0 +1,424 @@
+{
+  "estimate": "axi-e2e prep D 05 heaviest forms and the data transfer table",
+  "specHash": "01d0cc620aae939d",
+  "payloadHash": "6bd2c822e82ec3d1",
+  "url": "https://calculator.aws/#/estimate?id=d011da1442f36e2d6a1504e606c7af9b254f6197",
+  "savedKey": "d011da1442f36e2d6a1504e606c7af9b254f6197",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:48:51.233Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 2545.67,
+    "upfront": 0,
+    "total12m": 30548.04,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsCloudTrail",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 200,
+        "upfront": 0,
+        "summary": "Management events units (millions), Number of management events (10 per month), Management event trails (2), Read management trails (1), Data events units (millions), S3 trails (1), Lambda trails (1), Network activity events units (millions), Network activity event trails (1), Insight events units (millions), Number of trails and/or event data stores where Insights events are enabled (1)"
+      },
+      {
+        "code": "awsLakeFormation",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 9,
+        "upfront": 0,
+        "summary": "Storage usage in a month (in millions) (0), Requests in a month (in millions) (10)"
+      },
+      {
+        "code": "amazonManagedServiceForPrometheus",
+        "template": "prometheusSimple",
+        "region": "us-east-2",
+        "monthly": 647.03,
+        "upfront": 0,
+        "summary": "Average active time series (150000), Average Number of Dashboard users per day (10), Number of Prometheus rules (10), Average number of queries per day per dashboard user (2400), Average samples per query for Monitoring queries (100000), Average samples per query for Alerting queries (100000), Number of collectors (10)"
+      },
+      {
+        "code": "amazonKinesisFirehose",
+        "template": "KinesisDataFirehose",
+        "region": "us-east-2",
+        "monthly": 3.63,
+        "upfront": 0,
+        "summary": "Source Type (Direct PUT or Kinesis Data Stream), Data records units (exact number), Number of records for data ingestion (10 per second), Record size (5 KB), Data format conversion (optional) (Disabled), Dynamic Partitioning (Add On) (Disabled), Number of subnets for VPC delivery (0), Average ratio of data processed to VPC vs data ingested (1.3)"
+      },
+      {
+        "code": "amazonGuardDuty",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 100,
+        "upfront": 0,
+        "summary": "EC2 VPC Flow Log Analysis (100 GB per month)"
+      },
+      {
+        "code": "migrationHubRefactorSpaces",
+        "template": "migrationhub",
+        "region": "us-east-2",
+        "monthly": 59.94,
+        "upfront": 0,
+        "summary": "Number of Environments (1), Number of Hours (730), API Requests (1000000 per month), Cache memory size (GB) (None)"
+      },
+      {
+        "code": "amazonKinesisVideoStreams",
+        "template": "kinesisVideoStreams",
+        "region": "us-east-2",
+        "monthly": 65.14,
+        "upfront": 0,
+        "summary": "Number of devices (10), Average bitrate (2 Mbps), Duration of video streamed to Amazon Kinesis Video Streams (per device) (24 hours per day), Duration of video playback over HLS or MPEG-DASH (per camera) (1 hours per day), Duration of video consumed by other applications (per camera) (1 hours per day), Average retention for video (1 days)"
+      },
+      {
+        "code": "amazonBraket",
+        "template": "amazonBraket",
+        "region": "us-west-2",
+        "monthly": 1368.77,
+        "upfront": 0,
+        "summary": "Number of Amazon Braket SV1 simulations (10 per day), Average duration of each SV1 simulation (60 minutes)"
+      },
+      {
+        "code": "aWSDataTransfer",
+        "template": "awsDatatransfer",
+        "region": "us-east-2",
+        "monthly": 92.16,
+        "upfront": 0,
+        "summary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsCloudTrail",
+        "monthly": 200,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsLakeFormation",
+        "monthly": 9,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonManagedServiceForPrometheus",
+        "monthly": 647.03,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonKinesisFirehose",
+        "monthly": 3.63,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonGuardDuty",
+        "monthly": 100,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "migrationHubRefactorSpaces",
+        "monthly": 59.94,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonKinesisVideoStreams",
+        "monthly": 65.14,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonBraket",
+        "monthly": 1368.77,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "aWSDataTransfer",
+        "monthly": 92.16,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 2545.67,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=d011da1442f36e2d6a1504e606c7af9b254f6197",
+    "title": "axi-e2e prep D 05 heaviest forms and the data transfer table",
+    "monthly": "2,545.67 USD",
+    "upfront": "0.00 USD",
+    "annual": "30,548.04 USD",
+    "monthlyValue": 2545.67,
+    "upfrontValue": 0,
+    "annualValue": 30548.04,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "d011da1442f36e2d6a1504e606c7af9b254f6197",
+    "services": [
+      {
+        "name": "AWS CloudTrail",
+        "upfront": "0.00 USD",
+        "monthly": "200.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Management events units (millions), Number of management events (10 per month), Management event trails (2), Read management trails (1), Data events units (millions), S3 trails (1), Lambda trails (1), Network activity events units (millions), Network activity event trails (1), Insight events units (millions), Number of trails and/or event data stores where Insights events are enabled (1)",
+        "status": null
+      },
+      {
+        "name": "AWS Lake Formation",
+        "upfront": "0.00 USD",
+        "monthly": "9.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Storage usage in a month (in millions) (0), Requests in a month (in millions) (10)",
+        "status": null
+      },
+      {
+        "name": "Amazon Managed Service for Prometheus",
+        "upfront": "0.00 USD",
+        "monthly": "647.03 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Average active time series (150000), Average Number of Dashboard users per day (10), Number of Prometheus rules (10), Average number of queries per day per dashboard user (2400), Average samples per query for Monitoring queries (100000), Average samples per query for Alerting queries (100000), Number of collectors (10)",
+        "status": null
+      },
+      {
+        "name": "Amazon Data firehose",
+        "upfront": "0.00 USD",
+        "monthly": "3.63 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Source Type (Direct PUT or Kinesis Data Stream), Data records units (exact number), Number of records for data ingestion (10 per second), Record size (5 KB), Data format conversion (optional) (Disabled), Dynamic Partitioning (Add On) (Disabled), Number of subnets for VPC delivery (0), Average ratio of data processed to VPC vs data ingested (1.3)",
+        "status": null
+      },
+      {
+        "name": "Amazon GuardDuty",
+        "upfront": "0.00 USD",
+        "monthly": "100.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "EC2 VPC Flow Log Analysis (100 GB per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Migration Hub Refactor Spaces",
+        "upfront": "0.00 USD",
+        "monthly": "59.94 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Environments (1), Number of Hours (730), API Requests (1000000 per month), Cache memory size (GB) (None)",
+        "status": null
+      },
+      {
+        "name": "Amazon Kinesis Video Streams",
+        "upfront": "0.00 USD",
+        "monthly": "65.14 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of devices (10), Average bitrate (2 Mbps), Duration of video streamed to Amazon Kinesis Video Streams (per device) (24 hours per day), Duration of video playback over HLS or MPEG-DASH (per camera) (1 hours per day), Duration of video consumed by other applications (per camera) (1 hours per day), Average retention for video (1 days)",
+        "status": null
+      },
+      {
+        "name": "Amazon Braket",
+        "upfront": "0.00 USD",
+        "monthly": "1,368.77 USD",
+        "description": "-",
+        "region": "US West (Oregon)",
+        "configSummary": "Number of Amazon Braket SV1 simulations (10 per day), Average duration of each SV1 simulation (60 minutes)",
+        "status": null
+      },
+      {
+        "name": "AWS Data Transfer",
+        "upfront": "0.00 USD",
+        "monthly": "92.16 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:48:56.480Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=d011da1442f36e2d6a1504e606c7af9b254f6197",
+    "savedKey": "d011da1442f36e2d6a1504e606c7af9b254f6197",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=d011da1442f36e2d6a1504e606c7af9b254f6197",
+      "title": "axi-e2e prep D 05 heaviest forms and the data transfer table",
+      "monthly": "2,545.67 USD",
+      "upfront": "0.00 USD",
+      "annual": "30,548.04 USD",
+      "monthlyValue": 2545.67,
+      "upfrontValue": 0,
+      "annualValue": 30548.04,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 2545.67,
+      "loadedEstimateId": "d011da1442f36e2d6a1504e606c7af9b254f6197",
+      "services": [
+        {
+          "name": "AWS CloudTrail",
+          "upfront": "0.00 USD",
+          "monthly": "200.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Management events units (millions), Number of management events (10 per month), Management event trails (2), Read management trails (1), Data events units (millions), S3 trails (1), Lambda trails (1), Network activity events units (millions), Network activity event trails (1), Insight events units (millions), Number of trails and/or event data stores where Insights events are enabled (1)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Lake Formation",
+          "upfront": "0.00 USD",
+          "monthly": "9.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Requests in a month (in millions) (10)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Managed Service for Prometheus",
+          "upfront": "0.00 USD",
+          "monthly": "647.03 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Average active time series (150000), Average Number of Dashboard users per day (10), Number of Prometheus rules (10), Average number of queries per day per dashboard user (2400), Average samples per query for Monitoring queries (100000), Average samples per query for Alerting queries (100000), Number of collectors (10)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Data firehose",
+          "upfront": "0.00 USD",
+          "monthly": "3.63 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Source Type (Direct PUT or Kinesis Data Stream), Data records units (exact number), Number of records for data ingestion (10 per second), Record size (5 KB), Data format conversion (optional) (Disabled), Dynamic Partitioning (Add On) (Disabled), Average ratio of data processed to VPC vs data ingested (1.3), Data format conversion (optional)  (Disabled), Data records units  (thousands), Record size  (5 KB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon GuardDuty",
+          "upfront": "0.00 USD",
+          "monthly": "100.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "EC2 VPC Flow Log Analysis (100 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Migration Hub Refactor Spaces",
+          "upfront": "0.00 USD",
+          "monthly": "59.94 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Environments (1), Number of Hours (730), API Requests (1000000 per month), Cache memory size (GB) (None)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Kinesis Video Streams",
+          "upfront": "0.00 USD",
+          "monthly": "65.14 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of devices (10), Average bitrate (2 Mbps), Duration of video streamed to Amazon Kinesis Video Streams (per device) (24 hours per day), Duration of video playback over HLS or MPEG-DASH (per camera) (1 hours per day), Duration of video consumed by other applications (per camera) (1 hours per day), Average retention for video (1 days)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Braket",
+          "upfront": "0.00 USD",
+          "monthly": "1,368.77 USD",
+          "description": "-",
+          "region": "US West (Oregon)",
+          "configSummary": "Number of Amazon Braket SV1 simulations (10 per day), Average duration of each SV1 simulation (60 minutes)",
+          "status": "Required input Info"
+        },
+        {
+          "name": "AWS Data Transfer",
+          "upfront": "0.00 USD",
+          "monthly": "92.16 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "DT Inbound: Not selected (0 tb_month), DT Intra-Region: (0 tb_month), DT Outbound: Internet (1 tb_month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:48:57.571Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 2545.67,
+      "serviceRowsMonthly": 2545.67,
+      "stateTotalMonthly": 2545.67,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep D 05 heaviest forms and the data transfer table",
+    "monthly": 2545.67,
+    "upfront": 0,
+    "annual": 30548.04,
+    "services": [
+      {
+        "name": "AWS CloudTrail",
+        "monthly": 200,
+        "region": "US East (Ohio)",
+        "configSummary": "Management events units (millions), Number of management events (10 per month), Management event trails (2), Read management trails (1), Data events units (millions), S3 trails (1), Lambda trails (1), Network activity events units (millions), Network activity event trails (1), Insight events units (millions), Number of trails and/or event data stores where Insights events are enabled (1)"
+      },
+      {
+        "name": "AWS Lake Formation",
+        "monthly": 9,
+        "region": "US East (Ohio)",
+        "configSummary": "Storage usage in a month (in millions) (0), Requests in a month (in millions) (10)"
+      },
+      {
+        "name": "Amazon Managed Service for Prometheus",
+        "monthly": 647.03,
+        "region": "US East (Ohio)",
+        "configSummary": "Average active time series (150000), Average Number of Dashboard users per day (10), Number of Prometheus rules (10), Average number of queries per day per dashboard user (2400), Average samples per query for Monitoring queries (100000), Average samples per query for Alerting queries (100000), Number of collectors (10)"
+      },
+      {
+        "name": "Amazon Data firehose",
+        "monthly": 3.63,
+        "region": "US East (Ohio)",
+        "configSummary": "Source Type (Direct PUT or Kinesis Data Stream), Data records units (exact number), Number of records for data ingestion (10 per second), Record size (5 KB), Data format conversion (optional) (Disabled), Dynamic Partitioning (Add On) (Disabled), Number of subnets for VPC delivery (0), Average ratio of data processed to VPC vs data ingested (1.3)"
+      },
+      {
+        "name": "Amazon GuardDuty",
+        "monthly": 100,
+        "region": "US East (Ohio)",
+        "configSummary": "EC2 VPC Flow Log Analysis (100 GB per month)"
+      },
+      {
+        "name": "AWS Migration Hub Refactor Spaces",
+        "monthly": 59.94,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Environments (1), Number of Hours (730), API Requests (1000000 per month), Cache memory size (GB) (None)"
+      },
+      {
+        "name": "Amazon Kinesis Video Streams",
+        "monthly": 65.14,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of devices (10), Average bitrate (2 Mbps), Duration of video streamed to Amazon Kinesis Video Streams (per device) (24 hours per day), Duration of video playback over HLS or MPEG-DASH (per camera) (1 hours per day), Duration of video consumed by other applications (per camera) (1 hours per day), Average retention for video (1 days)"
+      },
+      {
+        "name": "Amazon Braket",
+        "monthly": 1368.77,
+        "region": "US West (Oregon)",
+        "configSummary": "Number of Amazon Braket SV1 simulations (10 per day), Average duration of each SV1 simulation (60 minutes)"
+      },
+      {
+        "name": "AWS Data Transfer",
+        "monthly": 92.16,
+        "region": "US East (Ohio)",
+        "configSummary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

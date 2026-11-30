@@ -1,0 +1,461 @@
+{
+  "estimate": "axi-e2e prep D 01 plainest single-input services",
+  "specHash": "6d18fc90f46743ca",
+  "payloadHash": "b932bf9c13ec124c",
+  "url": "https://calculator.aws/#/estimate?id=49895cdcf226fa3836d4dab0b65d0bb1a0f16902",
+  "savedKey": "49895cdcf226fa3836d4dab0b65d0bb1a0f16902",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:47:07.141Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 574.5,
+    "upfront": 0,
+    "total12m": 6894,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonElasticContainerRegistry",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 10,
+        "upfront": 0,
+        "summary": "Amount of data stored (100 GB per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month)"
+      },
+      {
+        "code": "awsWebApplicationFirewall",
+        "template": "awsWaf",
+        "region": "us-east-2",
+        "monthly": 75,
+        "upfront": 0,
+        "summary": "Number of Web Access Control Lists (Web ACLs) utilized (1 per month), Number of Rules added per Web ACL (10 per month)"
+      },
+      {
+        "code": "awsFaultINjectorSimulator",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 10,
+        "upfront": 0,
+        "summary": "Experiments per Month (1 per month), Average action-minutes per experiment (100), Average count of target accounts per experiment (1), % of Experiments per Month with experiment report (0)"
+      },
+      {
+        "code": "awsCodeArtifact",
+        "template": "CodeArtifact",
+        "region": "us-east-2",
+        "monthly": 5.5,
+        "upfront": 0,
+        "summary": "Size of artifacts stored (100 GB per month), Number of API requests (100 thousand per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "code": "amazonCodeGuru",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 10,
+        "upfront": 0,
+        "summary": "Total number of repositories (10), Average lines of code (LOC) per repository (1000), Do you plan to run additional full repository scans? (No)"
+      },
+      {
+        "code": "awsConfig",
+        "template": "awsConfig",
+        "region": "us-east-2",
+        "monthly": 310,
+        "upfront": 0,
+        "summary": "Number of Continuous Configuration items recorded (100000), Number of Config rule evaluations (10000)"
+      },
+      {
+        "code": "awsKeyManagementService",
+        "template": "kms",
+        "region": "us-east-2",
+        "monthly": 11,
+        "upfront": 0,
+        "summary": "Number of customer managed Customer Master Keys (CMK) (5), Number of symmetric requests (2000000)"
+      },
+      {
+        "code": "amazonQBusiness",
+        "template": "template",
+        "region": "us-east-1",
+        "monthly": 130,
+        "upfront": 0,
+        "summary": "Number of Lite subscriptions (10), Number of Pro subscriptions (5)"
+      },
+      {
+        "code": "awsAuditManager",
+        "template": "template_auditmanager",
+        "region": "us-east-2",
+        "monthly": 12.5,
+        "upfront": 0,
+        "summary": "Number of accounts (2), Resource type (EC2 instances), Number of resources per account (50), Number of configuration snapshots (API calls) (100 per month)"
+      },
+      {
+        "code": "awsCloudMap",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.5,
+        "upfront": 0,
+        "summary": "Registered via ECS (Yes), Number of API calls per service (1000 per month), Number of DNS namespaces (Route53 hosted zones) (1), Number of DNS queries per registered service (100 per second)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonElasticContainerRegistry",
+        "monthly": 10,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsWebApplicationFirewall",
+        "monthly": 75,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsFaultINjectorSimulator",
+        "monthly": 10,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsCodeArtifact",
+        "monthly": 5.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonCodeGuru",
+        "monthly": 10,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsConfig",
+        "monthly": 310,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsKeyManagementService",
+        "monthly": 11,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonQBusiness",
+        "monthly": 130,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsAuditManager",
+        "monthly": 12.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsCloudMap",
+        "monthly": 0.5,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 574.5,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=49895cdcf226fa3836d4dab0b65d0bb1a0f16902",
+    "title": "axi-e2e prep D 01 plainest single-input services",
+    "monthly": "574.50 USD",
+    "upfront": "0.00 USD",
+    "annual": "6,894.00 USD",
+    "monthlyValue": 574.5,
+    "upfrontValue": 0,
+    "annualValue": 6894,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "49895cdcf226fa3836d4dab0b65d0bb1a0f16902",
+    "services": [
+      {
+        "name": "Amazon Elastic Container Registry",
+        "upfront": "0.00 USD",
+        "monthly": "10.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of data stored (100 GB per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Web Application Firewall (WAF)",
+        "upfront": "0.00 USD",
+        "monthly": "75.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Web Access Control Lists (Web ACLs) utilized (1 per month), Number of Rules added per Web ACL (10 per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Fault Injection Service (FIS)",
+        "upfront": "0.00 USD",
+        "monthly": "10.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Experiments per Month (1 per month), Average action-minutes per experiment (100), Average count of target accounts per experiment (1), % of Experiments per Month with experiment report (0)",
+        "status": null
+      },
+      {
+        "name": "AWS CodeArtifact",
+        "upfront": "0.00 USD",
+        "monthly": "5.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Size of artifacts stored (100 GB per month), Number of API requests (100 thousand per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon CodeGuru Reviewer",
+        "upfront": "0.00 USD",
+        "monthly": "10.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of repositories (10), Average lines of code (LOC) per repository (1000), Do you plan to run additional full repository scans? (No)",
+        "status": null
+      },
+      {
+        "name": "AWS Config",
+        "upfront": "0.00 USD",
+        "monthly": "310.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Continuous Configuration items recorded (100000), Number of Config rule evaluations (10000)",
+        "status": null
+      },
+      {
+        "name": "AWS Key Management Service",
+        "upfront": "0.00 USD",
+        "monthly": "11.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of customer managed Customer Master Keys (CMK) (5), Number of symmetric requests (2000000)",
+        "status": null
+      },
+      {
+        "name": "Amazon Q Business",
+        "upfront": "0.00 USD",
+        "monthly": "130.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Lite subscriptions (10), Number of Pro subscriptions (5)",
+        "status": null
+      },
+      {
+        "name": "AWS Audit Manager",
+        "upfront": "0.00 USD",
+        "monthly": "12.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of accounts (2), Resource type (EC2 instances), Number of resources per account (50), Number of configuration snapshots (API calls) (100 per month)",
+        "status": null
+      },
+      {
+        "name": "AWS Cloud Map",
+        "upfront": "0.00 USD",
+        "monthly": "0.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Registered via ECS (Yes), Number of API calls per service (1000 per month), Number of DNS namespaces (Route53 hosted zones) (1), Number of DNS queries per registered service (100 per second)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:47:13.570Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=49895cdcf226fa3836d4dab0b65d0bb1a0f16902",
+    "savedKey": "49895cdcf226fa3836d4dab0b65d0bb1a0f16902",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=49895cdcf226fa3836d4dab0b65d0bb1a0f16902",
+      "title": "axi-e2e prep D 01 plainest single-input services",
+      "monthly": "574.50 USD",
+      "upfront": "0.00 USD",
+      "annual": "6,894.00 USD",
+      "monthlyValue": 574.5,
+      "upfrontValue": 0,
+      "annualValue": 6894,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 574.5,
+      "loadedEstimateId": "49895cdcf226fa3836d4dab0b65d0bb1a0f16902",
+      "services": [
+        {
+          "name": "Amazon Elastic Container Registry",
+          "upfront": "0.00 USD",
+          "monthly": "10.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Amount of data stored (100 GB per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Web Application Firewall (WAF)",
+          "upfront": "0.00 USD",
+          "monthly": "75.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Web Access Control Lists (Web ACLs) utilized (1 per month), Number of Rules added per Web ACL (10 per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Fault Injection Service (FIS)",
+          "upfront": "0.00 USD",
+          "monthly": "10.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Experiments per Month (1 per month), Average action-minutes per experiment (100), Average count of target accounts per experiment (1), % of Experiments per Month with experiment report (0)",
+          "status": "-"
+        },
+        {
+          "name": "AWS CodeArtifact",
+          "upfront": "0.00 USD",
+          "monthly": "5.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Size of artifacts stored (100 GB per month), Number of API requests (100 thousand per month), DT Inbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon CodeGuru Reviewer",
+          "upfront": "0.00 USD",
+          "monthly": "10.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of repositories (10), Average lines of code (LOC) per repository (1000), Do you plan to run additional full repository scans? (No)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Config",
+          "upfront": "0.00 USD",
+          "monthly": "310.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Continuous Configuration items recorded (100000), Number of Config rule evaluations (10000)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Key Management Service",
+          "upfront": "0.00 USD",
+          "monthly": "11.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of customer managed Customer Master Keys (CMK) (5), Number of symmetric requests (2000000)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Q Business",
+          "upfront": "0.00 USD",
+          "monthly": "130.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of Lite subscriptions (10), Number of Pro subscriptions (5)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Audit Manager",
+          "upfront": "0.00 USD",
+          "monthly": "12.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of accounts (2), Resource type (EC2 instances), Number of resources per account (50), Number of configuration snapshots (API calls) (100 per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Cloud Map",
+          "upfront": "0.00 USD",
+          "monthly": "0.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Registered via ECS (Yes), Number of API calls per service (1000 per month), Number of DNS namespaces (Route53 hosted zones) (1), Number of DNS queries per registered service (100 per second)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:47:14.937Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 574.5,
+      "serviceRowsMonthly": 574.5,
+      "stateTotalMonthly": 574.5,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep D 01 plainest single-input services",
+    "monthly": 574.5,
+    "upfront": 0,
+    "annual": 6894,
+    "services": [
+      {
+        "name": "Amazon Elastic Container Registry",
+        "monthly": 10,
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of data stored (100 GB per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month)"
+      },
+      {
+        "name": "AWS Web Application Firewall (WAF)",
+        "monthly": 75,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Web Access Control Lists (Web ACLs) utilized (1 per month), Number of Rules added per Web ACL (10 per month)"
+      },
+      {
+        "name": "AWS Fault Injection Service (FIS)",
+        "monthly": 10,
+        "region": "US East (Ohio)",
+        "configSummary": "Experiments per Month (1 per month), Average action-minutes per experiment (100), Average count of target accounts per experiment (1), % of Experiments per Month with experiment report (0)"
+      },
+      {
+        "name": "AWS CodeArtifact",
+        "monthly": 5.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Size of artifacts stored (100 GB per month), Number of API requests (100 thousand per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      },
+      {
+        "name": "Amazon CodeGuru Reviewer",
+        "monthly": 10,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of repositories (10), Average lines of code (LOC) per repository (1000), Do you plan to run additional full repository scans? (No)"
+      },
+      {
+        "name": "AWS Config",
+        "monthly": 310,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Continuous Configuration items recorded (100000), Number of Config rule evaluations (10000)"
+      },
+      {
+        "name": "AWS Key Management Service",
+        "monthly": 11,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of customer managed Customer Master Keys (CMK) (5), Number of symmetric requests (2000000)"
+      },
+      {
+        "name": "Amazon Q Business",
+        "monthly": 130,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Lite subscriptions (10), Number of Pro subscriptions (5)"
+      },
+      {
+        "name": "AWS Audit Manager",
+        "monthly": 12.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of accounts (2), Resource type (EC2 instances), Number of resources per account (50), Number of configuration snapshots (API calls) (100 per month)"
+      },
+      {
+        "name": "AWS Cloud Map",
+        "monthly": 0.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Registered via ECS (Yes), Number of API calls per service (1000 per month), Number of DNS namespaces (Route53 hosted zones) (1), Number of DNS queries per registered service (100 per second)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

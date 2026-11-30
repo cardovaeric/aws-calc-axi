@@ -1107,20 +1107,6 @@ export const LEDGER: LedgerEntry[] = [
       "w23-awsBackup children half 2 of 2; these carry the five rows the unsplit 15-row fixture could never show (2,092.78 of invisible cost) plus EBS Backup and DynamoDB Backup",
   },
   {
-    id: "fallback-firewall-manager-full-us-east-1",
-    service: "awsFirewallManager",
-    template: "template_0",
-    region: "us-east-1",
-    fixture: "fallback-firewall-manager-full: the full form, policies and accounts as the live definition validates them",
-    specPath: "examples/fallback-firewall-manager-full.yaml",
-    receiptPath: "receipts/fallback-firewall-manager-full.json",
-    expectedMonthlyCents: 1955685,
-    path: "native",
-    oracle: "editor",
-    notes:
-      "fallback-firewall-manager-full: the absent singlePricePoint meters now resolve (no substitution) and the live page and editor both render 19,556.85",
-  },
-  {
     id: "prep-b-01-slice-b-use1-use2",
     service:
       "appSyncApiCall + novaReel + rekognitionFaceLiveness + s3AccessGrants + justInTimeNodeAccess + textEmbeddings + titanTextEmbeddingsV2 + amazonQuickSightAnomalyDetection + webApps + awsSystemsManagerIncidentManager",

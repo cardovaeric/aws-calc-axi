@@ -244,3 +244,32 @@ test("an advisory-only receipt proves the page's zero, not a chargeable surface"
     assert.equal(receipt.oracle?.verdict, "pass", `${code}'s editor recompute agrees`);
   }
 });
+
+test("the ledger holds one row per receipt, so two branches cannot both claim one", async () => {
+  // Two branches each added a row for receipts/fallback-firewall-manager-full.json
+  // and the merge kept both, with contradictory claims: one said
+  // template_firewallmanager in us-east-2 (which is what the receipt holds) and
+  // the other template_0 in us-east-1. The interface says one row per service,
+  // template, region and fixture, so a second row for the same receipt claims
+  // the same evidence twice and its figures are attributed twice.
+  //
+  // This is the class the removed-model guard cannot cover: a duplicated or
+  // concatenated row is not an identifier, so nothing greps for it. The rows are
+  // the population, and these two invariants are what a bad merge breaks.
+  const ids = LEDGER.map((entry) => entry.id);
+  assert.deepEqual(
+    [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))],
+    [],
+    "every ledger id is unique"
+  );
+  const paths = LEDGER.map((entry) => entry.receiptPath);
+  const claimedTwice = [...new Set(paths.filter((path, index) => paths.indexOf(path) !== index))];
+  assert.deepEqual(
+    claimedTwice.map((path) => ({
+      receiptPath: path,
+      ids: LEDGER.filter((entry) => entry.receiptPath === path).map((entry) => entry.id),
+    })),
+    [],
+    "one receipt backs one ledger row"
+  );
+});

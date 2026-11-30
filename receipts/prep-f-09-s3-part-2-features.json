@@ -1,0 +1,389 @@
+{
+  "estimate": "axi-e2e Prep F 09 S3 part 2 features",
+  "specHash": "a0965eb87635a990",
+  "payloadHash": "2842a303f5aad2dc",
+  "url": "https://calculator.aws/#/estimate?id=3caf99fe8a81fb7ebd2594936488f3855a295a85",
+  "savedKey": "3caf99fe8a81fb7ebd2594936488f3855a295a85",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:53:38.080Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 125.43,
+    "upfront": 1.38,
+    "total12m": 1506.54,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonS3StorageManagement",
+        "template": "s3StorageManagementFeatures",
+        "region": "us-east-2",
+        "monthly": 4.75,
+        "upfront": 0,
+        "summary": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (5 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)"
+      },
+      {
+        "code": "s3Annotations",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.01,
+        "upfront": 0,
+        "summary": "Number of annotations stored per month (1000), Average annotation size (4 KB), Enable Annotations Table (Yes)"
+      },
+      {
+        "code": "s3Vector",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 1.97,
+        "upfront": 1.38,
+        "summary": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (1 KB), Non-filterable metadata (KB) per vector (2 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.167), Total number of queries per month (across all indexes) (100000 per month)"
+      },
+      {
+        "code": "s3ObjectLambda",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 2.31,
+        "upfront": 0,
+        "summary": "GET requests from S3 (1000000), Duration that the Lambda function is set to execute per request (in ms) (200), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (10 KB)"
+      },
+      {
+        "code": "awsS3DataTransfer",
+        "template": "awsS3DataTransfer",
+        "region": "us-east-2",
+        "monthly": 92.16,
+        "upfront": 0,
+        "summary": "DT Inbound: Internet (1 TB per month), DT Outbound: Internet (1 TB per month)"
+      },
+      {
+        "code": "s3AccessGrants",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 3,
+        "upfront": 0,
+        "summary": "Number of AccessGrants Requests (100000)"
+      },
+      {
+        "code": "s3Files",
+        "template": "s3files",
+        "region": "us-east-2",
+        "monthly": 16.25,
+        "upfront": 0,
+        "summary": "Your S3 bucket (or prefix) size (1024 GB), % of bucket read (total read throughput) (0.05), % objects read smaller than 128 KiB (0.1), Total Write Throughput in month (100 GB)"
+      },
+      {
+        "code": "s3Tables",
+        "template": "s3Tables",
+        "region": "us-east-2",
+        "monthly": 4.98,
+        "upfront": 0,
+        "summary": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (100 GB per month), Percentage in Frequent Access tier (0.7), Percentage in Infrequent Access tier (not accessed in 30 days) (0.2), Percentage in Archive Instant Access tier (not accessed in 90 days) (0.1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonS3StorageManagement",
+        "monthly": 4.75,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3Annotations",
+        "monthly": 0.01,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3Vector",
+        "monthly": 1.97,
+        "upfront": 1.38
+      },
+      {
+        "serviceCode": "s3ObjectLambda",
+        "monthly": 2.31,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsS3DataTransfer",
+        "monthly": 92.16,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3AccessGrants",
+        "monthly": 3,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3Files",
+        "monthly": 16.25,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3Tables",
+        "monthly": 4.98,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 125.43,
+      "upfront": 1.38
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=3caf99fe8a81fb7ebd2594936488f3855a295a85",
+    "title": "axi-e2e Prep F 09 S3 part 2 features",
+    "monthly": "125.43 USD",
+    "upfront": "1.38 USD",
+    "annual": "1,506.54 USD",
+    "monthlyValue": 125.43,
+    "upfrontValue": 1.38,
+    "annualValue": 1506.54,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "3caf99fe8a81fb7ebd2594936488f3855a295a85",
+    "services": [
+      {
+        "name": "S3 Management and Insights",
+        "upfront": "0.00 USD",
+        "monthly": "4.75 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (5 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)",
+        "status": null
+      },
+      {
+        "name": "S3 Annotations",
+        "upfront": "0.00 USD",
+        "monthly": "0.01 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of annotations stored per month (1000), Average annotation size (4 KB), Enable Annotations Table (Yes)",
+        "status": null
+      },
+      {
+        "name": "S3 Vectors",
+        "upfront": "1.38 USD",
+        "monthly": "1.97 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (1 KB), Non-filterable metadata (KB) per vector (2 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.167), Total number of queries per month (across all indexes) (100000 per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Object Lambda",
+        "upfront": "0.00 USD",
+        "monthly": "2.31 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "GET requests from S3 (1000000), Duration that the Lambda function is set to execute per request (in ms) (200), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (10 KB)",
+        "status": null
+      },
+      {
+        "name": "Data Transfer",
+        "upfront": "0.00 USD",
+        "monthly": "92.16 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "DT Inbound: Internet (1 TB per month), DT Outbound: Internet (1 TB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Access Grants",
+        "upfront": "0.00 USD",
+        "monthly": "3.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of AccessGrants Requests (100000)",
+        "status": null
+      },
+      {
+        "name": "S3 Files",
+        "upfront": "0.00 USD",
+        "monthly": "16.25 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Your S3 bucket (or prefix) size (1024 GB), % of bucket read (total read throughput) (0.05), % objects read smaller than 128 KiB (0.1), Total Write Throughput in month (100 GB)",
+        "status": null
+      },
+      {
+        "name": "S3 Tables",
+        "upfront": "0.00 USD",
+        "monthly": "4.98 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (100 GB per month), Percentage in Frequent Access tier (0.7), Percentage in Infrequent Access tier (not accessed in 30 days) (0.2), Percentage in Archive Instant Access tier (not accessed in 90 days) (0.1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:53:39.871Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=3caf99fe8a81fb7ebd2594936488f3855a295a85",
+    "savedKey": "3caf99fe8a81fb7ebd2594936488f3855a295a85",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=3caf99fe8a81fb7ebd2594936488f3855a295a85",
+      "title": "axi-e2e Prep F 09 S3 part 2 features",
+      "monthly": "125.43 USD",
+      "upfront": "1.38 USD",
+      "annual": "1,506.54 USD",
+      "monthlyValue": 125.43,
+      "upfrontValue": 1.38,
+      "annualValue": 1506.54,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 125.43,
+      "loadedEstimateId": "3caf99fe8a81fb7ebd2594936488f3855a295a85",
+      "services": [
+        {
+          "name": "S3 Management and Insights",
+          "upfront": "0.00 USD",
+          "monthly": "4.75 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (5 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Annotations",
+          "upfront": "0.00 USD",
+          "monthly": "0.01 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of annotations stored per month (1000), Average annotation size (4 KB), Enable Annotations Table (Yes)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Vectors",
+          "upfront": "1.38 USD",
+          "monthly": "1.97 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (1 KB), Non-filterable metadata (KB) per vector (2 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.167), Total number of queries per month (across all indexes) (100000 per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Object Lambda",
+          "upfront": "0.00 USD",
+          "monthly": "2.31 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "GET requests from S3 (1000000), Duration that the Lambda function is set to execute per request (in ms) (200), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (10 KB)",
+          "status": "-"
+        },
+        {
+          "name": "Data Transfer",
+          "upfront": "0.00 USD",
+          "monthly": "92.16 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "DT Inbound: Internet (1 TB per month), DT Outbound: Internet (1 TB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Access Grants",
+          "upfront": "0.00 USD",
+          "monthly": "3.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of AccessGrants Requests (100000)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Files",
+          "upfront": "0.00 USD",
+          "monthly": "16.25 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Your S3 bucket (or prefix) size (1024 GB), % of bucket read (total read throughput) (0.05), % objects read smaller than 128 KiB (0.1), Total Write Throughput in month (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Tables",
+          "upfront": "0.00 USD",
+          "monthly": "4.98 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (100 GB per month), Percentage in Frequent Access tier (0.7), Percentage in Infrequent Access tier (not accessed in 30 days) (0.2), Percentage in Archive Instant Access tier (not accessed in 90 days) (0.1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:53:40.919Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 125.43,
+      "serviceRowsMonthly": 125.43,
+      "stateTotalMonthly": 125.43,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep F 09 S3 part 2 features",
+    "monthly": 125.43,
+    "upfront": 1.38,
+    "annual": 1506.54,
+    "services": [
+      {
+        "name": "S3 Management and Insights",
+        "monthly": 4.75,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (5 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)"
+      },
+      {
+        "name": "S3 Annotations",
+        "monthly": 0.01,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of annotations stored per month (1000), Average annotation size (4 KB), Enable Annotations Table (Yes)"
+      },
+      {
+        "name": "S3 Vectors",
+        "monthly": 1.97,
+        "upfront": 1.38,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (1 KB), Non-filterable metadata (KB) per vector (2 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.167), Total number of queries per month (across all indexes) (100000 per month)"
+      },
+      {
+        "name": "S3 Object Lambda",
+        "monthly": 2.31,
+        "region": "US East (Ohio)",
+        "configSummary": "GET requests from S3 (1000000), Duration that the Lambda function is set to execute per request (in ms) (200), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (10 KB)"
+      },
+      {
+        "name": "Data Transfer",
+        "monthly": 92.16,
+        "region": "US East (Ohio)",
+        "configSummary": "DT Inbound: Internet (1 TB per month), DT Outbound: Internet (1 TB per month)"
+      },
+      {
+        "name": "S3 Access Grants",
+        "monthly": 3,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of AccessGrants Requests (100000)"
+      },
+      {
+        "name": "S3 Files",
+        "monthly": 16.25,
+        "region": "US East (Ohio)",
+        "configSummary": "Your S3 bucket (or prefix) size (1024 GB), % of bucket read (total read throughput) (0.05), % objects read smaller than 128 KiB (0.1), Total Write Throughput in month (100 GB)"
+      },
+      {
+        "name": "S3 Tables",
+        "monthly": 4.98,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (100 GB per month), Percentage in Frequent Access tier (0.7), Percentage in Infrequent Access tier (not accessed in 30 days) (0.2), Percentage in Archive Instant Access tier (not accessed in 90 days) (0.1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

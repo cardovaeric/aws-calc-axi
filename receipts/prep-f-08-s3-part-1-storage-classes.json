@@ -1,0 +1,394 @@
+{
+  "estimate": "axi-e2e Prep F 08 S3 part 1 storage classes",
+  "specHash": "5384396eff9733e3",
+  "payloadHash": "9add93f901a4f126",
+  "url": "https://calculator.aws/#/estimate?id=a96db002e467ef4f124dd578e8c9f33c0d484ce8",
+  "savedKey": "a96db002e467ef4f124dd578e8c9f33c0d484ce8",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:53:33.944Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 120.54,
+    "upfront": 0.82,
+    "total12m": 1447.3,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonS3Standard",
+        "template": "s3Standard",
+        "region": "us-east-2",
+        "monthly": 2.34,
+        "upfront": 0.03,
+        "summary": "S3 Standard storage (100 GB per month), S3 Standard Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Standard (1000), GET, SELECT, and all other requests from S3 Standard (10000), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+      },
+      {
+        "code": "amazonS3IntelligentTiering",
+        "template": "s3IntelligentTiering",
+        "region": "us-east-2",
+        "monthly": 2.05,
+        "upfront": 0.03,
+        "summary": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+      },
+      {
+        "code": "amazonS3StandardInfrequentAccess",
+        "template": "s3StandardInfrequentAccess",
+        "region": "us-east-2",
+        "monthly": 1.49,
+        "upfront": 0.06,
+        "summary": "S3 Standard-IA storage (100 GB per month), S3 Standard-IA Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+      },
+      {
+        "code": "s3OneZoneInfrequentAccess",
+        "template": "s3OneZoneInfrequentAccess",
+        "region": "us-east-2",
+        "monthly": 1.24,
+        "upfront": 0.06,
+        "summary": "S3 One Zone-IA storage (100 GB per month), S3 One Zone-IA Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+      },
+      {
+        "code": "amazonS3Glacier",
+        "template": "S3Glacier",
+        "region": "us-east-2",
+        "monthly": 100.9,
+        "upfront": 0.19,
+        "summary": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Restore requests (Expedited) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Expedited) (10 GB per month), Data retrievals (Bulk) (10 GB per month), Provisioned Capacity Units (1)"
+      },
+      {
+        "code": "amazonS3GlacierDeepArhive",
+        "template": "s3GlacierDeepArhive",
+        "region": "us-east-2",
+        "monthly": 0.38,
+        "upfront": 0.32,
+        "summary": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Bulk) (10 GB per month)"
+      },
+      {
+        "code": "s3GlacierInstantRetrieval",
+        "template": "s3GlacierInstantRetrieval",
+        "region": "us-east-2",
+        "monthly": 1.14,
+        "upfront": 0.13,
+        "summary": "S3 Glacier Instant Retrieval storage (100 GB per month), S3 Glacier Instant Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+      },
+      {
+        "code": "s3ExpressOneZone",
+        "template": "s3expressonezone",
+        "region": "us-east-2",
+        "monthly": 11,
+        "upfront": 0,
+        "summary": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (1000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (100 KB), GET request size (100 KB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonS3Standard",
+        "monthly": 2.34,
+        "upfront": 0.03
+      },
+      {
+        "serviceCode": "amazonS3IntelligentTiering",
+        "monthly": 2.05,
+        "upfront": 0.03
+      },
+      {
+        "serviceCode": "amazonS3StandardInfrequentAccess",
+        "monthly": 1.49,
+        "upfront": 0.06
+      },
+      {
+        "serviceCode": "s3OneZoneInfrequentAccess",
+        "monthly": 1.24,
+        "upfront": 0.06
+      },
+      {
+        "serviceCode": "amazonS3Glacier",
+        "monthly": 100.9,
+        "upfront": 0.19
+      },
+      {
+        "serviceCode": "amazonS3GlacierDeepArhive",
+        "monthly": 0.38,
+        "upfront": 0.32
+      },
+      {
+        "serviceCode": "s3GlacierInstantRetrieval",
+        "monthly": 1.14,
+        "upfront": 0.13
+      },
+      {
+        "serviceCode": "s3ExpressOneZone",
+        "monthly": 11,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 120.54,
+      "upfront": 0.82
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=a96db002e467ef4f124dd578e8c9f33c0d484ce8",
+    "title": "axi-e2e Prep F 08 S3 part 1 storage classes",
+    "monthly": "120.54 USD",
+    "upfront": "0.82 USD",
+    "annual": "1,447.30 USD",
+    "monthlyValue": 120.54,
+    "upfrontValue": 0.82,
+    "annualValue": 1447.3,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "a96db002e467ef4f124dd578e8c9f33c0d484ce8",
+    "services": [
+      {
+        "name": "S3 Standard",
+        "upfront": "0.03 USD",
+        "monthly": "2.34 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Standard storage (100 GB per month), S3 Standard Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Standard (1000), GET, SELECT, and all other requests from S3 Standard (10000), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Intelligent - Tiering",
+        "upfront": "0.03 USD",
+        "monthly": "2.05 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Standard - Infrequent Access",
+        "upfront": "0.06 USD",
+        "monthly": "1.49 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Standard-IA storage (100 GB per month), S3 Standard-IA Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 One Zone - Infrequent Access",
+        "upfront": "0.06 USD",
+        "monthly": "1.24 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 One Zone-IA storage (100 GB per month), S3 One Zone-IA Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Glacier Flexible Retrieval",
+        "upfront": "0.19 USD",
+        "monthly": "100.90 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Restore requests (Expedited) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Expedited) (10 GB per month), Data retrievals (Bulk) (10 GB per month), Provisioned Capacity Units (1)",
+        "status": null
+      },
+      {
+        "name": "S3 Glacier Deep Archive",
+        "upfront": "0.32 USD",
+        "monthly": "0.38 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Bulk) (10 GB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Glacier Instant Retrieval",
+        "upfront": "0.13 USD",
+        "monthly": "1.14 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Instant Retrieval storage (100 GB per month), S3 Glacier Instant Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Express One Zone",
+        "upfront": "0.00 USD",
+        "monthly": "11.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (1000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (100 KB), GET request size (100 KB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:53:35.748Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=a96db002e467ef4f124dd578e8c9f33c0d484ce8",
+    "savedKey": "a96db002e467ef4f124dd578e8c9f33c0d484ce8",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=a96db002e467ef4f124dd578e8c9f33c0d484ce8",
+      "title": "axi-e2e Prep F 08 S3 part 1 storage classes",
+      "monthly": "120.54 USD",
+      "upfront": "0.82 USD",
+      "annual": "1,447.30 USD",
+      "monthlyValue": 120.54,
+      "upfrontValue": 0.82,
+      "annualValue": 1447.3,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 120.54,
+      "loadedEstimateId": "a96db002e467ef4f124dd578e8c9f33c0d484ce8",
+      "services": [
+        {
+          "name": "S3 Standard",
+          "upfront": "0.03 USD",
+          "monthly": "2.34 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Standard storage (100 GB per month), S3 Standard Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Standard (1000), GET, SELECT, and all other requests from S3 Standard (10000), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Intelligent - Tiering",
+          "upfront": "0.03 USD",
+          "monthly": "2.05 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Standard - Infrequent Access",
+          "upfront": "0.06 USD",
+          "monthly": "1.49 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Standard-IA storage (100 GB per month), S3 Standard-IA Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 One Zone - Infrequent Access",
+          "upfront": "0.06 USD",
+          "monthly": "1.24 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 One Zone-IA storage (100 GB per month), S3 One Zone-IA Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Glacier Flexible Retrieval",
+          "upfront": "0.19 USD",
+          "monthly": "100.90 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Restore requests (Expedited) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Expedited) (10 GB per month), Data retrievals (Bulk) (10 GB per month), Provisioned Capacity Units (1)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Glacier Deep Archive",
+          "upfront": "0.32 USD",
+          "monthly": "0.38 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Bulk) (10 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Glacier Instant Retrieval",
+          "upfront": "0.13 USD",
+          "monthly": "1.14 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Glacier Instant Retrieval storage (100 GB per month), S3 Glacier Instant Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Express One Zone",
+          "upfront": "0.00 USD",
+          "monthly": "11.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (1000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (100 KB), GET request size (100 KB)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:53:37.005Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 120.54,
+      "serviceRowsMonthly": 120.54,
+      "stateTotalMonthly": 120.54,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep F 08 S3 part 1 storage classes",
+    "monthly": 120.54,
+    "upfront": 0.82,
+    "annual": 1447.3,
+    "services": [
+      {
+        "name": "S3 Standard",
+        "monthly": 2.34,
+        "upfront": 0.03,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Standard storage (100 GB per month), S3 Standard Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Standard (1000), GET, SELECT, and all other requests from S3 Standard (10000), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+      },
+      {
+        "name": "S3 Intelligent - Tiering",
+        "monthly": 2.05,
+        "upfront": 0.03,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+      },
+      {
+        "name": "S3 Standard - Infrequent Access",
+        "monthly": 1.49,
+        "upfront": 0.06,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Standard-IA storage (100 GB per month), S3 Standard-IA Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+      },
+      {
+        "name": "S3 One Zone - Infrequent Access",
+        "monthly": 1.24,
+        "upfront": 0.06,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 One Zone-IA storage (100 GB per month), S3 One Zone-IA Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+      },
+      {
+        "name": "S3 Glacier Flexible Retrieval",
+        "monthly": 100.9,
+        "upfront": 0.19,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Restore requests (Expedited) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Expedited) (10 GB per month), Data retrievals (Bulk) (10 GB per month), Provisioned Capacity Units (1)"
+      },
+      {
+        "name": "S3 Glacier Deep Archive",
+        "monthly": 0.38,
+        "upfront": 0.32,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Bulk) (10 GB per month)"
+      },
+      {
+        "name": "S3 Glacier Instant Retrieval",
+        "monthly": 1.14,
+        "upfront": 0.13,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Instant Retrieval storage (100 GB per month), S3 Glacier Instant Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+      },
+      {
+        "name": "S3 Express One Zone",
+        "monthly": 11,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (1000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (100 KB), GET request size (100 KB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

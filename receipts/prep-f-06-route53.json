@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e Prep F 06 Route 53",
+  "specHash": "97b1b933910d3f48",
+  "payloadHash": "cd86c2e097e735a6",
+  "url": "https://calculator.aws/#/estimate?id=69c53708135e4136ace41c758159f8cedc6e52c7",
+  "savedKey": "69c53708135e4136ace41c758159f8cedc6e52c7",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:53:01.270Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 871.11,
+    "upfront": 0,
+    "total12m": 10453.32,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonRoute53",
+        "template": "Route53",
+        "region": "us-east-2",
+        "monthly": 871.11,
+        "upfront": 0,
+        "summary": "Hosted Zones (10), Additional Records in Hosted Zones (1000), IP (CIDR) blocks (5), Basic Checks Within AWS (10), Number of Elastic Network Interfaces (2), Number of domains stored (10), Number of VPCs associated to the rule group (2)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonRoute53",
+        "monthly": 871.11,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 871.11,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=69c53708135e4136ace41c758159f8cedc6e52c7",
+    "title": "axi-e2e Prep F 06 Route 53",
+    "monthly": "871.11 USD",
+    "upfront": "0.00 USD",
+    "annual": "10,453.32 USD",
+    "monthlyValue": 871.11,
+    "upfrontValue": 0,
+    "annualValue": 10453.32,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "69c53708135e4136ace41c758159f8cedc6e52c7",
+    "services": [
+      {
+        "name": "Amazon Route 53",
+        "upfront": "0.00 USD",
+        "monthly": "871.11 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Hosted Zones (10), Additional Records in Hosted Zones (1000), IP (CIDR) blocks (5), Basic Checks Within AWS (10), Number of Elastic Network Interfaces (2), Number of domains stored (10), Number of VPCs associated to the rule group (2)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:53:02.877Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=69c53708135e4136ace41c758159f8cedc6e52c7",
+    "savedKey": "69c53708135e4136ace41c758159f8cedc6e52c7",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=69c53708135e4136ace41c758159f8cedc6e52c7",
+      "title": "axi-e2e Prep F 06 Route 53",
+      "monthly": "871.11 USD",
+      "upfront": "0.00 USD",
+      "annual": "10,453.32 USD",
+      "monthlyValue": 871.11,
+      "upfrontValue": 0,
+      "annualValue": 10453.32,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 871.11,
+      "loadedEstimateId": "69c53708135e4136ace41c758159f8cedc6e52c7",
+      "services": [
+        {
+          "name": "Amazon Route 53",
+          "upfront": "0.00 USD",
+          "monthly": "871.11 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Hosted Zones (10), Additional Records in Hosted Zones (1000), IP (CIDR) blocks (5), Basic Checks Within AWS (10), Number of Elastic Network Interfaces (2), Number of domains stored (10), Number of VPCs associated to the rule group (2)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:53:03.712Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 871.11,
+      "serviceRowsMonthly": 871.11,
+      "stateTotalMonthly": 871.11,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep F 06 Route 53",
+    "monthly": 871.11,
+    "upfront": 0,
+    "annual": 10453.32,
+    "services": [
+      {
+        "name": "Amazon Route 53",
+        "monthly": 871.11,
+        "region": "US East (Ohio)",
+        "configSummary": "Hosted Zones (10), Additional Records in Hosted Zones (1000), IP (CIDR) blocks (5), Basic Checks Within AWS (10), Number of Elastic Network Interfaces (2), Number of domains stored (10), Number of VPCs associated to the rule group (2)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

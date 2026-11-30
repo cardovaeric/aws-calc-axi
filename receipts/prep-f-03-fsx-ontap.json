@@ -1,0 +1,239 @@
+{
+  "estimate": "axi-e2e Prep F 03 FSx ONTAP",
+  "specHash": "5871524e8cbd3dab",
+  "payloadHash": "3f2f4706f272566f",
+  "url": "https://calculator.aws/#/estimate?id=89f9a599912ad7e29b5d0f08b195c19423b2a2fe",
+  "savedKey": "89f9a599912ad7e29b5d0f08b195c19423b2a2fe",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:52:17.647Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 2670.72,
+    "upfront": 0,
+    "total12m": 32048.64,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonFSxForNetAppOntap",
+        "template": "singleAZDeployment_2N",
+        "region": "us-east-2",
+        "monthly": 234.52,
+        "upfront": 0,
+        "summary": "Choose Deployment Type (Single-AZ 1 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage  (100 GB)"
+      },
+      {
+        "code": "amazonFSxForNetAppOntap",
+        "template": "singleAZDeployment_2N",
+        "region": "us-east-2",
+        "monthly": 436.52,
+        "upfront": 0,
+        "summary": "Choose Deployment Type (Multi-AZ 1 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10000), Write requests to capacity pool storage (10000), Backup storage (100 GB)"
+      },
+      {
+        "code": "amazonFSxForNetAppOntap",
+        "template": "singleAZDeployment_2N",
+        "region": "us-east-2",
+        "monthly": 756.76,
+        "upfront": 0,
+        "summary": "Choose Deployment Type (Single-AZ 2 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage (100 GB)"
+      },
+      {
+        "code": "amazonFSxForNetAppOntap",
+        "template": "singleAZDeployment_2N",
+        "region": "us-east-2",
+        "monthly": 1242.92,
+        "upfront": 0,
+        "summary": "Choose Deployment Type (Multi-AZ 2 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage (100 GB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonFSxForNetAppOntap",
+        "monthly": 234.52,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSxForNetAppOntap",
+        "monthly": 436.52,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSxForNetAppOntap",
+        "monthly": 756.76,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFSxForNetAppOntap",
+        "monthly": 1242.92,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 2670.72,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=89f9a599912ad7e29b5d0f08b195c19423b2a2fe",
+    "title": "axi-e2e Prep F 03 FSx ONTAP",
+    "monthly": "2,670.72 USD",
+    "upfront": "0.00 USD",
+    "annual": "32,048.64 USD",
+    "monthlyValue": 2670.72,
+    "upfrontValue": 0,
+    "annualValue": 32048.64,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "89f9a599912ad7e29b5d0f08b195c19423b2a2fe",
+    "services": [
+      {
+        "name": "Amazon FSx for NetApp ONTAP",
+        "upfront": "0.00 USD",
+        "monthly": "234.52 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Choose Deployment Type (Single-AZ 1 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage  (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon FSx for NetApp ONTAP",
+        "upfront": "0.00 USD",
+        "monthly": "436.52 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Choose Deployment Type (Multi-AZ 1 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10000), Write requests to capacity pool storage (10000), Backup storage (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon FSx for NetApp ONTAP",
+        "upfront": "0.00 USD",
+        "monthly": "756.76 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Choose Deployment Type (Single-AZ 2 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon FSx for NetApp ONTAP",
+        "upfront": "0.00 USD",
+        "monthly": "1,242.92 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Choose Deployment Type (Multi-AZ 2 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage (100 GB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:52:19.223Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=89f9a599912ad7e29b5d0f08b195c19423b2a2fe",
+    "savedKey": "89f9a599912ad7e29b5d0f08b195c19423b2a2fe",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=89f9a599912ad7e29b5d0f08b195c19423b2a2fe",
+      "title": "axi-e2e Prep F 03 FSx ONTAP",
+      "monthly": "2,670.72 USD",
+      "upfront": "0.00 USD",
+      "annual": "32,048.64 USD",
+      "monthlyValue": 2670.72,
+      "upfrontValue": 0,
+      "annualValue": 32048.64,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 2670.72,
+      "loadedEstimateId": "89f9a599912ad7e29b5d0f08b195c19423b2a2fe",
+      "services": [
+        {
+          "name": "Amazon FSx for NetApp ONTAP",
+          "upfront": "0.00 USD",
+          "monthly": "234.52 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Choose Deployment Type (Single-AZ 1 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage  (100 GB), Desired storage capacity (1024 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon FSx for NetApp ONTAP",
+          "upfront": "0.00 USD",
+          "monthly": "436.52 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Choose Deployment Type (Multi-AZ 1 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10000), Write requests to capacity pool storage (10000), Backup storage (100 GB), Desired storage capacity (1024 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon FSx for NetApp ONTAP",
+          "upfront": "0.00 USD",
+          "monthly": "756.76 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Choose Deployment Type (Single-AZ 2 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon FSx for NetApp ONTAP",
+          "upfront": "0.00 USD",
+          "monthly": "1,242.92 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Choose Deployment Type (Multi-AZ 2 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage (100 GB), Desired storage capacity (1024 GB)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:52:20.045Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 2670.72,
+      "serviceRowsMonthly": 2670.72,
+      "stateTotalMonthly": 2670.72,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep F 03 FSx ONTAP",
+    "monthly": 2670.72,
+    "upfront": 0,
+    "annual": 32048.64,
+    "services": [
+      {
+        "name": "Amazon FSx for NetApp ONTAP",
+        "monthly": 234.52,
+        "region": "US East (Ohio)",
+        "configSummary": "Choose Deployment Type (Single-AZ 1 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage  (100 GB)"
+      },
+      {
+        "name": "Amazon FSx for NetApp ONTAP",
+        "monthly": 436.52,
+        "region": "US East (Ohio)",
+        "configSummary": "Choose Deployment Type (Multi-AZ 1 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10000), Write requests to capacity pool storage (10000), Backup storage (100 GB)"
+      },
+      {
+        "name": "Amazon FSx for NetApp ONTAP",
+        "monthly": 756.76,
+        "region": "US East (Ohio)",
+        "configSummary": "Choose Deployment Type (Single-AZ 2 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage (100 GB)"
+      },
+      {
+        "name": "Amazon FSx for NetApp ONTAP",
+        "monthly": 1242.92,
+        "region": "US East (Ohio)",
+        "configSummary": "Choose Deployment Type (Multi-AZ 2 Deployment), Desired storage capacity (2048 GB), Desired additional SSD IOPS (1000), Desired aggregate throughput (128 MBps), Read requests to capacity pool storage (10 thousand per month), Write requests to capacity pool storage (10 thousand per month), Backup storage (100 GB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

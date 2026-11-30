@@ -1618,6 +1618,274 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "second half of the split; with part 1 the parent 575.56 is whole, and both halves render and editor-recompute with zero mismatches",
   },
+  {
+    id: "prep-d-01-use2-use1",
+    service:
+      "amazonElasticContainerRegistry + awsWebApplicationFirewall + awsFaultINjectorSimulator + awsCodeArtifact + amazonCodeGuru + awsConfig + awsKeyManagementService + amazonQBusiness + awsAuditManager + awsCloudMap",
+    template: "template_0, awsWaf, CodeArtifact, awsConfig, kms, template, template_auditmanager",
+    region: "us-east-2 (amazonQBusiness in us-east-1)",
+    fixture: "prep D 01: the ten plainest single-input P2 services, one nonzero configuration each, 574.50 monthly",
+    specPath: "examples/prep-d-01.yaml",
+    receiptPath: "receipts/prep-d-01.json",
+    expectedMonthlyCents: 57450,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice D bundle 01: single-card services whose whole surface is one or two inputs. Q Business has no us-east-2 meter, so that row is us-east-1; the fixture sets it and the render agrees",
+  },
+  {
+    id: "prep-d-03-use2-use1",
+    service:
+      "amazonElasticTranscoder + awsCertificateManager + amazonKinesisDataAnalytics + awsDeepRacer + amazonMacie + amazonSageMakerGroundTruth + amazonInspector + awsEntityResolution + amazonHealthlake + awsElementalMediaPackage",
+    template:
+      "amazonElasticTranscoder, certificateManager, template, template_0, template0, sagemakerGT, Inspectorv2, matchingWorkflows, healthlake, mediaPackage",
+    region: "us-east-2 (amazonElasticTranscoder and awsDeepRacer in us-east-1)",
+    fixture: "prep D 03: ten mid-size flat forms, one nonzero configuration each, 5,610.69 monthly",
+    specPath: "examples/prep-d-03.yaml",
+    receiptPath: "receipts/prep-d-03.json",
+    expectedMonthlyCents: 561069,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice D bundle 03: flat single-card forms with ten or more inputs. Elastic Transcoder and DeepRacer have no us-east-2 meter, so those rows are us-east-1 and the fixture sets it",
+  },
+  {
+    id: "prep-d-04-use2",
+    service:
+      "awsFinSpace + awsFargate + amazonApiGateway + amazonManagedWorkflowsForApacheAirflow + amazonKendra + amazonMQ + awsAppRunner + aWSStorageGateway + amazonPersonalize + amazonFSx",
+    template:
+      "FinSpace, template, mwaa, amazonKendra, singleInstanceBroker, AppRunner, fileGateway, template_0, singleAZDeployment",
+    region: "us-east-2",
+    fixture: "prep D 04: ten multi-card forms, one nonzero configuration each, 4,504.24 monthly",
+    specPath: "examples/prep-d-04.yaml",
+    receiptPath: "receipts/prep-d-04.json",
+    expectedMonthlyCents: 450424,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice D bundle 04: services whose form spans several cards. Personalize keeps its one live-matching absent-meter zero in an us-east-2 row (uniform fallback, substituted:N on that row); every other row is nonzero",
+  },
+  {
+    id: "prep-d-05-use2-use1",
+    service:
+      "awsCloudTrail + awsLakeFormation + amazonManagedServiceForPrometheus + amazonKinesisFirehose + amazonGuardDuty + migrationHubRefactorSpaces + amazonKinesisVideoStreams + amazonBraket + aWSDataTransfer",
+    template:
+      "template, prometheusSimple, KinesisDataFirehose, template_0, migrationhub, kinesisVideoStreams, amazonBraket, awsDatatransfer",
+    region: "us-east-2 (amazonBraket in us-west-2)",
+    fixture: "prep D 05: the heaviest forms plus the data transfer table, nine rows, 2,545.67 monthly",
+    specPath: "examples/prep-d-05.yaml",
+    receiptPath: "receipts/prep-d-05.json",
+    expectedMonthlyCents: 254567,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice D bundle 05: the two heaviest forms (Braket, Prometheus) and the data transfer table; Braket has no us-east-2 meter, so that row is us-west-2 and the fixture sets it",
+  },
+  {
+    id: "prep-e-01-backup-storage-use2",
+    service:
+      "amazonDocumentDbBackup + amazonNeptuneBackup + amazonDynamoDbBackup + amazonEbsBackup + amazonRdsBackup + amazonS3Backup + amazonStorageGatewayBackup + amazonVMwareBackup",
+    template:
+      "DocumentDBBackup, NeptuneBackup, DynamoDBBackup, EBSBackup, RDSBackup, S3Backup, StorageGatewayBackup, VMwareBackup",
+    region: "us-east-2",
+    fixture: "prep E 01: the eight backup children of awsBackup, one nonzero data size each, 468.77 monthly",
+    specPath: "examples/prep-e-01-backup-storage.yaml",
+    receiptPath: "receipts/prep-e-01-backup-storage.json",
+    expectedMonthlyCents: 46877,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice E bundle 01: the backup storage children as their own rows so each child's data-size and retention reading is visible; all eight are nonzero and the render agrees row by row",
+  },
+  {
+    id: "prep-e-02-s3-storage-classes-use2",
+    service:
+      "amazonS3Glacier + amazonS3GlacierDeepArhive + amazonS3IntelligentTiering + amazonS3StandardInfrequentAccess + s3GlacierInstantRetrieval + s3OneZoneInfrequentAccess + s3Tables + s3Annotations + s3Vector + amazonS3StorageManagement",
+    template: "one live default template per S3 child",
+    region: "us-east-2",
+    fixture:
+      "prep E 02: the ten S3 storage and management children, one nonzero storage size each, 22.62 monthly plus 1.18 upfront from s3Vector",
+    specPath: "examples/prep-e-02-s3-storage-classes.yaml",
+    receiptPath: "receipts/prep-e-02-s3-storage-classes.json",
+    expectedMonthlyCents: 2262,
+    expectedUpfrontCents: 118,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice E bundle 02: every S3 storage class child as its own row; the one upfront charge is s3Vector's 1.18, and the ledger records it because an upfront amount that no column shows is otherwise invisible in the monthly figure",
+  },
+  {
+    id: "prep-e-03-ai-and-dev-tools-use2-use1",
+    service:
+      "brandRallyLite + brandRallyExpress + novaMicro + novaPro + multimodalEmbeddings + imageGenerator + sagemakerGeospatialCapabilities + awsCodeCommit + awsBudgets + awsDeviceFarm",
+    template:
+      "template_bedrock (six Bedrock model cards) + template_0 (Geospatial, CodeCommit, Budgets, DeviceFarm)",
+    region: "us-east-2 (Chime and Bedrock image models in us-east-1, Geospatial and DeviceFarm in us-west-2)",
+    fixture:
+      "prep E 03: six Bedrock model cards plus four dev tools, one nonzero configuration each, 2,209.05 monthly",
+    specPath: "examples/prep-e-03-ai-and-dev-tools.yaml",
+    receiptPath: "receipts/prep-e-03-ai-and-dev-tools.json",
+    expectedMonthlyCents: 220905,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice E bundle 03: four services have no us-east-2 meter, so those rows carry us-east-1 or us-west-2 exactly as the fixture sets them; the render and the editor recompute both agree on every row",
+  },
+  {
+    id: "prep-e-04-comms-and-live-zeros-use2-use1",
+    service:
+      "chimeSdk + amazonChimeTCO + amazonIVS + amazonFSxLustreBackup + amazonFSxNetAppOntapBackup + amazonFSxOpenZfsBackup + amazonFSxWindowsBackup + amazonTechnic",
+    template:
+      "Template4, template_0, lowLatencyStreaming, FSxLustreBackup, FSxNetAppONTAPBackup, FSxWindowsBackup, Technic",
+    region: "us-east-2 (Chime SDK, Chime TCO and AWS MDC Rack in us-east-1)",
+    fixture:
+      "prep E 04: comms services plus the four FSx backup rows, which are live zeros, and one MDC rack; 99,042.46 monthly",
+    specPath: "examples/prep-e-04-comms-and-live-zeros.yaml",
+    receiptPath: "receipts/prep-e-04-comms-and-live-zeros.json",
+    expectedMonthlyCents: 9904246,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice E bundle 04: the four FSx backup rows render 0.00 on the read-only page and after Update estimate, with no substitution entry of their own, so the zero is live's own figure and the editor oracle is what proves it. The five absent-meter substitutions the bundle records belong to amazonTechnic's five rack price meters, not to the FSx rows",
+  },
+  {
+    id: "prep-f-01-cloudfront-use2",
+    service: "amazonCloudFront (Flat Rate plan cards) + amazonCloudFront (CDN usage)",
+    template: "productPackd1 + CDN",
+    region: "us-east-2",
+    fixture:
+      "prep F 01: nine Flat Rate plan cards at 25,630.00 plus the ten-geo CDN usage card at 1,260.02, 26,890.02 monthly",
+    specPath: "examples/prep-f-01-cloudfront.yaml",
+    receiptPath: "receipts/prep-f-01-cloudfront.json",
+    expectedMonthlyCents: 2689002,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 01: the preparer ranked this the most likely failure, because the live Flat Rate template prices its nine plan cards from maths constants and the ten CDN geo cards share identical labels. Both rows render and the editor recompute agrees on 25,630.00 and 1,260.02, so the shared labels do not hide a region fallback here",
+  },
+  {
+    id: "prep-f-02-efs-use2",
+    service: "amazonEFS (regional and One Zone storage/throughput)",
+    template: "elasticFileSystem + elasticFileSystemOneZone",
+    region: "us-east-2",
+    fixture: "prep F 02: four EFS rows, standard and One Zone storage plus throughput modes, 1,504.06 monthly",
+    specPath: "examples/prep-f-02-efs.yaml",
+    receiptPath: "receipts/prep-f-02-efs.json",
+    expectedMonthlyCents: 150406,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 02: the preparer expected this one not to move, and it does not; EFS archive storage is hidden by the definition in us-east-2, so that surface stays unproven by design",
+  },
+  {
+    id: "prep-f-03-fsx-ontap-use2",
+    service: "amazonFSxForNetAppOntap",
+    template: "singleAZDeployment_2N",
+    region: "us-east-2",
+    fixture:
+      "prep F 03: four FSx ONTAP single-AZ rows over storage capacity and throughput capacity, 2,670.72 monthly",
+    specPath: "examples/prep-f-03-fsx-ontap.yaml",
+    receiptPath: "receipts/prep-f-03-fsx-ontap.json",
+    expectedMonthlyCents: 267072,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 03: four single-AZ ONTAP cards so each storage and throughput capacity reading shows as its own row",
+  },
+  {
+    id: "prep-f-04-fsx-openzfs-use2",
+    service: "amazonFSxForOpenZfs",
+    template: "SingleAZ2 + SSD Storage + Multi-AZ + Multi-AZ_IntelligentTiering",
+    region: "us-east-2",
+    fixture:
+      "prep F 04: four OpenZFS cards, single-AZ, SSD storage, multi-AZ and multi-AZ intelligent tiering, 1,024.06 monthly",
+    specPath: "examples/prep-f-04-fsx-openzfs.yaml",
+    receiptPath: "receipts/prep-f-04-fsx-openzfs.json",
+    expectedMonthlyCents: 102406,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 04: four OpenZFS deployment shapes so storage capacity and throughput capacity pricing are separated per shape",
+  },
+  {
+    id: "prep-f-05-kinesis-use2",
+    service: "amazonKinesisDataStreams (On-Demand, On-Demand Advantage, provisioned)",
+    template:
+      "amazonKinesisDataStreamsOnDemand + amazonKinesisDataStreamsOnDemandAdvantage + amazonKinesisDataStreams",
+    region: "us-east-2",
+    fixture:
+      "prep F 05: three Kinesis Data Streams modes, the Advantage row at 215,580.96 driven by the definition 64,161 GB/month 25 MB/s ingest minimum and seven-day retention; 222,005.41 monthly",
+    specPath: "examples/prep-f-05-kinesis.yaml",
+    receiptPath: "receipts/prep-f-05-kinesis.json",
+    expectedMonthlyCents: 22200541,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 05: the preparer flagged the Advantage figure as worth checking rather than assuming; the read-only page and the editor recompute both return 215,580.96 on that row, so the number is live's own and not a maths artefact of ours",
+  },
+  {
+    id: "prep-f-06-route53-use2",
+    service: "amazonRoute53",
+    template: "Route53",
+    region: "us-east-2",
+    fixture: "prep F 06: one Route 53 row over hosted zones, queries and health checks, 871.11 monthly",
+    specPath: "examples/prep-f-06-route53.yaml",
+    receiptPath: "receipts/prep-f-06-route53.json",
+    expectedMonthlyCents: 87111,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 06: the preparer expected this one not to move, and it does not",
+  },
+  {
+    id: "prep-f-08-s3-part-1-storage-classes-use2",
+    service:
+      "amazonS3Standard + amazonS3IntelligentTiering + amazonS3StandardInfrequentAccess + s3OneZoneInfrequentAccess + amazonS3Glacier + amazonS3GlacierDeepArhive + s3GlacierInstantRetrieval + s3ExpressOneZone",
+    template:
+      "s3Standard, s3IntelligentTiering, s3StandardInfrequentAccess, s3OneZoneInfrequentAccess, S3Glacier, s3GlacierDeepArhive, s3GlacierInstantRetrieval, s3expressonezone",
+    region: "us-east-2",
+    fixture:
+      "prep F 08: the eight S3 storage-class children, one nonzero storage size each, 120.54 monthly plus 0.82 upfront",
+    specPath: "examples/prep-f-08-s3-part-1-storage-classes.yaml",
+    receiptPath: "receipts/prep-f-08-s3-part-1-storage-classes.json",
+    expectedMonthlyCents: 12054,
+    expectedUpfrontCents: 82,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 08: three rows (S3 Intelligent Tiering, Standard-IA, One Zone-IA) carry an absent-meter substitution for the shared lifecycle-transition meter, exactly as the preparer predicted, and both the render and the editor recompute accept the zero those subs produce",
+  },
+  {
+    id: "prep-f-09-s3-part-2-features-use2",
+    service:
+      "amazonS3StorageManagement + s3Annotations + s3Vector + s3ObjectLambda + awsS3DataTransfer + s3AccessGrants + s3Files + s3Tables",
+    template:
+      "s3StorageManagementFeatures, template_0 (Annotations, Vector, Object Lambda, Access Grants), awsS3DataTransfer, s3files, s3Tables",
+    region: "us-east-2",
+    fixture: "prep F 09: the eight S3 feature children, 125.43 monthly plus 1.38 upfront from s3Vector",
+    specPath: "examples/prep-f-09-s3-part-2-features.yaml",
+    receiptPath: "receipts/prep-f-09-s3-part-2-features.json",
+    expectedMonthlyCents: 12543,
+    expectedUpfrontCents: 138,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 09: the S3 feature surface split from the storage classes so a feature-meter mismatch cannot hide under a storage row; s3Vector carries the 1.38 upfront charge",
+  },
+  {
+    id: "prep-f-10-textract-use2",
+    service: "amazonTextract",
+    template: "amazonTextract",
+    region: "us-east-2",
+    fixture: "prep F 10: one Textract row over document API volumes, 181.50 monthly",
+    specPath: "examples/prep-f-10-textract.yaml",
+    receiptPath: "receipts/prep-f-10-textract.json",
+    expectedMonthlyCents: 18150,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice F bundle 10: the Textract document APIs in one row, 181.50 on the page and after Update estimate",
+  },
 ];
 
 /**

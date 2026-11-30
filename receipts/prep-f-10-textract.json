@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e Prep F 10 Textract",
+  "specHash": "d41ea30290ff9ff8",
+  "payloadHash": "712dd2831bbba5f9",
+  "url": "https://calculator.aws/#/estimate?id=42942d6665370704af3f53c17e821668b3771ba3",
+  "savedKey": "42942d6665370704af3f53c17e821668b3771ba3",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:53:42.560Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 181.5,
+    "upfront": 0,
+    "total12m": 2178,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonTextract",
+        "template": "amazonTextract",
+        "region": "us-east-2",
+        "monthly": 181.5,
+        "upfront": 0,
+        "summary": "Number of pages (10000)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonTextract",
+        "monthly": 181.5,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 181.5,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=42942d6665370704af3f53c17e821668b3771ba3",
+    "title": "axi-e2e Prep F 10 Textract",
+    "monthly": "181.50 USD",
+    "upfront": "0.00 USD",
+    "annual": "2,178.00 USD",
+    "monthlyValue": 181.5,
+    "upfrontValue": 0,
+    "annualValue": 2178,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "42942d6665370704af3f53c17e821668b3771ba3",
+    "services": [
+      {
+        "name": "Amazon Textract",
+        "upfront": "0.00 USD",
+        "monthly": "181.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of pages (10000)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:53:44.474Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=42942d6665370704af3f53c17e821668b3771ba3",
+    "savedKey": "42942d6665370704af3f53c17e821668b3771ba3",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=42942d6665370704af3f53c17e821668b3771ba3",
+      "title": "axi-e2e Prep F 10 Textract",
+      "monthly": "181.50 USD",
+      "upfront": "0.00 USD",
+      "annual": "2,178.00 USD",
+      "monthlyValue": 181.5,
+      "upfrontValue": 0,
+      "annualValue": 2178,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 181.5,
+      "loadedEstimateId": "42942d6665370704af3f53c17e821668b3771ba3",
+      "services": [
+        {
+          "name": "Amazon Textract",
+          "upfront": "0.00 USD",
+          "monthly": "181.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of pages (10000)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:53:45.344Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 181.5,
+      "serviceRowsMonthly": 181.5,
+      "stateTotalMonthly": 181.5,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep F 10 Textract",
+    "monthly": 181.5,
+    "upfront": 0,
+    "annual": 2178,
+    "services": [
+      {
+        "name": "Amazon Textract",
+        "monthly": 181.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of pages (10000)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

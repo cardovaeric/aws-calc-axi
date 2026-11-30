@@ -1013,7 +1013,7 @@ function prefetch(resolved: WindowsMachine): WindowsPrefetch {
   };
 }
 
-function evaluate(resolved: WindowsMachine) {
+function evaluate(resolved: WindowsMachine, extra: { dynamicCards?: string[] | undefined } = {}) {
   const definition = {
     serviceCode: "windowsWorkloads",
     version: "1.0.35",
@@ -1030,8 +1030,41 @@ function evaluate(resolved: WindowsMachine) {
     ...regionMaps(),
     columnForms: new Map(),
     windows: prefetch(resolved),
+    ...(extra.dynamicCards ? { dynamicCards: extra.dynamicCards } : {}),
   });
 }
+
+test("the pricing strategy is saved in live's words, not in its ids", () => {
+  // Live `convertToSaveFormat` (bundle 548773) stores the model as its id but
+  // the term as its label and the payment as `None`/`Partial`/`Full`.
+  // Rehydration indexes its own tables with those strings (bundle 2998853), so
+  // an id in either slot makes the calculator fail the component and mark the
+  // whole service read-only. Measured on live 2026-11-30: receipts/probes/
+  // w42-windows-save-format.json.
+  assert.deepEqual(evaluateInput(STRATEGY, inputContext()).saved, {
+    value: { model: "reserved", term: "1 Year", upfrontPayment: "None" },
+  });
+  assert.deepEqual(
+    evaluateInput(
+      STRATEGY,
+      inputContext({
+        pricingStrategy: { model: "convertible", term: "3yr", upfrontPayment: "AllUpfront" },
+      })
+    ).saved,
+    { value: { model: "convertible", term: "3 Year", upfrontPayment: "Full" } }
+  );
+});
+
+test("the expanded dynamic card list is saved under the template id", () => {
+  // Live's card renderer keeps the machine card ids in state under the
+  // template id (`sharedTenancy`), and its windows price generator walks that
+  // list (`e.sharedTenancy.value`, bundle 9285000). Without it the generator
+  // throws and live answers with no price sets.
+  const evaluated = evaluate(machine(), { dynamicCards: ["m1"] });
+  assert.deepEqual(evaluated.calculationComponents.sharedTenancy, { value: ["m1"] });
+  const dedicated = evaluate(machine(), { dynamicCards: [] });
+  assert.deepEqual(dedicated.calculationComponents.sharedTenancy, { value: [] });
+});
 
 test("shared tenancy template prices the instance and storage subtotals", () => {
   const evaluated = evaluate(machine());

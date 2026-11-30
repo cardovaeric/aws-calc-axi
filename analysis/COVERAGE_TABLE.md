@@ -20,14 +20,14 @@ no calculator surface.
 | Priority | Services |
 | --- | ---: |
 | P0 | 31 |
-| P2 | 11 |
-| P3 | 399 |
+| P2 | 10 |
+| P3 | 400 |
 
 | Plan phase | Services |
 | --- | ---: |
-| Done - ledger receipt | 421 |
+| Done - ledger receipt | 422 |
 | Phase 1 - certify | 2 |
-| Phase 1 - receipts | 17 |
+| Phase 1 - receipts | 16 |
 | Phase 3 - EC2 module | 1 |
 
 | Blocker | Services |
@@ -177,7 +177,6 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | amazonHealthImaging | AWS HealthImaging | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonLookoutForEquipment | Amazon Lookout for Equipment | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonPinpoint | Amazon Pinpoint | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | amazonSimpleEmailService | Amazon Simple Email Service (SES) | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsDataPipeline | AWS Data Pipeline | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsIoTAnalytics | AWS IoT Analytics | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsIoTDeviceDefender | AWS IoT Device Defender | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -309,6 +308,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | amazonSageMakerEdgeManager | SageMaker Edge Manager | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonSageMakerGroundTruth | Amazon SageMaker Ground Truth | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonSecurityLake | Amazon Security Lake | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSimpleEmailService | Amazon Simple Email Service (SES) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonSimpleNotificationService | Amazon Simple Notification Service (SNS) | yes | 100.0% | clean | 2 of 2 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonSimpleQueueService | Amazon Simple Queue Service (SQS) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonSimpleStorageServiceGroup | Amazon Simple Storage Service (S3) | yes | 100.0% | clean | 16 of 16 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |

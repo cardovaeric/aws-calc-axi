@@ -9,7 +9,7 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 
 ## What is queued
 
-- **15** clean rows have no proof at all. They are the queue below.
+- **14** clean rows have no proof at all. They are the queue below.
 - **0** clean rows have a stored simulation as their only proof.
   They are listed separately under "Phase 1 - promote simulation": the fix is a
   per-service editor recompute, not another stored render of the same batch.
@@ -24,9 +24,9 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 | --- | ---: |
 | P0 | 0 |
 | P1 | 0 |
-| P2 | 11 |
+| P2 | 10 |
 | P3 | 4 |
-| all | 15 |
+| all | 14 |
 
 ## Ordering
 
@@ -51,11 +51,10 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 | 8 | P2 | amazonPinpoint | service | 33 | - | Add fixtures and a rendered receipt |
 | 9 | P2 | amazonHealthImaging | service | 34 | - | Add fixtures and a rendered receipt |
 | 10 | P2 | awsIoTDeviceDefender | service | 34 | - | Add fixtures and a rendered receipt |
-| 11 | P2 | amazonSimpleEmailService | service | 365 | - | Add fixtures and a rendered receipt |
-| 12 | P3 | amazonDevOpsGuru | service | 1 | - | Add fixtures and a rendered receipt |
-| 13 | P3 | awsOutposts | service | 1 | - | Add fixtures and a rendered receipt |
-| 14 | P3 | awsSnowmobile | service | 1 | - | Add fixtures and a rendered receipt |
-| 15 | P3 | modularDataCenter | service | 1 | - | Add fixtures and a rendered receipt |
+| 11 | P3 | amazonDevOpsGuru | service | 1 | - | Add fixtures and a rendered receipt |
+| 12 | P3 | awsOutposts | service | 1 | - | Add fixtures and a rendered receipt |
+| 13 | P3 | awsSnowmobile | service | 1 | - | Add fixtures and a rendered receipt |
+| 14 | P3 | modularDataCenter | service | 1 | - | Add fixtures and a rendered receipt |
 
 ## Phase 1 - promote simulation
 

@@ -28,6 +28,13 @@ import {
   type Template,
 } from "../data/definitions.ts";
 import { CURRENCY } from "../endpoints.ts";
+import type { DedicatedHostPriceLoader } from "../data/dedicated-host-pricing.ts";
+import {
+  prepareDedicatedHosts,
+  type DedicatedHostJobRunner,
+  type DedicatedHostPrefetch,
+} from "./dedicated-host-loader.ts";
+import { dedicatedHostPlan } from "./dedicated-hosts.ts";
 import { evaluateDisplayIf } from "./expression.ts";
 import { EngineError } from "./errors.ts";
 import {
@@ -67,6 +74,8 @@ export interface WindowsPrefetch {
   template: Template;
   /** Overrides rewritten to the expanded component ids (`cpuInput_m1`, ...). */
   overrides: Record<string, unknown>;
+  /** Prefetched dedicated-host layout and cost rows (dedicated workflow only). */
+  dedicated?: DedicatedHostPrefetch | undefined;
 }
 
 export interface PrepareWindowsOptions {
@@ -77,6 +86,12 @@ export interface PrepareWindowsOptions {
   regionName: string;
   currency?: string;
   cache?: CacheOptions;
+  /**
+   * Test seams for the dedicated-host path: the live job and its price files.
+   * Production leaves both unset.
+   */
+  dedicatedHostJob?: DedicatedHostJobRunner;
+  dedicatedHostPriceLoader?: DedicatedHostPriceLoader;
 }
 
 function asRecord(value: unknown): Record<string, unknown> | undefined {
@@ -685,7 +700,6 @@ export async function prepareWindows(
     });
   }
   const strategy = strategyFromInput(strategyComponent, options.overrides);
-  const plan = planRequest(strategy, strategyComponent.id);
 
   const recommendationComponent = inputs.find(
     (component) => component.subType === "instanceRecommendation"
@@ -715,8 +729,37 @@ export async function prepareWindows(
   // The machine specification editor (and therefore the instance and storage
   // maths) only exists on shared tenancy; the dedicated path is driven by the
   // bulk-upload recommendation service (see windows-workloads.ts).
-  if (workflow === "dedicated") return empty;
+  if (workflow === "dedicated") {
+    const dedicatedStrategyComponent = inputs.find(
+      (component) =>
+        component.subType === "pricingStrategy" &&
+        component.id === "pricingStrategyDedicatedHosts"
+    );
+    if (!dedicatedStrategyComponent) {
+      throw new EngineError(
+        "windowsWorkloads has no pricingStrategyDedicatedHosts component",
+        "BAD_DEFINITION",
+        { serviceCode: "windowsWorkloads" }
+      );
+    }
+    const dedicatedStrategy = strategyFromInput(dedicatedStrategyComponent, options.overrides);
+    const dedicated = await prepareDedicatedHosts({
+      overrides: options.overrides,
+      regionCode: options.regionCode,
+      regionName: options.regionName,
+      plan: dedicatedHostPlan(dedicatedStrategy),
+      license: licenseState,
+      currency,
+      ...(options.cache ? { cache: options.cache } : {}),
+      ...(options.dedicatedHostJob ? { jobClient: options.dedicatedHostJob } : {}),
+      ...(options.dedicatedHostPriceLoader
+        ? { priceLoader: options.dedicatedHostPriceLoader }
+        : {}),
+    });
+    return { ...empty, strategy: dedicatedStrategy, dedicated };
+  }
 
+  const plan = planRequest(strategy, strategyComponent.id);
   const navigator = await loadNavigator(options.regionCode, options.cache);
   const osComponent = findInput(inputs, "machineSpecificationOperatingSystem");
   const sqlComponent = findInput(inputs, "machineSpecificationSQLServerVersion");

@@ -1029,18 +1029,19 @@ function evaluateWorkloadStorageMath(
 
 /**
  * `dedicatedHostsMath` (module 703, bundle 2845333): the dedicated-host totals
- * are the sum of the cost table rows. Live only fills that table from the
- * `WSPCDedicatedHost` recommendation job (`Aa`/`Ua`), which the bundle cannot
- * reproduce; without it this component has nothing to add up.
+ * are the sum of the cost table rows. Live fills that table from the
+ * `WSPCDedicatedHost` recommendation job and `dedicatedhost-calc` (`Ua`); the
+ * engine prefetches exactly that table. Without it this component has nothing
+ * to add up and refuses instead of reporting zero.
  */
 function evaluateDedicatedHostsMath(runtime: Runtime, component: Component): void {
   const items = runtime.values.get("dhCostTableAllItems");
   if (!Array.isArray(items)) {
     throw new EngineError(
       "dedicatedHostsMath needs the dedicated-host cost table, which live fills " +
-        "from the WSPCDedicatedHost recommendation job " +
-        "(analysis/bundle.js 748190/764473). That job is server-side and cannot " +
-        "be reproduced from the bundle; the dedicated-host path fails closed.",
+        "from the WSPCDedicatedHost recommendation job and dedicatedhost-calc " +
+        "(analysis/bundle.js 748190/764473). Without that table the engine " +
+        "refuses to price the dedicated-host totals.",
       "UNSUPPORTED_COMPONENT",
       { componentId: component.id, missing: "dhCostTableAllItems" }
     );
@@ -1099,14 +1100,12 @@ function sqlLicenseCoresFor(windows: WindowsPrefetch): {
  * (no subtotal); `instanceRecommendation` additionally provides the instance
  * object the price fetcher and the maths read.
  *
- * `sqlSummary` and `windowsSummary` are deliberately absent. Both are the BYOL
- * licence summary on the dedicated-host cards and read
+ * `sqlSummary` and `windowsSummary` are the BYOL licence summaries on the
+ * dedicated-host cards. They read
  * `dhRecommendationWorkflow.hostToLicensesMapping` (`za`/`qa`, bundle
- * 771509/772538, summing `Fa` at 770400). Live only ever holds that value after
- * the server-side `WSPCDedicatedHost` job returns (see
- * `analysis/FINDINGS.md`), so with no job there is nothing to summarise and the
- * engine must not report zeros as if they were the answer. They fall through to
- * the unsupported-subtype error instead.
+ * 771509/772538, summing `Fa` at 770400) and are handled by the input layer
+ * from the prefetched job output; here they fall through because they are
+ * inputs, not displays.
  */
 function evaluateWindowsDisplay(
   runtime: Runtime,

@@ -1520,23 +1520,19 @@ test("the four cost summaries and the licence summary derive their rows", () => 
 });
 
 /* ------------------------------------------------------------------ *
- * the five refused subtypes fail closed
+ * the five dedicated-host subtypes fail closed without the job layout
  * ------------------------------------------------------------------ */
 
-test("the dedicated-host tables fail closed naming the missing job", () => {
-  for (const subType of ["dedicatedHostsReviewTable", "dedicatedHostsCostTable"]) {
+test("the dedicated-host tables and licence summaries refuse without the job layout", () => {
+  for (const subType of [
+    "dedicatedHostsReviewTable",
+    "dedicatedHostsCostTable",
+    "sqlSummary",
+    "windowsSummary",
+  ]) {
     assert.throws(
       () => evaluateInput({ type: "input", subType, id: subType }, inputContext()),
-      /dedicated-host recommendation job \(WSPCDedicatedHost/
-    );
-  }
-});
-
-test("sqlSummary and windowsSummary fail closed instead of reporting zeros", () => {
-  for (const subType of ["sqlSummary", "windowsSummary"]) {
-    assert.throws(
-      () => evaluateInput({ type: "input", subType, id: subType }, inputContext()),
-      /no handler for input subtype/
+      /needs the WSPCDedicatedHost recommendation job/
     );
   }
 });

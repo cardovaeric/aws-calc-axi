@@ -1,0 +1,52 @@
+# Slice C bundle 5: IoT, messaging, and file transfer.
+# Live defaults plus 100 devices / 1000 messages / 100 GB of transfer, so each
+# row prices its per-device and per-message meters.
+name: axi-e2e prep C iot and messaging
+currency: USD
+locale: en_US
+services:
+  - code: awsIoTCoreHttp
+    region: us-east-1
+    set:
+      numberOfDevices: 100
+      numberOfMessages: 1000
+      numberOfShadowOperations: 100
+      numberOfRegRequests: 100
+      numberOfRules: 10
+  - code: awsIoTCoreMqtt
+    region: us-east-1
+    set:
+      numberOfDevices: 100
+      numberOfMessages: 1000
+      numberOfShadowOperations: 100
+      numberOfRegRequests: 100
+      numberOfRules: 10
+  - code: sftp
+    region: us-east-2
+    set:
+      numberOfResources: 1
+      sizeOfDataUpload: { value: 100, unit: gb|NA }
+      sizeOfDataDownload: { value: 100, unit: gb|NA }
+      Uploaded_data_to_be_decrypted_per_month_over_SFTP: { value: 10, unit: gb|NA }
+      numberOfconnectorcalls: 100
+      sizeOfDatasentorRetrieved: { value: 10, unit: gb|NA }
+  - code: appSyncEventApi
+    region: us-east-2
+    set:
+      Numberofconnectedclients: 1000
+      Inboundmessages_backend: { value: 1000, unit: perDay }
+      Inboundmessages_client: { value: 100, unit: perDay }
+      Outboundmessages_client: { value: 100, unit: perDay }
+      ConnectionRequests_client: { value: 10, unit: perDay }
+      SubscriptionRequests_client: { value: 10, unit: perDay }
+      UnsubscribeRequests_client: { value: 10, unit: perDay }
+      EventHandlerInvocations: { value: 100, unit: perDay }
+      ConnectionMinutes_client: { value: 1000, unit: perDay }
+  - code: fifoTopics
+    region: us-east-2
+    set:
+      numberOfRequests: { value: 10, unit: millionPerMonth }
+      Average_message_size: { value: 4, unit: kb|NA }
+      Number_of_subscriptions: 10
+      retentionperiod: { value: 4, unit: day }
+      The_amount_of_outbound_payload_data_scanned_per_month: { value: 10, unit: gb|NA }

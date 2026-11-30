@@ -8,5 +8,6 @@ node_modules/
 analysis/defs/
 analysis/*.har
 analysis/*.json
+!analysis/PREPARED_*.json
 analysis/*.tsv
 analysis/bundle.js

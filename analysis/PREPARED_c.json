@@ -1,0 +1,1461 @@
+{
+ "slice": "C",
+ "sliceSource": "/Users/cardova/.orca/bots/firstmate/scratch/slice-c.json",
+ "base": "develop 187c062 (Merge honest receipt verdicts and the EC2 subtype allowlist)",
+ "region": "us-east-2 unless the row or bundle note says otherwise",
+ "howToReproduce": "node bin/aws-calc-axi.js cost <fixture> --full, then publish the fixture and recompute it in the live editor",
+ "counts": {
+  "rows": 91,
+  "bundledRows": 89,
+  "unbundledRows": 2,
+  "fixtures": 26
+ },
+ "publishOrder": [
+  "examples/prep-c-01-backup-storage.yaml",
+  "examples/prep-c-02-backup-size-one.yaml",
+  "examples/prep-c-03-backup-size-two.yaml",
+  "examples/prep-c-04-s3-classes.yaml",
+  "examples/prep-c-11-ssm-dr.yaml",
+  "examples/prep-c-09-comprehend.yaml",
+  "examples/prep-c-08-rekognition.yaml",
+  "examples/prep-c-05-iot-messaging.yaml",
+  "examples/prep-c-10-snowball.yaml",
+  "examples/prep-c-07-chime.yaml",
+  "examples/prep-c-06-network-location.yaml",
+  "examples/prep-c-26-location-routes.yaml",
+  "examples/prep-c-14-bedrock-providers.yaml",
+  "examples/prep-c-15-bedrock-models.yaml",
+  "examples/prep-c-25-quicksight.yaml",
+  "examples/prep-c-16-bedrock-meta.yaml",
+  "examples/prep-c-17-bedrock-deepseek.yaml",
+  "examples/prep-c-18-bedrock-qwen.yaml",
+  "examples/prep-c-19-bedrock-anthropic.yaml",
+  "examples/prep-c-20-bedrock-openai.yaml",
+  "examples/prep-c-21-bedrock-amazon.yaml",
+  "examples/prep-c-22-workflow2.yaml",
+  "examples/prep-c-23-workflow3.yaml",
+  "examples/prep-c-24-workload1.yaml",
+  "examples/prep-c-13-amazon-chime-selector.yaml",
+  "examples/prep-c-12-professional-services.yaml"
+ ],
+ "publisherNotes": [
+  "Publish the fixtures in publishOrder (rank 1 first). One fixture is one estimate and one publish.",
+  "Every fixture name starts with axi-e2e. Nothing here is published yet; no receipt exists.",
+  "A bundle renders as one estimate: diff the per-service rows, not only the banner.",
+  "If one row in a bundle mismatches, publish the remaining services of that bundle as a smaller fixture rather than re-publishing a known-bad row.",
+  "The two unbundled rows (amazonIVS, awsIoTCoreLoRaWan) are engine findings, not configuration gaps: do not invent a fixture for them.",
+  "Selectors are proved through their children; the child fixtures are inside the selector estimates (prep-c-12, prep-c-13).",
+  "Rows published outside us-east-2 are called out in each bundle note (us-east-1 for Bedrock/Titan/Chime/IoT/Snowball, us-west-2 for SageMaker geospatial)."
+ ],
+ "bundles": [
+  {
+   "fixture": "examples/prep-c-01-backup-storage.yaml",
+   "rank": 1,
+   "note": "Plainest forms in the slice: totalStorage plus four retention dropdowns. The four FSx rows price 0 because the definition metered units (for example \"Per GB-Mo Persistent Lustre Storage with Throughput Capacity\") are not keys in the fsx price map; the live code path falls back to 0 there, so a 0 row is expected but weak evidence.",
+   "estimateMonthly": 468.77,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 5625.24,
+   "serviceCount": 12,
+   "services": [
+    {
+     "code": "amazonDocumentDbBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 24,
+     "region": "us-east-2",
+     "template": "DocumentDBBackup",
+     "monthly": 6.75,
+     "upfront": 0,
+     "summary": "Total DocumentDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+    },
+    {
+     "code": "amazonNeptuneBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 24,
+     "region": "us-east-2",
+     "template": "NeptuneBackup",
+     "monthly": 6.75,
+     "upfront": 0,
+     "summary": "Total Neptune storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+    },
+    {
+     "code": "amazonDynamoDbBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 66,
+     "region": "us-east-2",
+     "template": "DynamoDBBackup",
+     "monthly": 32.14,
+     "upfront": 0,
+     "summary": "Total DynamoDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (0 Days), Daily - Transition to cold storage (0 Days), Weekly - Transition to cold storage (0 Days), Monthly - Transition to cold storage (0 Days)"
+    },
+    {
+     "code": "amazonEbsBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-2",
+     "template": "EBSBackup",
+     "monthly": 41.86,
+     "upfront": 0,
+     "summary": "Total EBS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+    },
+    {
+     "code": "amazonFSxLustreBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-2",
+     "template": "FSxLustreBackup",
+     "monthly": 0,
+     "upfront": 0,
+     "summary": "Total FSx for Lustre storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+    },
+    {
+     "code": "amazonFSxNetAppOntapBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-2",
+     "template": "FSxNetAppONTAPBackup",
+     "monthly": 0,
+     "upfront": 0,
+     "summary": "Total FSx for NetApp ONTAP storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+    },
+    {
+     "code": "amazonFSxOpenZfsBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-2",
+     "template": "FSxNetAppONTAPBackup",
+     "monthly": 0,
+     "upfront": 0,
+     "summary": "Total FSx for OpenZFS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+    },
+    {
+     "code": "amazonFSxWindowsBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-2",
+     "template": "FSxWindowsBackup",
+     "monthly": 0,
+     "upfront": 0,
+     "summary": "Total FSx for Windows storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+    },
+    {
+     "code": "amazonRdsBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-2",
+     "template": "RDSBackup",
+     "monthly": 70.04,
+     "upfront": 0,
+     "summary": "Total RDS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+    },
+    {
+     "code": "amazonS3Backup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-2",
+     "template": "S3Backup",
+     "monthly": 41.86,
+     "upfront": 0,
+     "summary": "Total S3 storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+    },
+    {
+     "code": "amazonStorageGatewayBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-2",
+     "template": "StorageGatewayBackup",
+     "monthly": 41.86,
+     "upfront": 0,
+     "summary": "Total Storage Gateway storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+    },
+    {
+     "code": "amazonVMwareBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 77,
+     "region": "us-east-2",
+     "template": "VMwareBackup",
+     "monthly": 227.51,
+     "upfront": 0,
+     "summary": "Total VMware storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (30 Days), Daily - Transition to cold storage (90 Days), Weekly - Transition to cold storage (26 Weeks), Monthly - Transition to cold storage (6 Months)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-02-backup-size-one.yaml",
+   "rank": 2,
+   "note": "dataSize + percentInput growth/change + warm retention. No cold plans.",
+   "estimateMonthly": 322.87,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 3874.44,
+   "serviceCount": 8,
+   "services": [
+    {
+     "code": "docDbBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 38,
+     "region": "us-east-2",
+     "template": "docdbBackup",
+     "monthly": 78.41,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)"
+    },
+    {
+     "code": "neptuneBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 38,
+     "region": "us-east-2",
+     "template": "neptuneBackup",
+     "monthly": 78.41,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)"
+    },
+    {
+     "code": "redshiftBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 39,
+     "region": "us-east-2",
+     "template": "redshiftBackup",
+     "monthly": 85.87,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)"
+    },
+    {
+     "code": "fsxBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 50,
+     "region": "us-east-2",
+     "template": "fsxBackup",
+     "monthly": 16.95,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)"
+    },
+    {
+     "code": "storageGatewayBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 50,
+     "region": "us-east-2",
+     "template": "sgwBackup",
+     "monthly": 16.95,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)"
+    },
+    {
+     "code": "auroraBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 51,
+     "region": "us-east-2",
+     "template": "AuroraBackup",
+     "monthly": 3.34,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)"
+    },
+    {
+     "code": "s3Backup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 54,
+     "region": "us-east-2",
+     "template": "sssBackup",
+     "monthly": 24.83,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)"
+    },
+    {
+     "code": "ebsBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 63,
+     "region": "us-east-2",
+     "template": "ebsBackup",
+     "monthly": 18.11,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Monthly backups cold retention period (1 Months)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-03-backup-size-two.yaml",
+   "rank": 3,
+   "note": "Same shape as bundle 2 plus cold retention plans. auroraDsqlBackup and backupDynamoDb share the ddbBackup template and price identically by design.",
+   "estimateMonthly": 3540.46,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 42485.52,
+   "serviceCount": 7,
+   "services": [
+    {
+     "code": "auroraDsqlBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 79,
+     "region": "us-east-2",
+     "template": "ddbBackup",
+     "monthly": 1362.98,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+    },
+    {
+     "code": "backupDynamoDb",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 79,
+     "region": "us-east-2",
+     "template": "ddbBackup",
+     "monthly": 1362.98,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+    },
+    {
+     "code": "sapHanaBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 85,
+     "region": "us-east-2",
+     "template": "saphanaBackup",
+     "monthly": 569.64,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+    },
+    {
+     "code": "amazonEfsBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 91,
+     "region": "us-east-2",
+     "template": "efsBackup",
+     "monthly": 44.92,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+    },
+    {
+     "code": "timestreamBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 91,
+     "region": "us-east-2",
+     "template": "TsBackup",
+     "monthly": 117.83,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+    },
+    {
+     "code": "vMwareBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 92,
+     "region": "us-east-2",
+     "template": "vmwareBackup",
+     "monthly": 44.95,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+    },
+    {
+     "code": "rdsBackup",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 53,
+     "region": "us-east-2",
+     "template": "rdsBackup",
+     "monthly": 37.16,
+     "upfront": 0,
+     "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-04-s3-classes.yaml",
+   "rank": 4,
+   "note": "S3 classes and S3 management features; 100 GB/month plus nonzero request and retrieval counts. amazonS3Glacier requires the Provisioned Capacity Units dropdown, set to 0. s3Vector also carries a nonzero upfront.",
+   "estimateMonthly": 15.91,
+   "estimateUpfront": 0.8,
+   "estimateTotal12m": 191.72,
+   "serviceCount": 10,
+   "services": [
+    {
+     "code": "s3GlacierInstantRetrieval",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 30,
+     "region": "us-east-2",
+     "template": "s3GlacierInstantRetrieval",
+     "monthly": 0.82,
+     "upfront": 0,
+     "summary": "S3 Glacier Instant Retrieval storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)"
+    },
+    {
+     "code": "amazonS3StandardInfrequentAccess",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 31,
+     "region": "us-east-2",
+     "template": "s3StandardInfrequentAccess",
+     "monthly": 1.37,
+     "upfront": 0,
+     "summary": "S3 Standard-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month)"
+    },
+    {
+     "code": "s3OneZoneInfrequentAccess",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 31,
+     "region": "us-east-2",
+     "template": "s3OneZoneInfrequentAccess",
+     "monthly": 1.12,
+     "upfront": 0,
+     "summary": "S3 One Zone-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)"
+    },
+    {
+     "code": "amazonS3GlacierDeepArhive",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 42,
+     "region": "us-east-2",
+     "template": "s3GlacierDeepArhive",
+     "monthly": 0.38,
+     "upfront": 0,
+     "summary": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Bulk) (10 GB per month)"
+    },
+    {
+     "code": "amazonS3Glacier",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 52,
+     "region": "us-east-2",
+     "template": "S3Glacier",
+     "monthly": 0.9,
+     "upfront": 0,
+     "summary": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Restore requests (Expedited) (10), Restore requests (Bulk) (10), Data retrievals (Standard) (10 GB per month), Data retrievals (Expedited) (10 GB per month), Data retrievals (Bulk) (10 GB per month), Provisioned Capacity Units (0)"
+    },
+    {
+     "code": "amazonS3IntelligentTiering",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 80,
+     "region": "us-east-2",
+     "template": "s3IntelligentTiering",
+     "monthly": 2.02,
+     "upfront": 0,
+     "summary": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100)"
+    },
+    {
+     "code": "s3Tables",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 70,
+     "region": "us-east-2",
+     "template": "s3Tables",
+     "monthly": 3.06,
+     "upfront": 0,
+     "summary": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (10 GB per month), Percentage in Frequent Access tier (1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)"
+    },
+    {
+     "code": "s3Annotations",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-2",
+     "template": "template_0",
+     "monthly": 0.01,
+     "upfront": 0,
+     "summary": "Number of annotations stored per month (1000), Average annotation size (4 KB), Enable Annotations Table (No)"
+    },
+    {
+     "code": "s3Vector",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 59,
+     "region": "us-east-2",
+     "template": "template_0",
+     "monthly": 1.48,
+     "upfront": 0.8,
+     "summary": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (0 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.167), Total number of queries per month (across all indexes) (100000 per month)"
+    },
+    {
+     "code": "amazonS3StorageManagement",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 78,
+     "region": "us-east-2",
+     "template": "s3StorageManagementFeatures",
+     "monthly": 4.75,
+     "upfront": 0,
+     "summary": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (2 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-11-ssm-dr.yaml",
+   "rank": 5,
+   "note": "Plain numeric and frequency inputs. Automation steps are 5,000 per day because the page has a 100,000-step monthly free tier.",
+   "estimateMonthly": 17592.61,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 211111.32,
+   "serviceCount": 5,
+   "services": [
+    {
+     "code": "awsSystemsManagerAutomation",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 24,
+     "region": "us-east-2",
+     "template": "smAutomation",
+     "monthly": 104.17,
+     "upfront": 0,
+     "summary": "Frequency of steps (5000 per day), aws:executeScript steps (100), Playbook attachments stored (10), Average size of playbook attachments (100 KB)"
+    },
+    {
+     "code": "awsSystemsManagerParameterStore",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 33,
+     "region": "us-east-2",
+     "template": "paramStoreThrouhputStandard",
+     "monthly": 2190.51,
+     "upfront": 0,
+     "summary": "Standard parameters (100), Advanced parameters (10), Frequency of API interactions per parameter (1000 per minute)"
+    },
+    {
+     "code": "awsAppConfig",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 34,
+     "region": "us-east-2",
+     "template": "smAppConfig",
+     "monthly": 14600,
+     "upfront": 0,
+     "summary": "Targets (100), Application configurations (10), Frequency of configuration requests (1000 per minute), Frequency of configurations received (10 per hour)"
+    },
+    {
+     "code": "awsDrsRecoveryReplication",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 82,
+     "region": "us-east-2",
+     "template": "template1",
+     "monthly": 213.65,
+     "upfront": 0,
+     "summary": "Number of source servers replicated per month (10), Number of disks (20), Average change rate on disks per day (0.05), Storage on all disks and all servers (100 GB), EBS volume type (Auto volume type selection), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)"
+    },
+    {
+     "code": "awsEtlJobsAndDevelopmentEndpoints",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-2",
+     "template": "template_0",
+     "monthly": 484.28,
+     "upfront": 0,
+     "summary": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job (10), Number of DPUs for Python Shell job (0.0625), Glue version (Glue version 5.1 and below)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-09-comprehend.yaml",
+   "rank": 6,
+   "note": "Plain numeric and duration inputs; keyPhraseExtraction uses the default Asynchronous branch.",
+   "estimateMonthly": 403.8,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 4845.6,
+   "serviceCount": 3,
+   "services": [
+    {
+     "code": "keyPhraseExtraction",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 26,
+     "region": "us-east-2",
+     "template": "template_0",
+     "monthly": 0.5,
+     "upfront": 0,
+     "summary": "Number of documents asynchronous (1000), Average characters in a document asynchronous (500)"
+    },
+    {
+     "code": "comprehendCustomClassification",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 44,
+     "region": "us-east-2",
+     "template": "template_0",
+     "monthly": 201.65,
+     "upfront": 0,
+     "summary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)"
+    },
+    {
+     "code": "comprehendCustomEntities",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 44,
+     "region": "us-east-2",
+     "template": "template_0",
+     "monthly": 201.65,
+     "upfront": 0,
+     "summary": "Model training run time (1 hours), Model retention (1), Documents (100), Characters (500), Model training run time (1 hours), Model retention (1), Documents/min (100), Characters (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-08-rekognition.yaml",
+   "rank": 7,
+   "note": "Plain numeric and frequency inputs. rekognitionCustomLabels keeps its declared defaults plus 10 training hours.",
+   "estimateMonthly": 806.01,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 9672.12,
+   "serviceCount": 3,
+   "services": [
+    {
+     "code": "rekognitionVideo",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 25,
+     "region": "us-east-2",
+     "template": "amazonRekognitionVideo",
+     "monthly": 80,
+     "upfront": 0,
+     "summary": "Minutes of video processed with label detection API per month (100), Minutes of video processed with content moderation API per month (100), Minutes of video processed with text detection API per month (100), Minutes of video processed with face detection API per month (100), Minutes of video processed with celebrity recognition API per month (100), Minutes of video processed with face search API per month (100), Minutes of video processed with person pathing API per month (100), Minutes of video processed with shot detection API per month (100), Minutes of video processed with technical cues detection API per month (100)"
+    },
+    {
+     "code": "rekognitionImage",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 48,
+     "region": "us-east-2",
+     "template": "amazonRekognitionCustom",
+     "monthly": 12.01,
+     "upfront": 0,
+     "summary": "Number of images processed with labels API calls per month (1000 per month), Number of images processed with content moderation API calls per month (1000 per month), Number of images processed with detect text API calls per month (1000 per month), Number of images processed with celebrity API calls per month (1000 per month), Number of images processed with PPE detection API calls per month (1000 per month), Number of images processed with Image Properties API calls per month (0 per month), Number of DetectFaces API calls per month (1000 per month), Number of CompareFaces API calls per month (1000 per month), Number of IndexFaces API calls per month (1000 per month), Number of AssociateFaces API calls per month (0 per month), Number of SearchUsers API calls per month (0 per month), Number of SearchUsersByImage API calls per month (0 per month), Number of SearchFaces API calls per month (1000 per month), Number of SearchFacesByImage API calls per month (0 per month), Number of faces stored in a collection (1000 per month), Number of users stored in a collection (0 per month)"
+    },
+    {
+     "code": "rekognitionCustomLabels",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 30,
+     "region": "us-east-2",
+     "template": "amazonRekognitionCustom",
+     "monthly": 714,
+     "upfront": 0,
+     "summary": "Estimate based on (Number of inference hours per month), Number of model training hours (one-time) (10), Number of inference hours per day (8), Number of inference units (1), Inference processed for number of days  per month (22)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-05-iot-messaging.yaml",
+   "rank": 8,
+   "note": "awsIoTCoreHttp and awsIoTCoreMqtt are priced in us-east-1: in us-east-2 the tiered location meter \"Position 0 to 1000000\" is absent from the iot price map. sftp, appSyncEventApi and fifoTopics are us-east-2.",
+   "estimateMonthly": 252.22,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 3026.64,
+   "serviceCount": 5,
+   "services": [
+    {
+     "code": "awsIoTCoreHttp",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 88,
+     "region": "us-east-1",
+     "template": "template_0",
+     "monthly": 0.11,
+     "upfront": 0,
+     "summary": "Number of devices (HTTP) (100), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+    },
+    {
+     "code": "awsIoTCoreMqtt",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 105,
+     "region": "us-east-1",
+     "template": "iotAllPricing",
+     "monthly": 0.46,
+     "upfront": 0,
+     "summary": "Number of devices (MQTT) (100), Average number of connection minutes for a device (0), Number of messages for a device (1000), Average size of each message (1 KB), Number of Shadow operations for a device (100), Average size of each record (1 KB), Number of Registry requests (100), Average size of each record (1 KB), Number of rules triggered (10), Average number of actions executed per rule (1), Average size of each message (1 KB)"
+    },
+    {
+     "code": "sftp",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 28,
+     "region": "us-east-2",
+     "template": "awsTransferForSFTP",
+     "monthly": 232.1,
+     "upfront": 0,
+     "summary": "Total number of server endpoints with SFTP enabled (1), Data uploaded per month over SFTP server endpoints (100 GB), Data downloaded per month over SFTP server endpoints (100 GB), Data uploaded per month over SFTP to be decrypted using PGP (10 GB), Number of connector calls (100), Data sent or retrieved per month using SFTP connectors (10 GB)"
+    },
+    {
+     "code": "appSyncEventApi",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 30,
+     "region": "us-east-2",
+     "template": "appSyncEventAPI_calcs",
+     "monthly": 9.44,
+     "upfront": 0,
+     "summary": "Number of connected clients (1000), Inbound messages published from backend (1000 per day), Inbound messages published per client (100 per day), Oubound messages received per client (100 per day), Connection requests per client (10 per day), Subscription requests per client (10 per day), Unsubscribe requests per client (10 per day), Event handler invocations (100 per day), Connection minutes per client (1000 per day)"
+    },
+    {
+     "code": "fifoTopics",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 33,
+     "region": "us-east-2",
+     "template": "sns_t2",
+     "monthly": 10.11,
+     "upfront": 0,
+     "summary": "Requests (10 million per month), Average message size (4 KB), Number of subscriptions (10), Retention Period (4 days), The amount of outbound payload data scanned per month (10 GB)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-10-snowball.yaml",
+   "rank": 9,
+   "note": "Upfront-only rows: monthly is 0 and the whole cost is upfront. One device for 10-15 days with 100 TB of export storage.",
+   "estimateMonthly": 0,
+   "estimateUpfront": 12789,
+   "estimateTotal12m": 12789,
+   "serviceCount": 4,
+   "services": [
+    {
+     "code": "snowballEdgeStorageOptimizedWithEc2ComputeInstances",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 27,
+     "region": "us-east-1",
+     "template": "template_0",
+     "monthly": 0,
+     "upfront": 3572,
+     "summary": "Device type (Snowball Edge Storage Optimized with EC2 Compute Instances), Pricing options (On-Demand), Number of days device is required (10), Number of devices (1), Export storage amount (100 TB)"
+    },
+    {
+     "code": "snowballEdgeStorageOptimized210TbDataTransferOnly",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 29,
+     "region": "us-east-1",
+     "template": "template_0",
+     "monthly": 0,
+     "upfront": 3073,
+     "summary": "Device type (Snowball Edge Storage Optimized 210TB), Number of days device is required (15), Number of devices (1), Number of devices with more than 100TB (1), Export storage amount (100 TB)"
+    },
+    {
+     "code": "snowballEdgeComputeOptimizedGpuWithEc2ComputeInstances",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 47,
+     "region": "us-east-1",
+     "template": "template_0",
+     "monthly": 0,
+     "upfront": 3072,
+     "summary": "Export storage amount (100 TB)"
+    },
+    {
+     "code": "snowballEdgeComputeOptimizedWithEc2ComputeInstances",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 68,
+     "region": "us-east-1",
+     "template": "template_0",
+     "monthly": 0,
+     "upfront": 3072,
+     "summary": "Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 TB)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-07-chime.yaml",
+   "rank": 10,
+   "note": "Both Chime column-form country selectors are set explicitly to United States of America instead of the first offered country.",
+   "estimateMonthly": 2962.6,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 35551.2,
+   "serviceCount": 3,
+   "services": [
+    {
+     "code": "chimeCostAnalysis",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 36,
+     "region": "us-east-1",
+     "template": "Template1",
+     "monthly": 884.13,
+     "upfront": 0,
+     "summary": "Number of users (100), Select country (Toll-free) (United States of America), Number of toll-free audio conferencing minutes per month (1000), Select country (Toll) (United States of America), Number of toll inbound audio conferencing minutes per month (1000)"
+    },
+    {
+     "code": "amazonChimeTCO",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 76,
+     "region": "us-east-1",
+     "template": "template_0",
+     "monthly": 1025.94,
+     "upfront": 0,
+     "summary": "Number of users (100), Cost per license (20), Number of US toll-free audio conferencing minutes per month (1000), US Toll-free Audio Conferencing per Minute Rate (0.01), Telecom Surcharges & Fees (0.1), Number of Phone Numbers in Use (10), Current Cost Per Phone Number (3), Number of inbound US audio minutes (1000), Current Rate for inbound US audio minutes (0.01), Number of outbound US audio minutes (1000), Current Rate for outbound US audio minutes (0.01), Number of Phone Numbers in use for business calling (10), Current Cost Per Phone Number for business calling (3), Number of inbound US audio minutes for business calling (1000), Current Rate for inbound US audio minutes for business calling (0.01), Number of outbound US audio minutes for business calling (1000), Current Rate for outbound US audio minutes for business calling (0.01)"
+    },
+    {
+     "code": "chimeSdk",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 80,
+     "region": "us-east-1",
+     "template": "Template4",
+     "monthly": 1052.53,
+     "upfront": 0,
+     "summary": "Number of attendees (100), Number of sessions per month (100), Number of persisted standard messages sent per month (1000), Number of non-persisted standard messages sent per month (1000), Number of persisted control messages sent per month (100), Number of non-persisted control messages sent per month (100), Number of system messages sent per month (100), Number of messages deliveries over active connection per month (1000), Number of calls to List Channel Messages per month (100), Additional stored resources (10), Number of DIDs (10), Monthly PSTN meeting joins (100), Average Lambda request invocations per call (20), Number of DIDs or toll-free numbers (10), Monthly PSTN meeting joins (100), Average Lambda request invocations per call (20)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-06-network-location.yaml",
+   "rank": 11,
+   "note": "Load balancers, Location Service places, and SageMaker geospatial. SageMaker geospatial is us-west-2 because its geospatial subscription meter exists only there.",
+   "estimateMonthly": 7873.69,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 94484.28,
+   "serviceCount": 5,
+   "services": [
+    {
+     "code": "gatewayLoadBalancer",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 27,
+     "region": "us-east-2",
+     "template": "template_0",
+     "monthly": 563.93,
+     "upfront": 0,
+     "summary": "Number of Availability Zones that Gateway Load Balancer is deployed to (1), Total processed bytes (100 GB per hour), Average number of new connections/flows (100 per second), Average connection/flow duration (300 seconds), Number of Gateway Load Balancer Endpoints (1)"
+    },
+    {
+     "code": "applicationLoadBalancer",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 31,
+     "region": "us-east-2",
+     "template": "template_0",
+     "monthly": 746.43,
+     "upfront": 0,
+     "summary": "Number of Application Load Balancers (1)"
+    },
+    {
+     "code": "networkLoadBalancer",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 53,
+     "region": "us-east-2",
+     "template": "template_0",
+     "monthly": 585.83,
+     "upfront": 0,
+     "summary": "Number of Network Load Balancers (1), Processed bytes per NLB for TCP (100 GB per hour), Average number of new TCP connections (100 per second), Average TCP connection duration (300 seconds), Processed bytes per NLB for UDP (10 GB per hour), Average number of new UDP Flows (10 per second), Average UDP Flow duration (300 seconds), Processed bytes per NLB for TLS (10 GB per hour), Average number of new TLS connections (10 per second), Average TLS connection duration (300 seconds), Processed bytes per NLB for Mutual TLS (10 GB per hour), Average number of new Mutual TLS connections (10 per second), Average Mutual TLS connection duration (300 seconds)"
+    },
+    {
+     "code": "locationServicePlaces",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 67,
+     "region": "us-east-2",
+     "template": "PlacesService",
+     "monthly": 4180,
+     "upfront": 0,
+     "summary": "Autocomplete - Label (1000 thousand per month), Autocomplete - Core (1000 thousand per month), Suggest - Label (100 thousand per month), Suggest - Core (100 thousand per month), Geocode - Core (1000 thousand per month), Geocode - Advanced (100 thousand per month), Geocode - Stored (10 thousand per month), Reverse Geocode - Core (1000 thousand per month), Reverse Geocode - Advanced (100 thousand per month), Reverse Geocode - Stored (10 thousand per month), GetPlace - Core (1000 thousand per month), GetPlace - Advanced (100 thousand per month), GetPlace - Stored (10 thousand per month), Search Text - Core (1000 thousand per month), Search Text - Advanced (100 thousand per month), Search Text - Stored (10 thousand per month), Search Nearby - Core (1000 thousand per month), Search Nearby - Advanced (100 thousand per month), Search Nearby - Stored (10 thousand per month)"
+    },
+    {
+     "code": "sagemakerGeospatialCapabilities",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 28,
+     "region": "us-west-2",
+     "template": "template_0",
+     "monthly": 1797.5,
+     "upfront": 0,
+     "summary": "Number of users (10), Number of hours ml.geospatial.interactive is used (100), Number of hours ml.geospatial.jobs is run (100), Number of hours ml.geospatial.models is run (100), Storage Volume (100 GB), Number of reverse-geocoded positions (stored results) (1000), Number of Map Matching requests (1000)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-26-location-routes.yaml",
+   "rank": 12,
+   "note": "Split out of bundle 6: locationServiceRouting carries a large RoutingConvert row (650,000) in its service total because the definition emits it as a Monthly display row. Expect the page to show the same large total.",
+   "estimateMonthly": 651260,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 7815120,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "locationServiceRouting",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 51,
+     "region": "us-east-2",
+     "template": "template_0",
+     "monthly": 651260,
+     "upfront": 0,
+     "summary": "Number of origins (10), Number of destinations (100), Route Calls: Core (1000 thousand per month), Route Calls: Advanced (100 thousand per month), Routes Calculated - Core (1000 thousand per month), Routes Calculated - Advanced (100 thousand per month), Routes Calculated - Premium (10 thousand per month), Snap to Road Requests - Advanced (100 thousand per month), Snap to Road Requests - Premium (10 thousand per month), Optimize Waypoints Requests - Advanced (100 thousand per month), Optimize Waypoints Requests - Premium (10 thousand per month), Isolines Calculated - Advanced (100 thousand per month), Isolines Calculated - Premium (10 thousand per month)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-14-bedrock-providers.yaml",
+   "rank": 13,
+   "note": "Bedrock provider pages; model selectors keep the live first-option fallback. ai21, mistral and cohere are us-east-1 only (their model meters are absent from the us-east-2 price maps).",
+   "estimateMonthly": 2268,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 27216,
+   "serviceCount": 4,
+   "services": [
+    {
+     "code": "ai21",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 26,
+     "region": "us-east-1",
+     "template": "ai21",
+     "monthly": 864,
+     "upfront": 0,
+     "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    },
+    {
+     "code": "writer",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 26,
+     "region": "us-east-2",
+     "template": "writer",
+     "monthly": 1080,
+     "upfront": 0,
+     "summary": "Location Selection (Geo-CRIS), Tier Selection (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    },
+    {
+     "code": "mistral",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-1",
+     "template": "mistral",
+     "monthly": 36,
+     "upfront": 0,
+     "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    },
+    {
+     "code": "cohere",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 56,
+     "region": "us-east-1",
+     "template": "cohere",
+     "monthly": 288,
+     "upfront": 0,
+     "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-15-bedrock-models.yaml",
+   "rank": 14,
+   "note": "First-party Titan/Nova/multimodal/image pages. lite, express, multimodalEmbeddings and imageGenerator are us-east-1 only; Nova pages are us-east-2.",
+   "estimateMonthly": 202.35,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 2428.2,
+   "serviceCount": 7,
+   "services": [
+    {
+     "code": "lite",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 37,
+     "region": "us-east-1",
+     "template": "template_bedrock",
+     "monthly": 2.5,
+     "upfront": 0,
+     "summary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+    },
+    {
+     "code": "express",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 37,
+     "region": "us-east-1",
+     "template": "template_bedrock",
+     "monthly": 5,
+     "upfront": 0,
+     "summary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+    },
+    {
+     "code": "novaLite",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 37,
+     "region": "us-east-2",
+     "template": "template_bedrock",
+     "monthly": 1.8,
+     "upfront": 0,
+     "summary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+    },
+    {
+     "code": "novaMicro",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 37,
+     "region": "us-east-2",
+     "template": "template_bedrock",
+     "monthly": 1.05,
+     "upfront": 0,
+     "summary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+    },
+    {
+     "code": "novaPro",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 37,
+     "region": "us-east-2",
+     "template": "template_bedrock",
+     "monthly": 24,
+     "upfront": 0,
+     "summary": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)"
+    },
+    {
+     "code": "multimodalEmbeddings",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 35,
+     "region": "us-east-1",
+     "template": "template_bedrock",
+     "monthly": 68,
+     "upfront": 0,
+     "summary": "Number of Input Images (1 million per month), Number of input tokens (10 million per month)"
+    },
+    {
+     "code": "imageGenerator",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 66,
+     "region": "us-east-1",
+     "template": "template_bedrock",
+     "monthly": 100,
+     "upfront": 0,
+     "summary": "Number of images edited/ generated in a month (10000), Number of images in your training data corpus (1000)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-25-quicksight.yaml",
+   "rank": 15,
+   "note": "Plain numeric inputs but a large multi-branch template.",
+   "estimateMonthly": 96.4,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 1156.8,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "amazonQuickSightReadersAuthorsSpice",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 179,
+     "region": "us-east-2",
+     "template": "userPricing",
+     "monthly": 96.4,
+     "upfront": 0,
+     "summary": "Number of Readers (10), Number of Authors (2), SPICE capacity in gigabytes (GB) (100)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-16-bedrock-meta.yaml",
+   "rank": 16,
+   "note": "One estimate per service because of size (126 components). Uses the default geo cross-region branch (geoStan input ids).",
+   "estimateMonthly": 69.84,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 838.08,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "meta",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 126,
+     "region": "us-east-2",
+     "template": "meta",
+     "monthly": 69.84,
+     "upfront": 0,
+     "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-17-bedrock-deepseek.yaml",
+   "rank": 17,
+   "note": "One estimate per service (200 components). Geo cross-region branch.",
+   "estimateMonthly": 315.36,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 3784.32,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "deepseek",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 200,
+     "region": "us-east-2",
+     "template": "DeepSeek",
+     "monthly": 315.36,
+     "upfront": 0,
+     "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-18-bedrock-qwen.yaml",
+   "rank": 18,
+   "note": "One estimate per service (258 components). Geo cross-region branch.",
+   "estimateMonthly": 95.04,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 1140.48,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "qwen",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 258,
+     "region": "us-east-2",
+     "template": "qwen",
+     "monthly": 95.04,
+     "upfront": 0,
+     "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-19-bedrock-anthropic.yaml",
+   "rank": 19,
+   "note": "One estimate per service (284 components). Global route (plain input ids).",
+   "estimateMonthly": 504,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 6048,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "anthropic",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 284,
+     "region": "us-east-2",
+     "template": "anthropic",
+     "monthly": 504,
+     "upfront": 0,
+     "summary": "Select the inference route (Global), Select the inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-20-bedrock-openai.yaml",
+   "rank": 20,
+   "note": "One estimate per service (339 components). Global route uses the Globalstan input ids.",
+   "estimateMonthly": 1008,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 12096,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "openAi",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 339,
+     "region": "us-east-2",
+     "template": "OpenAI",
+     "monthly": 1008,
+     "upfront": 0,
+     "summary": "Select your inference route (Global), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-21-bedrock-amazon.yaml",
+   "rank": 21,
+   "note": "One estimate per service (390 components). The geo cross-region branch reads the geoStan input ids (capital S in the middle of the id); the Nova Pro model is selected explicitly.",
+   "estimateMonthly": 125.28,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 1503.36,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "amazon",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 390,
+     "region": "us-east-2",
+     "template": "Amazon",
+     "monthly": 125.28,
+     "upfront": 0,
+     "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-22-workflow2.yaml",
+   "rank": 22,
+   "note": "One estimate per service (162 components).",
+   "estimateMonthly": 1188,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 14256,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "workflow2",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 162,
+     "region": "us-east-2",
+     "template": "abc",
+     "monthly": 1188,
+     "upfront": 0,
+     "summary": "Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-23-workflow3.yaml",
+   "rank": 23,
+   "note": "One estimate per service (162 components).",
+   "estimateMonthly": 1188,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 14256,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "workflow3",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 162,
+     "region": "us-east-2",
+     "template": "abc",
+     "monthly": 1188,
+     "upfront": 0,
+     "summary": "Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-24-workload1.yaml",
+   "rank": 24,
+   "note": "One estimate per service (162 components).",
+   "estimateMonthly": 1188,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 14256,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "workload1",
+     "kind": "service",
+     "priority": "P3",
+     "class": "clean",
+     "components": 162,
+     "region": "us-east-2",
+     "template": "abc",
+     "monthly": 1188,
+     "upfront": 0,
+     "summary": "Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-13-amazon-chime-selector.yaml",
+   "rank": 25,
+   "note": "Selector row: carries both declared children (chimeCostAnalysis, chimeBusinessCallingAnalysis). chimeCostAnalysis is also in bundle 7.",
+   "estimateMonthly": 916.15,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 10993.8,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "amazonChime",
+     "kind": "selector",
+     "priority": "P3",
+     "class": "clean",
+     "components": 51,
+     "region": "us-east-1",
+     "template": "amazonChimeClassesGroup",
+     "monthly": 916.15,
+     "upfront": 0,
+     "summary": "Number of users (100), Select country (Toll-free) (United States of America), Number of toll-free audio conferencing minutes per month (1000), Select country (Toll) (United States of America), Number of toll inbound audio conferencing minutes per month (1000) Number of phone numbers required (for Business Calling) (10), Number of inbound audio minutes (for Business Calling) (1000), Select country For outbound Calling (United States of America), Number of outbound audio minutes (for Business Calling) (1000), Select country for sending text (United States of America), Number of US text messages sent (for Business Calling) (1000)"
+    }
+   ]
+  },
+  {
+   "fixture": "examples/prep-c-12-professional-services.yaml",
+   "rank": 26,
+   "note": "Selector row: carries all five ProServe year children with one unit each. The children price 16,652 each with custom cost types Year 1..5, which the estimator does not fold into monthly/upfront, so the estimate total is 0 while the five year rows are nonzero.",
+   "estimateMonthly": 0,
+   "estimateUpfront": 0,
+   "estimateTotal12m": 0,
+   "serviceCount": 1,
+   "services": [
+    {
+     "code": "awsProfessionalServices",
+     "kind": "selector",
+     "priority": "P3",
+     "class": "clean",
+     "components": 30,
+     "region": "us-east-2",
+     "template": "awsProServeSelector",
+     "monthly": 0,
+     "upfront": 0,
+     "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+    }
+   ]
+  }
+ ],
+ "unbundled": [
+  {
+   "code": "awsIoTCoreLoRaWan",
+   "kind": "service",
+   "priority": "P3",
+   "components": 45,
+   "reason": "Cannot price in any region: the engine fails closed while resolving a metered unit the price map does not carry.",
+   "finding": "C-2"
+  },
+  {
+   "code": "amazonIVS",
+   "kind": "service",
+   "priority": "P3",
+   "components": 333,
+   "reason": "Cannot price in any region: the engine fails closed while resolving a metered unit the price map does not carry.",
+   "finding": "C-1"
+  }
+ ],
+ "findings": [
+  {
+   "id": "C-1",
+   "service": "amazonIVS",
+   "defect": "MISSING_PRICE from a region-less-only price file",
+   "detail": "The ivs price file has a single region bucket keyed \"\" and no per-region buckets. src/data/pricing.ts mergeNonRegionPrices only copies the shared bucket onto regions that already exist, so a file with only \"\" yields no regional entries and every lookup misses. amazonIVS fails closed at us-east-1 and us-east-2 with no price for meter z49djwMWl0D-35lsOAPeAx9f0tpfKX-yCQyBaqdtlJw.",
+   "impact": "Cannot be bundled until the loader maps a region-less file onto the requested region. Do not patch in a receipts task."
+  },
+  {
+   "id": "C-2",
+   "service": "awsIoTCoreLoRaWan",
+   "defect": "MISSING_PRICE for tier labels the iot price file does not carry, despite hideCardWhenMissing",
+   "detail": "The definition prices messages with tieredPricing labels \"LoRaWAN Messages Up to 1B\", \"LoRaWAN Messages Next 4B\", \"LoRaWAN Messages Over 5B\" and marks the card backwardCompatibility.hideCardWhenMissing true. The iot mapping carries \"LoRaWAN Messages\", \"LoRaWAN API Calls\", \"LoRaWAN Records\" and the byte/task tiers, so resolveTiers throws in every region and the engine ignores hideCardWhenMissing.",
+   "impact": "Fails closed at every region. Either the definition labels or the price map is stale."
+  },
+  {
+   "id": "C-3",
+   "service": "amazonFSxLustreBackup, amazonFSxNetAppOntapBackup, amazonFSxOpenZfsBackup, amazonFSxWindowsBackup",
+   "defect": "Metered unit has no key in the fsx price map, so the row silently prices 0",
+   "detail": "The FSx backup definitions price backupWarmPrice with \"Per GB-Mo Persistent Lustre Storage with Throughput Capacity\" (and the other FSx backup labels). The fsx mapping keys are hashed ids plus storage-class suffixes, so singlePricePoint falls through to the live 0 fallback. Native monthly is 0 for all four rows even with 100 GB and nonzero retention.",
+   "impact": "Bundled, but a 0 row is weak evidence. If the live page also renders 0 the receipt still passes; if it renders a real price this is a meter-name defect."
+  },
+  {
+   "id": "C-4",
+   "service": "awsProfessionalServices",
+   "defect": "Selector children use custom cost types the estimator does not total",
+   "detail": "Each proServeYearN child emits its cost as costType \"Year 1\"..\"Year 5\" (16,652 each at one unit). sumCosts only adds monthly and upfront, so the estimate total is 0 while the five year subtotals are nonzero.",
+   "impact": "The fixture proves the children price, but a receipt total of 0 does not prove the row. Needs a decision: either map Year N cost types or prove the selector through the child rows only."
+  },
+  {
+   "id": "C-5",
+   "service": "awsIoTCoreHttp, awsIoTCoreMqtt",
+   "defect": "Location tier meter absent in us-east-2",
+   "detail": "The tiered \"Position 0 to 1000000\" meter exists in 7 iot price regions but not US East (Ohio), so both services fail closed at us-east-2 defaults. Both are bundled in us-east-1 instead.",
+   "impact": "None while the rows are published in us-east-1; worth knowing before publishing us-east-2 estimates."
+  }
+ ]
+}

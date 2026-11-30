@@ -1,0 +1,62 @@
+# Slice C bundle 7: Chime analysis, Chime TCO, and the Chime SDK.
+# Live defaults plus 100 users / 100 sessions so each row prices real usage.
+name: axi-e2e prep C chime
+currency: USD
+locale: en_US
+services:
+  - code: chimeCostAnalysis
+    region: us-east-1
+    set:
+      numberOfUsers: 100
+      percentUsers5PlusDaysPerMonth: 20
+      percentUsers4DaysPerMonth: 20
+      percentUsers3DaysPerMonth: 20
+      percentUsers2DaysPerMonth: 20
+      percentUsers1DaysPerMonth: 10
+      percentUsers0DayPerMonth: 10
+      numberOfUSTollFreeAudioConfMins: 1000
+      numberOfUSTollAudioConfMins: 1000
+      columnFormIPM_inbound_TollFree:
+        Country: United States of America
+      columnFormIPM_inbound:
+        Country: United States of America
+  - code: amazonChimeTCO
+    region: us-east-1
+    set:
+      _generated_0: 100
+      _generated_1: 20
+      _generated_2: 1000
+      _generated_3: 0.01
+      _generated_4: 0.1
+      _generated_22: 10
+      _generated_23: 3
+      _generated_24: 1000
+      _generated_25: 0.01
+      _generated_26: 1000
+      _generated_27: 0.01
+      _generated_49: 10
+      _generated_50: 3
+      _generated_51: 1000
+      _generated_52: 0.01
+      _generated_53: 1000
+      _generated_54: 0.01
+  - code: chimeSdk
+    region: us-east-1
+    set:
+      attendees: 100
+      durationMins: { value: 60, unit: min }
+      numberOfEventsPerMonth: 100
+      standardMessagesPersisted: 1000
+      standardMessagesNonPersisted: 1000
+      controlMessagesPersisted: 100
+      controlMessagesNonPersisted: 100
+      systemMessagesSent: 100
+      messageDeliveryOverActive: 1000
+      calltoListChannelMessages: 100
+      numberOfAddStorageresources: 10
+      numberOfTollNumbers: 10
+      avgCalls1: 100
+      durationCallTollFree1: { value: 5, unit: min }
+      numberOfTollNumbers1: 10
+      avgCalls: 100
+      durationCallTollFree: { value: 5, unit: min }

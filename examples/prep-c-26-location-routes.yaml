@@ -1,0 +1,23 @@
+# Slice C solo estimate: Location Service routes, split out of bundle 6 because
+# its service total includes a large RoutingConvert row (650,000) that the
+# definition emits as a Monthly display row. One risky row, one estimate.
+name: axi-e2e prep C location routes
+currency: USD
+locale: en_US
+services:
+  - code: locationServiceRouting
+    region: us-east-2
+    set:
+      numberOfOrigins: 10
+      numberOfdestinations: 100
+      numberOfCoreRouteCalls: { value: 1000, unit: thousandPerMonth }
+      numberOfAdvancedRouteCalls: { value: 100, unit: thousandPerMonth }
+      numberOfCoreRoutes: { value: 1000, unit: thousandPerMonth }
+      numberOfAdvancedRoutes: { value: 100, unit: thousandPerMonth }
+      numberOfPremiumRoutes: { value: 10, unit: thousandPerMonth }
+      numberOfRoadAdvanced: { value: 100, unit: thousandPerMonth }
+      numberOfPremiumRequests: { value: 10, unit: thousandPerMonth }
+      numberOfOptimizeAdvanced: { value: 100, unit: thousandPerMonth }
+      numberOfOptimizePremium: { value: 10, unit: thousandPerMonth }
+      numberOfIsolinesAdvanced: { value: 100, unit: thousandPerMonth }
+      numberOfIsolinesPremium: { value: 10, unit: thousandPerMonth }

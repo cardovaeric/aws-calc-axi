@@ -1,0 +1,14 @@
+# Slice C solo estimate: Amazon model page (390 components). The geo
+# cross-region branch of this page reads the *geoStan input ids.
+name: axi-e2e prep C amazon models
+currency: USD
+locale: en_US
+services:
+  - code: amazon
+    region: us-east-2
+    set:
+      modelSelectiongeoStan: hOVX6YV0nc7dJsBt_QBM3iHB3scS6hhBba9iJNP2DHY
+      selectedModel_odgeoStan: "34444"
+      avgRequestsPerMingeoStan: 10
+      avgInputTokensPerRequestgeoStan: 1000
+      avgOutputTokensPerRequestgeoStan: 500

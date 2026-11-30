@@ -1,0 +1,180 @@
+{
+  "estimate": "axi-e2e EC2 quick and advanced estimate",
+  "specHash": "4b7880b925e51c40",
+  "payloadHash": "25150b0334c2c5c7",
+  "url": "https://calculator.aws/#/estimate?id=3c809fb2a95a9b0cbc3cda2f3660ba5b7a139621",
+  "savedKey": "3c809fb2a95a9b0cbc3cda2f3660ba5b7a139621",
+  "publishedAt": "2026-11-30T04:13:05.378Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 15.79,
+    "upfront": 0,
+    "total12m": 189.48,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "eC2Next",
+        "template": "quickEstimate",
+        "region": "us-east-2",
+        "monthly": 4.9,
+        "upfront": 0,
+        "summary": "Operating system (Linux), Instance type (t4g.nano), Quantity (1), Pricing strategy (EC2 Instance Savings Plans), Storage amount (30 GB)"
+      },
+      {
+        "code": "eC2Next",
+        "template": "advanceEstimate",
+        "region": "us-east-2",
+        "monthly": 10.89,
+        "upfront": 0,
+        "summary": "Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Storage amount (30 GB), Snapshot Frequency (2x Daily), Amount changed per snapshot (3 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "eC2Next",
+        "monthly": 4.9,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "eC2Next",
+        "monthly": 10.89,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 15.79,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=3c809fb2a95a9b0cbc3cda2f3660ba5b7a139621",
+    "title": "axi-e2e EC2 quick and advanced estimate",
+    "monthly": "15.79 USD",
+    "upfront": "0.00 USD",
+    "annual": "189.48 USD",
+    "monthlyValue": 15.79,
+    "upfrontValue": 0,
+    "annualValue": 189.48,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "quickEstimate",
+        "upfront": "0.00 USD",
+        "monthly": "4.90 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Operating system (Linux), Instance type (t4g.nano), Quantity (1), Pricing strategy (EC2 Instance Savings Plans), Storage amount (30 GB)",
+        "status": null
+      },
+      {
+        "name": "advanceEstimate",
+        "upfront": "0.00 USD",
+        "monthly": "10.89 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Storage amount (30 GB), Snapshot Frequency (2x Daily), Amount changed per snapshot (3 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:13:08.104Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=3c809fb2a95a9b0cbc3cda2f3660ba5b7a139621",
+    "savedKey": "3c809fb2a95a9b0cbc3cda2f3660ba5b7a139621",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=3c809fb2a95a9b0cbc3cda2f3660ba5b7a139621",
+      "title": "axi-e2e EC2 quick and advanced estimate",
+      "monthly": "15.79 USD",
+      "upfront": "0.00 USD",
+      "annual": "189.48 USD",
+      "monthlyValue": 15.79,
+      "upfrontValue": 0,
+      "annualValue": 189.48,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "quickEstimate",
+          "upfront": "0.00 USD",
+          "monthly": "4.90 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Operating system (Linux), Instance type (t4g.nano), Quantity (1), Pricing strategy (EC2 Instance Savings Plans), Storage amount (30 GB)",
+          "status": "Read-only Info"
+        },
+        {
+          "name": "advanceEstimate",
+          "upfront": "0.00 USD",
+          "monthly": "10.89 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Storage amount (30 GB), Snapshot Frequency (2x Daily), Amount changed per snapshot (3 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)",
+          "status": "Read-only Info"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:13:34.291Z"
+    },
+    "mismatches": [
+      {
+        "field": "service:Amazon EC2",
+        "expected": "present",
+        "actual": "missing"
+      },
+      {
+        "field": "service:Amazon EC2",
+        "expected": "present",
+        "actual": "missing"
+      }
+    ],
+    "verdict": "fail"
+  },
+  "expectation": {
+    "title": "axi-e2e EC2 quick and advanced estimate",
+    "monthly": 15.79,
+    "upfront": 0,
+    "annual": 189.48,
+    "services": [
+      {
+        "name": "Amazon EC2",
+        "monthly": 4.9,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Operating system (Linux), Instance type (t4g.nano), Quantity (1), Pricing strategy (EC2 Instance Savings Plans), Storage amount (30 GB)"
+      },
+      {
+        "name": "Amazon EC2",
+        "monthly": 10.89,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Storage amount (30 GB), Snapshot Frequency (2x Daily), Amount changed per snapshot (3 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [
+    {
+      "field": "service:Amazon EC2",
+      "expected": "present",
+      "actual": "missing"
+    },
+    {
+      "field": "service:Amazon EC2",
+      "expected": "present",
+      "actual": "missing"
+    }
+  ],
+  "verdict": "fail",
+  "kind": "research-probe",
+  "note": "eC2Next is not served by the live calculator any more: #/addService/eC2Next redirects to ec2Enhancement, and the share page renders the row name from the template id (\"quickEstimate\") instead of the service name. The rendered totals on the page are this engine's figures (4.90 + 10.89 = 15.79), so the only mismatch is the service-name label."
+}

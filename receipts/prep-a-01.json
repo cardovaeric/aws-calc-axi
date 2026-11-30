@@ -1,0 +1,458 @@
+{
+  "estimate": "axi-e2e Prep A 01",
+  "specHash": "58831f21ed36ca86",
+  "payloadHash": "ea90285ac96ba5f6",
+  "url": "https://calculator.aws/#/estimate?id=8948a566d28130b148b78c12bedd6b9a619b6495",
+  "savedKey": "8948a566d28130b148b78c12bedd6b9a619b6495",
+  "publishedAt": "2026-11-30T07:37:45.965Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 5510.36,
+    "upfront": 0,
+    "total12m": 66124.32,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonCodeWhisperer",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 190,
+        "upfront": 0,
+        "summary": "Number of users per month (10)"
+      },
+      {
+        "code": "amazonTranscribeMedical",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 1.5,
+        "upfront": 0,
+        "summary": "Number of minutes of medical audio transcription per month (20 per month)"
+      },
+      {
+        "code": "amazonDetective",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.04,
+        "upfront": 0,
+        "summary": "Data ingested from AWS CloudTrail, Amazon VPC Flow Logs, Amazon GuardDuty (per account, per region) (20 MB per month)"
+      },
+      {
+        "code": "amazonFileCache",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 4788,
+        "upfront": 0,
+        "summary": "Throughput capacity (1000 MBps/TiB), Storage capacity (3600 GB per month)"
+      },
+      {
+        "code": "amazonWorkmail",
+        "template": "template",
+        "region": "us-east-1",
+        "monthly": 80,
+        "upfront": 0,
+        "summary": "Number of enabled users in the calendar month (20)"
+      },
+      {
+        "code": "awsResilienceHub",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 150,
+        "upfront": 0,
+        "summary": "Number of applications assessed for resilience (10)"
+      },
+      {
+        "code": "awsServiceCatalog",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.01,
+        "upfront": 0,
+        "summary": "Number of API calls (10 per month)"
+      },
+      {
+        "code": "awsCodeDeploy",
+        "template": "CodeDeployTemplate",
+        "region": "us-east-2",
+        "monthly": 0.8,
+        "upfront": 0,
+        "summary": "Number of on-premise instances (10), Number of deployments (4 per month)"
+      },
+      {
+        "code": "amazonIVSChat",
+        "template": "ivsChat",
+        "region": "us-east-1",
+        "monthly": 0.01,
+        "upfront": 0,
+        "summary": "Messages sent (20), Messages delivered (20)"
+      },
+      {
+        "code": "amazonLookoutForMetrics",
+        "template": "amazonLookoutMetric",
+        "region": "us-east-2",
+        "monthly": 300,
+        "upfront": 0,
+        "summary": "Total number of measures (20), Total number of dimension values (20)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonCodeWhisperer",
+        "monthly": 190,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonTranscribeMedical",
+        "monthly": 1.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonDetective",
+        "monthly": 0.04,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFileCache",
+        "monthly": 4788,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonWorkmail",
+        "monthly": 80,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsResilienceHub",
+        "monthly": 150,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsServiceCatalog",
+        "monthly": 0.01,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsCodeDeploy",
+        "monthly": 0.8,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonIVSChat",
+        "monthly": 0.01,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonLookoutForMetrics",
+        "monthly": 300,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 5510.36,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=8948a566d28130b148b78c12bedd6b9a619b6495",
+    "title": "axi-e2e Prep A 01",
+    "monthly": "5,510.36 USD",
+    "upfront": "0.00 USD",
+    "annual": "66,124.32 USD",
+    "monthlyValue": 5510.36,
+    "upfrontValue": 0,
+    "annualValue": 66124.32,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "services": [
+      {
+        "name": "Amazon Q Developer",
+        "upfront": "0.00 USD",
+        "monthly": "190.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of users per month (10)",
+        "status": null
+      },
+      {
+        "name": "Amazon Transcribe Medical",
+        "upfront": "0.00 USD",
+        "monthly": "1.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of minutes of medical audio transcription per month (20 per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon Detective",
+        "upfront": "0.00 USD",
+        "monthly": "0.04 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Data ingested from AWS CloudTrail, Amazon VPC Flow Logs, Amazon GuardDuty (per account, per region) (20 MB per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon File Cache",
+        "upfront": "0.00 USD",
+        "monthly": "4,788.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Throughput capacity (1000 MBps/TiB), Storage capacity (3600 GB per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon WorkMail",
+        "upfront": "0.00 USD",
+        "monthly": "80.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of enabled users in the calendar month (20)",
+        "status": null
+      },
+      {
+        "name": "AWS Resilience Hub",
+        "upfront": "0.00 USD",
+        "monthly": "150.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of applications assessed for resilience (10)",
+        "status": null
+      },
+      {
+        "name": "AWS Service Catalog",
+        "upfront": "0.00 USD",
+        "monthly": "0.01 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of API calls (10 per month)",
+        "status": null
+      },
+      {
+        "name": "AWS CodeDeploy",
+        "upfront": "0.00 USD",
+        "monthly": "0.80 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of on-premise instances (10), Number of deployments (4 per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon IVS Chat",
+        "upfront": "0.00 USD",
+        "monthly": "0.01 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Messages sent (20), Messages delivered (20)",
+        "status": null
+      },
+      {
+        "name": "Amazon Lookout for Metrics",
+        "upfront": "0.00 USD",
+        "monthly": "300.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of measures (20), Total number of dimension values (20)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:37:54.356Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=8948a566d28130b148b78c12bedd6b9a619b6495",
+    "savedKey": "8948a566d28130b148b78c12bedd6b9a619b6495",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=8948a566d28130b148b78c12bedd6b9a619b6495",
+      "title": "axi-e2e Prep A 01",
+      "monthly": "5,510.36 USD",
+      "upfront": "0.00 USD",
+      "annual": "66,124.32 USD",
+      "monthlyValue": 5510.36,
+      "upfrontValue": 0,
+      "annualValue": 66124.32,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 5510.36,
+      "services": [
+        {
+          "name": "Amazon Q Developer",
+          "upfront": "0.00 USD",
+          "monthly": "190.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of users per month (10)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Transcribe Medical",
+          "upfront": "0.00 USD",
+          "monthly": "1.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of minutes of medical audio transcription per month (20 per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Detective",
+          "upfront": "0.00 USD",
+          "monthly": "0.04 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Data ingested from AWS CloudTrail, Amazon VPC Flow Logs, Amazon GuardDuty (per account, per region) (20 MB per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon File Cache",
+          "upfront": "0.00 USD",
+          "monthly": "4,788.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Throughput capacity (1000 MBps/TiB), Storage capacity (3600 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon WorkMail",
+          "upfront": "0.00 USD",
+          "monthly": "80.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of enabled users in the calendar month (20)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Resilience Hub",
+          "upfront": "0.00 USD",
+          "monthly": "150.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of applications assessed for resilience (10)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Service Catalog",
+          "upfront": "0.00 USD",
+          "monthly": "0.01 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of API calls (10 per month)",
+          "status": "-"
+        },
+        {
+          "name": "AWS CodeDeploy",
+          "upfront": "0.00 USD",
+          "monthly": "0.80 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of on-premise instances (10), Number of deployments (4 per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon IVS Chat",
+          "upfront": "0.00 USD",
+          "monthly": "0.01 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Messages sent (20), Messages delivered (20)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Lookout for Metrics",
+          "upfront": "0.00 USD",
+          "monthly": "300.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of measures (20), Total number of dimension values (20)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:38:21.269Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 5510.36,
+      "serviceRowsMonthly": 5510.36,
+      "stateTotalMonthly": 5510.36,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep A 01",
+    "monthly": 5510.36,
+    "upfront": 0,
+    "annual": 66124.32,
+    "services": [
+      {
+        "name": "Amazon Q Developer",
+        "monthly": 190,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of users per month (10)"
+      },
+      {
+        "name": "Amazon Transcribe Medical",
+        "monthly": 1.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of minutes of medical audio transcription per month (20 per month)"
+      },
+      {
+        "name": "Amazon Detective",
+        "monthly": 0.04,
+        "region": "US East (Ohio)",
+        "configSummary": "Data ingested from AWS CloudTrail, Amazon VPC Flow Logs, Amazon GuardDuty (per account, per region) (20 MB per month)"
+      },
+      {
+        "name": "Amazon File Cache",
+        "monthly": 4788,
+        "region": "US East (Ohio)",
+        "configSummary": "Throughput capacity (1000 MBps/TiB), Storage capacity (3600 GB per month)"
+      },
+      {
+        "name": "Amazon WorkMail",
+        "monthly": 80,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of enabled users in the calendar month (20)"
+      },
+      {
+        "name": "AWS Resilience Hub",
+        "monthly": 150,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of applications assessed for resilience (10)"
+      },
+      {
+        "name": "AWS Service Catalog",
+        "monthly": 0.01,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of API calls (10 per month)"
+      },
+      {
+        "name": "AWS CodeDeploy",
+        "monthly": 0.8,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of on-premise instances (10), Number of deployments (4 per month)"
+      },
+      {
+        "name": "Amazon IVS Chat",
+        "monthly": 0.01,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Messages sent (20), Messages delivered (20)"
+      },
+      {
+        "name": "Amazon Lookout for Metrics",
+        "monthly": 300,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of measures (20), Total number of dimension values (20)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

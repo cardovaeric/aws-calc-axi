@@ -85,7 +85,6 @@ P2,Phase 1 - receipts,awsIoTDeviceManagement,AWS IoT Device Management,service,y
 P2,Phase 1 - receipts,awsIoTThingsGraph,AWS IoT Things Graph,service,yes,no,1,2,18,18,100.0%,clean,,0,,,0,,,,,,needs-input,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsKeyManagementService,AWS Key Management Service,service,yes,yes,1,1,20,20,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsLakeFormation,AWS Lake Formation,service,yes,yes,1,3,32,32,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P2,Phase 1 - receipts,awsSnowball,AWS Snowball,selector,yes,yes,2,6,97,97,100.0%,clean,,0,,,2,0 of 2,no,,,,ok,ok,no,no,no,Verify all children with fixtures and a receipt
 P2,Phase 1 - receipts,aWSStorageGateway,AWS Storage Gateway,service,yes,yes,4,8,68,68,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsWebApplicationFirewall,AWS Web Application Firewall (WAF),service,yes,yes,1,1,17,17,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P2,Phase 1 - receipts,awsWickr,AWS Wickr,service,yes,no,2,2,26,26,100.0%,clean,,0,,,0,,,,,,needs-input,ok,no,no,no,Add fixtures and a rendered receipt
@@ -267,6 +266,7 @@ P3,Done - ledger receipt,awsSecretsManager,AWS Secrets Manager,service,yes,yes,1
 P3,Done - ledger receipt,awsSecurityHub,AWS Security Hub,service,yes,yes,1,1,25,25,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsServiceCatalog,AWS Service Catalog,service,yes,yes,1,1,6,6,100.0%,clean,,0,,,0,,,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsShield,AWS Shield,service,yes,yes,1,1,22,22,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,awsSnowball,AWS Snowball,selector,yes,yes,2,6,97,97,100.0%,clean,,0,,,2,2 of 2,no,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Phase 1 - receipts,awsSnowmobile,AWS Snowmobile,service,no,no,1,1,1,1,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
 P3,Done - ledger receipt,awsStepFunctions,AWS Step Functions,selector,yes,yes,2,2,31,31,100.0%,clean,,0,,,2,2 of 2,no,,,,needs-input,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,awsSystemsManager,AWS Systems Manager,selector,yes,yes,8,11,144,144,100.0%,clean,,0,,,8,8 of 8,no,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
@@ -411,11 +411,11 @@ P3,Phase 1 - receipts,sentimentAnalysis,Sentiment Analysis,service,no,no,1,1,22,
 P3,Done - ledger receipt,sftp,SFTP,service,no,no,1,2,28,28,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,simSpaceWeaver,AWS SimSpace Weaver,service,yes,yes,1,1,2,2,100.0%,clean,,1,,,0,,,,,,not-cached,needs-input,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,sipTrunking,SIP Trunking,service,no,no,1,1,18,18,100.0%,clean,,1,,,0,,,,,,ok,unknown-region,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,snowballEdgeComputeOptimizedGpuWithEc2ComputeInstances,Snowball Edge Compute Optimized GPU with EC2 Compute Instances,service,no,no,1,4,47,47,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,snowballEdgeComputeOptimizedWithEc2ComputeInstances,Snowball Edge Compute Optimized with EC2 Compute Instances,service,no,no,1,4,68,68,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
-P3,Phase 1 - receipts,snowballEdgeStorageOptimized210TbDataTransferOnly,Snowball Edge Storage Optimized 210TB Data Transfer Only,service,no,no,1,2,29,29,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,snowballEdgeComputeOptimizedGpuWithEc2ComputeInstances,Snowball Edge Compute Optimized GPU with EC2 Compute Instances,service,no,no,1,4,47,47,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,snowballEdgeComputeOptimizedWithEc2ComputeInstances,Snowball Edge Compute Optimized with EC2 Compute Instances,service,no,no,1,4,68,68,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
+P3,Done - ledger receipt,snowballEdgeStorageOptimized210TbDataTransferOnly,Snowball Edge Storage Optimized 210TB Data Transfer Only,service,no,no,1,2,29,29,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,snowballEdgeStorageOptimizedDataTransferOnly,Snowball Edge Storage Optimized Data Transfer Only,service,no,no,1,2,19,19,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
-P3,Phase 1 - receipts,snowballEdgeStorageOptimizedWithEc2ComputeInstances,Snowball Edge Storage Optimized with EC2 Compute Instances,service,no,no,1,4,27,27,100.0%,clean,,0,,,0,,,,,,ok,ok,no,no,no,Add fixtures and a rendered receipt
+P3,Done - ledger receipt,snowballEdgeStorageOptimizedWithEc2ComputeInstances,Snowball Edge Storage Optimized with EC2 Compute Instances,service,no,no,1,4,27,27,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,stabilityAi,StabilityAI,service,no,no,1,4,16,16,100.0%,clean,,0,,,0,,,,,,substituted:1,substituted:2,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,standardBatchTranslation,Standard Batch Translation,service,no,no,1,1,5,5,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage
 P3,Done - ledger receipt,standardRealTimeTranslation,Standard Real-Time Translation,service,no,no,1,1,5,5,100.0%,clean,,0,,,0,,,,,,ok,ok,yes,no,no,Keep the rendered receipt and add regression coverage

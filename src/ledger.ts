@@ -767,6 +767,142 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "the pricing file's free-tier meter is keyed differently from the definition's input, so the tier fallback prices the call at 0.00 and the live page then renders 0.50 for 20,000 calls; the editor recompute confirms it",
   },
+  {
+    id: "prep-b-04-use2-use1",
+    service:
+      "awsGlueCrawlers + awsGlueDataCatalogOptimization + awsGlueDataCatalogStatistics + awsGlueDataCatalogStorageRequests + awsGlueDataBrewInteractiveSessions + awsGlueEtlForRayJobsAndInteractiveSessions + awsGlueEtlJobsMemoryOptimizedWorkers + awsEtlJobsFlexExecutionOption + awsSystemsManagerOpsCenter + awsSystemsManagerDistributor",
+    template: "glueCrawlers, glueOptimization, glueDataCatalog, glueDataBrew, template_0, smOpsCenter, smDistributor",
+    region: "us-east-2 (Glue ETL for Ray in us-east-1)",
+    fixture:
+      "prep-b-04: 1 crawler at 10 minutes, 2 optimization and 2 statistics workers at 10 minutes, 10 million stored objects and 10 million access requests, DataBrew 1 session over 5 nodes, Ray 6 M-DPUs for 10 minutes plus 5 session M-DPUs for 10 minutes, memory-optimized Spark 10 M-DPUs and 5 session M-DPUs for 10 minutes, Flex 10 DPUs, 100 OpsItems and 1,000 API requests, 10 third-party packages of 1 GB with 1,000 API requests and 1 out-of-region install",
+    specPath: "examples/prep-b-04.yaml",
+    receiptPath: "receipts/prep-b-04.json",
+    expectedMonthlyCents: 12424,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "prep-b-04: Glue data plane and Systems Manager duration math; the Glue version dropdowns use hashed metered unit ids, so those two rows go first if the page disagrees",
+  },
+  {
+    id: "prep-c-03-backup-size-two-use2",
+    service:
+      "auroraDsqlBackup + backupDynamoDb + sapHanaBackup + amazonEfsBackup + timestreamBackup + vMwareBackup + rdsBackup",
+    template: "ddbBackup, saphanaBackup, efsBackup, TsBackup, vmwareBackup, rdsBackup",
+    region: "us-east-2",
+    fixture:
+      "prep-c-03-backup-size-two: 100 GB of primary data in every backup child with the template's default change rate and warm/cold retention",
+    specPath: "examples/prep-c-03-backup-size-two.yaml",
+    receiptPath: "receipts/prep-c-03-backup-size-two.json",
+    expectedMonthlyCents: 354046,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "prep-c-03-backup-size-two: the same data-size input across seven backup children, so a shared data-size or retention reading shows up as a wrong row",
+  },
+  {
+    id: "prep-c-12-professional-services-use2",
+    service: "awsProfessionalServices (proServeYear1Cost..proServeYear5Cost)",
+    template: "awsProServeSelector",
+    region: "us-east-2",
+    fixture:
+      "prep-c-12-professional-services: one ProServe unit per year child over the August 1 2024 to Jul 31 2025 service year",
+    specPath: "examples/prep-c-12-professional-services.yaml",
+    receiptPath: "receipts/prep-c-12-professional-services.json",
+    expectedMonthlyCents: 0,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "prep-c-12-professional-services: the five year children bill into Year 1..Year 5 columns at 16,652.00 each and live renders no total for them either, so 0.00 monthly is live's own answer to the custom-cost-type question",
+  },
+  {
+    id: "prep-c-18-bedrock-qwen-use2",
+    service: "qwen",
+    template: "qwen",
+    region: "us-east-2",
+    fixture:
+      "prep-c-18-bedrock-qwen: Geo Cross Region Inference, On Demand Standard, 10 requests per minute for 8 hours, 1,000 input and 500 output tokens per request",
+    specPath: "examples/prep-c-18-bedrock-qwen.yaml",
+    receiptPath: "receipts/prep-c-18-bedrock-qwen.json",
+    expectedMonthlyCents: 9504,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "prep-c-18-bedrock-qwen: two variant-mapping substitutions on the Lite marketplace input and output meters",
+  },
+  {
+    id: "prep-c-23-workflow3-use2",
+    service: "workflow3",
+    template: "abc",
+    region: "us-east-2",
+    fixture:
+      "prep-c-23-workflow3: 10 requests per minute for 8 hours, 1,000 input and 500 output tokens per request",
+    specPath: "examples/prep-c-23-workflow3.yaml",
+    receiptPath: "receipts/prep-c-23-workflow3.json",
+    expectedMonthlyCents: 118800,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "prep-c-23-workflow3: three variant-mapping substitutions on the Lite and marketplace token meters",
+  },
+  {
+    id: "w23-amazonBedrockAgentCore-children-use2",
+    service:
+      "agentCoreRuntime + agentCoreGateway + agentCoreIdentity + agentCoreBrowserTools + agentCoreCodeInterpreter + agentCoreMemory + agentCoreObservability",
+    template: "template_0",
+    region: "us-east-2",
+    fixture:
+      "w23-amazonBedrockAgentCore-children: 10,000 sessions at 300 seconds with 10% I/O wait, 2 vCPU and 8 GB for Runtime, Browser and Code Interpreter; 100 sessions for Gateway and Identity; 100 GB of observability logs and spans",
+    specPath: "examples/w23-amazonBedrockAgentCore-children.yaml",
+    receiptPath: "receipts/w23-amazonBedrockAgentCore-children.json",
+    expectedMonthlyCents: 30254,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "w23-amazonBedrockAgentCore-children: all 7 served children as their own rows, so the parent selector's rollup is whole",
+  },
+  {
+    id: "w23-amazonQuickSight-children-use1-use2",
+    service: "amazonQuickSightReadersAuthorsSpice + amazonQuickSightAnomalyDetection",
+    template: "userPricing, template_0",
+    region: "us-east-1 (alerts and anomaly detection in us-east-2)",
+    fixture:
+      "w23-amazonQuickSight-children: 10 Readers, 2 Authors, 100 GB SPICE, 100 metrics per month",
+    specPath: "examples/w23-amazonQuickSight-children.yaml",
+    receiptPath: "receipts/w23-amazonQuickSight-children.json",
+    expectedMonthlyCents: 9645,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "w23-amazonQuickSight-children: both served children of the QuickSight selector as their own rows",
+  },
+  {
+    id: "fallback-transcribe-batch-minutes-use2",
+    service: "amazonTranscribe",
+    template: "template_0",
+    region: "us-east-2",
+    fixture: "fallback-transcribe-batch-minutes: 100 batch minutes",
+    specPath: "examples/fallback-transcribe-batch-minutes.yaml",
+    receiptPath: "receipts/fallback-transcribe-batch-minutes.json",
+    expectedMonthlyCents: 60,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "fallback-transcribe-batch-minutes: the batch-minute meter now resolves (no substitution), and the live page and editor both render 0.60 for 100 minutes",
+  },
+  {
+    id: "fallback-firewall-manager-full-us-east-1",
+    service: "awsFirewallManager",
+    template: "template_0",
+    region: "us-east-1",
+    fixture: "fallback-firewall-manager-full: the full form, policies and accounts as the live definition validates them",
+    specPath: "examples/fallback-firewall-manager-full.yaml",
+    receiptPath: "receipts/fallback-firewall-manager-full.json",
+    expectedMonthlyCents: 1955685,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "fallback-firewall-manager-full: the absent singlePricePoint meters now resolve (no substitution) and the live page and editor both render 19,556.85",
+  },
 ];
 
 /**

@@ -1,0 +1,350 @@
+{
+  "estimate": "axi-e2e prep-c-03-backup-size-two",
+  "specHash": "59dc361551ceef5c",
+  "payloadHash": "079f55f4bcfc6f32",
+  "url": "https://calculator.aws/#/estimate?id=05380b64ee2cb08b8a2a29ef5950d3b911dddcbe",
+  "savedKey": "05380b64ee2cb08b8a2a29ef5950d3b911dddcbe",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:56:27.778Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 3540.46,
+    "upfront": 0,
+    "total12m": 42485.52,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "auroraDsqlBackup",
+        "template": "ddbBackup",
+        "region": "us-east-2",
+        "monthly": 1362.98,
+        "upfront": 0,
+        "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "code": "backupDynamoDb",
+        "template": "ddbBackup",
+        "region": "us-east-2",
+        "monthly": 1362.98,
+        "upfront": 0,
+        "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "code": "sapHanaBackup",
+        "template": "saphanaBackup",
+        "region": "us-east-2",
+        "monthly": 569.64,
+        "upfront": 0,
+        "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "code": "amazonEfsBackup",
+        "template": "efsBackup",
+        "region": "us-east-2",
+        "monthly": 44.92,
+        "upfront": 0,
+        "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "code": "timestreamBackup",
+        "template": "TsBackup",
+        "region": "us-east-2",
+        "monthly": 117.83,
+        "upfront": 0,
+        "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "code": "vMwareBackup",
+        "template": "vmwareBackup",
+        "region": "us-east-2",
+        "monthly": 44.95,
+        "upfront": 0,
+        "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "code": "rdsBackup",
+        "template": "rdsBackup",
+        "region": "us-east-2",
+        "monthly": 37.16,
+        "upfront": 0,
+        "summary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "auroraDsqlBackup",
+        "monthly": 1362.98,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "backupDynamoDb",
+        "monthly": 1362.98,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sapHanaBackup",
+        "monthly": 569.64,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonEfsBackup",
+        "monthly": 44.92,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "timestreamBackup",
+        "monthly": 117.83,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "vMwareBackup",
+        "monthly": 44.95,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "rdsBackup",
+        "monthly": 37.16,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 3540.46,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=05380b64ee2cb08b8a2a29ef5950d3b911dddcbe",
+    "title": "axi-e2e prep-c-03-backup-size-two",
+    "monthly": "3,540.46 USD",
+    "upfront": "0.00 USD",
+    "annual": "42,485.52 USD",
+    "monthlyValue": 3540.46,
+    "upfrontValue": 0,
+    "annualValue": 42485.52,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "05380b64ee2cb08b8a2a29ef5950d3b911dddcbe",
+    "services": [
+      {
+        "name": "Aurora DSQL Backup",
+        "upfront": "0.00 USD",
+        "monthly": "1,362.98 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+        "status": null
+      },
+      {
+        "name": "DynamoDB Backup",
+        "upfront": "0.00 USD",
+        "monthly": "1,362.98 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+        "status": null
+      },
+      {
+        "name": "SAP HANA Backup",
+        "upfront": "0.00 USD",
+        "monthly": "569.64 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+        "status": null
+      },
+      {
+        "name": "EFS Backup",
+        "upfront": "0.00 USD",
+        "monthly": "44.92 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+        "status": null
+      },
+      {
+        "name": "Timestream Backup",
+        "upfront": "0.00 USD",
+        "monthly": "117.83 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+        "status": null
+      },
+      {
+        "name": "VMware Backup",
+        "upfront": "0.00 USD",
+        "monthly": "44.95 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+        "status": null
+      },
+      {
+        "name": "RDS Backup",
+        "upfront": "0.00 USD",
+        "monthly": "37.16 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:56:30.606Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=05380b64ee2cb08b8a2a29ef5950d3b911dddcbe",
+    "savedKey": "05380b64ee2cb08b8a2a29ef5950d3b911dddcbe",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=05380b64ee2cb08b8a2a29ef5950d3b911dddcbe",
+      "title": "axi-e2e prep-c-03-backup-size-two",
+      "monthly": "3,540.46 USD",
+      "upfront": "0.00 USD",
+      "annual": "42,485.52 USD",
+      "monthlyValue": 3540.46,
+      "upfrontValue": 0,
+      "annualValue": 42485.52,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 3540.46,
+      "loadedEstimateId": "05380b64ee2cb08b8a2a29ef5950d3b911dddcbe",
+      "services": [
+        {
+          "name": "Aurora DSQL Backup",
+          "upfront": "0.00 USD",
+          "monthly": "1,362.98 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+          "status": "-"
+        },
+        {
+          "name": "DynamoDB Backup",
+          "upfront": "0.00 USD",
+          "monthly": "1,362.98 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+          "status": "-"
+        },
+        {
+          "name": "SAP HANA Backup",
+          "upfront": "0.00 USD",
+          "monthly": "569.64 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+          "status": "-"
+        },
+        {
+          "name": "EFS Backup",
+          "upfront": "0.00 USD",
+          "monthly": "44.92 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+          "status": "-"
+        },
+        {
+          "name": "Timestream Backup",
+          "upfront": "0.00 USD",
+          "monthly": "117.83 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+          "status": "-"
+        },
+        {
+          "name": "VMware Backup",
+          "upfront": "0.00 USD",
+          "monthly": "44.95 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)",
+          "status": "-"
+        },
+        {
+          "name": "RDS Backup",
+          "upfront": "0.00 USD",
+          "monthly": "37.16 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:56:32.373Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 3540.46,
+      "serviceRowsMonthly": 3540.46,
+      "stateTotalMonthly": 3540.46,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep-c-03-backup-size-two",
+    "monthly": 3540.46,
+    "upfront": 0,
+    "annual": 42485.52,
+    "services": [
+      {
+        "name": "Aurora DSQL Backup",
+        "monthly": 1362.98,
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "name": "DynamoDB Backup",
+        "monthly": 1362.98,
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "name": "SAP HANA Backup",
+        "monthly": 569.64,
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "name": "EFS Backup",
+        "monthly": 44.92,
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "name": "Timestream Backup",
+        "monthly": 117.83,
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "name": "VMware Backup",
+        "monthly": 44.95,
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months), Hourly backups cold retention period (7 Days), Daily backups cold retention period (90 Days), Weekly backups cold retention period (12 Weeks), Monthly backups cold retention period (3 Months)"
+      },
+      {
+        "name": "RDS Backup",
+        "monthly": 37.16,
+        "region": "US East (Ohio)",
+        "configSummary": "Amount of primary data to be backed up (100 GB), Estimated annual increase in primary data (%) (0.1), Estimated daily change of primary data (%) (0.05), Continuous backups warm retention period (30 Days), Hourly backups warm retention period (1 Days), Daily backups warm retention period (7 Days), Weekly backups warm retention period (4 Weeks), Monthly backups warm retention period (1 Months)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

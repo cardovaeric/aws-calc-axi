@@ -439,15 +439,65 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
           : undefined) ??
         liveOptionIds[0] ??
         `${sizeOptions[0]?.id ?? outputSize}|${frequencyOptions[0]?.id ?? "NA"}`;
-      // The live wire format is always `<size>|<frequency>`. A bare size
-      // override keeps the component's default frequency.
-      const requestedId = override.unit ?? defaultId;
-      const [requestedSize = outputSize, requestedFrequency] = requestedId.split("|");
+      // The live wire format is always `<size>|<frequency>`, and the saved
+      // unit must be one of the ids live rebuilt from `dropDownSize` and
+      // `dropDownFrequency` (`y`, bundle 2177350). Live's rehydrator (`Me`,
+      // bundle 2995311) finds the saved `unit` with an exact match over that
+      // list; when it misses, it never assigns `t.value`, so the component
+      // prices as absent and its summary prints `<amount> undefined`.
+      //
+      // The frequency half is not optional: a component with a
+      // `dropDownFrequency` only offers `<size>|<frequency>`, never `<size>|NA`.
+      // The IoT Analytics "Data generation" and "Data queried" inputs offer
+      // `month`, while "Data scanned per query" has no frequency dropdown and
+      // offers `gb|NA`. An override of `kb|NA` therefore has to resolve to
+      // `kb|month`; the control's `gb|NA` must stay exactly as written.
       const defaultFrequency = defaultId.split("|")[1] ?? "NA";
-      const sizeUnit = requestedSize;
-      const frequencyUnit = requestedId.includes("|")
-        ? (requestedFrequency ?? defaultFrequency)
-        : defaultFrequency;
+      let sizeUnit: string;
+      let frequencyUnit: string;
+      if (override.unit === undefined) {
+        [sizeUnit, frequencyUnit] = defaultId.split("|") as [string, string];
+      } else if (liveOptionIds.includes(override.unit)) {
+        [sizeUnit, frequencyUnit] = override.unit.split("|") as [string, string];
+      } else {
+        const [rawSize = "", rawFrequency] = override.unit.split("|");
+        const requestedSize = rawSize.trim() || outputSize;
+        const sizeOption =
+          sizeOptions.find((option) => option.id === requestedSize) ??
+          sizeOptions.find(
+            (option) => option.id.toLowerCase() === requestedSize.toLowerCase()
+          ) ??
+          sizeOptions.find(
+            (option) => option.label.toLowerCase() === requestedSize.toLowerCase()
+          );
+        sizeUnit = sizeOption?.id ?? requestedSize;
+        const offered = liveOptionIds
+          .filter((id) => id.startsWith(`${sizeUnit}|`))
+          .map((id) => id.slice(sizeUnit.length + 1));
+        const requestedFrequency = rawFrequency?.trim();
+        if (
+          requestedFrequency === undefined ||
+          requestedFrequency === "" ||
+          requestedFrequency === "NA"
+        ) {
+          // A bare size or an NA frequency means "the component's own
+          // frequency"; an NA the live option list does not offer can only be
+          // written by rehydrating it as the offered default.
+          frequencyUnit = offered.includes(defaultFrequency)
+            ? defaultFrequency
+            : (offered[0] ?? defaultFrequency);
+        } else {
+          const frequencyOption =
+            frequencyOptions.find((option) => option.id === requestedFrequency) ??
+            frequencyOptions.find(
+              (option) => option.id.toLowerCase() === requestedFrequency.toLowerCase()
+            ) ??
+            frequencyOptions.find(
+              (option) => option.label.toLowerCase() === requestedFrequency.toLowerCase()
+            );
+          frequencyUnit = frequencyOption?.id ?? requestedFrequency;
+        }
+      }
       const selectedId = `${sizeUnit}|${frequencyUnit}`;
 
       if (sizeOptions.length > 0 && !sizeOptions.some((option) => option.id === sizeUnit)) {

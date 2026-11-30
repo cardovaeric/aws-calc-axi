@@ -1,0 +1,387 @@
+{
+  "estimate": "axi-e2e prep-b-06",
+  "specHash": "3519bd8cd2663e70",
+  "payloadHash": "34662c7473f47769",
+  "url": "https://calculator.aws/#/estimate?id=63a7fff6497b0c1d62eea8abb974e4041f838e10",
+  "savedKey": "63a7fff6497b0c1d62eea8abb974e4041f838e10",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:56:20.582Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 1425.19,
+    "upfront": 0,
+    "total12m": 17102.28,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "as2",
+        "template": "awsTransferForAS2",
+        "region": "us-east-2",
+        "monthly": 221,
+        "upfront": 0,
+        "summary": "Total number of endpoints with AS2 enabled (1), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)"
+      },
+      {
+        "code": "ftp",
+        "template": "awsTransferForFTP",
+        "region": "us-east-2",
+        "monthly": 227,
+        "upfront": 0,
+        "summary": "Total number of endpoints with FTP enabled (1), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB)"
+      },
+      {
+        "code": "ftps",
+        "template": "awsTransferForFTPS",
+        "region": "us-east-2",
+        "monthly": 227,
+        "upfront": 0,
+        "summary": "Total number of endpoints with FTPS enabled (1), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB)"
+      },
+      {
+        "code": "chimeBusinessCallingAnalysis",
+        "template": "Template3",
+        "region": "us-east-1",
+        "monthly": 55.93,
+        "upfront": 0,
+        "summary": "Number of phone numbers required (for Business Calling) (1), Number of inbound audio minutes (for Business Calling) (100), Select country For outbound Calling (Argentina), Number of outbound audio minutes (for Business Calling) (100), Select country for sending text (Armenia), Number of US text messages sent (for Business Calling) (100)"
+      },
+      {
+        "code": "chimeVoiceConnectorAnalysis",
+        "template": "Template2",
+        "region": "us-east-1",
+        "monthly": 3.17,
+        "upfront": 0,
+        "summary": "Number of DIDs or toll-free numbers (1), Number of toll inbound calling minutes to US numbers (for Voice Connector) (100), Number of toll-free inbound calling minutes to US numbers (for Voice Connector) (100), Number of outbound US audio minutes (for Voice Connector) (100), Number of audio streaming minutes (for SIPREC streaming) (100)"
+      },
+      {
+        "code": "proxyPhoneSession",
+        "template": "Template_proxyPhone",
+        "region": "us-east-1",
+        "monthly": 51.34,
+        "upfront": 0,
+        "summary": "Number of Sessions (100), Select country (Outbound) (Andorra), Select country (Outbound Text) (Armenia)"
+      },
+      {
+        "code": "amazonCarrierIp",
+        "template": "carrierIP",
+        "region": "us-east-1-wl1",
+        "monthly": 37.5,
+        "upfront": 0,
+        "summary": "Number of EC2 instances (10), Number of CIPs per instance (2), Number of CIP remaps (10)"
+      },
+      {
+        "code": "classicLoadBalancer",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 602.25,
+        "upfront": 0,
+        "summary": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "as2",
+        "monthly": 221,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "ftp",
+        "monthly": 227,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "ftps",
+        "monthly": 227,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "chimeBusinessCallingAnalysis",
+        "monthly": 55.93,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "chimeVoiceConnectorAnalysis",
+        "monthly": 3.17,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "proxyPhoneSession",
+        "monthly": 51.34,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonCarrierIp",
+        "monthly": 37.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "classicLoadBalancer",
+        "monthly": 602.25,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 1425.19,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=63a7fff6497b0c1d62eea8abb974e4041f838e10",
+    "title": "axi-e2e prep-b-06",
+    "monthly": "1,425.19 USD",
+    "upfront": "0.00 USD",
+    "annual": "17,102.28 USD",
+    "monthlyValue": 1425.19,
+    "upfrontValue": 0,
+    "annualValue": 17102.28,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "63a7fff6497b0c1d62eea8abb974e4041f838e10",
+    "services": [
+      {
+        "name": "AS2",
+        "upfront": "0.00 USD",
+        "monthly": "221.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with AS2 enabled (1), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)",
+        "status": null
+      },
+      {
+        "name": "FTP",
+        "upfront": "0.00 USD",
+        "monthly": "227.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with FTP enabled (1), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB)",
+        "status": null
+      },
+      {
+        "name": "FTPS",
+        "upfront": "0.00 USD",
+        "monthly": "227.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with FTPS enabled (1), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon Chime Business Calling analysis",
+        "upfront": "0.00 USD",
+        "monthly": "55.93 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of phone numbers required (for Business Calling) (1), Number of inbound audio minutes (for Business Calling) (100), Select country For outbound Calling (Argentina), Number of outbound audio minutes (for Business Calling) (100), Select country for sending text (Armenia), Number of US text messages sent (for Business Calling) (100)",
+        "status": null
+      },
+      {
+        "name": "Chime Voice Connector analysis",
+        "upfront": "0.00 USD",
+        "monthly": "3.17 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of DIDs or toll-free numbers (1), Number of toll inbound calling minutes to US numbers (for Voice Connector) (100), Number of toll-free inbound calling minutes to US numbers (for Voice Connector) (100), Number of outbound US audio minutes (for Voice Connector) (100), Number of audio streaming minutes (for SIPREC streaming) (100)",
+        "status": null
+      },
+      {
+        "name": "Proxy Phone Session",
+        "upfront": "0.00 USD",
+        "monthly": "51.34 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Sessions (100), Select country (Outbound) (Andorra), Select country (Outbound Text) (Armenia)",
+        "status": null
+      },
+      {
+        "name": "Amazon Carrier IP",
+        "upfront": "0.00 USD",
+        "monthly": "37.50 USD",
+        "description": "-",
+        "region": "US East (Verizon) - Boston",
+        "configSummary": "Number of EC2 instances (10), Number of CIPs per instance (2), Number of CIP remaps (10)",
+        "status": null
+      },
+      {
+        "name": "Classic Load Balancer",
+        "upfront": "0.00 USD",
+        "monthly": "602.25 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:56:28.886Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=63a7fff6497b0c1d62eea8abb974e4041f838e10",
+    "savedKey": "63a7fff6497b0c1d62eea8abb974e4041f838e10",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=63a7fff6497b0c1d62eea8abb974e4041f838e10",
+      "title": "axi-e2e prep-b-06",
+      "monthly": "1,425.19 USD",
+      "upfront": "0.00 USD",
+      "annual": "17,102.28 USD",
+      "monthlyValue": 1425.19,
+      "upfrontValue": 0,
+      "annualValue": 17102.28,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 1425.19,
+      "loadedEstimateId": "63a7fff6497b0c1d62eea8abb974e4041f838e10",
+      "services": [
+        {
+          "name": "AS2",
+          "upfront": "0.00 USD",
+          "monthly": "221.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of endpoints with AS2 enabled (1), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)",
+          "status": "-"
+        },
+        {
+          "name": "FTP",
+          "upfront": "0.00 USD",
+          "monthly": "227.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of endpoints with FTP enabled (1), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "FTPS",
+          "upfront": "0.00 USD",
+          "monthly": "227.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of endpoints with FTPS enabled (1), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Chime Business Calling analysis",
+          "upfront": "0.00 USD",
+          "monthly": "55.93 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of phone numbers required (for Business Calling) (1), Number of inbound audio minutes (for Business Calling) (100), Select country For outbound Calling (Argentina), Number of outbound audio minutes (for Business Calling) (100), Select country for sending text (Armenia), Number of US text messages sent (for Business Calling) (100)",
+          "status": "-"
+        },
+        {
+          "name": "Chime Voice Connector analysis",
+          "upfront": "0.00 USD",
+          "monthly": "3.17 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of DIDs or toll-free numbers (1), Number of toll inbound calling minutes to US numbers (for Voice Connector) (100), Number of toll-free inbound calling minutes to US numbers (for Voice Connector) (100), Number of outbound US audio minutes (for Voice Connector) (100), Number of audio streaming minutes (for SIPREC streaming) (100)",
+          "status": "-"
+        },
+        {
+          "name": "Proxy Phone Session",
+          "upfront": "0.00 USD",
+          "monthly": "51.34 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of Sessions (100), Select country (Outbound) (Andorra), Select country (Outbound Text) (Armenia)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Carrier IP",
+          "upfront": "0.00 USD",
+          "monthly": "37.50 USD",
+          "description": "-",
+          "region": "US East (Verizon) - Boston",
+          "configSummary": "Number of EC2 instances (10), Number of CIPs per instance (2), Number of CIP remaps (10)",
+          "status": "-"
+        },
+        {
+          "name": "Classic Load Balancer",
+          "upfront": "0.00 USD",
+          "monthly": "602.25 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:56:30.186Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 1425.19,
+      "serviceRowsMonthly": 1425.19,
+      "stateTotalMonthly": 1425.19,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep-b-06",
+    "monthly": 1425.19,
+    "upfront": 0,
+    "annual": 17102.28,
+    "services": [
+      {
+        "name": "AS2",
+        "monthly": 221,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with AS2 enabled (1), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)"
+      },
+      {
+        "name": "FTP",
+        "monthly": 227,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with FTP enabled (1), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB)"
+      },
+      {
+        "name": "FTPS",
+        "monthly": 227,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of endpoints with FTPS enabled (1), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB)"
+      },
+      {
+        "name": "Amazon Chime Business Calling analysis",
+        "monthly": 55.93,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of phone numbers required (for Business Calling) (1), Number of inbound audio minutes (for Business Calling) (100), Select country For outbound Calling (Argentina), Number of outbound audio minutes (for Business Calling) (100), Select country for sending text (Armenia), Number of US text messages sent (for Business Calling) (100)"
+      },
+      {
+        "name": "Chime Voice Connector analysis",
+        "monthly": 3.17,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of DIDs or toll-free numbers (1), Number of toll inbound calling minutes to US numbers (for Voice Connector) (100), Number of toll-free inbound calling minutes to US numbers (for Voice Connector) (100), Number of outbound US audio minutes (for Voice Connector) (100), Number of audio streaming minutes (for SIPREC streaming) (100)"
+      },
+      {
+        "name": "Proxy Phone Session",
+        "monthly": 51.34,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of Sessions (100), Select country (Outbound) (Andorra), Select country (Outbound Text) (Armenia)"
+      },
+      {
+        "name": "Amazon Carrier IP",
+        "monthly": 37.5,
+        "region": "US East (Verizon) - Boston",
+        "configSummary": "Number of EC2 instances (10), Number of CIPs per instance (2), Number of CIP remaps (10)"
+      },
+      {
+        "name": "Classic Load Balancer",
+        "monthly": 602.25,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

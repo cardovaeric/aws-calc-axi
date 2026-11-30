@@ -1,0 +1,469 @@
+{
+  "estimate": "axi-e2e prep E 02 s3 storage classes",
+  "specHash": "a600e79e89ba0712",
+  "payloadHash": "a9c3f9a38fb07a37",
+  "url": "https://calculator.aws/#/estimate?id=3d3b9ac39ce6cf878e5f7e9e58dce962650ab5ba",
+  "savedKey": "3d3b9ac39ce6cf878e5f7e9e58dce962650ab5ba",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:50:25.861Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 22.62,
+    "upfront": 1.18,
+    "total12m": 272.62,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonS3Glacier",
+        "template": "S3Glacier",
+        "region": "us-east-2",
+        "monthly": 0.41,
+        "upfront": 0,
+        "summary": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Data retrievals (Standard) (1 GB per month), Provisioned Capacity Units (0)"
+      },
+      {
+        "code": "amazonS3GlacierDeepArhive",
+        "template": "s3GlacierDeepArhive",
+        "region": "us-east-2",
+        "monthly": 0.18,
+        "upfront": 0,
+        "summary": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Data retrievals (Standard) (1 GB per month)"
+      },
+      {
+        "code": "amazonS3IntelligentTiering",
+        "template": "s3IntelligentTiering",
+        "region": "us-east-2",
+        "monthly": 2.02,
+        "upfront": 0,
+        "summary": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100)"
+      },
+      {
+        "code": "amazonS3StandardInfrequentAccess",
+        "template": "s3StandardInfrequentAccess",
+        "region": "us-east-2",
+        "monthly": 1.37,
+        "upfront": 0,
+        "summary": "S3 Standard-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month)"
+      },
+      {
+        "code": "s3GlacierInstantRetrieval",
+        "template": "s3GlacierInstantRetrieval",
+        "region": "us-east-2",
+        "monthly": 0.82,
+        "upfront": 0,
+        "summary": "S3 Glacier Instant Retrieval storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)"
+      },
+      {
+        "code": "s3OneZoneInfrequentAccess",
+        "template": "s3OneZoneInfrequentAccess",
+        "region": "us-east-2",
+        "monthly": 1.12,
+        "upfront": 0,
+        "summary": "S3 One Zone-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)"
+      },
+      {
+        "code": "s3Tables",
+        "template": "s3Tables",
+        "region": "us-east-2",
+        "monthly": 3.06,
+        "upfront": 0,
+        "summary": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (10 GB per month), Percentage in Frequent Access tier (1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)"
+      },
+      {
+        "code": "s3Annotations",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 7.09,
+        "upfront": 0,
+        "summary": "Number of annotations stored per month (1000000), Average annotation size (4 KB), Enable Annotations Table (No)"
+      },
+      {
+        "code": "s3Vector",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 1.8,
+        "upfront": 1.18,
+        "summary": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (1 KB), Non-filterable metadata (KB) per vector (1 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.1), Total number of queries per month (across all indexes) (100000 per month)"
+      },
+      {
+        "code": "amazonS3StorageManagement",
+        "template": "s3StorageManagementFeatures",
+        "region": "us-east-2",
+        "monthly": 4.75,
+        "upfront": 0,
+        "summary": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (2 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonS3Glacier",
+        "monthly": 0.41,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonS3GlacierDeepArhive",
+        "monthly": 0.18,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonS3IntelligentTiering",
+        "monthly": 2.02,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonS3StandardInfrequentAccess",
+        "monthly": 1.37,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3GlacierInstantRetrieval",
+        "monthly": 0.82,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3OneZoneInfrequentAccess",
+        "monthly": 1.12,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3Tables",
+        "monthly": 3.06,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3Annotations",
+        "monthly": 7.09,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "s3Vector",
+        "monthly": 1.8,
+        "upfront": 1.18
+      },
+      {
+        "serviceCode": "amazonS3StorageManagement",
+        "monthly": 4.75,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 22.62,
+      "upfront": 1.18
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=3d3b9ac39ce6cf878e5f7e9e58dce962650ab5ba",
+    "title": "axi-e2e prep E 02 s3 storage classes",
+    "monthly": "22.62 USD",
+    "upfront": "1.18 USD",
+    "annual": "272.62 USD",
+    "monthlyValue": 22.62,
+    "upfrontValue": 1.18,
+    "annualValue": 272.62,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "3d3b9ac39ce6cf878e5f7e9e58dce962650ab5ba",
+    "services": [
+      {
+        "name": "S3 Glacier Flexible Retrieval",
+        "upfront": "0.00 USD",
+        "monthly": "0.41 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Data retrievals (Standard) (1 GB per month), Provisioned Capacity Units (0)",
+        "status": null
+      },
+      {
+        "name": "S3 Glacier Deep Archive",
+        "upfront": "0.00 USD",
+        "monthly": "0.18 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Data retrievals (Standard) (1 GB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Intelligent - Tiering",
+        "upfront": "0.00 USD",
+        "monthly": "2.02 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100)",
+        "status": null
+      },
+      {
+        "name": "S3 Standard - Infrequent Access",
+        "upfront": "0.00 USD",
+        "monthly": "1.37 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Standard-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Glacier Instant Retrieval",
+        "upfront": "0.00 USD",
+        "monthly": "0.82 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Instant Retrieval storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 One Zone - Infrequent Access",
+        "upfront": "0.00 USD",
+        "monthly": "1.12 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 One Zone-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Tables",
+        "upfront": "0.00 USD",
+        "monthly": "3.06 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (10 GB per month), Percentage in Frequent Access tier (1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)",
+        "status": null
+      },
+      {
+        "name": "S3 Annotations",
+        "upfront": "0.00 USD",
+        "monthly": "7.09 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of annotations stored per month (1000000), Average annotation size (4 KB), Enable Annotations Table (No)",
+        "status": null
+      },
+      {
+        "name": "S3 Vectors",
+        "upfront": "1.18 USD",
+        "monthly": "1.80 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (1 KB), Non-filterable metadata (KB) per vector (1 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.1), Total number of queries per month (across all indexes) (100000 per month)",
+        "status": null
+      },
+      {
+        "name": "S3 Management and Insights",
+        "upfront": "0.00 USD",
+        "monthly": "4.75 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (2 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:50:27.980Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=3d3b9ac39ce6cf878e5f7e9e58dce962650ab5ba",
+    "savedKey": "3d3b9ac39ce6cf878e5f7e9e58dce962650ab5ba",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=3d3b9ac39ce6cf878e5f7e9e58dce962650ab5ba",
+      "title": "axi-e2e prep E 02 s3 storage classes",
+      "monthly": "22.62 USD",
+      "upfront": "1.18 USD",
+      "annual": "272.62 USD",
+      "monthlyValue": 22.62,
+      "upfrontValue": 1.18,
+      "annualValue": 272.62,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 22.62,
+      "loadedEstimateId": "3d3b9ac39ce6cf878e5f7e9e58dce962650ab5ba",
+      "services": [
+        {
+          "name": "S3 Glacier Flexible Retrieval",
+          "upfront": "0.00 USD",
+          "monthly": "0.41 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Data retrievals (Standard) (1 GB per month), Provisioned Capacity Units (0)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Glacier Deep Archive",
+          "upfront": "0.00 USD",
+          "monthly": "0.18 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Data retrievals (Standard) (1 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Intelligent - Tiering",
+          "upfront": "0.00 USD",
+          "monthly": "2.02 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Standard - Infrequent Access",
+          "upfront": "0.00 USD",
+          "monthly": "1.37 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Standard-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Glacier Instant Retrieval",
+          "upfront": "0.00 USD",
+          "monthly": "0.82 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Glacier Instant Retrieval storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 One Zone - Infrequent Access",
+          "upfront": "0.00 USD",
+          "monthly": "1.12 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 One Zone-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Tables",
+          "upfront": "0.00 USD",
+          "monthly": "3.06 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (10 GB per month), Percentage in Frequent Access tier (1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Annotations",
+          "upfront": "0.00 USD",
+          "monthly": "7.09 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of annotations stored per month (1000000), Average annotation size (4 KB), Enable Annotations Table (No)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Vectors",
+          "upfront": "1.18 USD",
+          "monthly": "1.80 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (1 KB), Non-filterable metadata (KB) per vector (1 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.1), Total number of queries per month (across all indexes) (100000 per month)",
+          "status": "-"
+        },
+        {
+          "name": "S3 Management and Insights",
+          "upfront": "0.00 USD",
+          "monthly": "4.75 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (2 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:50:29.038Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 22.62,
+      "serviceRowsMonthly": 22.62,
+      "stateTotalMonthly": 22.62,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep E 02 s3 storage classes",
+    "monthly": 22.62,
+    "upfront": 1.18,
+    "annual": 272.62,
+    "services": [
+      {
+        "name": "S3 Glacier Flexible Retrieval",
+        "monthly": 0.41,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Data retrievals (Standard) (1 GB per month), Provisioned Capacity Units (0)"
+      },
+      {
+        "name": "S3 Glacier Deep Archive",
+        "monthly": 0.18,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Data retrievals (Standard) (1 GB per month)"
+      },
+      {
+        "name": "S3 Intelligent - Tiering",
+        "monthly": 2.02,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100)"
+      },
+      {
+        "name": "S3 Standard - Infrequent Access",
+        "monthly": 1.37,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Standard-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month)"
+      },
+      {
+        "name": "S3 Glacier Instant Retrieval",
+        "monthly": 0.82,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Glacier Instant Retrieval storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)"
+      },
+      {
+        "name": "S3 One Zone - Infrequent Access",
+        "monthly": 1.12,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 One Zone-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)"
+      },
+      {
+        "name": "S3 Tables",
+        "monthly": 3.06,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (10 GB per month), Percentage in Frequent Access tier (1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)"
+      },
+      {
+        "name": "S3 Annotations",
+        "monthly": 7.09,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of annotations stored per month (1000000), Average annotation size (4 KB), Enable Annotations Table (No)"
+      },
+      {
+        "name": "S3 Vectors",
+        "monthly": 1.8,
+        "upfront": 1.18,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (1 KB), Non-filterable metadata (KB) per vector (1 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.1), Total number of queries per month (across all indexes) (100000 per month)"
+      },
+      {
+        "name": "S3 Management and Insights",
+        "monthly": 4.75,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (2 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

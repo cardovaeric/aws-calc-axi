@@ -1,0 +1,71 @@
+# P3 slice B bundle 06: Transfer Family, Chime, elastic IPs
+#
+# Column-form inputs (Chime outbound/text), per-region Chime pricing limited to us-east-1,
+# Carrier IP in a Wavelength zone, and the Classic Load Balancer two-card form.
+#
+# Generated from the live definitions by slice B of the P3 receipt preparation.
+# Every value below was accepted by the live definition's own validation.
+name: "axi-e2e Prep B 06"
+currency: USD
+locale: en_US
+services:
+  # as2: 1 endpoint, 100 messages sent and 100 received
+  - code: as2
+    region: us-east-2
+    set:
+      numberOfResources: 1
+      msgSentUnder: 100
+      msgReceivedUnder: 100
+  # ftp: 1 endpoint, 100 GB uploaded and 100 GB downloaded
+  - code: ftp
+    region: us-east-2
+    set:
+      numberOfResources: 1
+      sizeOfDataUpload: { value: 100, unit: gb }
+      sizeOfDataDownload: { value: 100, unit: gb }
+  # ftps: 1 endpoint, 100 GB uploaded and 100 GB downloaded
+  - code: ftps
+    region: us-east-2
+    set:
+      numberOfResources: 1
+      sizeOfDataUpload: { value: 100, unit: gb }
+      sizeOfDataDownload: { value: 100, unit: gb }
+  # chimeBusinessCallingAnalysis: 1 number, 100 inbound and 100 outbound minutes, 100 texts
+  - code: chimeBusinessCallingAnalysis
+    region: us-east-1
+    set:
+      numberOfPhoneNumbersForBusinessCalling: 1
+      numberOfInboundUSAudioMinsForBusinessCalling: 100
+      numberOfOutboundUSAudioMinsForBusinessCalling: 100
+      NumberOfUSTextMessagesSent: 100
+  # chimeVoiceConnectorAnalysis: 1 number, 100 minutes each of inbound, toll-free, outbound and streaming
+  - code: chimeVoiceConnectorAnalysis
+    region: us-east-1
+    set:
+      numberOfPhoneNumbersForVoiceConnector: 1
+      numberOfInboundUSAudioMinsForVoiceConnector: 100
+      numberOfInboundUSAudioMinsForVoiceConnectorTollFree: 100
+      numberOfOutboundUSAudioMinsForVoiceConnector: 100
+      numberOfaudiorecordingMins: 100
+  # proxyPhoneSession: 100 sessions, 100 inbound and 100 outbound minutes, 100 texts
+  - code: proxyPhoneSession
+    region: us-east-1
+    set:
+      numberOfSessionProxy: 100
+      numberOfInboundCalling: { value: 100, unit: min }
+      numberOfOutboundCalling: { value: 100, unit: min }
+      numberOfOutboundSMS: 100
+  # amazonCarrierIp: 10 instances, 2 Carrier IPs each, 730 attached hours, 10 remaps
+  - code: amazonCarrierIp
+    region: us-east-1-wl1
+    set:
+      numberOfEC2Instances: 10
+      numberOfCIPsPerInstance: 2
+      numbefOfHoursEachCIPAttached: { value: 730, unit: hours }
+      numberOfCIPRemaps: 10
+  # classicLoadBalancer: 1 load balancer, 100 GB processed
+  - code: classicLoadBalancer
+    region: us-east-2
+    set:
+      numberOfClassicLoadBalancers: 1
+      sizeOfDataProcessedPerCLB: { value: 100, unit: gb }

@@ -1,0 +1,2139 @@
+{
+  "slice": "B",
+  "sliceSize": 90,
+  "sliceDefinition": "The 90 P3 clean service rows with the smaller half of the component budget (1,130 components in total, one or two components for most rows). Every row is a service, none is a selector.",
+  "preparedAt": "2026-11-30T06:39:56.208Z",
+  "branch": "cardovaeric/prep-b",
+  "publishNote": "Nothing here is published and no receipt is written: the daily publish budget (25) is exhausted. Every number below is the repo's own native engine, computed with `aws-calc-axi cost <fixture> --full` against the live definition and pricing data.",
+  "regions": {
+    "policy": "Each row uses a region its live definition offers. Rows whose definition declares a region list use it, preferring us-east-2 then us-east-1 then the first offered region: awsDeviceFarm only offers us-west-2, amazonCarrierIp only lists Wavelength zones (us-east-1-wl1 used), and the Chime and ProServe rows only offer us-east-1. Rows whose definition declares no region list are priced in us-east-1 for the Bedrock image and embedding rows (novaReel, novaCanvas, textEmbeddings, stabilityAi, rekognitionFaceLiveness) and amazonTechnic, and in us-east-2 for the other 24 (AgentCore, Glue, S3, Location, Comprehend, Systems Manager and Transfer children). Every figure was produced and checked in the region recorded here.",
+    "counts": {
+      "us-east-2": 57,
+      "us-east-1": 19,
+      "us-west-2": 1,
+      "us-east-1-wl1": 1
+    }
+  },
+  "counts": {
+    "rows": 90,
+    "sliceComponents": 1130,
+    "bundledRows": 78,
+    "bundledServices": 78,
+    "unbundledRows": 12,
+    "noLivePageRows": 0,
+    "bundles": 8,
+    "rowsWithZeroNativeCost": 6
+  },
+  "bundles": [
+    {
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "entries": 10,
+      "servicesPriced": 10,
+      "monthly": 765.79,
+      "upfront": 0,
+      "total12m": 9189.48,
+      "currency": "USD",
+      "publishOracle": "--oracle",
+      "oracleReason": "No data transfer table in this bundle.",
+      "codes": [
+        "appSyncApiCall",
+        "novaReel",
+        "rekognitionFaceLiveness",
+        "s3AccessGrants",
+        "justInTimeNodeAccess",
+        "textEmbeddings",
+        "titanTextEmbeddingsV2",
+        "amazonQuickSightAnomalyDetection",
+        "webApps",
+        "awsSystemsManagerIncidentManager"
+      ],
+      "whyThisPosition": "Plainest rows in slice B: one card, one to four scalar inputs, one price meter each. All native figures are nonzero and were recomputed from the live definition data. Publish first.",
+      "index": 1
+    },
+    {
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "entries": 10,
+      "servicesPriced": 10,
+      "monthly": 9.7,
+      "upfront": 0,
+      "total12m": 116.4,
+      "currency": "USD",
+      "publishOracle": "--oracle",
+      "oracleReason": "No data transfer table in this bundle.",
+      "codes": [
+        "targetedSentiment",
+        "containsPii",
+        "entityRecognition",
+        "languageDetection",
+        "piiDetection",
+        "sentimentAnalysis",
+        "syntaxAnalysis",
+        "eventDetectionPerEventType",
+        "comprehendTopicModeling",
+        "rekognitionStreamingVideoEvents"
+      ],
+      "whyThisPosition": "Amazon Comprehend children plus topic modeling and Rekognition streaming video. Same tiered-per-unit shape; the sync/async document pairs and the event-type multiplier are the only moving parts.",
+      "index": 2
+    },
+    {
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "entries": 11,
+      "servicesPriced": 11,
+      "monthly": 276.03,
+      "upfront": 0,
+      "total12m": 3312.36,
+      "currency": "USD",
+      "publishOracle": "--oracle",
+      "oracleReason": "No data transfer table in this bundle.",
+      "codes": [
+        "generativeTextToSpeech",
+        "longFormTextToSpeech",
+        "neuralTextToSpeech",
+        "standardTextToSpeechTts",
+        "locationServiceServiceResources",
+        "locationServiceMaps",
+        "locationServiceTracking",
+        "locationServiceGeofencing",
+        "stepFunctionStandard",
+        "stepFunctionExpress",
+        "awsDeviceFarm"
+      ],
+      "whyThisPosition": "Frequency inputs with per-month and thousand/million units, plus two duration-shaped Step Functions workflows and one Device Farm desktop card.",
+      "index": 3
+    },
+    {
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "entries": 10,
+      "servicesPriced": 10,
+      "monthly": 124.24,
+      "upfront": 0,
+      "total12m": 1490.88,
+      "currency": "USD",
+      "publishOracle": "--oracle",
+      "oracleReason": "No data transfer table in this bundle.",
+      "codes": [
+        "awsGlueCrawlers",
+        "awsGlueDataCatalogOptimization",
+        "awsGlueDataCatalogStatistics",
+        "awsGlueDataCatalogStorageRequests",
+        "awsGlueDataBrewInteractiveSessions",
+        "awsGlueEtlForRayJobsAndInteractiveSessions",
+        "awsGlueEtlJobsMemoryOptimizedWorkers",
+        "awsEtlJobsFlexExecutionOption",
+        "awsSystemsManagerOpsCenter",
+        "awsSystemsManagerDistributor"
+      ],
+      "whyThisPosition": "Duration and million-unit inputs. Glue version dropdowns use hashed metered unit ids, so those two rows are the ones to check first if the page disagrees.",
+      "index": 4
+    },
+    {
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "entries": 10,
+      "servicesPriced": 9,
+      "monthly": 267.17,
+      "upfront": 0,
+      "total12m": 3206.04,
+      "currency": "USD",
+      "publishOracle": "--oracle",
+      "oracleReason": "No data transfer table in this bundle.",
+      "codes": [
+        "agentCoreObservability",
+        "agentCoreIdentity",
+        "agentCoreGateway",
+        "agentCoreRuntime",
+        "agentCoreBrowserTools",
+        "agentCoreCodeInterpreter",
+        "agentCoreMemory",
+        "stabilityAi",
+        "novaCanvas",
+        "amazonAuroraBackup"
+      ],
+      "whyThisPosition": "Session-shaped inputs with percent and decimal vCPU/memory values, plus Stability AI's pricing combo and Nova Canvas dropdowns.",
+      "index": 5
+    },
+    {
+      "fixture": "examples/prep-b-06.yaml",
+      "estimate": "axi-e2e Prep B 06",
+      "entries": 8,
+      "servicesPriced": 8,
+      "monthly": 1425.19,
+      "upfront": 0,
+      "total12m": 17102.28,
+      "currency": "USD",
+      "publishOracle": "--oracle",
+      "oracleReason": "No data transfer table in this bundle.",
+      "codes": [
+        "as2",
+        "ftp",
+        "ftps",
+        "chimeBusinessCallingAnalysis",
+        "chimeVoiceConnectorAnalysis",
+        "proxyPhoneSession",
+        "amazonCarrierIp",
+        "classicLoadBalancer"
+      ],
+      "whyThisPosition": "Column-form inputs (Chime outbound/text), per-region Chime pricing limited to us-east-1, Carrier IP in a Wavelength zone, and the Classic Load Balancer two-card form.",
+      "index": 6
+    },
+    {
+      "fixture": "examples/prep-b-07.yaml",
+      "estimate": "axi-e2e Prep B 07",
+      "entries": 9,
+      "servicesPriced": 9,
+      "monthly": 34.97,
+      "upfront": 303,
+      "total12m": 722.64,
+      "currency": "USD",
+      "publishOracle": "--oracle",
+      "oracleReason": "No data transfer table in this bundle.",
+      "codes": [
+        "s3Files",
+        "s3ExpressOneZone",
+        "s3ObjectLambda",
+        "medicalIcd10CmOntologyLinkingApi",
+        "medicalNamedEntityAndRelationshipExtractionNeReApi",
+        "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi",
+        "medicalRxNormOntologyLinkingApi",
+        "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi",
+        "snowballEdgeStorageOptimizedDataTransferOnly"
+      ],
+      "whyThisPosition": "S3 Express One Zone byte-sized inputs, S3 Object Lambda Lambda duration and memory, and the five medical APIs whose card 0 selects sync/async before the document cards render.",
+      "index": 7
+    },
+    {
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "entries": 10,
+      "servicesPriced": 5,
+      "monthly": 97752.04,
+      "upfront": 0,
+      "total12m": 1173024.48,
+      "currency": "USD",
+      "publishOracle": "--oracle-editor",
+      "oracleReason": "The bundle carries dataTransferV2 rows, which the read-only share page drops; the editor recompute is the oracle.",
+      "codes": [
+        "proServeYear1Cost",
+        "proServeYear2Cost",
+        "proServeYear3Cost",
+        "proServeYear4Cost",
+        "proServeYear5Cost",
+        "amazonTechnic",
+        "awsDrsDrill",
+        "appSyncCaching",
+        "appsyncDataTransfer",
+        "appSyncRealTime"
+      ],
+      "whyThisPosition": "Lowest-confidence bundle. ProServe prices 0 because the live priceDisplay uses costType Year 1, AppSync caching/data transfer/real time use pricingCombos and four frequency inputs, MDC only prices through its renewal meter (the first-year meters are absent from the live map), and the DRS drill definition carries a fixed placeholder price.",
+      "index": 8
+    }
+  ],
+  "services": [
+    {
+      "code": "appSyncApiCall",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 5,
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "region": "us-east-2",
+      "template": "apiquerydatamodification",
+      "monthly": 4,
+      "upfront": 0,
+      "set": {
+        "noOfSearches": {
+          "value": 1000000,
+          "unit": "perMonth"
+        }
+      },
+      "configuration": "Number of API Requests (1000000 exact number)",
+      "note": "Frequency unit perMonth means an exact count, which is the live exact-number option."
+    },
+    {
+      "code": "novaReel",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 5,
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "region": "us-east-1",
+      "template": "template_bedrock",
+      "monthly": 4.8,
+      "upfront": 0,
+      "set": {
+        "Number_of_videos_generated_in_a_month": 10
+      },
+      "configuration": "Number of videos generated in a month (10)"
+    },
+    {
+      "code": "rekognitionFaceLiveness",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 5,
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "region": "us-east-1",
+      "template": "amazonFaceLiveness",
+      "monthly": 15,
+      "upfront": 0,
+      "set": {
+        "Numberoffacelivenesscheckspermonth": 1000
+      },
+      "configuration": "Number of face liveness checks per month (1000)"
+    },
+    {
+      "code": "s3AccessGrants",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 5,
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 3,
+      "upfront": 0,
+      "set": {
+        "numberofrequests_S3": 100000
+      },
+      "configuration": "Number of AccessGrants Requests (100000)"
+    },
+    {
+      "code": "justInTimeNodeAccess",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 6,
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "region": "us-east-2",
+      "template": "smJustInTimeNodeAccess",
+      "monthly": 1.37,
+      "upfront": 0,
+      "set": {
+        "justInTime_numberOfhours": 100
+      },
+      "configuration": "Number of System Manager managed node hours (100)"
+    },
+    {
+      "code": "textEmbeddings",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 6,
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "region": "us-east-1",
+      "template": "template_bedrock",
+      "monthly": 0.1,
+      "upfront": 0,
+      "set": {
+        "noOfInputTokens_4": {
+          "value": 1,
+          "unit": "millionPerMonth"
+        }
+      },
+      "configuration": "Number of Input tokens (1 million per month)"
+    },
+    {
+      "code": "titanTextEmbeddingsV2",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 6,
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "region": "us-east-2",
+      "template": "template_bedrock",
+      "monthly": 0.02,
+      "upfront": 0,
+      "set": {
+        "noOfInputTokens_1": {
+          "value": 1,
+          "unit": "millionPerMonth"
+        }
+      },
+      "configuration": "Number of Input tokens (1 million per month)"
+    },
+    {
+      "code": "amazonQuickSightAnomalyDetection",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 7,
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.5,
+      "upfront": 0,
+      "set": {
+        "numberOfMetrics": {
+          "value": 1000,
+          "unit": "perMonth"
+        }
+      },
+      "configuration": "Number of Metrics (1000 per month)"
+    },
+    {
+      "code": "webApps",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 6,
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "region": "us-east-2",
+      "template": "awsTransferForWebApps",
+      "monthly": 730,
+      "upfront": 0,
+      "set": {
+        "numberOfWebApps": 2
+      },
+      "configuration": "Total number of web app units (2)",
+      "note": "365.00 per web app unit per month, so 2 units is 730.00."
+    },
+    {
+      "code": "awsSystemsManagerIncidentManager",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 8,
+      "fixture": "examples/prep-b-01.yaml",
+      "estimate": "axi-e2e Prep B 01",
+      "region": "us-east-2",
+      "template": "smIncidentManager",
+      "monthly": 7,
+      "upfront": 0,
+      "set": {
+        "numberOfResponsePlans": 1
+      },
+      "configuration": "Response plans (1), Hours per response plan (730 per month)"
+    },
+    {
+      "code": "targetedSentiment",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 10,
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "region": "us-east-2",
+      "template": "template_targeted",
+      "monthly": 0.05,
+      "upfront": 0,
+      "set": {
+        "CustomerComments_async_targeted": 100,
+        "CustomerChars_async_targeted": 500
+      },
+      "configuration": "Number of documents asynchronous (100), Average characters in a document asynchronous (500)"
+    },
+    {
+      "code": "containsPii",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 11,
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.1,
+      "upfront": 0,
+      "set": {
+        "CustomerComments_sync_PII_cp": 10000,
+        "CustomerChars_sync_PII_cp": 500
+      },
+      "configuration": "Number of documents (10000), Average characters in a document (500)",
+      "note": "0.10 for 10,000 documents of 500 characters. The same definition prices 0.00 at 100 documents, so keep the larger count when publishing."
+    },
+    {
+      "code": "entityRecognition",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 22,
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.05,
+      "upfront": 0,
+      "set": {
+        "ApiCall_entity": "Syncentity",
+        "CustomerComments_sync_entity": 100,
+        "CustomerChars_sync_entity": 500
+      },
+      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)"
+    },
+    {
+      "code": "languageDetection",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 22,
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.05,
+      "upfront": 0,
+      "set": {
+        "ApiCall_language": "Synclanguage",
+        "CustomerComments_sync_language": 100,
+        "CustomerChars_sync_language": 500
+      },
+      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)"
+    },
+    {
+      "code": "piiDetection",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 22,
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.05,
+      "upfront": 0,
+      "set": {
+        "ApiCall_PII": "SyncPII",
+        "CustomerComments_sync_PII": 100,
+        "CustomerChars_sync_PII": 500
+      },
+      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)"
+    },
+    {
+      "code": "sentimentAnalysis",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 22,
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.05,
+      "upfront": 0,
+      "set": {
+        "ApiCall_senti": "SyncSenti",
+        "CustomerComments_sync_senti": 100,
+        "CustomerChars_sync_senti": 500
+      },
+      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)"
+    },
+    {
+      "code": "syntaxAnalysis",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 22,
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.03,
+      "upfront": 0,
+      "set": {
+        "ApiCall_synt": "Syncsynt",
+        "CustomerComments_sync_synt": 100,
+        "CustomerChars_sync_synt": 500
+      },
+      "configuration": "Number of documents synchronous (100), Average characters in a document synchronous (500)"
+    },
+    {
+      "code": "eventDetectionPerEventType",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 13,
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 7.5,
+      "upfront": 0,
+      "set": {
+        "documents_event": 100,
+        "Chars_Event": 500,
+        "eventTypes": 5
+      },
+      "configuration": "Number of documents (100), Average characters in a document (500), Number of event types (5)"
+    },
+    {
+      "code": "comprehendTopicModeling",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 12,
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 1,
+      "upfront": 0,
+      "set": {
+        "documentSize": {
+          "value": 1,
+          "unit": "mb"
+        },
+        "jobsPerMonth": 10
+      },
+      "configuration": "Documents size per job (1 MB), Jobs per month (10)"
+    },
+    {
+      "code": "rekognitionStreamingVideoEvents",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 11,
+      "fixture": "examples/prep-b-02.yaml",
+      "estimate": "axi-e2e Prep B 02",
+      "region": "us-east-2",
+      "template": "amazonRekognitionVideo",
+      "monthly": 0.82,
+      "upfront": 0,
+      "set": {
+        "StreaminglabelDetectionMin": 100,
+        "StreamingFaceSearchMin": 100
+      },
+      "configuration": "Minutes of streaming video processed with label detection API per month (100)"
+    },
+    {
+      "code": "generativeTextToSpeech",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 7,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-east-1",
+      "template": "pollyGen",
+      "monthly": 15,
+      "upfront": 0,
+      "set": {
+        "Number_of_requests": {
+          "value": 1000,
+          "unit": "perMonth"
+        },
+        "Number_of_characters_per_request": 500
+      },
+      "configuration": "Number of requests (Generative Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)"
+    },
+    {
+      "code": "longFormTextToSpeech",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 7,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-east-1",
+      "template": "pollySST",
+      "monthly": 50,
+      "upfront": 0,
+      "set": {
+        "Number_of_requests": {
+          "value": 1000,
+          "unit": "perMonth"
+        },
+        "Number_of_characters_per_request": 500
+      },
+      "configuration": "Number of requests (Long-form Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)"
+    },
+    {
+      "code": "neuralTextToSpeech",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 7,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-east-1",
+      "template": "pollyNSST",
+      "monthly": 8,
+      "upfront": 0,
+      "set": {
+        "Number_of_requests_ntts": {
+          "value": 1000,
+          "unit": "perMonth"
+        },
+        "Number_of_characters_per_request_ntts": 500
+      },
+      "configuration": "Number of requests (Neural Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)"
+    },
+    {
+      "code": "standardTextToSpeechTts",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 7,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-east-1",
+      "template": "pollySST",
+      "monthly": 2,
+      "upfront": 0,
+      "set": {
+        "Number_of_requests": {
+          "value": 1000,
+          "unit": "perMonth"
+        },
+        "Number_of_characters_per_request": 500
+      },
+      "configuration": "Number of requests (Standard Text-to-Speech) (1000 per month), Number of characters per request including white spaces, but excluding SSML (500)"
+    },
+    {
+      "code": "locationServiceServiceResources",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 7,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-east-2",
+      "template": "ServiceResourcesgService",
+      "monthly": 0.01,
+      "upfront": 0,
+      "set": {
+        "numberOfServiceResource": {
+          "value": 1000,
+          "unit": "perMonth"
+        }
+      },
+      "configuration": "Resource create, read, update, delete, or list requests (1000 per month)"
+    },
+    {
+      "code": "locationServiceMaps",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 15,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-east-2",
+      "template": "MapsService",
+      "monthly": 0.58,
+      "upfront": 0,
+      "set": {
+        "numberOfDynamicMapTiles": {
+          "value": 1000,
+          "unit": "perMonth"
+        },
+        "numberOfStaticMapTiles": {
+          "value": 1000,
+          "unit": "perMonth"
+        },
+        "numberOfOpenMapTiles": {
+          "value": 1000,
+          "unit": "perMonth"
+        }
+      },
+      "configuration": "Dynamic Maps (1000 per month), Static Maps (1000 per month), Open Data Dynamic Maps (1000 per month)"
+    },
+    {
+      "code": "locationServiceTracking",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 17,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-east-2",
+      "template": "TrackingService",
+      "monthly": 0.2,
+      "upfront": 0,
+      "set": {
+        "numberOfPositionsWritten": {
+          "value": 1000,
+          "unit": "perMonth"
+        },
+        "numberOfPositionsRead": {
+          "value": 1000,
+          "unit": "perMonth"
+        },
+        "numberOfDevicesDeleted": {
+          "value": 10,
+          "unit": "perMonth"
+        },
+        "Device_Integrity_evaluated": {
+          "value": 100,
+          "unit": "perMonth"
+        }
+      },
+      "configuration": "Positions written (1000 per month), Positions read (1000 per month), Devices deleted (10 per month), Position integrity evaluated (100 per month)"
+    },
+    {
+      "code": "locationServiceGeofencing",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 21,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-east-2",
+      "template": "GeofencingService",
+      "monthly": 0.19,
+      "upfront": 0,
+      "set": {
+        "numberOfPositionsEvaluated": {
+          "value": 1000,
+          "unit": "perMonth"
+        },
+        "numberOfGeofencesCreatedDeletedDescribed": {
+          "value": 10,
+          "unit": "perMonth"
+        },
+        "numberOfGeofenceListRequests": {
+          "value": 100,
+          "unit": "perMonth"
+        },
+        "numberOfGeofenceMonthsStored": {
+          "value": 10,
+          "unit": "perMonth"
+        },
+        "Forecasted_geofence_events": {
+          "value": 10,
+          "unit": "perMonth"
+        }
+      },
+      "configuration": "Positions evaluated* (1000 per month), Geofences created, deleted or described (10 per month), Geofence list requests (100 per month), Geofence-months stored (10 per month), Geofence event forecast requested (10 per month)"
+    },
+    {
+      "code": "stepFunctionStandard",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 10,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 24.9,
+      "upfront": 0,
+      "set": {
+        "numberOfExecutions": {
+          "value": 100000,
+          "unit": "perMonth"
+        },
+        "stateTransition": 10
+      },
+      "configuration": "Workflow requests (100000 per month), State transitions per workflow (10)"
+    },
+    {
+      "code": "stepFunctionExpress",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 21,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.15,
+      "upfront": 0,
+      "set": {
+        "MonthlyWorkflowReqs": {
+          "value": 100000,
+          "unit": "perMonth"
+        },
+        "Average duration of workflow": 500,
+        "stateMachineDefinitionSize": {
+          "value": 64,
+          "unit": "mb"
+        }
+      },
+      "configuration": "Workflow requests (100000 per month), Duration of each workflow (500), Memory consumed by each workflow (64 MB)"
+    },
+    {
+      "code": "awsDeviceFarm",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 23,
+      "fixture": "examples/prep-b-03.yaml",
+      "estimate": "axi-e2e Prep B 03",
+      "region": "us-west-2",
+      "template": "template_0",
+      "monthly": 175,
+      "upfront": 0,
+      "set": {
+        "DeviceOS": "android",
+        "usageType": "PayAsYouGo",
+        "deviceMinutes": 1000,
+        "browsers": "automated testing minutes on Windows OS and Chrome per minutes",
+        "browserMinutes": 1000
+      },
+      "configuration": "Device OS (Android), Usage type (Pay as you go), Number of devices minutes per month (1000), Browser type (Chrome), Number of browser instance minutes per month (Pay as you go) (1000)"
+    },
+    {
+      "code": "awsGlueCrawlers",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 7,
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "region": "us-east-2",
+      "template": "glueCrawlers",
+      "monthly": 0.07,
+      "upfront": 0,
+      "set": {
+        "numberOfDPU": 1,
+        "durationForCrawl": {
+          "value": 10,
+          "unit": "min"
+        }
+      },
+      "configuration": "Number of crawlers (1)"
+    },
+    {
+      "code": "awsGlueDataCatalogOptimization",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 7,
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "region": "us-east-2",
+      "template": "glueOptimization",
+      "monthly": 0.15,
+      "upfront": 0,
+      "set": {
+        "numberOfDPU": 2,
+        "durationForWorker": {
+          "value": 10,
+          "unit": "min"
+        }
+      },
+      "configuration": "Number of Workers (2)"
+    },
+    {
+      "code": "awsGlueDataCatalogStatistics",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 7,
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "region": "us-east-2",
+      "template": "glueOptimization",
+      "monthly": 0.15,
+      "upfront": 0,
+      "set": {
+        "numberOfDPU": 2,
+        "durationForWorker": {
+          "value": 10,
+          "unit": "min"
+        }
+      },
+      "configuration": "Number of Workers (2)"
+    },
+    {
+      "code": "awsGlueDataCatalogStorageRequests",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 10,
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "region": "us-east-2",
+      "template": "glueDataCatalog",
+      "monthly": 110,
+      "upfront": 0,
+      "set": {
+        "numberOfObjectsStored": {
+          "value": 10,
+          "unit": "perMonth"
+        },
+        "numberOfAccessRequests": {
+          "value": 10,
+          "unit": "perMonth"
+        }
+      },
+      "configuration": "Number of Objects stored (10 million per month), Number of access requests (10 million per month)",
+      "note": "The live unit for both frequency inputs is millions per month, so 10 means 10,000,000 objects and 10,000,000 requests. The definition multiplies by 1,000,000 to match."
+    },
+    {
+      "code": "awsGlueDataBrewInteractiveSessions",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 14,
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "region": "us-east-2",
+      "template": "glueDataBrew",
+      "monthly": 1.41,
+      "upfront": 0,
+      "set": {
+        "numberOfISessionsForDataBrew": 1,
+        "numberOfnodesForDataBrew": 5,
+        "durationForDataBrewJob": {
+          "value": 10,
+          "unit": "min"
+        }
+      },
+      "configuration": "Number of interactive sessions for DataBrew (1), Number of nodes consumed for DataBrew job (5)"
+    },
+    {
+      "code": "awsGlueEtlForRayJobsAndInteractiveSessions",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 12,
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "region": "us-east-1",
+      "template": "template_0",
+      "monthly": 0.82,
+      "upfront": 0,
+      "set": {
+        "numberOfMDPUsForRayETLJob": 6,
+        "durationForRayETLJob": {
+          "value": 10,
+          "unit": "min"
+        },
+        "numberOfMDPUsForRayInteractiveSession": 5,
+        "durationForRayInteractiveSession": {
+          "value": 10,
+          "unit": "min"
+        }
+      },
+      "configuration": "Number of M-DPUs for Ray ETL job (6), Duration for which Ray ETL job runs (10 minutes), Number of M-DPUs for each provisioned Ray interactive session (5), Duration for provisioned Ray interactive sessions (10 minutes)"
+    },
+    {
+      "code": "awsGlueEtlJobsMemoryOptimizedWorkers",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 23,
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 1.32,
+      "upfront": 0,
+      "set": {
+        "glueVersionMemoryOptimizedJobs": "Gdqng3b6WDDL23gfC6nNGiDUzJyWnQgLDQK72ZTsUzo",
+        "workerArchitectureMemoryOptimizedJobs": "x86",
+        "numberOfMDPUsForMemoryOptimizedSparkJob": 10,
+        "durationForMemoryOptimizedSparkJob": {
+          "value": 10,
+          "unit": "min"
+        },
+        "glueVersionMemoryOptimizedInteractiveSessions": "Gdqng3b6WDDL23gfC6nNGiDUzJyWnQgLDQK72ZTsUzo",
+        "workerArchitectureMemoryOptimizedInteractiveSessions": "x86",
+        "numberOfMDPUsForMemoryOptimizedInteractiveSession": 5,
+        "durationForMemoryOptimizedInteractiveSession": {
+          "value": 10,
+          "unit": "min"
+        }
+      },
+      "configuration": "Glue version (Glue version 5.1 and below), Number of M-DPUs for Apache Spark job on memory-optimized workers (10), Duration for which Apache Spark job on memory-optimized workers runs (10 minutes per month), Glue version (Glue version 5.1 and below), Number of M-DPUs for each provisioned interactive session on memory-optimized workers (5), Duration for provisioned interactive sessions on memory-optimized workers (10 minutes per month)",
+      "note": "Both Glue version dropdowns use 48-character hashed metered unit ids; the 5.1-and-below id is the one used."
+    },
+    {
+      "code": "awsEtlJobsFlexExecutionOption",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 9,
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.49,
+      "upfront": 0,
+      "set": {
+        "glueVersionFlexJobs": "ETL Job run Flex",
+        "numberOfDPUsForApacheSparkFlex": 10,
+        "durationForApacheSparkJobFlexOption": {
+          "value": 10,
+          "unit": "min"
+        }
+      },
+      "configuration": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job with Flex execution (10)",
+      "note": "The Glue version dropdown uses the literal metered unit id ETL Job run Flex for 5.1 and below."
+    },
+    {
+      "code": "awsSystemsManagerOpsCenter",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 10,
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "region": "us-east-2",
+      "template": "smOpsCenter",
+      "monthly": 0.34,
+      "upfront": 0,
+      "set": {
+        "sysManagerOpsCenter_numberOfOpsItems": {
+          "value": 100,
+          "unit": "perMonth"
+        },
+        "sysManagerOpsCenter_numberOfOpsItemAPIRequests": {
+          "value": 1000,
+          "unit": "perMonth"
+        }
+      },
+      "configuration": "Frequency of OpsItems (operational work items) (100 per month), Frequency of Get, Describe, Update, and GetOpsSummary API requests (1000 per month)"
+    },
+    {
+      "code": "awsSystemsManagerDistributor",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 15,
+      "fixture": "examples/prep-b-04.yaml",
+      "estimate": "axi-e2e Prep B 04",
+      "region": "us-east-2",
+      "template": "smDistributor",
+      "monthly": 9.49,
+      "upfront": 0,
+      "set": {
+        "sysManagerDist_numberOfNonAWSPackages": 10,
+        "sysManagerDist_nonAWSPackSize": {
+          "value": 1,
+          "unit": "gb"
+        },
+        "sysManagerDist_numberOfGetDescAPIRequests": {
+          "value": 1000,
+          "unit": "perMonth"
+        },
+        "sysManagerDist_numberOfInstalls": {
+          "value": 1,
+          "unit": "perMonth"
+        }
+      },
+      "configuration": "Non-AWS/third-party software packages stored (10), Average size of non-AWS/third-party software packages (1 GB), Frequency of Get/Describe API requests for non-AWS/third-party software packages (1000 per month), Frequency of out of region or on-premises installs (1 per month)",
+      "note": "Storage 10 x 1 GB x 0.046 plus 10 GB of out-of-region transfer at 0.90 plus 1,000 API requests."
+    },
+    {
+      "code": "agentCoreObservability",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 10,
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 8.5,
+      "upfront": 0,
+      "set": {
+        "sizeOfVendedLogsDataIngested": {
+          "value": 10,
+          "unit": "gb"
+        },
+        "Number_of_spans_per_month": {
+          "value": 10,
+          "unit": "gb"
+        }
+      },
+      "configuration": "Observability vended logs ingested (GB/month) (10 GB per month), Observability spans ingested (GB/month) (10 GB per month)",
+      "note": "Both inputs are GB per month file sizes with no frequency selector."
+    },
+    {
+      "code": "agentCoreIdentity",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 13,
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 6,
+      "upfront": 0,
+      "set": {
+        "Number_of_agentsessions_per_month": 1000,
+        "Average_tool_invocations_per_session": 5,
+        "Average_tokens_per_tool": 100,
+        "Average_tokens_per_user": 100
+      },
+      "configuration": "Number of agent sessions per month (1000), Average number of tool invocations per session (5), Average tokens requested per Tool use (100), Average tokens per user (100)"
+    },
+    {
+      "code": "agentCoreGateway",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 15,
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.18,
+      "upfront": 0,
+      "set": {
+        "Number_of_agentsessions_per_month": 1000,
+        "Total_number_of_tools": 10,
+        "Average_search_API_requests_per_session": 5,
+        "Average_tool_invocations_per_session": 10
+      },
+      "configuration": "Number of agent sessions per month (1000), Total Number of tools defined (10), Average number of Search API requests invoked per session (5), Average number of tool invocations per session (10)"
+    },
+    {
+      "code": "agentCoreRuntime",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 16,
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 1.66,
+      "upfront": 0,
+      "set": {
+        "Number_of_agentsessions_per_month": 1000,
+        "Average_session_duration_seconds": 60,
+        "IO_wait_time_percentage": 10,
+        "Average_vCPU_excluding_IO_wait": 1,
+        "Average_session_memory_GB": 2
+      },
+      "configuration": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), Average vCPU excluding I/O wait time (1), Average Session Memory (in GB) (2)"
+    },
+    {
+      "code": "agentCoreBrowserTools",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 18,
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.05,
+      "upfront": 0,
+      "set": {
+        "Number_of_agentsessions_per_month": 1000,
+        "Average_session_duration_seconds": 60,
+        "IO_wait_time_percentage": 10,
+        "vCPU_per_browser_session": 1,
+        "Memory_per_browser_session_GB": 2
+      },
+      "configuration": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Browser Session (1), Memory per Browser Session (GB) (2)"
+    },
+    {
+      "code": "agentCoreCodeInterpreter",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 18,
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.03,
+      "upfront": 0,
+      "set": {
+        "Number_of_agentsessions_per_month": 1000,
+        "Average_session_duration_seconds": 60,
+        "IO_wait_time_percentage": 10,
+        "vCPU_per_code_interpreter_session": 1,
+        "Memory_per_code_interpreter_session_GB": 2
+      },
+      "configuration": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Code Interpreter Session (1), Memory per Code Interpreter Session (GB) (2)"
+    },
+    {
+      "code": "agentCoreMemory",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 19,
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0,
+      "upfront": 0,
+      "set": {
+        "Number_of_agentsessions_per_month": 1000000,
+        "Average_turns_per_session": 10,
+        "Average_session_duration_seconds": 60
+      },
+      "configuration": "Number of agent sessions per month (1000000), Average number of turns per session (real time) (10), Average Session Duration (seconds) (60)",
+      "note": "Native is 0.00 for 1,000,000 sessions: the live short-term memory meter is 0 and a required 0 operand suppresses the whole basicMaths chain. The live page should also render 0.00, so a match proves almost nothing. See defects D-PREP-B-4."
+    },
+    {
+      "code": "stabilityAi",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 16,
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "region": "us-east-1",
+      "template": "Stability AI",
+      "monthly": 240,
+      "upfront": 0,
+      "set": {
+        "location": "ir",
+        "tierIR": "standard",
+        "modelSelection": "FTu04He5_b2UoGiT0TW-LiNs8rMBgugi2h7tfj3BNFg",
+        "selectedImageModel": "FTu04He5_b2UoGiT0TW-LiNs8rMBgugi2h7tfj3BNFg",
+        "requestsPerBatch": 100,
+        "batchFrequency": "30"
+      },
+      "configuration": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)",
+      "note": "The selected model must exist in the bedrockfoundationmodels map. Stable Diffusion 3.5 Large (0.08 per request) does; the SDXL 1.0 and Stable Image Core options also do but were not chosen. Luma AI is the same shape with no live meters, which is why it is unbundled."
+    },
+    {
+      "code": "novaCanvas",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 14,
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "region": "us-east-1",
+      "template": "template_bedrock",
+      "monthly": 4,
+      "upfront": 0,
+      "set": {
+        "noOfimagesedited_1": 100,
+        "model_1": "1",
+        "model_2": "Standard_Quality"
+      },
+      "configuration": "Number of images edited/ generated in a month (100)"
+    },
+    {
+      "code": "amazonAuroraBackup",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 24,
+      "fixture": "examples/prep-b-05.yaml",
+      "estimate": "axi-e2e Prep B 05",
+      "region": "us-east-2",
+      "template": "AuroraBackup",
+      "monthly": 6.75,
+      "upfront": 0,
+      "set": {
+        "totalStorage": {
+          "value": 100,
+          "unit": "gb"
+        },
+        "hourlyBackupDuration": {
+          "value": 1,
+          "unit": "day"
+        },
+        "dailyBackupDuration": {
+          "value": 7,
+          "unit": "day"
+        },
+        "weeklyBackupDuration": {
+          "value": 4,
+          "unit": "week"
+        },
+        "monthlyBackupDuration": {
+          "value": 1,
+          "unit": "month"
+        }
+      },
+      "configuration": "Total Aurora storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+      "note": "Hourly is 1 day, daily 7 days, weekly 4 weeks and monthly 1 month; weekly and monthly retention are capped by total storage in the definition."
+    },
+    {
+      "code": "as2",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 14,
+      "fixture": "examples/prep-b-06.yaml",
+      "estimate": "axi-e2e Prep B 06",
+      "region": "us-east-2",
+      "template": "awsTransferForAS2",
+      "monthly": 221,
+      "upfront": 0,
+      "set": {
+        "numberOfResources": 1,
+        "msgSentUnder": 100,
+        "msgReceivedUnder": 100
+      },
+      "configuration": "Total number of endpoints with AS2 enabled (1), Number of AS2 messages sent per month (100), Number of AS2 messages received per month (100)"
+    },
+    {
+      "code": "ftp",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 19,
+      "fixture": "examples/prep-b-06.yaml",
+      "estimate": "axi-e2e Prep B 06",
+      "region": "us-east-2",
+      "template": "awsTransferForFTP",
+      "monthly": 227,
+      "upfront": 0,
+      "set": {
+        "numberOfResources": 1,
+        "sizeOfDataUpload": {
+          "value": 100,
+          "unit": "gb"
+        },
+        "sizeOfDataDownload": {
+          "value": 100,
+          "unit": "gb"
+        }
+      },
+      "configuration": "Total number of endpoints with FTP enabled (1), Data uploaded per month over FTP (100 GB), Data downloaded per month over FTP (100 GB)"
+    },
+    {
+      "code": "ftps",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 19,
+      "fixture": "examples/prep-b-06.yaml",
+      "estimate": "axi-e2e Prep B 06",
+      "region": "us-east-2",
+      "template": "awsTransferForFTPS",
+      "monthly": 227,
+      "upfront": 0,
+      "set": {
+        "numberOfResources": 1,
+        "sizeOfDataUpload": {
+          "value": 100,
+          "unit": "gb"
+        },
+        "sizeOfDataDownload": {
+          "value": 100,
+          "unit": "gb"
+        }
+      },
+      "configuration": "Total number of endpoints with FTPS enabled (1), Data uploaded per month over FTPS (100 GB), Data downloaded per month over FTPS (100 GB)"
+    },
+    {
+      "code": "chimeBusinessCallingAnalysis",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 15,
+      "fixture": "examples/prep-b-06.yaml",
+      "estimate": "axi-e2e Prep B 06",
+      "region": "us-east-1",
+      "template": "Template3",
+      "monthly": 55.93,
+      "upfront": 0,
+      "set": {
+        "numberOfPhoneNumbersForBusinessCalling": 1,
+        "numberOfInboundUSAudioMinsForBusinessCalling": 100,
+        "numberOfOutboundUSAudioMinsForBusinessCalling": 100,
+        "NumberOfUSTextMessagesSent": 100
+      },
+      "configuration": "Number of phone numbers required (for Business Calling) (1), Number of inbound audio minutes (for Business Calling) (100), Select country For outbound Calling (Argentina), Number of outbound audio minutes (for Business Calling) (100), Select country for sending text (Armenia), Number of US text messages sent (for Business Calling) (100)"
+    },
+    {
+      "code": "chimeVoiceConnectorAnalysis",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 17,
+      "fixture": "examples/prep-b-06.yaml",
+      "estimate": "axi-e2e Prep B 06",
+      "region": "us-east-1",
+      "template": "Template2",
+      "monthly": 3.17,
+      "upfront": 0,
+      "set": {
+        "numberOfPhoneNumbersForVoiceConnector": 1,
+        "numberOfInboundUSAudioMinsForVoiceConnector": 100,
+        "numberOfInboundUSAudioMinsForVoiceConnectorTollFree": 100,
+        "numberOfOutboundUSAudioMinsForVoiceConnector": 100,
+        "numberOfaudiorecordingMins": 100
+      },
+      "configuration": "Number of DIDs or toll-free numbers (1), Number of toll inbound calling minutes to US numbers (for Voice Connector) (100), Number of toll-free inbound calling minutes to US numbers (for Voice Connector) (100), Number of outbound US audio minutes (for Voice Connector) (100), Number of audio streaming minutes (for SIPREC streaming) (100)"
+    },
+    {
+      "code": "proxyPhoneSession",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 15,
+      "fixture": "examples/prep-b-06.yaml",
+      "estimate": "axi-e2e Prep B 06",
+      "region": "us-east-1",
+      "template": "Template_proxyPhone",
+      "monthly": 51.34,
+      "upfront": 0,
+      "set": {
+        "numberOfSessionProxy": 100,
+        "numberOfInboundCalling": {
+          "value": 100,
+          "unit": "min"
+        },
+        "numberOfOutboundCalling": {
+          "value": 100,
+          "unit": "min"
+        },
+        "numberOfOutboundSMS": 100
+      },
+      "configuration": "Number of Sessions (100), Select country (Outbound) (Andorra), Select country (Outbound Text) (Armenia)"
+    },
+    {
+      "code": "amazonCarrierIp",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 20,
+      "fixture": "examples/prep-b-06.yaml",
+      "estimate": "axi-e2e Prep B 06",
+      "region": "us-east-1-wl1",
+      "template": "carrierIP",
+      "monthly": 37.5,
+      "upfront": 0,
+      "set": {
+        "numberOfEC2Instances": 10,
+        "numberOfCIPsPerInstance": 2,
+        "numbefOfHoursEachCIPAttached": {
+          "value": 730,
+          "unit": "hours"
+        },
+        "numberOfCIPRemaps": 10
+      },
+      "configuration": "Number of EC2 instances (10), Number of CIPs per instance (2), Number of CIP remaps (10)",
+      "note": "Region is a Wavelength zone (us-east-1-wl1); the duration unit is hours, the only unit the live form offers."
+    },
+    {
+      "code": "classicLoadBalancer",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 10,
+      "fixture": "examples/prep-b-06.yaml",
+      "estimate": "axi-e2e Prep B 06",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 602.25,
+      "upfront": 0,
+      "set": {
+        "numberOfClassicLoadBalancers": 1,
+        "sizeOfDataProcessedPerCLB": {
+          "value": 100,
+          "unit": "gb"
+        }
+      },
+      "configuration": "Number of Classic Load Balancers (1), Processed bytes per CLB (100 GB per hour)",
+      "note": "Data processing is priced per GB per hour (100 GB x 730 hours), so it dominates the 602.25 total; the hourly charge is 18.25."
+    },
+    {
+      "code": "s3Files",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 21,
+      "fixture": "examples/prep-b-07.yaml",
+      "estimate": "axi-e2e Prep B 07",
+      "region": "us-east-2",
+      "template": "s3files",
+      "monthly": 9.23,
+      "upfront": 0,
+      "set": {
+        "bucketSizeGB": {
+          "value": 1000,
+          "unit": "gb"
+        },
+        "hotDataPct": 10,
+        "smallObjectsPct": 20,
+        "totalWriteGB": {
+          "value": 10,
+          "unit": "gb"
+        }
+      },
+      "configuration": "Your S3 bucket (or prefix) size (1000 GB), % of bucket read (total read throughput) (0.1), % objects read smaller than 128 KiB (0.2), Total Write Throughput in month (10 GB)"
+    },
+    {
+      "code": "s3ExpressOneZone",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 22,
+      "fixture": "examples/prep-b-07.yaml",
+      "estimate": "axi-e2e Prep B 07",
+      "region": "us-east-2",
+      "template": "s3expressonezone",
+      "monthly": 11.01,
+      "upfront": 0,
+      "set": {
+        "s3expressonezoneSize": {
+          "value": 100,
+          "unit": "gb|month"
+        },
+        "s3ExpressonePutRequests": 10000,
+        "s3ExpressoneGetRequests": 10000,
+        "s3ExpressPUTSize": {
+          "value": 1,
+          "unit": "kb"
+        },
+        "s3ExpressGETSize": {
+          "value": 1,
+          "unit": "kb"
+        }
+      },
+      "configuration": "S3 Express One Zone storage (100 GB per month), PUT, COPY, POST, LIST, RENAME requests to S3 Express One Zone (10000), GET and all other requests from S3 Express One Zone (10000), PUT/ COPY request size (1 KB), GET request size (1 KB)",
+      "note": "PUT and GET request sizes are 1 KB, so request cost is negligible against storage; the PUT/GET request counts still exercise both price meters."
+    },
+    {
+      "code": "s3ObjectLambda",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 22,
+      "fixture": "examples/prep-b-07.yaml",
+      "estimate": "axi-e2e Prep B 07",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 4.9,
+      "upfront": 0,
+      "set": {
+        "GET_requests_from_S3_Object_Lambda": 10000,
+        "durationOfEachRequest_s3": 100,
+        "sizeOfMemoryAllocated_s3": {
+          "value": 512,
+          "unit": "mb"
+        },
+        "Size_of_data_returned_by_Lambda_function": {
+          "value": 100,
+          "unit": "mb"
+        }
+      },
+      "configuration": "GET requests from S3 (10000), Duration that the Lambda function is set to execute per request (in ms) (100), Amount of memory allocated to the Lambda function (512 MB), Size of data returned by S3 Object Lambda (100 MB)",
+      "note": "512 MB of Lambda memory for 100 ms per request; the returned-data meter is exercised with 100 MB."
+    },
+    {
+      "code": "medicalIcd10CmOntologyLinkingApi",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 19,
+      "fixture": "examples/prep-b-07.yaml",
+      "estimate": "axi-e2e Prep B 07",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.25,
+      "upfront": 0,
+      "set": {
+        "Type_of_API_call": "1",
+        "Number_of_text_(utf-8)_documents": 100,
+        "Average_characters_in_a_document": 500,
+        "Number_of_text_(utf-8)_documents_a": 100,
+        "Average_characters_in_a_document_a": 500
+      },
+      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (ICD-10-CM) (100), Average characters in a document (ICD-10-CM) (500)"
+    },
+    {
+      "code": "medicalNamedEntityAndRelationshipExtractionNeReApi",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 19,
+      "fixture": "examples/prep-b-07.yaml",
+      "estimate": "axi-e2e Prep B 07",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 5,
+      "upfront": 0,
+      "set": {
+        "Type_of_API_call": "1",
+        "Number_of_text_(utf-8)_documents": 100,
+        "Average_characters_in_a_document": 500,
+        "Number_of_text_(utf-8)_documents_a": 100,
+        "Average_characters_in_a_document_a": 500
+      },
+      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (100), Average characters in a document (NERe) (500)"
+    },
+    {
+      "code": "medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 19,
+      "fixture": "examples/prep-b-07.yaml",
+      "estimate": "axi-e2e Prep B 07",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.7,
+      "upfront": 0,
+      "set": {
+        "Type_of_API_call": "1",
+        "Number_of_text_(utf-8)_documents": 100,
+        "Average_characters_in_a_document": 500,
+        "Number_of_text_(utf-8)_documents_a": 100,
+        "Average_characters_in_a_document_a": 500
+      },
+      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (PHId) (100), Average characters in a document (PHId) (500)"
+    },
+    {
+      "code": "medicalRxNormOntologyLinkingApi",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 19,
+      "fixture": "examples/prep-b-07.yaml",
+      "estimate": "axi-e2e Prep B 07",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0.13,
+      "upfront": 0,
+      "set": {
+        "Type_of_API_call": "1",
+        "Number_of_text_(utf-8)_documents": 100,
+        "Average_characters_in_a_document": 500,
+        "Number_of_text_(utf-8)_documents_a": 100,
+        "Average_characters_in_a_document_a": 500
+      },
+      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (RxNORM) (100), Average characters in a document (RxNORM) (500)"
+    },
+    {
+      "code": "medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 19,
+      "fixture": "examples/prep-b-07.yaml",
+      "estimate": "axi-e2e Prep B 07",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 3.75,
+      "upfront": 0,
+      "set": {
+        "Type_of_API_call": "1",
+        "Number_of_text_(utf-8)_documents": 100,
+        "Average_characters_in_a_document": 500,
+        "Number_of_text_(utf-8)_documents_a": 100,
+        "Average_characters_in_a_document_a": 500
+      },
+      "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (SNOMED CT) (100), Average characters in a document (SNOMED CT) (500)"
+    },
+    {
+      "code": "snowballEdgeStorageOptimizedDataTransferOnly",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 19,
+      "fixture": "examples/prep-b-07.yaml",
+      "estimate": "axi-e2e Prep B 07",
+      "region": "us-east-2",
+      "template": "template_0",
+      "monthly": 0,
+      "upfront": 303,
+      "set": {
+        "snowBallDevice": "Snowball Edge Storage Optimized Data Transfer Only",
+        "numberOfDays": 10,
+        "numberOfDevices_onDemand": 1,
+        "storageAmount": {
+          "value": 100,
+          "unit": "gb"
+        }
+      },
+      "configuration": "Device type (Snowball Edge Storage Optimized Data Transfer Only), Number of days device is required (10), Number of devices (1), Export storage amount (100 GB)",
+      "note": "Both priceDisplays carry costType Upfront, so the total is 303.00 upfront and 0.00 monthly: 300 for the device days and 3 for 100 GB of outbound data transfer. Compare both totals on the page."
+    },
+    {
+      "code": "proServeYear1Cost",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 6,
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "region": "us-east-1",
+      "template": "proServeYear1",
+      "monthly": 0,
+      "upfront": 0,
+      "set": {
+        "proServeY1_Select": "17152",
+        "proServeY1_numberOfUnits": 10
+      },
+      "configuration": "Service year (August 1 2025 to Jul 31 2026 (17,152 [currency]/Unit)), ProServe units (10)",
+      "note": "Native monthly is 0.00: the only priceDisplay uses costType Year 1 and the engine sums only Monthly/Upfront. 10 units at the live 17,152 unit price is 171,520.00 of dropped cost. See defects D-PREP-B-2 before publishing."
+    },
+    {
+      "code": "proServeYear2Cost",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 6,
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "region": "us-east-1",
+      "template": "proServeYear2",
+      "monthly": 0,
+      "upfront": 0,
+      "set": {
+        "proServeY1_Select": "17152",
+        "proServeY2_numberOfUnits": 10
+      },
+      "configuration": "Service year (August 1 2025 to Jul 31 2026 (17,152 [currency]/Unit)), ProServe units (10)",
+      "note": "Same costType Year 1 drop as proServeYear1Cost."
+    },
+    {
+      "code": "proServeYear3Cost",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 6,
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "region": "us-east-1",
+      "template": "proServeYear3",
+      "monthly": 0,
+      "upfront": 0,
+      "set": {
+        "proServeY1_Select": "17152",
+        "proServeY3_numberOfUnits": 10
+      },
+      "configuration": "Service year (August 1 2025 to Jul 31 2026 (17,152 [currency]/Unit)), ProServe units (10)",
+      "note": "Same costType Year 1 drop as proServeYear1Cost."
+    },
+    {
+      "code": "proServeYear4Cost",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 6,
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "region": "us-east-1",
+      "template": "proServeYear4",
+      "monthly": 0,
+      "upfront": 0,
+      "set": {
+        "proServeY1_Select": "17152",
+        "proServeY4_numberOfUnits": 10
+      },
+      "configuration": "Service year (August 1 2025 to Jul 31 2026 (17,152 [currency]/Unit)), ProServe units (10)",
+      "note": "Same costType Year 1 drop as proServeYear1Cost."
+    },
+    {
+      "code": "proServeYear5Cost",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 6,
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "region": "us-east-1",
+      "template": "proServeYear5",
+      "monthly": 0,
+      "upfront": 0,
+      "set": {
+        "proServeY1_Select": "17152",
+        "proServeY5_numberOfUnits": 10
+      },
+      "configuration": "Service year (August 1 2025 to Jul 31 2026 (17,152 [currency]/Unit)), ProServe units (10)",
+      "note": "Same costType Year 1 drop as proServeYear1Cost."
+    },
+    {
+      "code": "amazonTechnic",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 21,
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "region": "us-east-1",
+      "template": "Technic",
+      "monthly": 97676,
+      "upfront": 0,
+      "set": {
+        "termSelect": "1Year Price",
+        "deliveryLocation": "t1Region",
+        "numberOfRacks": 1,
+        "additionalCost": "yes"
+      },
+      "configuration": "Payment duration (1 Year Commit Upfront Pricing), Delivery Location (Tier 1 Region), Number of racks (1), Would you like to renew for an additional year for a lower price? (Yes)",
+      "note": "Only the renewal meter Compute 1 Year T1ContUse (97,676) exists in the live mdc map; Compute 1 Year T1/T2/US are absent. The config answers yes to the additional-year question to reach a priced meter."
+    },
+    {
+      "code": "awsDrsDrill",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 8,
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "region": "us-east-2",
+      "template": "template2",
+      "monthly": 2,
+      "upfront": 0,
+      "set": {},
+      "configuration": "",
+      "note": "The definition prices a fixed placeholder from two hidden inputs (1 + 1 = 2.00) for any configuration. The receipt proves the wiring, not the service."
+    },
+    {
+      "code": "appSyncCaching",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 5,
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "region": "us-east-2",
+      "template": "cacheSpeed",
+      "monthly": 64.97,
+      "upfront": 0,
+      "set": {
+        "cacheSize": "API Calls CacheMemorySize 3 22 per Hrs"
+      },
+      "configuration": "Cache memory size (GB) (cache.medium (vCPU: 2, Memory: 3.22 GB))",
+      "note": "Option ids are the live cache-size labels; cache.medium (vCPU 2, 3.22 GB) is the smallest offered."
+    },
+    {
+      "code": "appsyncDataTransfer",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 5,
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "region": "us-east-2",
+      "template": "awsDatatransfer",
+      "monthly": 9,
+      "upfront": 0,
+      "set": {
+        "dataTransfer": {
+          "value": [
+            {
+              "entryType": "OUTBOUND",
+              "value": 100,
+              "unit": "gb_month",
+              "toRegion": "External"
+            }
+          ]
+        }
+      },
+      "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (100 GB per month), DT Intra-Region: (0 TB per month)",
+      "note": "Data transfer rows use the live wire shape; 100 GB outbound to External. This bundle needs the editor oracle because the read-only page drops data transfer rows."
+    },
+    {
+      "code": "appSyncRealTime",
+      "kind": "service",
+      "priority": "P3",
+      "trackerClass": "clean",
+      "trackerComponents": 13,
+      "fixture": "examples/prep-b-08.yaml",
+      "estimate": "axi-e2e Prep B 08",
+      "region": "us-east-2",
+      "template": "apiquerydatamodification",
+      "monthly": 0.07,
+      "upfront": 0,
+      "set": {
+        "realTimeActiveUsers": 100,
+        "applicationUsageDuration": {
+          "value": 5,
+          "unit": "perDay"
+        },
+        "noOfMessageSent": {
+          "value": 100,
+          "unit": "perDay"
+        },
+        "noOfMessageRecieved": {
+          "value": 1000,
+          "unit": "perDay"
+        }
+      },
+      "configuration": "Number Of Subscribed Clients (100), Average Active Duration per Subscribed Clients (5 per day), Number of Inbound Messages (i.e. GraphQL Mutations) (100 per day), Number of Outbound Messages (1000 per day)",
+      "note": "Four frequency inputs; the 1,000 per day outbound message rate is the dominant driver of 0.07."
+    }
+  ],
+  "unbundled": [
+    {
+      "code": "amazonDevOpsGuru",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 1,
+      "region": "us-east-1",
+      "reason": "Definition has no priceable input: one info alert, no inputs and no maths section, so every evaluation returns 0.00 with no calculationComponents.",
+      "defect": "Tracker defect: a row with zero priceable components is queued as a clean service row. See defects D-PREP-B-1."
+    },
+    {
+      "code": "awsOutposts",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 1,
+      "region": "us-east-1",
+      "reason": "Definition has no priceable input: one info alert, no inputs and no maths section.",
+      "defect": "Tracker defect, same class as amazonDevOpsGuru (D-PREP-B-1)."
+    },
+    {
+      "code": "awsSnowmobile",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 1,
+      "region": "us-gov-west-1",
+      "reason": "Definition has no priceable input: one info alert, no inputs and no maths section. The definition also lists only us-gov-west-1.",
+      "defect": "Tracker defect, same class as amazonDevOpsGuru (D-PREP-B-1)."
+    },
+    {
+      "code": "modularDataCenter",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 1,
+      "region": "us-east-1",
+      "reason": "Definition has no priceable input: one info alert, no inputs and no maths section. The real rack pricing lives in the separate amazonTechnic row.",
+      "defect": "Tracker defect, same class as amazonDevOpsGuru (D-PREP-B-1)."
+    },
+    {
+      "code": "twelveLabs",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 1,
+      "region": "us-east-2",
+      "reason": "Definition has no priceable input: one info alert, no inputs and no maths section. The alert states audio and video are not supported in the calculator.",
+      "defect": "Tracker defect, same class as amazonDevOpsGuru (D-PREP-B-1)."
+    },
+    {
+      "code": "awsCodeCommit",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 6,
+      "region": "us-east-2",
+      "reason": "Live pricing map is gone: https://calculator.aws/pricing/2.0/meteredUnitMaps/codecommit/current/codecommit.json returns 404, so the tiered meter AWSCodeCommit StartingRange 0 5 cannot resolve.",
+      "defect": "Live data gap, not an engine defect: the engine fails closed with MissingPriceError. The catalog entry is also isActive=false, so Add service no longer offers it."
+    },
+    {
+      "code": "amazonS3",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 7,
+      "region": "us-east-2",
+      "reason": "Stale definition: its pricing map https://calculator.aws/pricing/2.0/meteredUnitMaps/s3/current/s3.json returns 404 and the catalog entry is isActive=false. The live S3 entry is amazonSimpleStorageServiceGroup, whose s3Standard child already holds a receipt.",
+      "defect": "Live data gap plus a stale tracker row: proving amazonS3 cannot prove anything a user can reach in the calculator."
+    },
+    {
+      "code": "awsBudgets",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 12,
+      "region": "us-east-2",
+      "reason": "Live pricing map is gone: https://calculator.aws/pricing/2.0/meteredUnitMaps/budgets/current/budgets.json returns 404, so neither the budget-action nor the report-distribution meter resolves.",
+      "defect": "Live data gap: the engine fails closed with MissingPriceError for both singlePricePoint components."
+    },
+    {
+      "code": "awsSystemsManagerOnPremisesInstanceManagement",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 14,
+      "region": "us-east-2",
+      "reason": "The Advanced Instance Tier template references the meter 'Instance advanced per Hrs', which is absent from the loaded systemsmanager map (285 meters, none for on-premises instance registration), so the configuration prices 0.00. The only other template, Standard Instance Tier, computes a fixed placeholder from hidden inputs (2.00) and proves nothing.",
+      "defect": "Engine defect D-PREP-B-3: a missing meter inside a loaded map makes singlePricePoint return 0 silently."
+    },
+    {
+      "code": "codeGuruReviewer",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 15,
+      "region": "us-east-2",
+      "reason": "The meter 'CodeGuru per 100LinesOfCode' is absent from the loaded codeguru map (14 meters, only build-model meters remain), so the configuration prices 0.00. The definition is named 'Amazon CodeGuru Reviewer Test' and the catalog entry is isActive=false.",
+      "defect": "Same silent-zero engine defect as the SSM on-prem row (D-PREP-B-3)."
+    },
+    {
+      "code": "lumaAi",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 16,
+      "region": "us-east-1",
+      "reason": "Neither offered model (Luma Ray2 540p and 720p) exists in the bedrockfoundationmodels map, so both modelSelection options are hidden by their exists displayIf and the pricingComboV2 resolves no price. Monthly is 0.00.",
+      "defect": "Live data gap (both model meters were retired) plus the same silent-zero path (D-PREP-B-3). Stability AI is the same shape but still has live meters, so it prices from bundle 05."
+    },
+    {
+      "code": "amazonElasticIP",
+      "kind": "service",
+      "priority": "P3",
+      "trackerComponents": 20,
+      "region": "us-east-2",
+      "reason": "Live pricing map is gone: https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/current/elasticip.json returns 404, so all three Elastic IP meters cannot resolve. The catalog entry is also isActive=false.",
+      "defect": "Live data gap: the engine fails closed with MissingPriceError. Elastic IP pricing now lives under amazonVirtualPrivateCloud/publicIpv4Address, which already holds a receipt."
+    }
+  ],
+  "liveDataGaps": [
+    {
+      "kind": "pricing map 404",
+      "detector": "curl https://calculator.aws/pricing/2.0/meteredUnitMaps/<path> returns 404 NoSuchKey",
+      "checkedAt": "2026-11-30T06:39:56.210Z",
+      "services": [
+        "awsCodeCommit",
+        "awsBudgets",
+        "amazonElasticIP",
+        "amazonS3"
+      ],
+      "maps": [
+        "pricing/2.0/meteredUnitMaps/codecommit/[currency]/current/codecommit.json",
+        "pricing/2.0/meteredUnitMaps/budgets/[currency]/current/budgets.json",
+        "pricing/2.0/meteredUnitMaps/ec2/[currency]/current/elasticip.json",
+        "pricing/2.0/meteredUnitMaps/s3/[currency]/current/s3.json"
+      ],
+      "effect": "The engine fails closed with MissingPriceError. No native number can be produced, and the live page cannot price these definitions either."
+    },
+    {
+      "kind": "meter missing from a loaded map",
+      "detector": "aws-calc-axi pricing <code> --region <region> reports the unit as missing while the map itself loads",
+      "checkedAt": "2026-11-30T06:39:56.210Z",
+      "services": [
+        "codeGuruReviewer",
+        "awsSystemsManagerOnPremisesInstanceManagement",
+        "lumaAi"
+      ],
+      "effect": "singlePricePoint and pricingComboV2 resolve 0 silently, so the engine reports a clean 0.00 instead of failing closed. See defects D-PREP-B-3."
+    },
+    {
+      "kind": "meter missing for part of a definition",
+      "detector": "aws-calc-axi pricing amazonTechnic --region us-east-1",
+      "checkedAt": "2026-11-30T06:39:56.210Z",
+      "services": [
+        "amazonTechnic"
+      ],
+      "effect": "Compute 1 Year T1, T2 and US are missing while Compute 1 Year T1ContUse = 97,676 is present, so only the additional-year path prices."
+    }
+  ],
+  "defects": [
+    {
+      "id": "D-PREP-B-1",
+      "service": "amazonDevOpsGuru, awsOutposts, awsSnowmobile, modularDataCenter, twelveLabs",
+      "kind": "tracker",
+      "detail": "These five definitions carry only an info alert: no inputs and no maths. The engine evaluates them to 0.00 with empty calculationComponents, so the tracker's static pass calls them clean and queues a receipt that can never prove anything. They should be classified as advisory-only rows, not queued."
+    },
+    {
+      "id": "D-PREP-B-2",
+      "service": "proServeYear1Cost, proServeYear2Cost, proServeYear3Cost, proServeYear4Cost, proServeYear5Cost",
+      "kind": "engine",
+      "detail": "template.ts sums subtotals only when costType is exactly Monthly or Upfront. These definitions use costType 'Year 1', so 10 units at the live 17,152 unit price is dropped and native monthly is 0.00. If the live app sums any non-Upfront cost type into monthly, the five receipts will mismatch by 171,520.00. This is the only non-standard cost type in the slice."
+    },
+    {
+      "id": "D-PREP-B-3",
+      "service": "codeGuruReviewer, awsSystemsManagerOnPremisesInstanceManagement, lumaAi",
+      "kind": "engine",
+      "detail": "pricing-engine.ts singlePricePoint returns 0 when the mapping loaded but the meter is absent, and pricingComboV2 resolves 0 the same way, while tieredPricing throws MissingPriceError for the same condition. A missing meter therefore looks like a clean live zero. Those rows must stay unproved until the meter returns, otherwise a 0.00 receipt would mark them proved on no evidence."
+    },
+    {
+      "id": "D-PREP-B-4",
+      "service": "agentCoreMemory",
+      "kind": "live definition",
+      "detail": "The live short-term memory meter is 0 and the engine suppresses a basicMaths chain when a required operand is 0, so Total_monthly_cost collapses to 0 for every configuration even though the long-term storage and retrieval meters are non-zero. Reproduced from the live definition, so the live page should also render 0.00; the receipt proves little."
+    },
+    {
+      "id": "D-PREP-B-5",
+      "service": "awsDrsDrill, awsSystemsManagerOnPremisesInstanceManagement",
+      "kind": "live definition",
+      "detail": "Both carry a placeholder maths that prices a constant from hidden inputs (DRS_FakePrice = 1 + 1 = 2.00). awsDrsDrill is bundled because it is the only template the service offers and the live page shows the same 2.00; the SSM Standard Instance Tier is not bundled because the live Advanced tier is the real configuration."
+    },
+    {
+      "id": "D-PREP-B-6",
+      "service": "amazonS3, awsCodeCommit, codeGuruReviewer, amazonElasticIP",
+      "kind": "tracker",
+      "detail": "These catalog entries are isActive=false, so Add service no longer offers them even if their pricing data returns. They should leave the receipt queue or be proved only through their live replacement service (amazonSimpleStorageServiceGroup for S3, amazonVirtualPrivateCloud/publicIpv4Address for Elastic IPs)."
+    }
+  ]
+}

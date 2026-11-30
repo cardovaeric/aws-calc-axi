@@ -1714,6 +1714,9 @@ Verified live on 2026-11-30 with `agent-browser`, read-only:
 
 - `#/addService/<code>` answers **"Sorry, something went wrong. Return to the AWS Pricing
   Calculator."** for the four stale and deprecated codes - no configuration page at all.
+  Corrected 2026-11-30 by section 30: the route now falls back to `#/addService` **silently** -
+  the Sorry page was not reproduced on a later run, and a silent fallback is easier to mistake
+  for a working route than an error, so this sentence is the weaker claim of the two.
 - The two `ec2Down` codes are the exception, and the correction matters: they do not show the
   error page. `#/addService/eC2Next` and `#/addService/amazonEc2DedicatedHosts` are rewritten by a
   literal alias table to `#/addService/ec2Enhancement` and then
@@ -1723,7 +1726,9 @@ Verified live on 2026-11-30 with `agent-browser`, read-only:
 - The controls render normally: `#/addService/amazonS3Standard` (active) shows the S3 Standard
   form, and `#/addService/amazonDevOpsGuru` and `#/addService/awsOutposts` (advisory-only pages)
   show their Info card. So the error is the route refusing the code, not a broken page or a
-  cold cache.
+  cold cache. Corrected 2026-11-30 by section 30: both stale definition files **do** carry a
+  `serviceName`; the `template_0` row name comes from the definition map registering only
+  `isActive: "true"` entries (bundle 9289136), not from a missing name in the file.
 - Advisory-only pages are therefore *provable*: they have no chargeable surface, live computes
   0.00, and a zero receipt with an editor recompute is real evidence that we do not invent a
   charge. They are not in this class. Section 29 proves the four remaining advisory rows
@@ -2101,3 +2106,28 @@ An unproved advisory row gets `Add a fixture and a rendered receipt for the info
 plus the reason, so the action never implies the page has inputs to configure. The four rows leave
 `analysis/RECEIPT_QUEUE.md` because `isProved()` is true; `noLivePage()` does not match them, and it
 must not: the page accepted the estimate.
+
+## 30. `codeGuruReviewer` cannot exist as a live estimate, and the product is proved elsewhere (2026-11-30)
+
+A browser probe (receipts/probes/w45-codeguru-reviewer.json) followed the code to the end, and the
+answer is not "we could not fill the form" - it is that live cannot hold this code at all:
+
+- The camel-case string `codeGuruReviewer` appears **exactly once** in the 9.87 MB bundle, as an
+  unconditional delete on the rehydration path (9281190, next to the corrupted `amazonDynamoDbCombined`
+  code at 9280944). The editor's in-memory estimate for it ends with `services: {}`.
+- The definition map registers only `isActive: "true"` entries (9289136), so the stale definition is
+  never served; the catalogue's inactive entry is the only trace.
+- The `Test` definition's single price meter, "CodeGuru per 100LinesOfCode", is absent from all
+  eleven regions of the live `codeguru` map, so even a hand-built payload would price nothing.
+
+What that settles and what it does not: the **row** `codeGuruReviewer` can never have a receipt, and the
+tracker says so with the route evidence rather than with "not done". The **product** is already proved
+under its live code - `amazonCodeGuru` prices 130.00/month for 2 repos at 250,000 LOC in
+`receipts/prep-d-01.json`, and live's own payload for that code matches ours field for field apart from
+two numeric values live stores as strings and accepts as numbers.
+
+Two corrections to section 25 came out of the same run, and both are recorded there: the stale routes
+now fall back to `#/addService` silently rather than showing the Sorry page, and both stale definition
+files do carry a `serviceName` - the `template_0` row name comes from the isActive-only definition map,
+not from a missing name.
+

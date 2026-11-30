@@ -876,6 +876,39 @@ export const LEDGER: LedgerEntry[] = [
       "w23-amazonQuickSight-children: both served children of the QuickSight selector as their own rows",
   },
   {
+    id: "w23-awsBackup-children-1-use2",
+    service:
+      "amazonEfsBackup + vMwareBackup + timestreamBackup + storageGatewayBackup + fsxBackup + s3Backup + redshiftBackup + rdsBackup",
+    template:
+      "efsBackup, vmwareBackup, TsBackup, sgwBackup, fsxBackup, sssBackup, redshiftBackup, rdsBackup",
+    region: "us-east-2",
+    fixture:
+      "w23-awsBackup-children-1: the first 8 of the selector's 15 served backup children, 100 GB each with the template's default change rate and retention",
+    specPath: "examples/w23-awsBackup-children-1.yaml",
+    receiptPath: "receipts/w23-awsBackup-children-1.json",
+    expectedMonthlyCents: 38946,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "w23-awsBackup children half 1 of 2; the page keeps 10 rows, so the 15-child proof is split 8 and 7 (389.46 + 3,473.87 = 3,863.33, the unsplit fixture's total)",
+  },
+  {
+    id: "w23-awsBackup-children-2-use2",
+    service:
+      "ebsBackup + backupDynamoDb + auroraBackup + neptuneBackup + docDbBackup + sapHanaBackup + auroraDsqlBackup",
+    template: "ebsBackup, ddbBackup, AuroraBackup, neptuneBackup, docdbBackup, saphanaBackup",
+    region: "us-east-2",
+    fixture:
+      "w23-awsBackup-children-2: the last 7 of the selector's 15 served backup children, 100 GB each with the template's default change rate and retention",
+    specPath: "examples/w23-awsBackup-children-2.yaml",
+    receiptPath: "receipts/w23-awsBackup-children-2.json",
+    expectedMonthlyCents: 347387,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "w23-awsBackup children half 2 of 2; these carry the five rows the unsplit 15-row fixture could never show (2,092.78 of invisible cost) plus EBS Backup and DynamoDB Backup",
+  },
+  {
     id: "fallback-transcribe-batch-minutes-use2",
     service: "amazonTranscribe",
     template: "template_0",

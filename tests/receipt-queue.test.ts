@@ -175,7 +175,22 @@ test("the queue lists only clean rows with no proof, and flags simulation-only r
   const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
   const queue = unprovedRows(rows);
   const simulations = simulationOnlyRows(rows);
-  assert.ok(queue.length > 0);
+  // The tracker can legitimately drain this queue: measured 2026-11-30, after the
+  // prepared fixtures landed, no clean row with a live page was left unproved.
+  // The filter itself is covered by the fixture tests above, so this asserts the
+  // real matrix against an independent recomputation instead of demanding work.
+  const expected = rows.filter(
+    (entry) =>
+      entry.static_class === "clean" &&
+      entry.ledger_receipt === "no" &&
+      entry.conformance_receipt === "no" &&
+      entry.simulation_receipt === "no" &&
+      !noLivePage(entry)
+  );
+  assert.deepEqual(
+    queue.map((entry) => entry.service_code),
+    expected.map((entry) => entry.service_code)
+  );
   for (const entry of queue) {
     assert.equal(entry.static_class, "clean", `${entry.service_code} is clean`);
     assert.equal(entry.ledger_receipt, "no", `${entry.service_code} has no ledger receipt`);

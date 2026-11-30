@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { evaluateInput } from "../src/engine/inputs.ts";
 import { evaluateTemplate } from "../src/engine/template.ts";
 import type { Component, ServiceDefinition } from "../src/data/definitions.ts";
+import type { ColumnFormPricingData } from "../src/data/column-form.ts";
 import type { EngineError } from "../src/engine/errors.ts";
 import { regionMaps, resolverFor } from "./helpers.ts";
 
@@ -658,4 +659,194 @@ test("pricingComboV2 still fails closed when the region never loaded", () => {
     ],
   });
   assert.throws(() => evaluate(definition, prices), /no price for metered unit "Meter"/);
+});
+
+test("a hidden input is absent from state, not zero, so required subtraction is suppressed", () => {
+  // SQL Server's gp3 storage card subtracts a free baseline from inputs that
+  // are hidden for gp2. Live deletes those inputs from state, so the required
+  // operand is missing and the subtraction is suppressed; zeroing them billed
+  // a -67.70 credit.
+  const definition = templateFor({
+    inputs: [
+      input({
+        id: "gp3Iops",
+        subType: "numericInput",
+        defaultValue: 3000,
+        displayIf: { "==": [{ type: "component", id: "storageType" }, "gp3"] },
+      }),
+      input({
+        id: "storageType",
+        subType: "dropdown",
+        defaultDropDownItem: "gp2",
+        options: [
+          { id: "gp2", label: "gp2" },
+          { id: "gp3", label: "gp3" },
+        ],
+      }),
+    ],
+    maths: [
+      {
+        type: "maths",
+        subType: "basicMaths",
+        operation: "subtraction",
+        id: "billable",
+        operands: [
+          { variableId: "gp3Iops", required: true },
+          { constant: 3000 },
+        ],
+      },
+      {
+        type: "maths",
+        subType: "basicMaths",
+        operation: "multiplication",
+        id: "cost",
+        operands: [
+          { variableId: "billable", required: true },
+          { constant: 0.02 },
+        ],
+      },
+    ],
+  });
+  const result = evaluate(definition);
+  assert.equal(result.values.get("billable"), 0);
+  assert.equal(result.values.get("cost"), 0);
+});
+
+test("a hidden dropdown leaves pricingComboV2 at zero instead of failing closed", () => {
+  // MediaConvert's Professional add-on dropdowns are hidden on Basic, and
+  // their price components have no displayIf of their own. Live reads the
+  // absent label and bills 0; throwing made Basic unpublishable.
+  const prices = resolverFor({
+    test: { regions: { "US East (Ohio)": { "Visible Meter": { price: "5" } } } },
+  });
+  const definition = templateFor({
+    inputs: [
+      input({
+        id: "addOn",
+        subType: "dropdown",
+        defaultDropDownItem: "yes",
+        options: [{ id: "yes", label: "Yes" }],
+        displayIf: { "==": [{ type: "component", id: "tier" }, "Professional"] },
+      }),
+      input({
+        id: "tier",
+        subType: "dropdown",
+        defaultDropDownItem: "Basic",
+        options: [
+          { id: "Basic", label: "Basic" },
+          { id: "Professional", label: "Professional" },
+        ],
+      }),
+    ],
+    maths: [
+      {
+        type: "pricing",
+        subType: "concatenate",
+        id: "meter",
+        operands: [{ variableId: "addOn" }, { constant: " Visible Meter" }],
+      } as unknown as Component,
+      {
+        type: "pricing",
+        subType: "pricingComboV2",
+        id: "price",
+        mappingDefinitionName: "test",
+        refers: [{ variableId: "meter" }],
+      } as unknown as Component,
+    ],
+  });
+  const result = evaluate(definition, prices);
+  assert.equal(result.values.get("price"), 0);
+});
+
+test("a column form export is visible to an input declared before the form", () => {
+  // MediaLive's "Active hours (On Demand)" is declared before the columnFormIPM
+  // that exports its Reserve Type. Live has the export in state before it
+  // evaluates displayIf, so the input stays visible and the output bills hours.
+  const form: Component = {
+    type: "input",
+    subType: "columnFormIPM",
+    id: "form",
+    disableCalculation: true,
+    mappingDefinitionName: "test",
+    primaryKey: "Codec",
+    row: [
+      { label: "Codec", type: "dropDown", selectorId: "Codec", defaultValue: "AVC", exportValueAs: "codec" },
+      { label: "Tier", type: "dropDown", selectorId: "Tier", defaultValue: "Basic", exportValueAs: "tier" },
+    ],
+    calculationId: { hourly: "rate" },
+  } as unknown as Component;
+  const definition = templateFor({
+    inputs: [
+      input({
+        id: "usage",
+        subType: "numericInput",
+        defaultValue: 2,
+        displayIf: { "==": [{ type: "component", id: "tier" }, "Basic"] },
+      }),
+      form,
+    ],
+    maths: [
+      {
+        type: "maths",
+        subType: "basicMaths",
+        operation: "multiplication",
+        id: "cost",
+        operands: [
+          { variableId: "usage", required: true },
+          { constant: 3 },
+        ],
+      },
+    ],
+  });
+  const data: ColumnFormPricingData = {
+    pricingSelectors: ["Codec", "Tier"],
+    selectors: { Codec: "AVC", Tier: "Basic" },
+    regionPrices: { "AVC Basic": { price: "1" } },
+    setMeters: ["AVC Basic"],
+    manifest: { serviceId: "test", source: "test" },
+    metadataUrl: "",
+  };
+  const result = evaluateTemplate({
+    definition,
+    template: definition.templates?.[0] as never,
+    regionCode: "us-east-2",
+    regionName: "US East (Ohio)",
+    prices: pricing,
+    overrides: {},
+    ...regionMaps(),
+    columnForms: new Map([["form", data]]),
+  });
+  assert.equal(result.values.get("tier"), "Basic");
+  assert.equal(result.values.get("usage"), 2);
+  assert.equal(result.values.get("cost"), 6);
+});
+
+test("concatenate skips an absent operand instead of throwing", () => {
+  const definition = templateFor({
+    inputs: [
+      input({
+        id: "addOn",
+        subType: "dropdown",
+        defaultDropDownItem: "yes",
+        options: [{ id: "yes", label: "Yes" }],
+        displayIf: { "==": [{ type: "component", id: "tier" }, "Professional"] },
+      }),
+      input({
+        id: "tier",
+        subType: "dropdown",
+        defaultDropDownItem: "Basic",
+        options: [{ id: "Basic", label: "Basic" }],
+      }),
+    ],
+    maths: [
+      {
+        type: "pricing",
+        subType: "concatenate",
+        id: "meter",
+        operands: [{ variableId: "addOn" }, { constant: " 4K Transcode minute" }],
+      } as unknown as Component,
+    ],
+  });
+  const result = evaluate(definition);
+  assert.equal(result.values.get("meter"), " 4K Transcode minute");
 });

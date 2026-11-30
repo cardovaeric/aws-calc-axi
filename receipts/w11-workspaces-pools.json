@@ -1,0 +1,265 @@
+{
+  "estimate": "axi-e2e W11 WorkSpaces pools",
+  "specHash": "b9c3f6ba76a28159",
+  "payloadHash": "8bf2bf5af600f59f",
+  "url": "https://calculator.aws/#/estimate?id=a16e2608a3ca936bb0a062bcd4d98c627c160f65",
+  "savedKey": "a16e2608a3ca936bb0a062bcd4d98c627c160f65",
+  "publishedAt": "2026-11-30T04:22:38.131Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 4065.08,
+    "upfront": 0,
+    "total12m": 48780.96,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonWorkspaces",
+        "template": "workspaces",
+        "region": "us-east-2",
+        "monthly": 33,
+        "upfront": 0,
+        "summary": "Number of WorkSpaces (1), Product (Enterprise Applications), Operating system (Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)"
+      },
+      {
+        "code": "amazonWorkspaces",
+        "template": "workspaces",
+        "region": "us-east-2",
+        "monthly": 55.25,
+        "upfront": 0,
+        "summary": "Number of WorkSpaces (1), Product (Enterprise Applications), Operating system (Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)"
+      },
+      {
+        "code": "workSpacesCore",
+        "template": "workspaces",
+        "region": "us-east-2",
+        "monthly": 29,
+        "upfront": 0,
+        "summary": "Number of WorkSpaces (1), Operating system (WorkSpaces Core Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)"
+      },
+      {
+        "code": "workSpacesInstances",
+        "template": "workspacesInstances",
+        "region": "us-east-2",
+        "monthly": 2180.33,
+        "upfront": 0,
+        "summary": "Number of instances (1), Operating system (Windows), Instance type (c5.12xlarge), Tenancy (Shared), Storage amount per instance (80 GB)"
+      },
+      {
+        "code": "workSpacesPools",
+        "template": "WorkSpacesPools",
+        "region": "us-east-1",
+        "monthly": 1767.5,
+        "upfront": 0,
+        "summary": "Product (Enterprise Applications), Bundle (Value), Operating system (Windows), License (Included), Days in week (5), Peak duration (hours) per day (8), Average off-peak concurrent users per hour (10), Average peak concurrent users per hour (100), Days in weekend (0), Peak duration (hours) per day  (0)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonWorkspaces",
+        "monthly": 33,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonWorkspaces",
+        "monthly": 55.25,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "workSpacesCore",
+        "monthly": 29,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "workSpacesInstances",
+        "monthly": 2180.33,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "workSpacesPools",
+        "monthly": 1767.5,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 4065.08,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=a16e2608a3ca936bb0a062bcd4d98c627c160f65",
+    "title": "axi-e2e W11 WorkSpaces pools",
+    "monthly": "4,065.08 USD",
+    "upfront": "0.00 USD",
+    "annual": "48,780.96 USD",
+    "monthlyValue": 4065.08,
+    "upfrontValue": 0,
+    "annualValue": 48780.96,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "WorkSpaces Personal",
+        "upfront": "0.00 USD",
+        "monthly": "33.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of WorkSpaces (1), Product (Enterprise Applications), Operating system (Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)",
+        "status": null
+      },
+      {
+        "name": "WorkSpaces Personal",
+        "upfront": "0.00 USD",
+        "monthly": "55.25 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of WorkSpaces (1), Product (Enterprise Applications), Operating system (Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)",
+        "status": null
+      },
+      {
+        "name": "WorkSpaces Core Bundles",
+        "upfront": "0.00 USD",
+        "monthly": "29.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of WorkSpaces (1), Operating system (WorkSpaces Core Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)",
+        "status": null
+      },
+      {
+        "name": "WorkSpaces Core Managed Instances",
+        "upfront": "0.00 USD",
+        "monthly": "2,180.33 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of instances (1), Operating system (Windows), Instance type (c5.12xlarge), Tenancy (Shared), Storage amount per instance (80 GB)",
+        "status": null
+      },
+      {
+        "name": "WorkSpaces Pools",
+        "upfront": "0.00 USD",
+        "monthly": "1,767.50 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Product (Enterprise Applications), Bundle (Value), Operating system (Windows), License (Included), Days in week (5), Peak duration (hours) per day (8), Average off-peak concurrent users per hour (10), Average peak concurrent users per hour (100), Days in weekend (0), Peak duration (hours) per day  (0)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:22:44.700Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=a16e2608a3ca936bb0a062bcd4d98c627c160f65",
+    "savedKey": "a16e2608a3ca936bb0a062bcd4d98c627c160f65",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=a16e2608a3ca936bb0a062bcd4d98c627c160f65",
+      "title": "axi-e2e W11 WorkSpaces pools",
+      "monthly": "4,065.08 USD",
+      "upfront": "0.00 USD",
+      "annual": "48,780.96 USD",
+      "monthlyValue": 4065.08,
+      "upfrontValue": 0,
+      "annualValue": 48780.96,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "WorkSpaces Personal",
+          "upfront": "0.00 USD",
+          "monthly": "33.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of WorkSpaces (1), Product (Enterprise Applications), Operating system (Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)",
+          "status": "-"
+        },
+        {
+          "name": "WorkSpaces Personal",
+          "upfront": "0.00 USD",
+          "monthly": "55.25 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of WorkSpaces (1), Product (Enterprise Applications), Operating system (Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)",
+          "status": "-"
+        },
+        {
+          "name": "WorkSpaces Core Bundles",
+          "upfront": "0.00 USD",
+          "monthly": "29.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of WorkSpaces (1), Operating system (WorkSpaces Core Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)",
+          "status": "-"
+        },
+        {
+          "name": "WorkSpaces Core Managed Instances",
+          "upfront": "0.00 USD",
+          "monthly": "2,180.33 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of instances (1), Operating system (Windows), Instance type (c5.12xlarge), Tenancy (Shared), Storage amount per instance (80 GB)",
+          "status": "-"
+        },
+        {
+          "name": "WorkSpaces Pools",
+          "upfront": "0.00 USD",
+          "monthly": "1,767.50 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Product (Enterprise Applications), Bundle (Value), Operating system (Windows), License (Included), Days in week (5), Peak duration (hours) per day (8), Average off-peak concurrent users per hour (10), Average peak concurrent users per hour (100)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:23:11.472Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W11 WorkSpaces pools",
+    "monthly": 4065.08,
+    "upfront": 0,
+    "annual": 48780.96,
+    "services": [
+      {
+        "name": "WorkSpaces Personal",
+        "monthly": 33,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of WorkSpaces (1), Product (Enterprise Applications), Operating system (Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)"
+      },
+      {
+        "name": "WorkSpaces Personal",
+        "monthly": 55.25,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of WorkSpaces (1), Product (Enterprise Applications), Operating system (Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)"
+      },
+      {
+        "name": "WorkSpaces Core Bundles",
+        "monthly": 29,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of WorkSpaces (1), Operating system (WorkSpaces Core Windows), License (Included), Bundle type (Standard (2 vCPU, 4GB RAM)), Root volume (80 GB), User volume (10 GB)"
+      },
+      {
+        "name": "WorkSpaces Core Managed Instances",
+        "monthly": 2180.33,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of instances (1), Operating system (Windows), Instance type (c5.12xlarge), Tenancy (Shared), Storage amount per instance (80 GB)"
+      },
+      {
+        "name": "WorkSpaces Pools",
+        "monthly": 1767.5,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Product (Enterprise Applications), Bundle (Value), Operating system (Windows), License (Included), Days in week (5), Peak duration (hours) per day (8), Average off-peak concurrent users per hour (10), Average peak concurrent users per hour (100), Days in weekend (0), Peak duration (hours) per day  (0)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

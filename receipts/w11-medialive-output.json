@@ -1,0 +1,191 @@
+{
+  "estimate": "axi-e2e W11 MediaLive output pricing",
+  "specHash": "36b7a9b1ceb4d9d8",
+  "payloadHash": "44dd505bbfa8ee74",
+  "url": "https://calculator.aws/#/estimate?id=6526867fbab2a5d04b52d807e996ad0804ad18dd",
+  "savedKey": "6526867fbab2a5d04b52d807e996ad0804ad18dd",
+  "publishedAt": "2026-11-30T04:20:04.750Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 989.88,
+    "upfront": 0,
+    "total12m": 11878.56,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "mediaLiveInput1",
+        "template": "emlInputs",
+        "region": "us-east-2",
+        "monthly": 87.6,
+        "upfront": 0,
+        "summary": "Number of inputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Input Type (AVC), Resolution (SD), Bit Rate (<10mbps), Number of inputs (0)"
+      },
+      {
+        "code": "mediaLiveOutput1",
+        "template": "emlOutputs1Template",
+        "region": "us-east-2",
+        "monthly": 258.42,
+        "upfront": 0,
+        "summary": "Number of outputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Output Type (AVC), Video Quality (Standard), Resolution (SD), Bit Rate select (<10mbps), Frame Rate (<=30fps), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0)"
+      },
+      {
+        "code": "mediaLiveOutput1",
+        "template": "emlOutputs1Template",
+        "region": "us-east-2",
+        "monthly": 643.86,
+        "upfront": 0,
+        "summary": "Number of outputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Output Type (AVC), Video Quality (Standard), Resolution (HD), Bit Rate select (10-20mbps), Frame Rate (<=30fps), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "mediaLiveInput1",
+        "monthly": 87.6,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "mediaLiveOutput1",
+        "monthly": 258.42,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "mediaLiveOutput1",
+        "monthly": 643.86,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 989.88,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=6526867fbab2a5d04b52d807e996ad0804ad18dd",
+    "title": "axi-e2e W11 MediaLive output pricing",
+    "monthly": "989.88 USD",
+    "upfront": "0.00 USD",
+    "annual": "11,878.56 USD",
+    "monthlyValue": 989.88,
+    "upfrontValue": 0,
+    "annualValue": 11878.56,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "MediaLive Inputs",
+        "upfront": "0.00 USD",
+        "monthly": "87.60 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of inputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Input Type (AVC), Resolution (SD), Bit Rate (<10mbps), Number of inputs (0)",
+        "status": null
+      },
+      {
+        "name": "MediaLive Outputs",
+        "upfront": "0.00 USD",
+        "monthly": "258.42 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of outputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Output Type (AVC), Video Quality (Standard), Resolution (SD), Bit Rate select (<10mbps), Frame Rate (<=30fps), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0)",
+        "status": null
+      },
+      {
+        "name": "MediaLive Outputs",
+        "upfront": "0.00 USD",
+        "monthly": "643.86 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of outputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Output Type (AVC), Video Quality (Standard), Resolution (HD), Bit Rate select (10-20mbps), Frame Rate (<=30fps), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:20:14.438Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=6526867fbab2a5d04b52d807e996ad0804ad18dd",
+    "savedKey": "6526867fbab2a5d04b52d807e996ad0804ad18dd",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=6526867fbab2a5d04b52d807e996ad0804ad18dd",
+      "title": "axi-e2e W11 MediaLive output pricing",
+      "monthly": "989.88 USD",
+      "upfront": "0.00 USD",
+      "annual": "11,878.56 USD",
+      "monthlyValue": 989.88,
+      "upfrontValue": 0,
+      "annualValue": 11878.56,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "MediaLive Inputs",
+          "upfront": "0.00 USD",
+          "monthly": "87.60 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of inputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Input Type (AVC), Resolution (SD), Bit Rate (<10mbps)",
+          "status": "-"
+        },
+        {
+          "name": "MediaLive Outputs",
+          "upfront": "0.00 USD",
+          "monthly": "258.42 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of outputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Output Type (AVC), Video Quality (Standard), Resolution (SD), Bit Rate select (<10mbps), Frame Rate (<=30fps)",
+          "status": "-"
+        },
+        {
+          "name": "MediaLive Outputs",
+          "upfront": "0.00 USD",
+          "monthly": "643.86 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of outputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Output Type (AVC), Video Quality (Standard), Resolution (HD), Bit Rate select (10-20mbps), Frame Rate (<=30fps)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:20:40.825Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W11 MediaLive output pricing",
+    "monthly": 989.88,
+    "upfront": 0,
+    "annual": 11878.56,
+    "services": [
+      {
+        "name": "MediaLive Inputs",
+        "monthly": 87.6,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of inputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Input Type (AVC), Resolution (SD), Bit Rate (<10mbps), Number of inputs (0)"
+      },
+      {
+        "name": "MediaLive Outputs",
+        "monthly": 258.42,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of outputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Output Type (AVC), Video Quality (Standard), Resolution (SD), Bit Rate select (<10mbps), Frame Rate (<=30fps), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0)"
+      },
+      {
+        "name": "MediaLive Outputs",
+        "monthly": 643.86,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of outputs (1), Active hours (On Demand) (730), Term (On Demand), Pipeline (Standard), Output Type (AVC), Video Quality (Standard), Resolution (HD), Bit Rate select (10-20mbps), Frame Rate (<=30fps), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0), Number of outputs (0)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

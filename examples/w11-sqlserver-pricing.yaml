@@ -1,0 +1,52 @@
+# RDS for SQL Server, three configurations that expose the licence and storage
+# defects. Row 1 uses the live defaults (100 GB gp2, RDS Proxy and Database
+# Insights on). Row 2 turns the optional proxy and Database Insights off and
+# shrinks storage to 20 GB. Row 3 is the Express edition on the only instance
+# family the live form offers it for: db.t3.small, License included, Single-AZ.
+name: axi-e2e W11 RDS for SQL Server pricing
+currency: USD
+locale: en_US
+services:
+  - code: amazonRDSForSQLServer
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Number of Nodes: 1
+        Instance Type: db.m5.large
+        TermType: OnDemand
+        Deployment Option: Single-AZ
+        License Model: License included
+        Database Edition: Standard
+        Unbundled Licensing: "FALSE"
+  - code: amazonRDSForSQLServer
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Number of Nodes: 1
+        Instance Type: db.m5.large
+        TermType: OnDemand
+        Deployment Option: Single-AZ
+        License Model: License included
+        Database Edition: Standard
+        Unbundled Licensing: "FALSE"
+      createRDSProxy: "0"
+      DatabaseInsightsSelected: "0"
+      storageAmount:
+        value: 20
+        unit: gb
+  - code: amazonRDSForSQLServer
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Number of Nodes: 1
+        Instance Type: db.t3.small
+        TermType: OnDemand
+        Deployment Option: Single-AZ
+        License Model: License included
+        Database Edition: Express
+        Unbundled Licensing: "FALSE"
+      createRDSProxy: "0"
+      DatabaseInsightsSelected: "0"
+      storageAmount:
+        value: 20
+        unit: gb

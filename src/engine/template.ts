@@ -38,6 +38,7 @@ import {
   instanceUpfrontCosts,
   sqlLicenseCores,
   storageMath,
+  sumDedicatedHostCosts,
   type StorageLimits,
   type StoragePriceSet,
   type WindowsMachine,
@@ -983,17 +984,7 @@ function evaluateDedicatedHostsMath(runtime: Runtime, component: Component): voi
       { componentId: component.id, missing: "dhCostTableAllItems" }
     );
   }
-  let monthly = 0;
-  let upfront = 0;
-  for (const entry of items) {
-    const row = record0(entry);
-    monthly += asNumber(row["MonthlyCost"]);
-    upfront += asNumber(row["UpfrontCost"]);
-  }
-  const rounded = {
-    totalCostMonthly: Number(new Decimal(monthly).toFixed(2)),
-    totalCostUpfront: Number(new Decimal(upfront).toFixed(2)),
-  };
+  const rounded = sumDedicatedHostCosts(items);
   runtime.values.set("totalMonthlyDedicatedHostsPrice", rounded.totalCostMonthly);
   runtime.values.set("totalUpfrontDedicatedHostsPrice", rounded.totalCostUpfront);
   runtime.values.set(component.id, rounded);
@@ -1042,24 +1033,19 @@ function sqlLicenseCoresFor(windows: WindowsPrefetch): {
   return sqlLicenseCores(machines);
 }
 
-/** Live `Fa` (bundle 770400): sum one licence type over the recommendation. */
-function licenceCores(hostToLicensesMapping: unknown, type: string): number {
-  const mapping = record0(hostToLicensesMapping);
-  let total = 0;
-  for (const entries of Object.values(mapping)) {
-    if (!Array.isArray(entries)) continue;
-    for (const entry of entries) {
-      const row = record0(entry);
-      if (row["licenseType"] === type) total += asNumber(row["licenseCount"]);
-    }
-  }
-  return total;
-}
-
 /**
  * Display components. Each writes the value live's connected component derives
  * (no subtotal); `instanceRecommendation` additionally provides the instance
  * object the price fetcher and the maths read.
+ *
+ * `sqlSummary` and `windowsSummary` are deliberately absent. Both are the BYOL
+ * licence summary on the dedicated-host cards and read
+ * `dhRecommendationWorkflow.hostToLicensesMapping` (`za`/`qa`, bundle
+ * 771509/772538, summing `Fa` at 770400). Live only ever holds that value after
+ * the server-side `WSPCDedicatedHost` job returns (see
+ * `analysis/FINDINGS.md`), so with no job there is nothing to summarise and the
+ * engine must not report zeros as if they were the answer. They fall through to
+ * the unsupported-subtype error instead.
  */
 function evaluateWindowsDisplay(
   runtime: Runtime,
@@ -1106,24 +1092,6 @@ function evaluateWindowsDisplay(
       };
       runtime.values.set(component.id, value);
       runtime.saved[component.id] = { value } as unknown as CalculationComponents[string];
-      return true;
-    }
-    case "sqlSummary":
-    case "windowsSummary": {
-      const recommendation = record0(runtime.values.get("dhRecommendationWorkflow"));
-      const mapping = recommendation["hostToLicensesMapping"];
-      const value =
-        component.subType === "sqlSummary"
-          ? {
-              enterprise: licenceCores(mapping, "SQL SERVER ENTERPRISE"),
-              standard: licenceCores(mapping, "SQL SERVER STANDARD"),
-              web: licenceCores(mapping, "SQL SERVER WEB"),
-            }
-          : {
-              standard: licenceCores(mapping, "WINDOWS SERVER STANDARD"),
-              datacenter: licenceCores(mapping, "WINDOWS SERVER DATACENTER"),
-            };
-      runtime.values.set(component.id, value);
       return true;
     }
     default:

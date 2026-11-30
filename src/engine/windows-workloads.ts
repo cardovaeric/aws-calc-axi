@@ -980,6 +980,32 @@ export function sqlLicenseCores(
   return { standard, enterprise, web };
 }
 
+/**
+ * Live `l` (bundle 2845333): the dedicated-host totals are the sum of the cost
+ * table rows' `MonthlyCost` / `UpfrontCost` at two decimals. The rows
+ * themselves come from the `WSPCDedicatedHost` recommendation job (see
+ * `analysis/FINDINGS.md`), so this only ever runs once that output exists; the
+ * component fails closed without it rather than summing an empty table.
+ */
+export function sumDedicatedHostCosts(items: unknown): {
+  totalCostMonthly: number;
+  totalCostUpfront: number;
+} {
+  let monthly = 0;
+  let upfront = 0;
+  if (Array.isArray(items)) {
+    for (const entry of items) {
+      const row = asRecord(entry) ?? {};
+      monthly += asNumber(row["MonthlyCost"]);
+      upfront += asNumber(row["UpfrontCost"]);
+    }
+  }
+  return {
+    totalCostMonthly: roundTo(monthly, 2),
+    totalCostUpfront: roundTo(upfront, 2),
+  };
+}
+
 /** Two decimals for a value live keeps as a `toFixed` string. */
 export function fixed2(value: number): string {
   return Number(value).toFixed(2);

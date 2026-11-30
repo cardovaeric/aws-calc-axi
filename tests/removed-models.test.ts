@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { join, relative } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -32,29 +33,30 @@ const REMOVED = [
 ];
 
 const CODE_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"];
-const SKIP_DIRECTORIES = new Set(["node_modules", ".git"]);
 
 /**
- * Every code file in the tree. Documentation is not scanned on purpose: the
- * decisions that removed these names have to be able to say what they removed,
- * and `docs/*.md` and `analysis/*.md` carry no code.
+ * Every code file the repository tracks.
+ *
+ * The walk asks git rather than the filesystem on purpose. Orca nests each
+ * worker's worktree inside this one, untracked, so a filesystem walk also reads
+ * every in-flight branch - and a branch that predates a removal would fail this
+ * test without anything being wrong with main. What the check has to catch is a
+ * merge or cherry-pick that puts the identifier back into a tracked file, so
+ * tracked files are the right population. Documentation is excluded for the
+ * same reason as before: the decision that removed a name has to be able to
+ * name it, and D-041 lives in docs/.
  */
-async function codeFiles(directory: string): Promise<string[]> {
-  const found: string[] = [];
-  for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (SKIP_DIRECTORIES.has(entry.name)) continue;
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) {
-      found.push(...(await codeFiles(path)));
-      continue;
-    }
-    if (CODE_EXTENSIONS.some((extension) => entry.name.endsWith(extension))) found.push(path);
-  }
-  return found;
+function codeFiles(): string[] {
+  const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" })
+    .split("\0")
+    .filter((name) => name.length > 0);
+  return tracked
+    .filter((name) => CODE_EXTENSIONS.some((extension) => name.endsWith(extension)))
+    .map((name) => join(ROOT, name));
 }
 
 test("a removed model stays removed", async () => {
-  const files = await codeFiles(ROOT);
+  const files = codeFiles();
   // A broken walk must not pass for a clean tree.
   assert.ok(files.length > 100, `the scan found ${files.length} code files, which is too few to trust`);
   const hits: string[] = [];

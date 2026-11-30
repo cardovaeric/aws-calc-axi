@@ -1,0 +1,202 @@
+{
+  "estimate": "axi-e2e Prep F 05 Kinesis Data Streams",
+  "specHash": "01d774c02f9c4e4e",
+  "payloadHash": "98e442c7ecc3778e",
+  "url": "https://calculator.aws/#/estimate?id=39a5cebe7fa34162cfc7a4f5a735cfb9baf0c28b",
+  "savedKey": "39a5cebe7fa34162cfc7a4f5a735cfb9baf0c28b",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:52:40.800Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 222005.41,
+    "upfront": 0,
+    "total12m": 2664064.92,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonKinesisDataStreams",
+        "template": "amazonKinesisDataStreamsOnDemand",
+        "region": "us-east-2",
+        "monthly": 5242.21,
+        "upfront": 0,
+        "summary": "Number of records (1000 per second), Number of Consumer Applications (2), Number of days for data retention (1 days)"
+      },
+      {
+        "code": "amazonKinesisDataStreams",
+        "template": "amazonKinesisDataStreamsOnDemandAdvantage",
+        "region": "us-east-2",
+        "monthly": 215580.96,
+        "upfront": 0,
+        "summary": "Number of records (3 per second), Number of Consumer Applications (3), Data retention needed (7 days)"
+      },
+      {
+        "code": "amazonKinesisDataStreams",
+        "template": "amazonKinesisDataStreams",
+        "region": "us-east-2",
+        "monthly": 1182.24,
+        "upfront": 0,
+        "summary": "Baseline number of records (1000 per second), Peak number of records (2000 per second), Number of Consumer Applications (2), Duration of data retention (1 days)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonKinesisDataStreams",
+        "monthly": 5242.21,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonKinesisDataStreams",
+        "monthly": 215580.96,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonKinesisDataStreams",
+        "monthly": 1182.24,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 222005.41,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=39a5cebe7fa34162cfc7a4f5a735cfb9baf0c28b",
+    "title": "axi-e2e Prep F 05 Kinesis Data Streams",
+    "monthly": "222,005.41 USD",
+    "upfront": "0.00 USD",
+    "annual": "2,664,064.92 USD",
+    "monthlyValue": 222005.41,
+    "upfrontValue": 0,
+    "annualValue": 2664064.92,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "39a5cebe7fa34162cfc7a4f5a735cfb9baf0c28b",
+    "services": [
+      {
+        "name": "Amazon Kinesis Data Streams",
+        "upfront": "0.00 USD",
+        "monthly": "5,242.21 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of records (1000 per second), Number of Consumer Applications (2), Number of days for data retention (1 days)",
+        "status": null
+      },
+      {
+        "name": "Amazon Kinesis Data Streams",
+        "upfront": "0.00 USD",
+        "monthly": "215,580.96 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of records (3 per second), Number of Consumer Applications (3), Data retention needed (7 days)",
+        "status": null
+      },
+      {
+        "name": "Amazon Kinesis Data Streams",
+        "upfront": "0.00 USD",
+        "monthly": "1,182.24 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Baseline number of records (1000 per second), Peak number of records (2000 per second), Number of Consumer Applications (2), Duration of data retention (1 days)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:52:42.665Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=39a5cebe7fa34162cfc7a4f5a735cfb9baf0c28b",
+    "savedKey": "39a5cebe7fa34162cfc7a4f5a735cfb9baf0c28b",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=39a5cebe7fa34162cfc7a4f5a735cfb9baf0c28b",
+      "title": "axi-e2e Prep F 05 Kinesis Data Streams",
+      "monthly": "222,005.41 USD",
+      "upfront": "0.00 USD",
+      "annual": "2,664,064.92 USD",
+      "monthlyValue": 222005.41,
+      "upfrontValue": 0,
+      "annualValue": 2664064.92,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 222005.41,
+      "loadedEstimateId": "39a5cebe7fa34162cfc7a4f5a735cfb9baf0c28b",
+      "services": [
+        {
+          "name": "Amazon Kinesis Data Streams",
+          "upfront": "0.00 USD",
+          "monthly": "5,242.21 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of records (1000 per second), Number of Consumer Applications (2), Number of days for data retention (1 days)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Kinesis Data Streams",
+          "upfront": "0.00 USD",
+          "monthly": "215,580.96 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of records (3 per second), Number of Consumer Applications (3), Data retention needed (7 days)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Kinesis Data Streams",
+          "upfront": "0.00 USD",
+          "monthly": "1,182.24 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Baseline number of records (1000 per second), Peak number of records (2000 per second), Number of Consumer Applications (2), Duration of data retention (1 days)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:52:43.516Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 222005.41,
+      "serviceRowsMonthly": 222005.41,
+      "stateTotalMonthly": 222005.41,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep F 05 Kinesis Data Streams",
+    "monthly": 222005.41,
+    "upfront": 0,
+    "annual": 2664064.92,
+    "services": [
+      {
+        "name": "Amazon Kinesis Data Streams",
+        "monthly": 5242.21,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of records (1000 per second), Number of Consumer Applications (2), Number of days for data retention (1 days)"
+      },
+      {
+        "name": "Amazon Kinesis Data Streams",
+        "monthly": 215580.96,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of records (3 per second), Number of Consumer Applications (3), Data retention needed (7 days)"
+      },
+      {
+        "name": "Amazon Kinesis Data Streams",
+        "monthly": 1182.24,
+        "region": "US East (Ohio)",
+        "configSummary": "Baseline number of records (1000 per second), Peak number of records (2000 per second), Number of Consumer Applications (2), Duration of data retention (1 days)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

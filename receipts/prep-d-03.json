@@ -1,0 +1,461 @@
+{
+  "estimate": "axi-e2e prep D 03 mid-size flat forms",
+  "specHash": "203f5e51342eee5a",
+  "payloadHash": "8298731bde4fcab8",
+  "url": "https://calculator.aws/#/estimate?id=fbacaf052b7854e6fa8c13c942e2d2c8458e10a4",
+  "savedKey": "fbacaf052b7854e6fa8c13c942e2d2c8458e10a4",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:48:13.149Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 5610.69,
+    "upfront": 0,
+    "total12m": 67328.28,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonElasticTranscoder",
+        "template": "amazonElasticTranscoder",
+        "region": "us-east-1",
+        "monthly": 7.5,
+        "upfront": 0,
+        "summary": "Video assets to transcode (100 per month), SD output formats count (1)"
+      },
+      {
+        "code": "awsCertificateManager",
+        "template": "certificateManager",
+        "region": "us-east-2",
+        "monthly": 4075,
+        "upfront": 0,
+        "summary": "Number of Private CAs (10), Number of general purpose mode private certificates issued (100)"
+      },
+      {
+        "code": "amazonKinesisDataAnalytics",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 165.6,
+        "upfront": 0,
+        "summary": "Apache Flink applications (1), Apache Flink KPUs (1 per hour), Durable application backups maintained (0), Studio applications (0)"
+      },
+      {
+        "code": "awsDeepRacer",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 35.07,
+        "upfront": 0,
+        "summary": "User type (Single-user), Training hours per month (10), Evaluation hours per month (0), Number of models stored on account (2), Average size per model (1.5 GB per month)"
+      },
+      {
+        "code": "amazonMacie",
+        "template": "template0",
+        "region": "us-east-2",
+        "monthly": 10,
+        "upfront": 0,
+        "summary": "Number of S3 buckets (100), Total bytes in S3 storage (100 GB), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0), Compression Ratio (3x), Number of objects monitored for automated data discovery (0)"
+      },
+      {
+        "code": "amazonSageMakerGroundTruth",
+        "template": "sagemakerGT",
+        "region": "us-east-2",
+        "monthly": 8,
+        "upfront": 0,
+        "summary": "Dataset object type (Image classification), Number of dataset objects (100 per month)"
+      },
+      {
+        "code": "amazonInspector",
+        "template": "Inspectorv2",
+        "region": "us-east-2",
+        "monthly": 12.5,
+        "upfront": 0,
+        "summary": "Average* No. of EC2 instances scanned per month (10), Total number of newly pushed container images per month (0), Average number of Lambda functions scanned in a month (0), Total number of repositories (0), Number of SAST periodic scans per repository per month (0), Number of SCA periodc scans per repository per month (0), Number of IaC periodic scans per repository per month (0), Total Number of on-demand scans (across each scan-type including SAST, SCA and IaC) per repository per month (0), Total number of change-based scans (across each scan-type including SAST, SCA, IaC) per repository per month (including pull request/merge request or push) (0)"
+      },
+      {
+        "code": "awsEntityResolution",
+        "template": "matchingWorkflows",
+        "region": "us-east-2",
+        "monthly": 216.5,
+        "upfront": 0,
+        "summary": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)"
+      },
+      {
+        "code": "amazonHealthlake",
+        "template": "healthlake",
+        "region": "us-east-2",
+        "monthly": 230.4,
+        "upfront": 0,
+        "summary": "Additional Data Storage (100), Exported Data per GB (0)"
+      },
+      {
+        "code": "awsElementalMediaPackage",
+        "template": "mediaPackage",
+        "region": "us-east-2",
+        "monthly": 850.12,
+        "upfront": 0,
+        "summary": "Number of inputs per channel (1), Total duration of live streams per month (730 hours), Ingest bitrate per input (Mbit per second) (5), Average Number of viewers per hour (100), Average bitrate per viewer (Mbit per second) (5), Cache/hit ratio (0.9), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonElasticTranscoder",
+        "monthly": 7.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsCertificateManager",
+        "monthly": 4075,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonKinesisDataAnalytics",
+        "monthly": 165.6,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsDeepRacer",
+        "monthly": 35.07,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonMacie",
+        "monthly": 10,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonSageMakerGroundTruth",
+        "monthly": 8,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonInspector",
+        "monthly": 12.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsEntityResolution",
+        "monthly": 216.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonHealthlake",
+        "monthly": 230.4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsElementalMediaPackage",
+        "monthly": 850.12,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 5610.69,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=fbacaf052b7854e6fa8c13c942e2d2c8458e10a4",
+    "title": "axi-e2e prep D 03 mid-size flat forms",
+    "monthly": "5,610.69 USD",
+    "upfront": "0.00 USD",
+    "annual": "67,328.28 USD",
+    "monthlyValue": 5610.69,
+    "upfrontValue": 0,
+    "annualValue": 67328.28,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "fbacaf052b7854e6fa8c13c942e2d2c8458e10a4",
+    "services": [
+      {
+        "name": "Amazon Elastic Transcoder",
+        "upfront": "0.00 USD",
+        "monthly": "7.50 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Video assets to transcode (100 per month), SD output formats count (1)",
+        "status": null
+      },
+      {
+        "name": "AWS Private Certificate Authority",
+        "upfront": "0.00 USD",
+        "monthly": "4,075.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Private CAs (10), Number of general purpose mode private certificates issued (100)",
+        "status": null
+      },
+      {
+        "name": "Amazon Managed Service for Apache Flink",
+        "upfront": "0.00 USD",
+        "monthly": "165.60 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Apache Flink applications (1), Apache Flink KPUs (1 per hour), Durable application backups maintained (0), Studio applications (0)",
+        "status": null
+      },
+      {
+        "name": "AWS DeepRacer",
+        "upfront": "0.00 USD",
+        "monthly": "35.07 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "User type (Single-user), Training hours per month (10), Evaluation hours per month (0), Number of models stored on account (2), Average size per model (1.5 GB per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon Macie",
+        "upfront": "0.00 USD",
+        "monthly": "10.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of S3 buckets (100), Total bytes in S3 storage (100 GB), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0), Compression Ratio (3x), Number of objects monitored for automated data discovery (0)",
+        "status": null
+      },
+      {
+        "name": "Amazon SageMaker Ground Truth",
+        "upfront": "0.00 USD",
+        "monthly": "8.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Dataset object type (Image classification), Number of dataset objects (100 per month)",
+        "status": null
+      },
+      {
+        "name": "Amazon Inspector",
+        "upfront": "0.00 USD",
+        "monthly": "12.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Average* No. of EC2 instances scanned per month (10), Total number of newly pushed container images per month (0), Average number of Lambda functions scanned in a month (0), Total number of repositories (0), Number of SAST periodic scans per repository per month (0), Number of SCA periodc scans per repository per month (0), Number of IaC periodic scans per repository per month (0), Total Number of on-demand scans (across each scan-type including SAST, SCA and IaC) per repository per month (0), Total number of change-based scans (across each scan-type including SAST, SCA, IaC) per repository per month (including pull request/merge request or push) (0)",
+        "status": null
+      },
+      {
+        "name": "AWS Entity Resolution",
+        "upfront": "0.00 USD",
+        "monthly": "216.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)",
+        "status": null
+      },
+      {
+        "name": "Amazon Healthlake",
+        "upfront": "0.00 USD",
+        "monthly": "230.40 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Additional Data Storage (100), Exported Data per GB (0)",
+        "status": null
+      },
+      {
+        "name": "AWS Elemental MediaPackage",
+        "upfront": "0.00 USD",
+        "monthly": "850.12 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of inputs per channel (1), Total duration of live streams per month (730 hours), Ingest bitrate per input (Mbit per second) (5), Average Number of viewers per hour (100), Average bitrate per viewer (Mbit per second) (5), Cache/hit ratio (0.9), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:48:17.060Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=fbacaf052b7854e6fa8c13c942e2d2c8458e10a4",
+    "savedKey": "fbacaf052b7854e6fa8c13c942e2d2c8458e10a4",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=fbacaf052b7854e6fa8c13c942e2d2c8458e10a4",
+      "title": "axi-e2e prep D 03 mid-size flat forms",
+      "monthly": "5,610.69 USD",
+      "upfront": "0.00 USD",
+      "annual": "67,328.28 USD",
+      "monthlyValue": 5610.69,
+      "upfrontValue": 0,
+      "annualValue": 67328.28,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 5610.69,
+      "loadedEstimateId": "fbacaf052b7854e6fa8c13c942e2d2c8458e10a4",
+      "services": [
+        {
+          "name": "Amazon Elastic Transcoder",
+          "upfront": "0.00 USD",
+          "monthly": "7.50 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Video assets to transcode (100 per month), SD output formats count (1)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Private Certificate Authority",
+          "upfront": "0.00 USD",
+          "monthly": "4,075.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Private CAs (10), Number of general purpose mode private certificates issued (100)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Managed Service for Apache Flink",
+          "upfront": "0.00 USD",
+          "monthly": "165.60 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Apache Flink applications (1), Apache Flink KPUs (1 per hour)",
+          "status": "-"
+        },
+        {
+          "name": "AWS DeepRacer",
+          "upfront": "0.00 USD",
+          "monthly": "35.07 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "User type (Single-user), Training hours per month (10), Number of models stored on account (2), Average size per model (1.5 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Macie",
+          "upfront": "0.00 USD",
+          "monthly": "10.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of S3 buckets (100), Total bytes in S3 storage (100 GB), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0), Compression Ratio (3x)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon SageMaker Ground Truth",
+          "upfront": "0.00 USD",
+          "monthly": "8.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Dataset object type (Image classification), Number of dataset objects (100 per month), Number of 3D point cloud frames (1 per month), Number of multi-frame sequences (1 per month), Number of 3D point cloud frames per multi-frame sequence (1)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Inspector",
+          "upfront": "0.00 USD",
+          "monthly": "12.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Average* No. of EC2 instances scanned per month (10)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Entity Resolution",
+          "upfront": "0.00 USD",
+          "monthly": "216.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Healthlake",
+          "upfront": "0.00 USD",
+          "monthly": "230.40 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Additional Data Storage (100)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Elemental MediaPackage",
+          "upfront": "0.00 USD",
+          "monthly": "850.12 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of inputs per channel (1), Total duration of live streams per month (730 hours), Ingest bitrate per input (Mbit per second) (5), Average Number of viewers per hour (100), Average bitrate per viewer (Mbit per second) (5), Cache/hit ratio (0.9), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:48:18.158Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 5610.69,
+      "serviceRowsMonthly": 5610.69,
+      "stateTotalMonthly": 5610.69,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep D 03 mid-size flat forms",
+    "monthly": 5610.69,
+    "upfront": 0,
+    "annual": 67328.28,
+    "services": [
+      {
+        "name": "Amazon Elastic Transcoder",
+        "monthly": 7.5,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Video assets to transcode (100 per month), SD output formats count (1)"
+      },
+      {
+        "name": "AWS Private Certificate Authority",
+        "monthly": 4075,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Private CAs (10), Number of general purpose mode private certificates issued (100)"
+      },
+      {
+        "name": "Amazon Managed Service for Apache Flink",
+        "monthly": 165.6,
+        "region": "US East (Ohio)",
+        "configSummary": "Apache Flink applications (1), Apache Flink KPUs (1 per hour), Durable application backups maintained (0), Studio applications (0)"
+      },
+      {
+        "name": "AWS DeepRacer",
+        "monthly": 35.07,
+        "region": "US East (N. Virginia)",
+        "configSummary": "User type (Single-user), Training hours per month (10), Evaluation hours per month (0), Number of models stored on account (2), Average size per model (1.5 GB per month)"
+      },
+      {
+        "name": "Amazon Macie",
+        "monthly": 10,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of S3 buckets (100), Total bytes in S3 storage (100 GB), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0), Compression Ratio (3x), Number of objects monitored for automated data discovery (0)"
+      },
+      {
+        "name": "Amazon SageMaker Ground Truth",
+        "monthly": 8,
+        "region": "US East (Ohio)",
+        "configSummary": "Dataset object type (Image classification), Number of dataset objects (100 per month)"
+      },
+      {
+        "name": "Amazon Inspector",
+        "monthly": 12.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Average* No. of EC2 instances scanned per month (10), Total number of newly pushed container images per month (0), Average number of Lambda functions scanned in a month (0), Total number of repositories (0), Number of SAST periodic scans per repository per month (0), Number of SCA periodc scans per repository per month (0), Number of IaC periodic scans per repository per month (0), Total Number of on-demand scans (across each scan-type including SAST, SCA and IaC) per repository per month (0), Total number of change-based scans (across each scan-type including SAST, SCA, IaC) per repository per month (including pull request/merge request or push) (0)"
+      },
+      {
+        "name": "AWS Entity Resolution",
+        "monthly": 216.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)"
+      },
+      {
+        "name": "Amazon Healthlake",
+        "monthly": 230.4,
+        "region": "US East (Ohio)",
+        "configSummary": "Additional Data Storage (100), Exported Data per GB (0)"
+      },
+      {
+        "name": "AWS Elemental MediaPackage",
+        "monthly": 850.12,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of inputs per channel (1), Total duration of live streams per month (730 hours), Ingest bitrate per input (Mbit per second) (5), Average Number of viewers per hour (100), Average bitrate per viewer (Mbit per second) (5), Cache/hit ratio (0.9), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

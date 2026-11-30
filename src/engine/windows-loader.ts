@@ -289,6 +289,38 @@ function volumeTypeIds(component: Component | undefined): Map<string, string> {
   return map;
 }
 
+/**
+ * The live storage editor's validations (`Li`, bundle 668900): size 1..65536,
+ * IOPS required for io1/io2 and 1..256000, throughput 1..4000. A saved or
+ * supplied configuration outside them is one live refuses to evaluate.
+ */
+export function validateVolume(volume: WindowsVolume): WindowsVolume {
+  const fail = (problem: string): never => {
+    throw new EngineError(
+      `storage volume "${volume.id}" (${volume.volumeType}): ${problem}`,
+      "VALIDATION_ERROR",
+      { componentId: "machineSpecificationStorage", value: volume }
+    );
+  };
+  if (!(volume.volumeSize >= 1 && volume.volumeSize <= 65536)) {
+    fail("storage amount must be between 1 and 65536 GB");
+  }
+  const iopsRequired =
+    volume.volumeType === "Provisioned IOPS" ||
+    volume.volumeType === "Provisioned IOPS (io2)";
+  if (iopsRequired) {
+    if (!(volume.provisionedIops >= 1 && volume.provisionedIops <= 256000)) {
+      fail("IOPS must be between 1 and 256000 for a provisioned IOPS volume");
+    }
+  } else if (volume.provisionedIops < 0 || volume.provisionedIops > 256000) {
+    fail("IOPS must be between 0 and 256000");
+  }
+  if (volume.volumeThroughput < 0 || volume.volumeThroughput > 4000) {
+    fail("throughput must be between 0 and 4000 MiB/s");
+  }
+  return volume;
+}
+
 function storageVolumes(
   override: unknown,
   volumeTypes: Map<string, string>
@@ -309,13 +341,15 @@ function storageVolumes(
           { componentId: "machineSpecificationStorage", value: requested }
         );
       }
-      volumes.push({
-        id,
-        volumeType,
-        volumeSize: asNumber(scalar(volume["volumeSize"])),
-        provisionedIops: asNumber(scalar(volume["provisionedIops"])),
-        volumeThroughput: asNumber(scalar(volume["volumeThroughput"])),
-      });
+      volumes.push(
+        validateVolume({
+          id,
+          volumeType,
+          volumeSize: asNumber(scalar(volume["volumeSize"])),
+          provisionedIops: asNumber(scalar(volume["provisionedIops"])),
+          volumeThroughput: asNumber(scalar(volume["volumeThroughput"])),
+        })
+      );
     }
     if (volumes.length > 0) return volumes;
   }
@@ -323,13 +357,13 @@ function storageVolumes(
     return override.map((entry, index) => {
       const volume = asRecord(entry) ?? {};
       const requested = String(volume["volumeType"] ?? "General Purpose (gp3)");
-      return {
+      return validateVolume({
         id: `v${index + 1}`,
         volumeType: volumeTypes.get(requested) ?? requested,
         volumeSize: asNumber(volume["volumeSize"] ?? 1000),
         provisionedIops: asNumber(volume["provisionedIops"]),
         volumeThroughput: asNumber(volume["volumeThroughput"]),
-      };
+      });
     });
   }
   return [
@@ -500,6 +534,17 @@ function resolveMachine(options: {
   const quantity = numberOverride(map, `machineSpecificationQuantity_${id}`) ?? 1;
   const passiveNodes =
     numberOverride(map, `machineSpecificationSqlPassiveNode_${id}`) ?? 0;
+  if (passiveNodes > quantity) {
+    throw new EngineError(
+      `number of passive instances (${passiveNodes}) cannot exceed the quantity ` +
+        `(${quantity}); live shows "${String(
+          findInput(inputs, "machineSpecificationSqlPassiveNode")?.["alertMessage"] ??
+            "Number of passive instances cannot be more than the quantity."
+        )}"`,
+      "VALIDATION_ERROR",
+      { componentId: "machineSpecificationSqlPassiveNode", value: passiveNodes }
+    );
+  }
 
   if (selectionChoice !== "quickView" && selectionChoice !== "advancedView") {
     throw new EngineError(
@@ -548,9 +593,19 @@ function resolveMachine(options: {
   }
 
   const requestedOptimize = numberOverride(map, `optimizeCpus_${id}`);
+  // In advanced view live seeds the optimize list from the selected instance's
+  // own vCPU count (`a = parseInt(instance.vcpu)`), not from the hidden CPU
+  // input.
+  const vcpu = Number.parseInt(instance.attributes["aws:ec2:vcpu"] ?? "", 10);
+  const optimizeRequest =
+    selectionChoice === "advancedView" && Number.isFinite(vcpu) ? vcpu : cpu;
   let optimizeCpus: number;
   if (requestedOptimize !== undefined) {
-    const offered = instanceOptimizeOptions(instance, cpu, navigator.get(instance.instanceType));
+    const offered = instanceOptimizeOptions(
+      instance,
+      optimizeRequest,
+      navigator.get(instance.instanceType)
+    );
     if (!offered.options.includes(requestedOptimize)) {
       throw new EngineError(
         `optimizeCpus ${requestedOptimize} is not offered for ${instance.instanceType} ` +
@@ -563,7 +618,7 @@ function resolveMachine(options: {
   } else {
     optimizeCpus = instanceOptimizeOptions(
       instance,
-      cpu,
+      optimizeRequest,
       navigator.get(instance.instanceType)
     ).selected;
   }

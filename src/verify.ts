@@ -251,37 +251,77 @@ function stableTotals(url: string, options: VerifyOptions): RenderedEstimate {
 }
 
 /**
- * The calculator addresses estimates in the URL fragment. Re-opening a new
- * estimate on the same origin would otherwise keep the current document, so add
- * a cache-busting query before the fragment to force a real navigation.
+ * The URL to open for an estimate, with no cache-busting query.
+ *
+ * The calculator drops the estimate id from its own address once the estimate
+ * loads, so the address after a read is `#/estimate`. Re-opening
+ * `#/estimate?id=<key>` is therefore already a fragment change the router acts
+ * on, and the document is reloaded without help.
+ *
+ * A `?axi=<ts>` query before the fragment must not come back: the calculator
+ * moves it into the fragment (`#/estimate?id=<key>&axi=<ts>`), and that move is
+ * itself a navigation. It destroyed the CDP context an in-flight `wait`
+ * evaluates in ("Inspected target navigated or closed"), and the rewritten
+ * fragment lost the estimate id outright on the routes that saw it. A
+ * fragment-only cache buster is not an alternative either: the router treats
+ * the extra fragment parameter as an unknown route and lands on a blank
+ * `#/estimate?axi=<ts>`. Both were measured against live links, so this
+ * function exists only to keep that reasoning in one place.
  */
 export function navigationUrl(url: string): string {
-  if (!url.includes("#")) return url;
-  if (/[?&]axi=\d+/.test(url)) return url;
-  const [base, fragment] = url.split("#", 2) as [string, string];
-  const separator = base.includes("?") ? "&" : "?";
-  return `${base}${separator}axi=${Date.now()}#${fragment}`;
+  return url;
+}
+
+/**
+ * A failed read whose page navigated underneath the wait. The estimate is
+ * usually fine; the observation was lost, so the read is worth repeating.
+ */
+const LOST_NAVIGATION = /navigated or closed|Execution context was destroyed|Target closed/i;
+
+function isLostNavigation(error: unknown): boolean {
+  return error instanceof BrowserError && LOST_NAVIGATION.test(error.message);
+}
+
+/**
+ * Open a published estimate and wait for its rows to appear.
+ *
+ * A navigation that lands while `wait` is evaluating rejects the whole read even
+ * though the page settled correctly a moment later, so a lost observation is
+ * retried (bounded, and only that error class). The retry re-opens the same URL,
+ * which the router reloads because it has already rewritten its own address; it
+ * never relaxes what the read is allowed to report.
+ */
+function openAndSettle(url: string, options: VerifyOptions): void {
+  const attempts = 3;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const open = runBrowser(["open", navigationUrl(url)], options);
+      if (open.status !== 0) throw new BrowserError(`open ${url}`, open.stderr || open.stdout);
+
+      if (options.waitText) {
+        const named = runBrowser(["wait", "--text", options.waitText], options);
+        if (named.status !== 0) {
+          throw new BrowserError(
+            `wait for "${options.waitText}" on ${url}`,
+            named.stderr || "the page never showed the expected estimate name"
+          );
+        }
+      }
+      const wait = runBrowser(["wait", "[data-monthly-cost]"], options);
+      if (wait.status !== 0) {
+        throw new BrowserError(`wait [data-monthly-cost] ${url}`, wait.stderr || wait.stdout);
+      }
+      return;
+    } catch (error) {
+      if (attempt === attempts || !isLostNavigation(error)) throw error;
+      sleepSync(500);
+    }
+  }
 }
 
 /** Open a public estimate URL, wait for it to render, and read the visible DOM. */
 export function readRenderedEstimate(url: string, options: VerifyOptions = {}): RenderedEstimate {
-  const target = navigationUrl(url);
-  const open = runBrowser(["open", target], options);
-  if (open.status !== 0) throw new BrowserError(`open ${url}`, open.stderr || open.stdout);
-
-  if (options.waitText) {
-    const named = runBrowser(["wait", "--text", options.waitText], options);
-    if (named.status !== 0) {
-      throw new BrowserError(
-        `wait for "${options.waitText}" on ${url}`,
-        named.stderr || "the page never showed the expected estimate name"
-      );
-    }
-  }
-  const wait = runBrowser(["wait", "[data-monthly-cost]"], options);
-  if (wait.status !== 0) {
-    throw new BrowserError(`wait [data-monthly-cost] ${url}`, wait.stderr || wait.stdout);
-  }
+  openAndSettle(url, options);
 
   if (options.recompute) {
     const clicked = runBrowser(
@@ -474,13 +514,7 @@ export function captureScreenshot(
   path: string,
   options: VerifyOptions = {}
 ): string {
-  const target = navigationUrl(url);
-  const open = runBrowser(["open", target], options);
-  if (open.status !== 0) throw new BrowserError(`open ${url}`, open.stderr || open.stdout);
-  if (options.waitText) {
-    runBrowser(["wait", "--text", options.waitText], options);
-  }
-  runBrowser(["wait", "[data-monthly-cost]"], options);
+  openAndSettle(url, options);
   const shot = runBrowser(["screenshot", path], options);
   if (shot.status !== 0) throw new BrowserError(`screenshot ${url}`, shot.stderr || shot.stdout);
   return path;

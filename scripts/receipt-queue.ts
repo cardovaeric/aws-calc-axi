@@ -5,7 +5,10 @@
  * queue says what to prove next. It lists every clean row with no evidence at
  * all, ordered so a receipts worker can work straight down it, and it lists the
  * rows whose only evidence is a stored simulation separately, because those
- * need a per-service editor recompute instead of a new stored render.
+ * need a per-service editor recompute instead of a new stored render. Rows whose
+ * `next_action` says "no live page" are left out: the calculator no longer lets
+ * anyone configure them, so a fixture cannot prove them and the research probe
+ * is the ceiling (`analysis/FINDINGS.md` section 25).
  *
  * `npm run coverage` writes `analysis/RECEIPT_QUEUE.md` in the same pass that
  * builds the matrix, so the queue cannot drift from the tracker. Running this
@@ -69,6 +72,21 @@ export function isClean(row: QueueRow): boolean {
   return row.static_class === "clean";
 }
 
+/**
+ * A row the calculator will not let anyone configure.
+ *
+ * `coverage.ts` writes "no live page" into `next_action` for a row whose
+ * `#/addService/<code>` route is gone: a stale `isActive=false` catalog entry
+ * (a duplicate live replaced, a definition still named "Test", an empty price
+ * file), or a service whose `calculatorNotification` redirects to another form.
+ * No fixture can turn one into a configured service, so the research probe is
+ * their ceiling and they are not receipts work
+ * (`analysis/FINDINGS.md` section 25).
+ */
+export function noLivePage(row: QueueRow): boolean {
+  return row.next_action.includes("no live page");
+}
+
 /** A row is proved when it holds any evidence: ledger, conformance, or simulation. */
 export function isProved(row: QueueRow): boolean {
   return (
@@ -78,9 +96,9 @@ export function isProved(row: QueueRow): boolean {
   );
 }
 
-/** Clean rows with no proof at all: the queue. */
+/** Clean rows with no proof at all: the queue, minus the rows with no live page. */
 export function unprovedRows(rows: readonly QueueRow[]): QueueRow[] {
-  return rows.filter((row) => isClean(row) && !isProved(row));
+  return rows.filter((row) => isClean(row) && !isProved(row) && !noLivePage(row));
 }
 
 /** Clean rows whose only proof is a stored simulation. */
@@ -163,6 +181,16 @@ export function renderReceiptQueue(
   lines.push(
     "  per-service editor recompute, not another stored render of the same batch."
   );
+  lines.push(
+    "- Rows whose `next_action` says **no live page** are not queued: the calculator's"
+  );
+  lines.push(
+    "  `#/addService` route no longer renders them (a stale `isActive=false` catalog"
+  );
+  lines.push(
+    "  entry, or a service that redirects to another form), so the research probe is"
+  );
+  lines.push("  their ceiling. See `analysis/FINDINGS.md` section 25.");
   lines.push(
     "- Everything else is either not statically clean (an engine or tracker task, not"
   );

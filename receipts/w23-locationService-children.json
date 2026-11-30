@@ -1,0 +1,313 @@
+{
+  "estimate": "axi-e2e W23 locationService children",
+  "specHash": "5bf961b90a6864d8",
+  "payloadHash": "0c5b16cd2833e0bd",
+  "url": "https://calculator.aws/#/estimate?id=bfcacd696062f67b437b2ed64e03db7e7c737335",
+  "savedKey": "bfcacd696062f67b437b2ed64e03db7e7c737335",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:54.964Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 659340,
+    "upfront": 0,
+    "total12m": 7912080,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "locationServiceMaps",
+        "template": "MapsService",
+        "region": "us-east-2",
+        "monthly": 575,
+        "upfront": 0,
+        "summary": "Dynamic Maps (1000 thousand per month), Static Maps (1000 thousand per month), Open Data Dynamic Maps (1000 thousand per month)"
+      },
+      {
+        "code": "locationServicePlaces",
+        "template": "PlacesService",
+        "region": "us-east-2",
+        "monthly": 4180,
+        "upfront": 0,
+        "summary": "Autocomplete - Label (1000 thousand per month), Autocomplete - Core (1000 thousand per month), Suggest - Label (100 thousand per month), Suggest - Core (100 thousand per month), Geocode - Core (1000 thousand per month), Geocode - Advanced (100 thousand per month), Geocode - Stored (10 thousand per month), Reverse Geocode - Core (1000 thousand per month), Reverse Geocode - Advanced (100 thousand per month), Reverse Geocode - Stored (10 thousand per month), GetPlace - Core (1000 thousand per month), GetPlace - Advanced (100 thousand per month), GetPlace - Stored (10 thousand per month), Search Text - Core (1000 thousand per month), Search Text - Advanced (100 thousand per month), Search Text - Stored (10 thousand per month), Search Nearby - Core (1000 thousand per month), Search Nearby - Advanced (100 thousand per month), Search Nearby - Stored (10 thousand per month)"
+      },
+      {
+        "code": "locationServiceRouting",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 651260,
+        "upfront": 0,
+        "summary": "Number of origins (10), Number of destinations (100), Route Calls: Core (1000 thousand per month), Route Calls: Advanced (100 thousand per month), Routes Calculated - Core (1000 thousand per month), Routes Calculated - Advanced (100 thousand per month), Routes Calculated - Premium (10 thousand per month), Snap to Road Requests - Advanced (100 thousand per month), Snap to Road Requests - Premium (10 thousand per month), Optimize Waypoints Requests - Advanced (100 thousand per month), Optimize Waypoints Requests - Premium (10 thousand per month), Isolines Calculated - Advanced (100 thousand per month), Isolines Calculated - Premium (10 thousand per month)"
+      },
+      {
+        "code": "locationServiceTracking",
+        "template": "TrackingService",
+        "region": "us-east-2",
+        "monthly": 1142.5,
+        "upfront": 0,
+        "summary": "Positions written (1000 thousand per month), Positions read (1000 thousand per month), Devices deleted (1000 thousand per month), Position integrity evaluated (1000 thousand per month)"
+      },
+      {
+        "code": "locationServiceGeofencing",
+        "template": "GeofencingService",
+        "region": "us-east-2",
+        "monthly": 2172.5,
+        "upfront": 0,
+        "summary": "Positions evaluated* (1000 thousand per month), Geofences created, deleted or described (1000 thousand per month), Geofence list requests (1000 thousand per month), Geofence-months stored (1000 thousand per month), Geofence event forecast requested (1000 thousand per month)"
+      },
+      {
+        "code": "locationServiceServiceResources",
+        "template": "ServiceResourcesgService",
+        "region": "us-east-2",
+        "monthly": 10,
+        "upfront": 0,
+        "summary": "Resource create, read, update, delete, or list requests (1000 thousand per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "locationServiceMaps",
+        "monthly": 575,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "locationServicePlaces",
+        "monthly": 4180,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "locationServiceRouting",
+        "monthly": 651260,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "locationServiceTracking",
+        "monthly": 1142.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "locationServiceGeofencing",
+        "monthly": 2172.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "locationServiceServiceResources",
+        "monthly": 10,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 659340,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=bfcacd696062f67b437b2ed64e03db7e7c737335",
+    "title": "axi-e2e W23 locationService children",
+    "monthly": "659,340.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "7,912,080.00 USD",
+    "monthlyValue": 659340,
+    "upfrontValue": 0,
+    "annualValue": 7912080,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "bfcacd696062f67b437b2ed64e03db7e7c737335",
+    "services": [
+      {
+        "name": "Maps",
+        "upfront": "0.00 USD",
+        "monthly": "575.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Dynamic Maps (1000 thousand per month), Static Maps (1000 thousand per month), Open Data Dynamic Maps (1000 thousand per month)",
+        "status": null
+      },
+      {
+        "name": "Places",
+        "upfront": "0.00 USD",
+        "monthly": "4,180.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Autocomplete - Label (1000 thousand per month), Autocomplete - Core (1000 thousand per month), Suggest - Label (100 thousand per month), Suggest - Core (100 thousand per month), Geocode - Core (1000 thousand per month), Geocode - Advanced (100 thousand per month), Geocode - Stored (10 thousand per month), Reverse Geocode - Core (1000 thousand per month), Reverse Geocode - Advanced (100 thousand per month), Reverse Geocode - Stored (10 thousand per month), GetPlace - Core (1000 thousand per month), GetPlace - Advanced (100 thousand per month), GetPlace - Stored (10 thousand per month), Search Text - Core (1000 thousand per month), Search Text - Advanced (100 thousand per month), Search Text - Stored (10 thousand per month), Search Nearby - Core (1000 thousand per month), Search Nearby - Advanced (100 thousand per month), Search Nearby - Stored (10 thousand per month)",
+        "status": null
+      },
+      {
+        "name": "Routes",
+        "upfront": "0.00 USD",
+        "monthly": "651,260.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of origins (10), Number of destinations (100), Route Calls: Core (1000 thousand per month), Route Calls: Advanced (100 thousand per month), Routes Calculated - Core (1000 thousand per month), Routes Calculated - Advanced (100 thousand per month), Routes Calculated - Premium (10 thousand per month), Snap to Road Requests - Advanced (100 thousand per month), Snap to Road Requests - Premium (10 thousand per month), Optimize Waypoints Requests - Advanced (100 thousand per month), Optimize Waypoints Requests - Premium (10 thousand per month), Isolines Calculated - Advanced (100 thousand per month), Isolines Calculated - Premium (10 thousand per month)",
+        "status": null
+      },
+      {
+        "name": "Trackers",
+        "upfront": "0.00 USD",
+        "monthly": "1,142.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Positions written (1000 thousand per month), Positions read (1000 thousand per month), Devices deleted (1000 thousand per month), Position integrity evaluated (1000 thousand per month)",
+        "status": null
+      },
+      {
+        "name": "Geofences",
+        "upfront": "0.00 USD",
+        "monthly": "2,172.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Positions evaluated* (1000 thousand per month), Geofences created, deleted or described (1000 thousand per month), Geofence list requests (1000 thousand per month), Geofence-months stored (1000 thousand per month), Geofence event forecast requested (1000 thousand per month)",
+        "status": null
+      },
+      {
+        "name": "Service Resources",
+        "upfront": "0.00 USD",
+        "monthly": "10.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Resource create, read, update, delete, or list requests (1000 thousand per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:59:00.293Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=bfcacd696062f67b437b2ed64e03db7e7c737335",
+    "savedKey": "bfcacd696062f67b437b2ed64e03db7e7c737335",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=bfcacd696062f67b437b2ed64e03db7e7c737335",
+      "title": "axi-e2e W23 locationService children",
+      "monthly": "659,340.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "7,912,080.00 USD",
+      "monthlyValue": 659340,
+      "upfrontValue": 0,
+      "annualValue": 7912080,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 659340,
+      "loadedEstimateId": "bfcacd696062f67b437b2ed64e03db7e7c737335",
+      "services": [
+        {
+          "name": "Maps",
+          "upfront": "0.00 USD",
+          "monthly": "575.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Dynamic Maps (1000 thousand per month), Static Maps (1000 thousand per month), Open Data Dynamic Maps (1000 thousand per month)",
+          "status": "-"
+        },
+        {
+          "name": "Places",
+          "upfront": "0.00 USD",
+          "monthly": "4,180.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Autocomplete - Label (1000 thousand per month), Autocomplete - Core (1000 thousand per month), Suggest - Label (100 thousand per month), Suggest - Core (100 thousand per month), Geocode - Core (1000 thousand per month), Geocode - Advanced (100 thousand per month), Geocode - Stored (10 thousand per month), Reverse Geocode - Core (1000 thousand per month), Reverse Geocode - Advanced (100 thousand per month), Reverse Geocode - Stored (10 thousand per month), GetPlace - Core (1000 thousand per month), GetPlace - Advanced (100 thousand per month), GetPlace - Stored (10 thousand per month), Search Text - Core (1000 thousand per month), Search Text - Advanced (100 thousand per month), Search Text - Stored (10 thousand per month), Search Nearby - Core (1000 thousand per month), Search Nearby - Advanced (100 thousand per month), Search Nearby - Stored (10 thousand per month)",
+          "status": "-"
+        },
+        {
+          "name": "Routes",
+          "upfront": "0.00 USD",
+          "monthly": "651,260.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of origins (10), Number of destinations (100), Route Calls: Core (1000 thousand per month), Route Calls: Advanced (100 thousand per month), Routes Calculated - Core (1000 thousand per month), Routes Calculated - Advanced (100 thousand per month), Routes Calculated - Premium (10 thousand per month), Snap to Road Requests - Advanced (100 thousand per month), Snap to Road Requests - Premium (10 thousand per month), Optimize Waypoints Requests - Advanced (100 thousand per month), Optimize Waypoints Requests - Premium (10 thousand per month), Isolines Calculated - Advanced (100 thousand per month), Isolines Calculated - Premium (10 thousand per month)",
+          "status": "-"
+        },
+        {
+          "name": "Trackers",
+          "upfront": "0.00 USD",
+          "monthly": "1,142.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Positions written (1000 thousand per month), Positions read (1000 thousand per month), Devices deleted (1000 thousand per month), Position integrity evaluated (1000 thousand per month)",
+          "status": "-"
+        },
+        {
+          "name": "Geofences",
+          "upfront": "0.00 USD",
+          "monthly": "2,172.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Positions evaluated* (1000 thousand per month), Geofences created, deleted or described (1000 thousand per month), Geofence list requests (1000 thousand per month), Geofence-months stored (1000 thousand per month), Geofence event forecast requested (1000 thousand per month)",
+          "status": "-"
+        },
+        {
+          "name": "Service Resources",
+          "upfront": "0.00 USD",
+          "monthly": "10.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Resource create, read, update, delete, or list requests (1000 thousand per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:59:01.367Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 659340,
+      "serviceRowsMonthly": 659340,
+      "stateTotalMonthly": 659340,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 locationService children",
+    "monthly": 659340,
+    "upfront": 0,
+    "annual": 7912080,
+    "services": [
+      {
+        "name": "Maps",
+        "monthly": 575,
+        "region": "US East (Ohio)",
+        "configSummary": "Dynamic Maps (1000 thousand per month), Static Maps (1000 thousand per month), Open Data Dynamic Maps (1000 thousand per month)"
+      },
+      {
+        "name": "Places",
+        "monthly": 4180,
+        "region": "US East (Ohio)",
+        "configSummary": "Autocomplete - Label (1000 thousand per month), Autocomplete - Core (1000 thousand per month), Suggest - Label (100 thousand per month), Suggest - Core (100 thousand per month), Geocode - Core (1000 thousand per month), Geocode - Advanced (100 thousand per month), Geocode - Stored (10 thousand per month), Reverse Geocode - Core (1000 thousand per month), Reverse Geocode - Advanced (100 thousand per month), Reverse Geocode - Stored (10 thousand per month), GetPlace - Core (1000 thousand per month), GetPlace - Advanced (100 thousand per month), GetPlace - Stored (10 thousand per month), Search Text - Core (1000 thousand per month), Search Text - Advanced (100 thousand per month), Search Text - Stored (10 thousand per month), Search Nearby - Core (1000 thousand per month), Search Nearby - Advanced (100 thousand per month), Search Nearby - Stored (10 thousand per month)"
+      },
+      {
+        "name": "Routes",
+        "monthly": 651260,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of origins (10), Number of destinations (100), Route Calls: Core (1000 thousand per month), Route Calls: Advanced (100 thousand per month), Routes Calculated - Core (1000 thousand per month), Routes Calculated - Advanced (100 thousand per month), Routes Calculated - Premium (10 thousand per month), Snap to Road Requests - Advanced (100 thousand per month), Snap to Road Requests - Premium (10 thousand per month), Optimize Waypoints Requests - Advanced (100 thousand per month), Optimize Waypoints Requests - Premium (10 thousand per month), Isolines Calculated - Advanced (100 thousand per month), Isolines Calculated - Premium (10 thousand per month)"
+      },
+      {
+        "name": "Trackers",
+        "monthly": 1142.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Positions written (1000 thousand per month), Positions read (1000 thousand per month), Devices deleted (1000 thousand per month), Position integrity evaluated (1000 thousand per month)"
+      },
+      {
+        "name": "Geofences",
+        "monthly": 2172.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Positions evaluated* (1000 thousand per month), Geofences created, deleted or described (1000 thousand per month), Geofence list requests (1000 thousand per month), Geofence-months stored (1000 thousand per month), Geofence event forecast requested (1000 thousand per month)"
+      },
+      {
+        "name": "Service Resources",
+        "monthly": 10,
+        "region": "US East (Ohio)",
+        "configSummary": "Resource create, read, update, delete, or list requests (1000 thousand per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

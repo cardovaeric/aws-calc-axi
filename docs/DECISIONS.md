@@ -952,4 +952,7 @@ dead code goes with it, for three reasons worth keeping:
 
 A future reader should not reintroduce a residue budget: the cent here is observed on the page
 (banner versus the page's own total) and explained by where each path rounds, and both figures are
-recorded on the receipt as `oracle.allowance`.
+recorded on the receipt as `oracle.allowance`. `tests/removed-models.test.ts` scans the code for
+`editorBannerRounding` and `MAX_ROUNDING_RESIDUE_CENTS` and fails if a merge brings either back,
+because the landing that removed this model left its function and its cap behind and only a
+later pass noticed.

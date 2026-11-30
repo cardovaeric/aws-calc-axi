@@ -1,8 +1,8 @@
-# W23 selector child proof: amazonBedrock.
-# One estimate carrying 13 of the selector's 13 served children as
-# their own rows, so each child's native monthly and upfront is read straight
-# from `cost --full`. Nothing here is published.
-name: axi-e2e W23 amazonBedrock children
+# W23 selector child proof: amazonBedrock, half 1 of 2.
+# Ten of the selector's 13 served children, each as its own top-level row. The
+# live page truncates a top-level estimate at 10 rows (receipts/W10_REPORT.md),
+# so the three remaining children ship as examples/w23-amazonBedrock-children-2.yaml.
+name: "axi-e2e W23 amazonBedrock children 1 of 2"
 currency: USD
 locale: en_US
 services:
@@ -66,13 +66,3 @@ services:
       avgRequestsPerMinGeostan: 10
       avgInputTokensPerRequestGeostan: 1000
       avgOutputTokensPerRequestGeostan: 500
-  - code: stabilityAi
-    region: us-east-2
-  - code: twelveLabs
-    region: us-east-2
-  - code: writer
-    region: us-east-2
-    set:
-      avgRequestsPerMin: 10
-      avgInputTokensPerRequest: 1000
-      avgOutputTokensPerRequest: 500

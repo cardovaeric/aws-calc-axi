@@ -1,0 +1,30 @@
+# The configuration of the dedicated-host live reference link recorded in
+# receipts/probes/w42-windows-save-format.json and recomputed by
+# receipts/w46-windows-workloads-dedicated.json:
+#
+#   EC2 Windows BYOL with SQL Server Standard LI,
+#   M6A Dedicated Host (1), C5D Dedicated Host (1)
+#
+# Windows Server BYOL (purchase date before), SQL Server licence included, the
+# probe's two-row upload, and Standard 1yr No Upfront. The upload text must not
+# end with a newline: live re-parses `allText` on load and its parser dies on
+# the blank row. The live reference stored this at 6,153.90 USD monthly.
+name: axi-e2e windowsWorkloads live dedicated reference
+currency: USD
+locale: en_US
+services:
+  - code: windowsWorkloads
+    region: us-east-2
+    template: sharedTenancy
+    set:
+      bringWindowsLicense: true
+      bringSQLLicense: false
+      windowsLicensePurchaseDate: before
+      bulkUploadTable: |-
+        Machine Specification,OS Edition,SQL Edition,VCPU,Memory (GB),Quantity
+        web tier,Windows Server Standard 2019,SQL Server Standard 2019,2,4,1
+        db tier,Windows Server Standard 2019,SQL Server Standard 2019,192,768,1
+      pricingStrategyDedicatedHosts:
+        model: reserved
+        term: 1yr
+        upfrontPayment: NoUpfront

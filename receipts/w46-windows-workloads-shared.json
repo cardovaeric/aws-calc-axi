@@ -1,0 +1,130 @@
+{
+  "estimate": "axi-e2e windowsWorkloads live shared reference",
+  "specHash": "f1cea23831de0644",
+  "payloadHash": "28b7bb2e0f8a6fd5",
+  "payloadVersion": 2,
+  "url": "https://calculator.aws/#/estimate?id=d02e93d2bff1be9fbdf91566bd4376e2f893554e",
+  "savedKey": "d02e93d2bff1be9fbdf91566bd4376e2f893554e",
+  "origin": "existing-link",
+  "publishedAt": "2026-11-30T14:11:49.124Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 300.08,
+    "upfront": 0,
+    "total12m": 3600.96,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "windowsWorkloads",
+        "template": "sharedTenancy",
+        "region": "us-east-2",
+        "monthly": 300.08,
+        "upfront": 0,
+        "summary": "EC2 Windows LI with SQL Server Standard BYOL (m7i-flex.xlarge x 1), EBS gp3 (1 volume, 1000 GiB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "windowsWorkloads",
+        "monthly": 300.08,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 300.08,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=d02e93d2bff1be9fbdf91566bd4376e2f893554e",
+    "title": "axi-e2e windowsWorkloads live shared reference",
+    "monthly": "300.08 USD",
+    "upfront": "0.00 USD",
+    "annual": "3,600.96 USD",
+    "monthlyValue": 300.08,
+    "upfrontValue": 0,
+    "annualValue": 3600.96,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "d02e93d2bff1be9fbdf91566bd4376e2f893554e",
+    "services": [
+      {
+        "name": "Windows Server and SQL Server on Amazon EC2",
+        "upfront": "0.00 USD",
+        "monthly": "300.08 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "EC2 Windows LI with SQL Server Standard BYOL (m7i-flex.xlarge x 1), EBS gp3 (1 volume, 1000 GiB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T14:17:02.082Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=d02e93d2bff1be9fbdf91566bd4376e2f893554e",
+    "savedKey": "d02e93d2bff1be9fbdf91566bd4376e2f893554e",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=d02e93d2bff1be9fbdf91566bd4376e2f893554e",
+      "title": "axi-e2e windowsWorkloads live shared reference",
+      "monthly": "300.08 USD",
+      "upfront": "0.00 USD",
+      "annual": "3,600.96 USD",
+      "monthlyValue": 300.08,
+      "upfrontValue": 0,
+      "annualValue": 3600.96,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 300.08,
+      "loadedEstimateId": "d02e93d2bff1be9fbdf91566bd4376e2f893554e",
+      "services": [
+        {
+          "name": "Windows Server and SQL Server on Amazon EC2",
+          "upfront": "0.00 USD",
+          "monthly": "300.08 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "EC2 Windows LI with SQL Server Standard BYOL (m7i-flex.xlarge x 1), EBS gp3 (1 volume, 1000 GiB)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T14:17:03.239Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 300.08,
+      "serviceRowsMonthly": 300.08,
+      "stateTotalMonthly": 300.08,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e windowsWorkloads live shared reference",
+    "monthly": 300.08,
+    "upfront": 0,
+    "annual": 3600.96,
+    "services": [
+      {
+        "name": "Windows Server and SQL Server on Amazon EC2",
+        "monthly": 300.08,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "EC2 Windows LI with SQL Server Standard BYOL (m7i-flex.xlarge x 1), EBS gp3 (1 volume, 1000 GiB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

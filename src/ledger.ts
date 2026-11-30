@@ -1886,6 +1886,22 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "slice F bundle 10: the Textract document APIs in one row, 181.50 on the page and after Update estimate",
   },
+  {
+    id: "stale-zero-amazon-s3-use2",
+    service:
+      "amazonS3 (stale duplicate of amazonSimpleStorageServiceGroup, published as a zero)",
+    template: "template_0",
+    region: "us-east-2",
+    fixture:
+      "one stale catalog entry whose only price card live hides; 0.00 monthly and 0.00 upfront",
+    specPath: "examples/stale-zero-amazon-s3.yaml",
+    receiptPath: "receipts/stale-zero-amazon-s3.json",
+    expectedMonthlyCents: 0,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "proof of a zero, not support for the service: amazonS3 is isActive=false, live sells S3 through amazonSimpleStorageServiceGroup, and this duplicate's tier meters (\"General Purpose Standard 0/51200/512000\") are not in the s3 map, so live hides its only card. The saved estimate rehydrates a single row worth 0.00 - live's figure, matched by the editor recompute - which proves we do not invent a charge for the dead definition. The addService route answers \"Sorry, something went wrong\" for this code and no user can configure it (analysis/FINDINGS.md section 25)",
+  },
 ];
 
 /**

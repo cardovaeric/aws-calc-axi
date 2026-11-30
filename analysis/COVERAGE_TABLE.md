@@ -25,9 +25,9 @@ no calculator surface.
 
 | Plan phase | Services |
 | --- | ---: |
-| Done - ledger receipt | 420 |
+| Done - ledger receipt | 421 |
 | Phase 1 - certify | 2 |
-| Phase 1 - receipts | 18 |
+| Phase 1 - receipts | 17 |
 | Phase 3 - EC2 module | 1 |
 
 | Blocker | Services |
@@ -295,7 +295,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | amazonRedshift | Amazon Redshift | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonRekognition | Amazon Rekognition | yes | 100.0% | clean | 5 of 5 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonRoute53 | Amazon Route 53 | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | amazonS3 | Amazon S3 | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Keep the native fixture; no live page (isActive=false: live sells S3 through amazonSimpleStorageServiceGroup and this duplicate's tier meters are no longer in the s3 map); a research probe is the ceiling; the addService route answers "Sorry, something went wrong", so the calculator cannot configure it |
+| P3 | amazonS3 | Amazon S3 | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage; the receipt proves live's 0.00 for a stale definition (isActive=false: live sells S3 through amazonSimpleStorageServiceGroup and this duplicate's tier meters are no longer in the s3 map); it does not prove the duplicate live replaced is supported |
 | P3 | amazonS3Backup | S3 | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonS3Glacier | S3 Glacier Flexible Retrieval | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonS3GlacierDeepArhive | S3 Glacier Deep Archive | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
@@ -432,7 +432,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | chimeSdkMessaging | Messaging | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | chimeVoiceConnectorAnalysis | Chime Voice Connector analysis | no | 100.0% | clean | - | - | ok | missing-price | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | classicLoadBalancer | Classic Load Balancer | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | codeGuruReviewer | Amazon CodeGuru Reviewer Test | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Keep the native fixture; no live page (isActive=false: the definition is an Amazon CodeGuru Reviewer Test page and live sells amazonCodeGuru); a research probe is the ceiling; the addService route answers "Sorry, something went wrong", so the calculator cannot configure it |
+| P3 | codeGuruReviewer | Amazon CodeGuru Reviewer Test | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Keep the native fixture; no live page (isActive=false: the definition is an Amazon CodeGuru Reviewer Test page, live sells amazonCodeGuru, and a saved estimate drops the row (the page renders Empty Estimate)); a research probe is the ceiling; the addService route answers "Sorry, something went wrong", so the calculator cannot configure it |
 | P3 | cohere | Cohere | no | 100.0% | clean | - | - | substituted:2 | substituted:4 | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | comprehendCustomClassification | Comprehend Custom Classification | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | comprehendCustomEntities | Comprehend Custom Entities | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |

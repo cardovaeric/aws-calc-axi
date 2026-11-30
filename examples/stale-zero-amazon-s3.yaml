@@ -1,0 +1,22 @@
+# amazonS3 is the stale duplicate of amazonSimpleStorageServiceGroup.
+#
+# The definition still loads and its required inputs still exist, but its
+# single tiered card asks for the meters "General Purpose Standard
+# 0/51200/512000", which the live s3 map no longer carries (it publishes
+# "Standard Storage First 50 TB per GB Mo" and siblings). Live hides the
+# only card, so the service prices 0.00 with no saved component and the page
+# renders 0.00. The estimate proves that zero: we do not invent a charge for
+# a definition live replaced. Published on its own because the definition has
+# no serviceName, so two such rows both render as "template_0" and the page
+# keeps only one of them (analysis/FINDINGS.md section 25).
+name: axi-e2e stale zero amazon s3
+currency: USD
+locale: en_US
+services:
+  - code: amazonS3
+    region: us-east-2
+    set:
+      s3Services_generated_0: { value: 100, unit: gb|NA }
+      s3Services_generated_1: 1000
+      s3Services_generated_2: 10000
+      s3Services_generated_3: { value: 1, unit: gb|NA }

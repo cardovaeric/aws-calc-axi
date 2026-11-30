@@ -629,7 +629,8 @@ const STALE_ENTRY_REASONS: Record<string, string> = {
     "live sells S3 through amazonSimpleStorageServiceGroup and this duplicate's " +
     "tier meters are no longer in the s3 map",
   codeGuruReviewer:
-    "the definition is an Amazon CodeGuru Reviewer Test page and live sells amazonCodeGuru",
+    "the definition is an Amazon CodeGuru Reviewer Test page, live sells amazonCodeGuru, " +
+    "and a saved estimate drops the row (the page renders Empty Estimate)",
   amazonElasticIP:
     "the ec2/elasticip price file is an empty shell, so the engine fails closed in every region",
 };
@@ -656,12 +657,22 @@ function withEvidenceNotes(
         ? `the native figures are evidenced by ${probe}`
         : "a research probe is the only possible evidence"
     );
-  } else if (staleEntry(entry) && !ledger) {
-    const reason = STALE_ENTRY_REASONS[code];
-    action = `Keep the native fixture; no live page (isActive=false${reason ? `: ${reason}` : ""}); a research probe is the ceiling`;
-    notes.push(
-      "the addService route answers \"Sorry, something went wrong\", so the calculator cannot configure it"
-    );
+  } else if (staleEntry(entry)) {
+    const why = STALE_ENTRY_REASONS[code]
+      ? `isActive=false: ${STALE_ENTRY_REASONS[code]}`
+      : "isActive=false";
+    if (ledger) {
+      // A proved zero keeps the context: a pass must never read as support for
+      // the duplicate live replaced.
+      notes.push(
+        `the receipt proves live's 0.00 for a stale definition (${why}); it does not prove the duplicate live replaced is supported`
+      );
+    } else {
+      action = `Keep the native fixture; no live page (${why}); a research probe is the ceiling`;
+      notes.push(
+        "the addService route answers \"Sorry, something went wrong\", so the calculator cannot configure it"
+      );
+    }
   }
   const limit = NAMED_LIMITS[code];
   if (limit && !ledger) action = limit;

@@ -1,0 +1,27 @@
+# codeGuruReviewer beside a live S3 Standard row.
+#
+# The first attempt published codeGuruReviewer alone and the page loaded the
+# estimate with no services at all ("Empty Estimate"). This fixture adds one
+# ordinary S3 Standard row so the table has a distinct, known-good service in
+# it: if the codeGuru row renders at all, it renders here as "template_0".
+# The zero is the point: the "Amazon CodeGuru Reviewer Test" definition asks
+# for the meter "CodeGuru per 100LinesOfCode", which the live codeguru map
+# does not carry (it carries "CodeGuru per hours"), so its only card hides and
+# the row prices 0.00. analysis/FINDINGS.md section 25 records both outcomes.
+name: axi-e2e stale zero codeguru in bundle
+currency: USD
+locale: en_US
+services:
+  - code: amazonS3Standard
+    region: us-east-2
+    set:
+      s3StandardStorageSize: { value: 100, unit: gb|month }
+  - code: codeGuruReviewer
+    region: us-east-2
+    set:
+      NoOfDev: 10
+      NoOfPR: 10
+      NoOfFiles: 10
+      NoOfLines: 100
+      NoOfRevisions: 2
+      NoOfLinesInRev: 20

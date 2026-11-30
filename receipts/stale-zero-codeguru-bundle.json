@@ -1,0 +1,160 @@
+{
+  "estimate": "axi-e2e stale zero codeguru in bundle",
+  "specHash": "254941d6da6171e8",
+  "payloadHash": "b1db117894c184e5",
+  "url": "https://calculator.aws/#/estimate?id=9b508d599ca0c8138ba0f8f55d9732bd6fdb3fec",
+  "savedKey": "9b508d599ca0c8138ba0f8f55d9732bd6fdb3fec",
+  "origin": "published",
+  "publishedAt": "2026-11-30T09:03:42.635Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 2.3,
+    "upfront": 0,
+    "total12m": 27.6,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonS3Standard",
+        "template": "s3Standard",
+        "region": "us-east-2",
+        "monthly": 2.3,
+        "upfront": 0,
+        "summary": "S3 Standard storage (100 GB per month)"
+      },
+      {
+        "code": "codeGuruReviewer",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonS3Standard",
+        "monthly": 2.3,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "codeGuruReviewer",
+        "monthly": 0,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 2.3,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=9b508d599ca0c8138ba0f8f55d9732bd6fdb3fec",
+    "title": "axi-e2e stale zero codeguru in bundle",
+    "monthly": "2.30 USD",
+    "upfront": "0.00 USD",
+    "annual": "27.60 USD",
+    "monthlyValue": 2.3,
+    "upfrontValue": 0,
+    "annualValue": 27.6,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "9b508d599ca0c8138ba0f8f55d9732bd6fdb3fec",
+    "services": [
+      {
+        "name": "S3 Standard",
+        "upfront": "0.00 USD",
+        "monthly": "2.30 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Standard storage (100 GB per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T09:03:45.123Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=9b508d599ca0c8138ba0f8f55d9732bd6fdb3fec",
+    "savedKey": "9b508d599ca0c8138ba0f8f55d9732bd6fdb3fec",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=9b508d599ca0c8138ba0f8f55d9732bd6fdb3fec",
+      "title": "axi-e2e stale zero codeguru in bundle",
+      "monthly": "2.30 USD",
+      "upfront": "0.00 USD",
+      "annual": "27.60 USD",
+      "monthlyValue": 2.3,
+      "upfrontValue": 0,
+      "annualValue": 27.6,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 2.3,
+      "loadedEstimateId": "9b508d599ca0c8138ba0f8f55d9732bd6fdb3fec",
+      "services": [
+        {
+          "name": "S3 Standard",
+          "upfront": "0.00 USD",
+          "monthly": "2.30 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "S3 Standard storage (100 GB per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T09:03:46.526Z"
+    },
+    "mismatches": [
+      {
+        "field": "service:template_0",
+        "expected": "present",
+        "actual": "missing"
+      }
+    ],
+    "verdict": "fail",
+    "banner": {
+      "bannerMonthly": 2.3,
+      "serviceRowsMonthly": 2.3,
+      "stateTotalMonthly": 2.3,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e stale zero codeguru in bundle",
+    "monthly": 2.3,
+    "upfront": 0,
+    "annual": 27.6,
+    "services": [
+      {
+        "name": "S3 Standard",
+        "monthly": 2.3,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "S3 Standard storage (100 GB per month)"
+      },
+      {
+        "name": "template_0",
+        "monthly": 0,
+        "region": "US East (Ohio)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [
+    {
+      "field": "service:template_0",
+      "expected": "present",
+      "actual": "missing"
+    }
+  ],
+  "verdict": "fail",
+  "verdictReason": "render: service:template_0; oracle: service:template_0"
+}

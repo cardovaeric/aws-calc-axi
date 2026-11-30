@@ -1,0 +1,158 @@
+{
+  "estimate": "axi-e2e stale zero rows",
+  "specHash": "888e16ea9666db3a",
+  "payloadHash": "3a4c5b5a86d3c456",
+  "url": "https://calculator.aws/#/estimate?id=334597b42c8a9a6268edd30d453ed28e528939bd",
+  "savedKey": "334597b42c8a9a6268edd30d453ed28e528939bd",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:58:11.676Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 0,
+    "upfront": 0,
+    "total12m": 0,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonS3",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      },
+      {
+        "code": "codeGuruReviewer",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": ""
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonS3",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "codeGuruReviewer",
+        "monthly": 0,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 0,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=334597b42c8a9a6268edd30d453ed28e528939bd",
+    "title": "axi-e2e stale zero rows",
+    "monthly": "0.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "0.00 USD",
+    "monthlyValue": 0,
+    "upfrontValue": 0,
+    "annualValue": 0,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "334597b42c8a9a6268edd30d453ed28e528939bd",
+    "services": [
+      {
+        "name": "template_0",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "-",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:58:15.182Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=334597b42c8a9a6268edd30d453ed28e528939bd",
+    "savedKey": "334597b42c8a9a6268edd30d453ed28e528939bd",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=334597b42c8a9a6268edd30d453ed28e528939bd",
+      "title": "axi-e2e stale zero rows",
+      "monthly": "0.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "0.00 USD",
+      "monthlyValue": 0,
+      "upfrontValue": 0,
+      "annualValue": 0,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 0,
+      "loadedEstimateId": "334597b42c8a9a6268edd30d453ed28e528939bd",
+      "services": [
+        {
+          "name": "template_0",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "-",
+          "status": "Read-only Info"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:58:16.097Z"
+    },
+    "mismatches": [
+      {
+        "field": "service:template_0",
+        "expected": "present",
+        "actual": "missing"
+      }
+    ],
+    "verdict": "fail",
+    "banner": {
+      "bannerMonthly": 0,
+      "serviceRowsMonthly": 0,
+      "stateTotalMonthly": 0,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e stale zero rows",
+    "monthly": 0,
+    "upfront": 0,
+    "annual": 0,
+    "services": [
+      {
+        "name": "template_0",
+        "monthly": 0,
+        "region": "US East (Ohio)"
+      },
+      {
+        "name": "template_0",
+        "monthly": 0,
+        "region": "US East (Ohio)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [
+    {
+      "field": "service:template_0",
+      "expected": "present",
+      "actual": "missing"
+    }
+  ],
+  "verdict": "fail",
+  "verdictReason": "render: service:template_0; oracle: service:template_0"
+}

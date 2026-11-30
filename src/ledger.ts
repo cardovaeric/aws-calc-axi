@@ -1537,6 +1537,38 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "w23 selector child proof: every served child of the awsSystemsManager selector carries its own row, so the parent rollup is whole; fixture is examples/w23-awsSystemsManager-children.yaml",
   },
+  {
+    id: "prep-c-10-snowball-use1",
+    service:
+      "snowballEdgeStorageOptimizedWithEc2ComputeInstances + snowballEdgeStorageOptimized210TbDataTransferOnly + snowballEdgeComputeOptimizedGpuWithEc2ComputeInstances + snowballEdgeComputeOptimizedWithEc2ComputeInstances",
+    template: "template_0 (four children, each with its job-fee column)",
+    region: "us-east-1",
+    fixture:
+      "one estimate carrying all four served Snowball children: 35.72 + 6.27 + 30.72 + 410.32 hundred-dollar device and job-fee units, 53,948.00 upfront",
+    specPath: "examples/prep-c-10-snowball.yaml",
+    receiptPath: "receipts/prep-c-10-snowball.json",
+    expectedMonthlyCents: 0,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "re-minted on the column price rule (main e4e620e): the job-fee column used to be read as a price placeholder, so the earlier link cb441a2c rendered 50,749.00 against the editor recompute of 53,948.00; that failing receipt is kept as receipts/prep-c-10-snowball-superseded-oracle-fail.json",
+  },
+  {
+    id: "w23-awsSnowball-children-use1",
+    service:
+      "snowballEdgeComputeOptimizedWithEc2ComputeInstances + snowballEdgeStorageOptimized210TbDataTransferOnly",
+    template: "template_0",
+    region: "us-east-1",
+    fixture:
+      "both served Snowball children as their own rows: compute optimized 41,032.00 upfront and 210TB data transfer only 6,272.00 upfront",
+    specPath: "examples/w23-awsSnowball-children.yaml",
+    receiptPath: "receipts/w23-awsSnowball-children.json",
+    expectedMonthlyCents: 0,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "re-minted on the column price rule (main e4e620e): the earlier link 64787243 rendered 44,105.00 against the editor recompute of 47,304.00; that failing receipt is kept as receipts/w23-awsSnowball-children-superseded-oracle-fail.json",
+  },
 ];
 
 /**

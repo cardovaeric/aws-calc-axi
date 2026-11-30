@@ -1,10 +1,10 @@
 {
   "estimate": "axi-e2e EC2 advanced pricing",
   "specHash": "fd1f689f4588148c",
-  "payloadHash": "4616cf91ad2454e1",
-  "url": "https://calculator.aws/#/estimate?id=5a37f0c9e9345a32d0e3a9e05ee7d0c8bd15cb5d",
-  "savedKey": "5a37f0c9e9345a32d0e3a9e05ee7d0c8bd15cb5d",
-  "publishedAt": "2026-11-30T04:08:33.646Z",
+  "payloadHash": "71c280d49d71ddf5",
+  "url": "https://calculator.aws/#/estimate?id=bdcd135425a77feebf67230ac4c43c56a1aff682",
+  "savedKey": "bdcd135425a77feebf67230ac4c43c56a1aff682",
+  "publishedAt": "2026-11-30T04:17:36.043Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 16.23,
@@ -75,7 +75,7 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=5a37f0c9e9345a32d0e3a9e05ee7d0c8bd15cb5d",
+    "url": "https://calculator.aws/#/estimate?id=bdcd135425a77feebf67230ac4c43c56a1aff682",
     "title": "axi-e2e EC2 advanced pricing",
     "monthly": "16.23 USD",
     "upfront": "22.00 USD",
@@ -126,14 +126,14 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T04:08:38.534Z"
+    "capturedAt": "2026-11-30T04:17:38.472Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=5a37f0c9e9345a32d0e3a9e05ee7d0c8bd15cb5d",
-    "savedKey": "5a37f0c9e9345a32d0e3a9e05ee7d0c8bd15cb5d",
+    "url": "https://calculator.aws/#/estimate?id=bdcd135425a77feebf67230ac4c43c56a1aff682",
+    "savedKey": "bdcd135425a77feebf67230ac4c43c56a1aff682",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=5a37f0c9e9345a32d0e3a9e05ee7d0c8bd15cb5d",
+      "url": "https://calculator.aws/#/estimate?id=bdcd135425a77feebf67230ac4c43c56a1aff682",
       "title": "axi-e2e EC2 advanced pricing",
       "monthly": "16.23 USD",
       "upfront": "22.00 USD",
@@ -184,7 +184,7 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T04:09:04.984Z"
+      "capturedAt": "2026-11-30T04:18:04.927Z"
     },
     "mismatches": [],
     "verdict": "pass"

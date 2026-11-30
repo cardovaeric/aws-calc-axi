@@ -1,0 +1,13 @@
+# Fallback-slice bundle 1: AWS Certificate Manager, API calls only.
+# W20 proved live renders 0.50 for 20,000 API calls in us-east-2, pricing the
+# absent free-tier meter (a case-different key) at 0. The tier fallback now
+# reproduces that number; one estimate, one service, so the receipt is
+# unambiguous. Expect `substituted:1`.
+name: axi-e2e fallback ACM 20000 API calls
+currency: USD
+locale: en_US
+services:
+  - code: amazonCertificateManager
+    region: us-east-2
+    set:
+      numberOfAPICalls: { value: 20000, unit: perMonth }

@@ -161,6 +161,7 @@ async function evaluateSimpleService(
     serviceCost: evaluated.serviceCost,
     subtotals: evaluated.subtotals,
     cards: evaluated.cards,
+    zeroSubstitutions: evaluated.zeroSubstitutions,
   };
 }
 
@@ -245,6 +246,7 @@ export async function evaluateService(
       : costOf(costMonthly(total), 0),
     subtotals: children.flatMap((child) => child.subtotals),
     cards: children.flatMap((child) => child.cards),
+    zeroSubstitutions: children.flatMap((child) => child.zeroSubstitutions),
   };
 }
 

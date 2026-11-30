@@ -29,6 +29,7 @@ import {
   type StaticClass,
 } from "./coverage-selector.ts";
 import { runtimeLabel } from "./coverage-runtime.ts";
+import { runtimeOkLabel } from "../src/engine/zero-substitutions.ts";
 import { renderReceiptQueue } from "./receipt-queue.ts";
 
 const SUPPORTED_INPUT = new Set([
@@ -469,8 +470,8 @@ async function runtimeFor(
   offline: boolean
 ): Promise<string> {
   try {
-    await evaluateService({ code, region }, { cache: { offline } });
-    return `${region}:ok`;
+    const evaluated = await evaluateService({ code, region }, { cache: { offline } });
+    return `${region}:${runtimeOkLabel(evaluated.zeroSubstitutions)}`;
   } catch (error) {
     return `${region}:${runtimeLabel(error)}`;
   }
@@ -588,7 +589,10 @@ if (args.evaluate) {
     for (const [code] of definitions) {
       const result = await runtimeFor(code, region, args.offline);
       const byRegion = runtime.get(code) ?? {};
-      byRegion[region] = result.split(":")[1] ?? "unknown";
+      // The label may itself carry a count (`substituted:3`), so keep every
+      // segment after the region prefix.
+      const [regionPrefix, ...label] = result.split(":");
+      byRegion[region] = regionPrefix === region && label.length > 0 ? label.join(":") : "unknown";
       runtime.set(code, byRegion);
     }
   }
@@ -958,7 +962,11 @@ component is only partly implemented (the subtype stays listed in
 \`missing_subtypes\` and \`next_action\` says which part). Runtime
 \`needs-input\` is not a failure; it means the service needs a fixture with
 explicit required values. Runtime \`not-cached\` is a property of this offline
-run, not of the service.
+run, not of the service. Runtime \`substituted:N\` means the service priced the
+way live does while N meters fell back to 0 - an absent \`tieredPricing\` tier
+(live offset 2823503), a receipt-backed live zero, a mapping-variant line, or a
+name composed from an operand hidden on this tier. It is priced, but it is not
+clean-and-proven: \`cost --full\` lists each substitution with its meter.
 
 The \`SUPPORTED_*\` allowlists name component subtypes the engine implements. A
 component whose declared option surface is only partly implemented is not

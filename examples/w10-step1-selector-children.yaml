@@ -1,0 +1,60 @@
+# Remaining declared children for selector parents that already have a receipt:
+# EMR (master/core/task are proved by p1-utilization-emr), Chime SDK
+# (PSTN audio and SIP trunking are proved by p1-remap-chime-sdk), and Translate
+# (real-time document translation is proved by p1-remap-primary-translate).
+name: axi-e2e W10 step1 selector children
+currency: USD
+locale: en_US
+services:
+  - code: amazonEmrOnEks
+    region: us-east-2
+    set:
+      numberOfvCPU: 4
+      memoryGB: 16
+      jobRuntime:
+        value: 2
+        unit: hours
+  - code: amazonEmrServerless
+    region: us-east-2
+    set:
+      totalvCPUHours: 10
+      totalMemoryHours: 40
+      totalStorageGB: 100
+      EMR_Serverless_jobRuntime:
+        value: 2
+        unit: hours
+  - code: webRtcMedia
+    region: us-east-1
+    set:
+      attendees: 10
+      durationMins:
+        value: 60
+        unit: min
+      numberOfEventsPerMonth: 100
+  - code: chimeSdkMessaging
+    region: us-east-1
+    set:
+      standardMessagesPersisted: 10000
+  - code: chimeSdkCallAnalyticsAndRecording
+    region: us-east-1
+    set:
+      noOfCalls: 100
+      callRecDuration:
+        value: 5
+        unit: min
+      noOfCalls_recording: 100
+      callRecDuration_recording:
+        value: 5
+        unit: min
+  - code: standardRealTimeTranslation
+    region: us-east-2
+    set:
+      Tanslate_chars_RT: 1000000
+  - code: standardBatchTranslation
+    region: us-east-2
+    set:
+      Tanslate_chars_Batch: 1000000
+  - code: activeCustomBatchTranslation
+    region: us-east-1
+    set:
+      Translate_chars_ActiveBatch: 1000000

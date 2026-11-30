@@ -1,0 +1,39 @@
+# Every declared child of AWS HealthOmics. Ready2Run pricing exists only in
+# US East (N. Virginia), so that child is priced there.
+name: axi-e2e W10 Omics children
+currency: USD
+locale: en_US
+services:
+  - code: omicsWorkflows
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Resource Type: omics.c.large
+      Total_tasks_per_run: 10
+      Estimated_run_time_per_task:
+        value: 1
+        unit: hours
+      Run_storage_per_run: "1200"
+      Total_runs_per_month: 1
+  - code: omicsReady2RunWorkflows
+    region: us-east-1
+    set:
+      columnFormIPM:
+        Ready2Run Workflow Name: AlphaFold for up to 600 residues
+      Total_runs_per_month: 1
+  - code: omicsStorage
+    region: us-east-1
+    set:
+      How_many_gigabases_per_sample: 30
+      How_many_existing_samples: 10
+      How_many_existing_samples_are_accessed_every_month: 5
+      How_many_new_samples_every_month: 2
+  - code: omicsAnalytics
+    region: us-east-1
+    set:
+      Data_for_variant_store:
+        value: 100
+        unit: gb
+      Data_for_annotation_store:
+        value: 100
+        unit: gb

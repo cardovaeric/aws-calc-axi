@@ -1,0 +1,193 @@
+{
+  "estimate": "axi-e2e W10 SageMaker parent all children",
+  "specHash": "b9dd64a96a61da8a",
+  "payloadHash": "b1d78bdf53874bf2",
+  "url": "https://calculator.aws/#/estimate?id=2704915c78527c92290b8d434b9db96206808483",
+  "savedKey": "2704915c78527c92290b8d434b9db96206808483",
+  "publishedAt": "2026-11-30T04:05:07.112Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 702.16,
+    "upfront": 1,
+    "total12m": 8426.92,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonSageMaker",
+        "template": "amazonSageMakerClassesGroup",
+        "region": "us-east-2",
+        "monthly": 702.16,
+        "upfront": 1,
+        "summary": "Number of data scientist(s) (1), Number of Studio Notebook instances per data scientist (1), Studio Notebook hour(s) per day (4), Studio Notebook day(s) per month (20), Instance name (ml.t3.medium) Number of data scientist(s)/ ML engineer(s) (1), Number of Code editor private spaces per data scientist/ ML engineer (1), Number of Code Editor IDE usage hours per day (4), Code Editor day(s) per month (20), Instance name (ml.t3.medium) Number of data scientist(s) (1), Number of RStudio Session instances per data scientist (1), RStudio Session hour(s) per day (4), RStudio Session day(s) per month (20), Instance name (ml.t3.medium), Instance name (ml.c5.4xlarge) Number of data scientist(s) (1), Number of On-Demand Notebook instances per data scientist (1), On-Demand Notebook hour(s) per day (4), On-Demand Notebook day(s) per month (20), Instance name (ml.t3.medium), Storage (General Purpose SSD (gp2)) Number of processing jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Instance name (ml.m5.4xlarge), Instance name (ml.m5.4xlarge), Storage (General Purpose SSD (gp2)) Data storage size (100 GB), Average record size (1 KB), Average record size (1 KB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month) Number of training jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of models deployed (1), Number of models per endpoint (1), Number of instances per endpoint (1), Endpoint hour(s) per day (4), Endpoint day(s) per month (20), Instance name (ml.m5.large), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of models deployed (1), Number of models per endpoint (1), Number of instances per endpoint (1), Endpoint hour(s) per day (4), Endpoint day(s) per month (20), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of Batch Transform jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large) Number of registered devices (1), Number of managed models (1) Requests units (millions), Requests units (millions) Number of Autopilot Jobs per month (1), Number of training hours per Autopilot job (1) Small tracking servers (1 per month), Days of operation (30 per month), MLflow Tracking Server Storage (100 GB)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonSageMaker",
+        "monthly": 702.16,
+        "upfront": 1
+      },
+      {
+        "serviceCode": "sageMakerStudioNotebooks",
+        "monthly": 4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerCodeEditor",
+        "monthly": 4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerRStudioOnSageMaker",
+        "monthly": 599.68,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerOnDemandNotebookInstances",
+        "monthly": 4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerProcessing",
+        "monthly": 0.12,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerDataWrangler",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerFeatureStore",
+        "monthly": 45,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerTraining",
+        "monthly": 0.12,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerRealTimeInference",
+        "monthly": 9.2,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerAsynchronousInference",
+        "monthly": 9.2,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerBatchTransform",
+        "monthly": 0.12,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonSageMakerEdgeManager",
+        "monthly": 10,
+        "upfront": 1
+      },
+      {
+        "serviceCode": "sageMakerServerlessInference",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerAutopilot",
+        "monthly": 6.72,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "sageMakerMLflow",
+        "monthly": 10,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 702.16,
+      "upfront": 1
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=2704915c78527c92290b8d434b9db96206808483",
+    "title": "axi-e2e W10 SageMaker parent all children",
+    "monthly": "702.16 USD",
+    "upfront": "1.00 USD",
+    "annual": "8,426.92 USD",
+    "monthlyValue": 702.16,
+    "upfrontValue": 1,
+    "annualValue": 8426.92,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "Amazon SageMaker",
+        "upfront": "1.00 USD",
+        "monthly": "702.16 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of data scientist(s) (1), Number of Studio Notebook instances per data scientist (1), Studio Notebook hour(s) per day (4), Studio Notebook day(s) per month (20), Instance name (ml.t3.medium) Number of data scientist(s)/ ML engineer(s) (1), Number of Code editor private spaces per data scientist/ ML engineer (1), Number of Code Editor IDE usage hours per day (4), Code Editor day(s) per month (20), Instance name (ml.t3.medium) Number of data scientist(s) (1), Number of RStudio Session instances per data scientist (1), RStudio Session hour(s) per day (4), RStudio Session day(s) per month (20), Instance name (ml.t3.medium), Instance name (ml.c5.4xlarge) Number of data scientist(s) (1), Number of On-Demand Notebook instances per data scientist (1), On-Demand Notebook hour(s) per day (4), On-Demand Notebook day(s) per month (20), Instance name (ml.t3.medium), Storage (General Purpose SSD (gp2)) Number of processing jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Instance name (ml.m5.4xlarge), Instance name (ml.m5.4xlarge), Storage (General Purpose SSD (gp2)) Data storage size (100 GB), Average record size (1 KB), Average record size (1 KB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month) Number of training jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of models deployed (1), Number of models per endpoint (1), Number of instances per endpoint (1), Endpoint hour(s) per day (4), Endpoint day(s) per month (20), Instance name (ml.m5.large), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of models deployed (1), Number of models per endpoint (1), Number of instances per endpoint (1), Endpoint hour(s) per day (4), Endpoint day(s) per month (20), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of Batch Transform jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large) Number of registered devices (1), Number of managed models (1) Requests units (millions), Requests units (millions) Number of Autopilot Jobs per month (1), Number of training hours per Autopilot job (1) Small tracking servers (1 per month), Days of operation (30 per month), MLflow Tracking Server Storage (100 GB)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:05:10.718Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=2704915c78527c92290b8d434b9db96206808483",
+    "savedKey": "2704915c78527c92290b8d434b9db96206808483",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=2704915c78527c92290b8d434b9db96206808483",
+      "title": "axi-e2e W10 SageMaker parent all children",
+      "monthly": "702.16 USD",
+      "upfront": "1.00 USD",
+      "annual": "8,426.92 USD",
+      "monthlyValue": 702.16,
+      "upfrontValue": 1,
+      "annualValue": 8426.92,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "Amazon SageMaker",
+          "upfront": "1.00 USD",
+          "monthly": "702.16 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of data scientist(s) (1), Number of Studio Notebook instances per data scientist (1), Studio Notebook hour(s) per day (4), Studio Notebook day(s) per month (20), Instance name (ml.t3.medium) Number of data scientist(s)/ ML engineer(s) (1), Number of Code editor private spaces per data scientist/ ML engineer (1), Number of Code Editor IDE usage hours per day (4), Code Editor day(s) per month (20), Instance name (ml.t3.medium) Number of data scientist(s) (1), Number of RStudio Session instances per data scientist (1), RStudio Session hour(s) per day (4), RStudio Session day(s) per month (20), Instance name (ml.t3.medium), Instance name (ml.c5.4xlarge) Number of data scientist(s) (1), Number of On-Demand Notebook instances per data scientist (1), On-Demand Notebook hour(s) per day (4), On-Demand Notebook day(s) per month (20), Instance name (ml.t3.medium), Storage (General Purpose SSD (gp2)) Number of processing jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Instance name (ml.m5.4xlarge), Instance name (ml.m5.4xlarge), Storage (General Purpose SSD (gp2)) Data storage size (100 GB), Average record size (1 KB), Average record size (1 KB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month) Number of training jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of models deployed (1), Number of models per endpoint (1), Number of instances per endpoint (1), Endpoint hour(s) per day (4), Endpoint day(s) per month (20), Instance name (ml.m5.large), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of models deployed (1), Number of models per endpoint (1), Number of instances per endpoint (1), Endpoint hour(s) per day (4), Endpoint day(s) per month (20), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of Batch Transform jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large) Number of registered devices (1), Number of managed models (1) Requests units (millions), Requests units (millions) Number of Autopilot Jobs per month (1), Number of training hours per Autopilot job (1) Small tracking servers (1 per month), Days of operation (30 per month), MLflow Tracking Server Storage (100 GB)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:05:37.518Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W10 SageMaker parent all children",
+    "monthly": 702.16,
+    "upfront": 1,
+    "annual": 8426.92,
+    "services": [
+      {
+        "name": "Amazon SageMaker",
+        "monthly": 702.16,
+        "upfront": 1,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of data scientist(s) (1), Number of Studio Notebook instances per data scientist (1), Studio Notebook hour(s) per day (4), Studio Notebook day(s) per month (20), Instance name (ml.t3.medium) Number of data scientist(s)/ ML engineer(s) (1), Number of Code editor private spaces per data scientist/ ML engineer (1), Number of Code Editor IDE usage hours per day (4), Code Editor day(s) per month (20), Instance name (ml.t3.medium) Number of data scientist(s) (1), Number of RStudio Session instances per data scientist (1), RStudio Session hour(s) per day (4), RStudio Session day(s) per month (20), Instance name (ml.t3.medium), Instance name (ml.c5.4xlarge) Number of data scientist(s) (1), Number of On-Demand Notebook instances per data scientist (1), On-Demand Notebook hour(s) per day (4), On-Demand Notebook day(s) per month (20), Instance name (ml.t3.medium), Storage (General Purpose SSD (gp2)) Number of processing jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Instance name (ml.m5.4xlarge), Instance name (ml.m5.4xlarge), Storage (General Purpose SSD (gp2)) Data storage size (100 GB), Average record size (1 KB), Average record size (1 KB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month) Number of training jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of models deployed (1), Number of models per endpoint (1), Number of instances per endpoint (1), Endpoint hour(s) per day (4), Endpoint day(s) per month (20), Instance name (ml.m5.large), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of models deployed (1), Number of models per endpoint (1), Number of instances per endpoint (1), Endpoint hour(s) per day (4), Endpoint day(s) per month (20), Instance name (ml.m5.large), Storage (General Purpose SSD (gp2)) Number of Batch Transform jobs per month (1), Number of instances per job (1), Hour(s) per instance per job (1), Instance name (ml.m5.large) Number of registered devices (1), Number of managed models (1) Requests units (millions), Requests units (millions) Number of Autopilot Jobs per month (1), Number of training hours per Autopilot job (1) Small tracking servers (1 per month), Days of operation (30 per month), MLflow Tracking Server Storage (100 GB)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

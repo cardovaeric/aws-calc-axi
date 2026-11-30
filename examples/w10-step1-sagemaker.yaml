@@ -1,0 +1,125 @@
+# Every declared child of Amazon SageMaker. Each child uses its default
+# template, one offered instance name, and nonzero usage so the page proves a
+# real configuration rather than a zero row.
+name: axi-e2e W10 SageMaker children
+currency: USD
+locale: en_US
+services:
+  - code: sageMakerStudioNotebooks
+    region: us-east-2
+    set:
+      DataScientistsPerMonth: 1
+      NotebooksPerMonth: 1
+      NotebookHrsPerDay: 4
+      NotebookDaysPerMonth: 20
+      columnFormIPM:
+        Instance Name: ml.t3.medium
+  - code: sageMakerCodeEditor
+    region: us-east-2
+    set:
+      DataScientistsPerMonth: 1
+      codeeditorsPerMonth: 1
+      codeeditorHrsPerDay: 4
+      codeeditorDaysPerMonth: 20
+      columnFormIPM:
+        Instance Name: ml.t3.medium
+  - code: sageMakerRStudioOnSageMaker
+    region: us-east-2
+    set:
+      DataScientistsPerMonth_RSession: 1
+      numRSessionInstance: 1
+      RSessionHrsPerDay: 4
+      RSessionDaysPerMonth: 20
+      columnFormIPM_RSession:
+        Instance Name: ml.t3.medium
+      columnFormIPM_RServer:
+        Instance Name: ml.c5.4xlarge
+  - code: sageMakerOnDemandNotebookInstances
+    region: us-east-2
+    set:
+      DataScientistsPerMonth: 1
+      NotebooksPerMonth: 1
+      NotebookHrsPerDay: 4
+      NotebookDaysPerMonth: 20
+      columnFormIPM:
+        Instance Name: ml.t3.medium
+      columnFormIPM_1:
+        Instance Name: ml.eia1.large
+  - code: sageMakerProcessing
+    region: us-east-2
+    set:
+      processingJobsPerMonth: 1
+      instancesPerJob: 1
+      HrsPerInstancePerJob: 1
+      columnFormIPM:
+        Instance Name: ml.m5.large
+  - code: sageMakerDataWrangler
+    region: us-east-2
+    set:
+      columnFormIPM:
+        Instance Name: ml.m5.4xlarge
+      columnFormIPM_1:
+        Instance Name: ml.m5.4xlarge
+  - code: sageMakerFeatureStore
+    region: us-east-2
+    set:
+      SM_storageAmount:
+        value: 100
+        unit: gb
+  - code: sageMakerTraining
+    region: us-east-2
+    set:
+      trainingJobsPerMonth: 1
+      instancesPerJob: 1
+      HrsPerInstancePerJob: 1
+      columnFormIPM:
+        Instance Name: ml.m5.large
+  - code: sageMakerRealTimeInference
+    region: us-east-2
+    set:
+      modelsDeployed: 1
+      modelsPerEndPoint: 1
+      instancesPerEndPoint: 1
+      endpointHrsPerDay: 4
+      EndPointDaysPerMonth: 20
+      columnFormIPM:
+        Instance Name: ml.m5.large
+      columnFormIPM_3:
+        Instance Name: ml.eia1.large
+      columnFormIPM2:
+        Instance Name: ml.m5.large
+  - code: sageMakerAsynchronousInference
+    region: us-east-2
+    set:
+      modelsDeployed: 1
+      instancesPerEndPoint: 1
+      endpointHrsPerDay: 4
+      EndPointDaysPerMonth: 20
+      columnFormIPM:
+        Instance Name: ml.m5.large
+  - code: sageMakerBatchTransform
+    region: us-east-2
+    set:
+      batchtransformJobsPerMonth: 1
+      instancesPerJob: 1
+      HrsPerInstancePerJob: 1
+      columnFormIPM:
+        Instance Name: ml.m5.large
+  - code: amazonSageMakerEdgeManager
+    region: us-east-2
+  - code: sageMakerServerlessInference
+    region: us-east-2
+  - code: sageMakerAutopilot
+    region: us-east-2
+    set:
+      Number_of_Autopilot_Jobs_per_month: 1
+      Number_of_training_hours_per_autopilot_job: 1
+  - code: sageMakerMLflow
+    region: us-east-2
+    set:
+      smallTrackingServers:
+        value: 1
+        unit: perMonth
+      mlflowStorageGB:
+        value: 100
+        unit: gb

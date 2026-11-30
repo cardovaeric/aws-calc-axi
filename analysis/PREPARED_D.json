@@ -6,10 +6,10 @@
  "branch": "cardovaeric/prep-d",
  "howToReproduce": "node bin/aws-calc-axi.js cost examples/prep-d-0N.yaml --full, then publish that fixture and recompute it in the live editor. No receipt exists yet; the daily publish budget (25) is exhausted for today.",
  "publishNote": "Nothing here is published and no receipt is written. Every number is the repo's own native engine (buildEstimate/evaluateService) over the cached live data plane, computed offline from the fixture files in this manifest.",
- "regionPolicy": "us-east-2 first, then us-east-1, then us-west-2, taking the first region where the service is offered by the calculator catalog AND the configuration prices above zero. 41 of 49 rows price in us-east-2. The other eight are not offered in us-east-2 at all.",
+ "regionPolicy": "us-east-2 first, then us-east-1, then us-west-2, taking the first region where the service is offered by the calculator catalog AND the configuration prices above zero. 40 of 49 rows price in us-east-2. The other nine are not offered in us-east-2 at all.",
  "regionCounts": {
-  "us-east-2": 41,
-  "us-east-1": 7,
+  "us-east-2": 40,
+  "us-east-1": 8,
   "us-west-2": 1
  },
  "counts": {
@@ -38,7 +38,7 @@
   "Every estimate name starts with axi-e2e.",
   "A bundle renders as one estimate: diff the per-service rows, not only the banner.",
   "If one row of a bundle mismatches, publish the other services of that bundle as a smaller fixture rather than re-publishing a known-bad row.",
-  "Eight rows are outside us-east-2 because the calculator does not offer those services there. Do not move them back to us-east-2 to \"keep the bundle simple\": a published us-east-2 row for an unoffered service is not a valid estimate.",
+  "Nine rows are outside us-east-2 because the calculator does not offer those services there. Do not move them back to us-east-2 to \"keep the bundle simple\": a published us-east-2 row for an unoffered service is not a valid estimate.",
   "Four inputs are entered in MILLIONS (awsWebApplicationFirewall requests, awsCloudTrail management events, awsLakeFormation storage and requests, amazonApiGateway HTTP and REST requests). The native summaries and the live page should show the same entered amount, not the multiplied value.",
   "Two rows bill 0 for one meter because the us-east-2 price map does not carry it, which is live's own behaviour (analysis/W25_HASHED_METERS.md section 6): amazonPinpoint \"Email Messages\" and amazonPersonalize \"Batch Content Generation per Batch Recommendations\". Everything else on those two rows is nonzero."
  ],
@@ -47,7 +47,7 @@
    "fixture": "examples/prep-d-01.yaml",
    "estimate": "axi-e2e prep D 01 plainest single-input services",
    "rank": 1,
-   "note": "Rank 1. Smallest component counts and one plain input family per service: fileSize storage, counts, or one dropdown. Five of the ten price from live defaults plus a single fileSize or count. awsFaultINjectorSimulator and awsKeyManagementService price from the live defaults alone. awsWebApplicationFirewall inputs are in MILLIONS per the live option labels (100 million requests); awsCodeArtifact requests are in thousands.",
+   "note": "Rank 1. Smallest component counts and one plain input family per service: fileSize storage, counts, or one dropdown. Five of the ten price from live defaults plus a single fileSize or count. awsFaultINjectorSimulator and awsKeyManagementService price from the live defaults alone. amazonQBusiness (us-east-1) is not offered in us-east-2 by the calculator catalog. awsWebApplicationFirewall inputs are in MILLIONS per the live option labels (100 million requests); awsCodeArtifact requests are in thousands.",
    "serviceCount": 10,
    "monthly": 574.5,
    "upfront": 0,
@@ -781,9 +781,9 @@
   },
   {
    "id": "D-2",
-   "service": "amazonElasticTranscoder, amazonHealthImaging, amazonLookoutForEquipment, awsDataPipeline, awsDeepRacer, awsIoTThingsGraph, awsWickr, amazonBraket",
+   "service": "amazonElasticTranscoder, amazonHealthImaging, amazonLookoutForEquipment, awsDataPipeline, awsDeepRacer, awsIoTThingsGraph, awsWickr, amazonQBusiness, amazonBraket",
    "defect": "region availability, not an engine defect",
-   "detail": "These eight services are absent from the calculator catalog for us-east-2 (aws-calc-axi services --region us-east-2 returns 0 matches, --region us-east-1 returns each of them). Their price mappings also carry no us-east-2 bucket at all (prices.meters() is undefined there for ets, medicalimaging, lookoutequipment, datapipeline, deepracer, iotthingsgraph and wickr). The fixtures therefore use us-east-1, which is the first region that offers them. amazonBraket is offered in us-east-1 and us-west-2; in us-east-1 the IonQ and QuEra cards are visible and their required reservation inputs must be filled, so the plain SV1-only configuration prices in us-west-2.",
+   "detail": "These nine services are absent from the calculator catalog for us-east-2: `aws-calc-axi services --region us-east-2` returns 0 matches for each of them and `--region us-east-1` returns each of them. Seven also have no us-east-2 price bucket at all (prices.meters() is undefined for ets, medicalimaging, lookoutequipment, datapipeline, deepracer, iotthingsgraph and wickr). amazonQBusiness is the exception: its q map has 13 us-east-2 meters, but the two index meters are absent from that map and the service is still not offered in the region. The fixtures therefore use us-east-1, the first region that offers them. amazonBraket is offered in us-east-1 and us-west-2; in us-east-1 the IonQ and QuEra cards are visible and their required reservation inputs must be filled, so the plain SV1-only configuration prices in us-west-2.",
    "meters": {
     "amazonElasticTranscoder": "ets: Standard Definition per minutes / High Definition per minutes / Audio per minutes (absent in us-east-2, present us-east-1)",
     "amazonHealthImaging": "medicalimaging: Storage Frequent Access per GB-month / Storage Archive Instant Access per GB-month (absent in us-east-2, present us-east-1)",
@@ -792,7 +792,8 @@
     "awsDeepRacer": "deepracer: RL Service Jobs - Standard / Storage Service - TimedStorage (no us-east-2 bucket, present us-east-1)",
     "awsIoTThingsGraph": "iotthingsgraph: Steps Executed / Deployments (absent in us-east-2, present us-east-1)",
     "awsWickr": "wickr: no us-east-2 bucket at all; the us-east-1 map carries 8 meters",
-    "amazonBraket": "braket: SV1 Simulator Task per minutes (absent in us-east-2, present us-east-1 and us-west-2)"
+    "amazonBraket": "braket: SV1 Simulator Task per minutes (absent in us-east-2, present us-east-1 and us-west-2)",
+    "amazonQBusiness": "q: Amazon Q Index-Enterprise Enterprise Index / Amazon Q Index Index (absent in us-east-2, present us-east-1)"
    }
   },
   {

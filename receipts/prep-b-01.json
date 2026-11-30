@@ -2,10 +2,10 @@
   "estimate": "axi-e2e Prep B 01",
   "specHash": "84a431efff44d4f2",
   "payloadHash": "f1d5e07307e04add",
-  "url": "https://calculator.aws/#/estimate?id=ce50ba2af0cc7c42ed005aacd42891e940ca6755",
-  "savedKey": "ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+  "url": "https://calculator.aws/#/estimate?id=46aad0f5f004f8bd825416adeda096cf146cd42d",
+  "savedKey": "46aad0f5f004f8bd825416adeda096cf146cd42d",
   "origin": "published",
-  "publishedAt": "2026-11-30T07:57:51.817Z",
+  "publishedAt": "2026-11-30T08:18:51.891Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 765.79,
@@ -154,7 +154,7 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+    "url": "https://calculator.aws/#/estimate?id=46aad0f5f004f8bd825416adeda096cf146cd42d",
     "title": "axi-e2e Prep B 01",
     "monthly": "765.79 USD",
     "upfront": "0.00 USD",
@@ -166,7 +166,7 @@
     "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
     "stateTotalMonthly": null,
-    "loadedEstimateId": "ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+    "loadedEstimateId": "46aad0f5f004f8bd825416adeda096cf146cd42d",
     "services": [
       {
         "name": "AppSync GraphQL API Requests",
@@ -261,14 +261,14 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T07:57:54.112Z"
+    "capturedAt": "2026-11-30T08:18:53.904Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=ce50ba2af0cc7c42ed005aacd42891e940ca6755",
-    "savedKey": "ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+    "url": "https://calculator.aws/#/estimate?id=46aad0f5f004f8bd825416adeda096cf146cd42d",
+    "savedKey": "46aad0f5f004f8bd825416adeda096cf146cd42d",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+      "url": "https://calculator.aws/#/estimate?id=46aad0f5f004f8bd825416adeda096cf146cd42d",
       "title": "axi-e2e Prep B 01",
       "monthly": "765.79 USD",
       "upfront": "0.00 USD",
@@ -280,7 +280,7 @@
       "banner": null,
       "readOnlyNotice": false,
       "stateTotalMonthly": 765.79,
-      "loadedEstimateId": "ce50ba2af0cc7c42ed005aacd42891e940ca6755",
+      "loadedEstimateId": "46aad0f5f004f8bd825416adeda096cf146cd42d",
       "services": [
         {
           "name": "AppSync GraphQL API Requests",
@@ -375,7 +375,7 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T07:57:55.548Z"
+      "capturedAt": "2026-11-30T08:18:55.267Z"
     },
     "mismatches": [],
     "verdict": "pass",

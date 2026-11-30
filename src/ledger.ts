@@ -109,8 +109,9 @@ export const LEDGER: LedgerEntry[] = [
     receiptPath: "receipts/p1-cloudwatch.json",
     expectedMonthlyCents: 1652,
     path: "native",
-    oracle: "probe",
-    notes: "region-less pricing meters merged from the pricing file's Any bucket",
+    oracle: "editor",
+    notes:
+      "region-less pricing meters merged from the pricing file's Any bucket; re-minted on its own published link (the probe-era link's stored payload no longer builds)",
   },
   {
     id: "sns-standard-topics-use2",
@@ -149,8 +150,9 @@ export const LEDGER: LedgerEntry[] = [
     receiptPath: "receipts/p3-xray.json",
     expectedMonthlyCents: 5000,
     path: "native",
-    oracle: "probe",
-    notes: "P3 fixture promoted to a render receipt; single flat per-request rate",
+    oracle: "editor",
+    notes:
+      "P3 fixture promoted to a render receipt; single flat per-request rate; re-minted on its own published link (the probe-era link's stored payload no longer builds)",
   },
   {
     id: "cloudformation-extensions-use2",

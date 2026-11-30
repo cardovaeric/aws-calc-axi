@@ -1,10 +1,12 @@
 {
   "estimate": "axi-e2e CloudWatch",
   "specHash": "2a0a1a350e72db57",
-  "url": "https://calculator.aws/#/estimate?id=bb5773335aa17b384ef7805a9c9a09c2ca8ade39",
-  "savedKey": "bb5773335aa17b384ef7805a9c9a09c2ca8ade39",
-  "publishedAt": "2026-11-23T15:49:51.935Z",
-  "expires": "2027-11-23",
+  "payloadHash": "2c17981027026388",
+  "url": "https://calculator.aws/#/estimate?id=df52058c165aa25de342f0fe1b31d6b97acd7d72",
+  "savedKey": "df52058c165aa25de342f0fe1b31d6b97acd7d72",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:17:53.807Z",
+  "expires": "2027-11-30",
   "native": {
     "monthly": 16.52,
     "upfront": 0,
@@ -35,7 +37,7 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=bb5773335aa17b384ef7805a9c9a09c2ca8ade39",
+    "url": "https://calculator.aws/#/estimate?id=df52058c165aa25de342f0fe1b31d6b97acd7d72",
     "title": "axi-e2e CloudWatch",
     "monthly": "16.52 USD",
     "upfront": "0.00 USD",
@@ -43,9 +45,11 @@
     "monthlyValue": 16.52,
     "upfrontValue": 0,
     "annualValue": 198.24,
-    "estimateDate": "Estimate date: November 23, 2026",
-    "banner": "last updated on November 23, 2026",
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "df52058c165aa25de342f0fe1b31d6b97acd7d72",
     "services": [
       {
         "name": "Amazon CloudWatch",
@@ -59,13 +63,14 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-23T15:56:18.806Z"
+    "capturedAt": "2026-11-30T08:17:56.490Z"
   },
   "oracle": {
-    "url": "https://calculator.aws/#/estimate?id=00322873c2f78346ee809cec534b51ed582b9e5b",
-    "savedKey": "00322873c2f78346ee809cec534b51ed582b9e5b",
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=df52058c165aa25de342f0fe1b31d6b97acd7d72",
+    "savedKey": "df52058c165aa25de342f0fe1b31d6b97acd7d72",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=00322873c2f78346ee809cec534b51ed582b9e5b",
+      "url": "https://calculator.aws/#/estimate?id=df52058c165aa25de342f0fe1b31d6b97acd7d72",
       "title": "axi-e2e CloudWatch",
       "monthly": "16.52 USD",
       "upfront": "0.00 USD",
@@ -73,9 +78,11 @@
       "monthlyValue": 16.52,
       "upfrontValue": 0,
       "annualValue": 198.24,
-      "estimateDate": "Estimate date: November 23, 2026",
-      "banner": "last updated on November 23, 2026",
-      "readOnlyNotice": true,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 16.52,
+      "loadedEstimateId": "df52058c165aa25de342f0fe1b31d6b97acd7d72",
       "services": [
         {
           "name": "Amazon CloudWatch",
@@ -84,15 +91,21 @@
           "description": "-",
           "region": "US East (Ohio)",
           "configSummary": "Number of Metrics (includes detailed and custom metrics) (10), Number of other API requests (1000000), Standard Logs: Data Ingested (5 GB), Number of Dashboards (3), Number of Standard Resolution Alarm Metrics (10), Number of mobile OTEL events and spans or spans per visit (70), Mobile sampling rate (1)",
-          "status": null
+          "status": "-"
         }
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-23T15:56:21.162Z"
+      "capturedAt": "2026-11-30T08:17:58.556Z"
     },
     "mismatches": [],
-    "verdict": "pass"
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 16.52,
+      "serviceRowsMonthly": 16.52,
+      "stateTotalMonthly": 16.52,
+      "bannerMatchesServiceRows": true
+    }
   },
   "expectation": {
     "title": "axi-e2e CloudWatch",
@@ -107,7 +120,8 @@
         "configSummary": "Number of Metrics (includes detailed and custom metrics) (10), Number of other API requests (1000000), Standard Logs: Data Ingested (5 GB), Number of Dashboards (3), Number of Standard Resolution Alarm Metrics (10), Number of mobile OTEL events and spans or spans per visit (70), Mobile sampling rate (1)"
       }
     ],
-    "groups": []
+    "groups": [],
+    "groupRows": []
   },
   "mismatches": [],
   "verdict": "pass"

@@ -104,10 +104,10 @@ test("the checked-in queue is exactly what the checked-in matrix renders", async
   );
 });
 
-test("a stale isActive=false catalog entry is named and kept out of the queue", async () => {
+test("an unproved stale isActive=false catalog entry is named and kept out of the queue", async () => {
   const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
   const matrix = new Map(rows.map((entry) => [entry.service_code, entry]));
-  for (const code of ["amazonS3", "amazonElasticIP", "codeGuruReviewer"]) {
+  for (const code of ["amazonElasticIP", "codeGuruReviewer"]) {
     const entry = matrix.get(code);
     assert.ok(entry, `${code} is in the matrix`);
     assert.match(
@@ -118,6 +118,24 @@ test("a stale isActive=false catalog entry is named and kept out of the queue", 
     assert.ok(noLivePage(entry), `${code} is a no-live-page row`);
     assert.ok(!unprovedRows(rows).includes(entry), `${code} is not in the receipt queue`);
   }
+});
+
+test("a stale row proved as a zero keeps its ledger receipt and says what it proves", async () => {
+  const rows = rowsFromCsv(await readFile(join(ROOT, MATRIX), "utf8"));
+  const entry = rows.find((row) => row.service_code === "amazonS3");
+  assert.ok(entry, "amazonS3 is in the matrix");
+  assert.equal(entry.ledger_receipt, "yes", "the zero receipt is ledger evidence");
+  assert.equal(
+    noLivePage(entry),
+    false,
+    "a proved row is not a no-live-page row, so isProved() is what keeps it out of the queue"
+  );
+  assert.match(
+    entry.next_action,
+    /the receipt proves live's 0\.00 for a stale definition \(isActive=false: .+\); it does not prove the duplicate live replaced is supported/,
+    "the pass carries its own context and cannot read as support for the duplicate"
+  );
+  assert.ok(!unprovedRows(rows).includes(entry), "amazonS3 is not in the receipt queue");
 });
 
 test("the queue lists only clean rows with no proof, and flags simulation-only rows apart", async () => {

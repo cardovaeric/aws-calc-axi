@@ -1,0 +1,24 @@
+# codeGuruReviewer is the "Amazon CodeGuru Reviewer Test" definition.
+#
+# Its six required inputs exist, but its single price line asks for the meter
+# "CodeGuru per 100LinesOfCode", which the live codeguru map does not carry
+# (it carries "CodeGuru per hours" and the MachineLearning build-model
+# meters). Live hides the only card, so the service prices 0.00 with no saved
+# component and the page renders 0.00. The estimate proves that zero: we do
+# not invent a charge for a test definition live replaced with
+# amazonCodeGuru. Published on its own because the definition has no
+# serviceName, so two such rows both render as "template_0" and the page
+# keeps only one of them (analysis/FINDINGS.md section 25).
+name: axi-e2e stale zero codeguru reviewer
+currency: USD
+locale: en_US
+services:
+  - code: codeGuruReviewer
+    region: us-east-2
+    set:
+      NoOfDev: 10
+      NoOfPR: 10
+      NoOfFiles: 10
+      NoOfLines: 100
+      NoOfRevisions: 2
+      NoOfLinesInRev: 20

@@ -110,6 +110,13 @@ export async function prepareEc2Price(
         ? dropdownDefault(tenancyComponent, options.overrides[tenancyComponent.id])
         : "shared";
 
+  const tenancy = ec2Tenancy(tenancyId);
+  // The dedicated-host tenancy hides the operating-system dropdown and prices
+  // the host from dedicatedhost-calc, so it never reads the OS selector.
+  if (tenancy === "Host") {
+    return prepareHostTenancy({ inputs, fetcher, options, currency });
+  }
+
   const osRef = refers.find((entry) => entry["variableId"] === "selectedOS");
   const osComponent = osRef
     ? inputs.find((component) => component.id === String(osRef["variableId"]))
@@ -123,10 +130,6 @@ export async function prepareEc2Price(
   }
   const osId = dropdownDefault(osComponent, options.overrides[osComponent.id]);
   const os = ec2OperatingSystem(osId);
-  const tenancy = ec2Tenancy(tenancyId);
-  if (tenancy === "Host") {
-    return prepareHostTenancy({ inputs, fetcher, options, currency });
-  }
 
   const strategy = await resolveStrategy(inputs, options, tenancy);
   const plan = planOf(strategy);

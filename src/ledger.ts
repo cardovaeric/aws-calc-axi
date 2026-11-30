@@ -997,6 +997,144 @@ export const LEDGER: LedgerEntry[] = [
       "W23 selector child proof, examples/w23-amazonBedrock-children-2.yaml; carries the three children that do not fit beside the first ten, and Stability AI and TwelveLabs price 0.00 because their pages carry no metered request row at these inputs",
   },
   {
+    id: "prep-a-03-slice-a-use2-use1",
+    service:
+      "amazonManagedGrafana + awsB2BDataInterchange + amazonAugmentedAi + amazonQuantumLedgerDatabaseQldb + amazonSecurityLake + amazonVerifiedPermissions + awsBillingConductor + amazonAppFlow + amazonSimpleWorkflowService + awsIoTEvents",
+    template: "one live default template per service",
+    region: "us-east-2 (Billing Conductor in us-east-1)",
+    fixture:
+      "Grafana at live defaults, 20 B2B partnerships with 20 translations and 20 mappings, 20 reviewed images/pages/objects, 20M QLDB reads and writes with 20 GB journal and indexed storage, 20 GB CloudTrail and other-log ingest in Security Lake, 20M single and authorised Verified Permissions requests with 20K policy requests, 10 Billing Conductor accounts, 10 AppFlow flows per day at 10 KB, 20 SWF executions with 20 tasks and 20-day lifetime and retention, and 20 IoT Events devices, messages, and models",
+    specPath: "examples/prep-a-03.yaml",
+    receiptPath: "receipts/prep-a-03.json",
+    expectedMonthlyCents: 339946,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "P3 slice A bundle, examples/prep-a-03.yaml; the ten rows price 9.00 Grafana, 160.20 B2B Data Interchange, 2.80 A2I, 22.32 QLDB, 21.40 Security Lake, 3,100.80 Verified Permissions, 82.50 Billing Conductor, 0.30 AppFlow, 0.02 SWF, and 0.12 IoT Events monthly",
+  },
+  {
+    id: "prep-b-05-slice-b-use2-use1",
+    service:
+      "agentCoreObservability + agentCoreIdentity + agentCoreGateway + agentCoreRuntime + agentCoreBrowserTools + agentCoreCodeInterpreter + agentCoreMemory + stabilityAi + novaCanvas + amazonAuroraBackup",
+    template: "one live default template per service",
+    region: "us-east-2 (Stability AI and Nova Canvas in us-east-1)",
+    fixture:
+      "AgentCore at 1,000 sessions a month per capability (1M for Memory) with 10 GB of vended logs and spans, 5 tool calls and 100 tokens per tool and per user, 10 tools and 5 search requests per session, 60-second sessions at 1 vCPU and 2 GB with 10% IO wait, Stability AI at 100 requests per batch every 30, 100 Nova Canvas image edits, and 100 GB of Aurora storage with 1-day hourly, 7-day daily, 4-week weekly, and 1-month monthly retention",
+    specPath: "examples/prep-b-05.yaml",
+    receiptPath: "receipts/prep-b-05.json",
+    expectedMonthlyCents: 26717,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "P3 slice B bundle, examples/prep-b-05.yaml; the ten rows price 8.50 Observability, 6.00 Identity, 0.18 Gateway, 1.66 Runtime, 0.05 Browser Tools, 0.03 Code Interpreter, 0.00 Memory, 240.00 Stability AI, 4.00 Nova Canvas, and 6.75 Aurora backup monthly",
+  },
+  {
+    id: "prep-c-05-iot-messaging-use1-use2",
+    service: "awsIoTCoreHttp + awsIoTCoreMqtt + sftp + appSyncEventApi + fifoTopics",
+    template: "template_0 + iotAllPricing + awsTransferForSFTP + appSyncEventAPI_calcs + sns_t2",
+    region: "us-east-1 (IoT Core) and us-east-2 (SFTP, AppSync Events, FIFO SNS)",
+    fixture:
+      "100 IoT devices, 1,000 messages, 100 shadow and registry operations, and 10 rules on both IoT Core protocols, one SFTP server with 100 GB up and down plus 10 GB decrypt and 100 connector calls, 1,000 connected AppSync clients with 1,000 backend and 100 client messages a day, and 10M FIFO SNS requests",
+    specPath: "examples/prep-c-05-iot-messaging.yaml",
+    receiptPath: "receipts/prep-c-05-iot-messaging.json",
+    expectedMonthlyCents: 25222,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "P3 slice C bundle, examples/prep-c-05-iot-messaging.yaml; the five rows price 0.11 IoT Core HTTP, 0.46 IoT Core MQTT, 232.10 Transfer for SFTP, 9.44 AppSync Events, and 10.11 FIFO SNS monthly",
+  },
+  {
+    id: "prep-c-19-bedrock-anthropic-use2",
+    service: "anthropic",
+    template: "anthropic",
+    region: "us-east-2",
+    fixture:
+      "Anthropic model page at 10 requests per minute, 8 hours per day, 1,000 input and 500 output tokens per request",
+    specPath: "examples/prep-c-19-bedrock-anthropic.yaml",
+    receiptPath: "receipts/prep-c-19-bedrock-anthropic.json",
+    expectedMonthlyCents: 50400,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "P3 slice C solo estimate, examples/prep-c-19-bedrock-anthropic.yaml; two variant-mapping substitutions resolve the Anthropic input and output meters",
+  },
+  {
+    id: "prep-c-24-workload1-use2",
+    service: "workload1",
+    template: "abc",
+    region: "us-east-2",
+    fixture:
+      "Workload 1 model page at 10 requests per minute, 8 hours per day, 1,000 input and 500 output tokens per request",
+    specPath: "examples/prep-c-24-workload1.yaml",
+    receiptPath: "receipts/prep-c-24-workload1.json",
+    expectedMonthlyCents: 118800,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "P3 slice C solo estimate, examples/prep-c-24-workload1.yaml; three variant-mapping substitutions resolve the lite input and output meters",
+  },
+  {
+    id: "w23-amazonChime-children-use1",
+    service: "chimeCostAnalysis + chimeBusinessCallingAnalysis",
+    template: "Template1 + Template3",
+    region: "us-east-1",
+    fixture:
+      "100 Chime users spread over the licence-day bands with 1,000 toll-free and 1,000 toll audio minutes, plus 10 business-calling phone numbers with 1,000 inbound and outbound minutes and 1,000 US texts",
+    specPath: "examples/w23-amazonChime-children.yaml",
+    receiptPath: "receipts/w23-amazonChime-children.json",
+    expectedMonthlyCents: 91615,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof, examples/w23-amazonChime-children.yaml; the two children price 884.13 and 32.02 monthly as their own rows. The service is deprecated (the live page says so above the estimate) and its parent template has no display name, which is why the parent fixture examples/prep-c-13-amazon-chime-selector.yaml cannot be receipted: live labels that row amazonChimeClassesGroup",
+  },
+  {
+    id: "w23-amazonRekognition-children-use2-use1",
+    service:
+      "rekognitionImage + rekognitionVideo + rekognitionStreamingVideoEvents + rekognitionCustomLabels + rekognitionFaceLiveness",
+    template: "amazonRekognitionCustom + amazonRekognitionVideo + amazonFaceLiveness",
+    region: "us-east-2 (streaming video events in us-east-1)",
+    fixture:
+      "1,000 calls on each image API with 1,000 stored faces, 100 minutes on each video API, streaming video events at live defaults, and custom labels and face liveness at live defaults",
+    specPath: "examples/w23-amazonRekognition-children.yaml",
+    receiptPath: "receipts/w23-amazonRekognition-children.json",
+    expectedMonthlyCents: 81883,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof, examples/w23-amazonRekognition-children.yaml; the five children price 12.01 image, 80.00 video, 12.82 streaming events, 714.00 custom labels, and 0.00 face liveness monthly",
+  },
+  {
+    id: "w23-awsElasticDisasterRecovery-children-use2",
+    service: "awsDrsRecoveryReplication + awsDrsDrill",
+    template: "template1 + template2",
+    region: "us-east-2",
+    fixture:
+      "10 replicated on-premises servers with 20 disks, 5% daily change, 100 GB per server, gp3 at 50% higher performance and 7 days of retention, plus a drill at live defaults",
+    specPath: "examples/w23-awsElasticDisasterRecovery-children.yaml",
+    receiptPath: "receipts/w23-awsElasticDisasterRecovery-children.json",
+    expectedMonthlyCents: 21965,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof, examples/w23-awsElasticDisasterRecovery-children.yaml; the two children price 217.65 replication and 2.00 drill monthly",
+  },
+  {
+    id: "w23-awsStepFunctions-children-use2",
+    service: "stepFunctionStandard + stepFunctionExpress",
+    template: "template_0",
+    region: "us-east-2",
+    fixture:
+      "1,000 Standard executions with 100 state transitions, and 1M Express workflow requests at 500 ms with a 64 MB definition",
+    specPath: "examples/w23-awsStepFunctions-children.yaml",
+    receiptPath: "receipts/w23-awsStepFunctions-children.json",
+    expectedMonthlyCents: 392,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "W23 selector child proof, examples/w23-awsStepFunctions-children.yaml; the two children price 2.40 Standard and 1.52 Express monthly",
+  },
+  {
     id: "w23-amazonPolly-children-use1-use2",
     service:
       "neuralTextToSpeech + standardTextToSpeechTts + longFormTextToSpeech + generativeTextToSpeech",

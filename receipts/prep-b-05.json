@@ -1,0 +1,461 @@
+{
+  "estimate": "axi-e2e Prep B 05",
+  "specHash": "ff6748be2361a5b6",
+  "payloadHash": "15d781aac78e2b9b",
+  "url": "https://calculator.aws/#/estimate?id=85464b408655320ed75913b72a2ea06ca4f6371b",
+  "savedKey": "85464b408655320ed75913b72a2ea06ca4f6371b",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:05:15.711Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 267.17,
+    "upfront": 0,
+    "total12m": 3206.04,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "agentCoreObservability",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 8.5,
+        "upfront": 0,
+        "summary": "Observability vended logs ingested (GB/month) (10 GB per month), Observability spans ingested (GB/month) (10 GB per month)"
+      },
+      {
+        "code": "agentCoreIdentity",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 6,
+        "upfront": 0,
+        "summary": "Number of agent sessions per month (1000), Average number of tool invocations per session (5), Average tokens requested per Tool use (100), Average tokens per user (100)"
+      },
+      {
+        "code": "agentCoreGateway",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.18,
+        "upfront": 0,
+        "summary": "Number of agent sessions per month (1000), Total Number of tools defined (10), Average number of Search API requests invoked per session (5), Average number of tool invocations per session (10)"
+      },
+      {
+        "code": "agentCoreRuntime",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 1.66,
+        "upfront": 0,
+        "summary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), Average vCPU excluding I/O wait time (1), Average Session Memory (in GB) (2)"
+      },
+      {
+        "code": "agentCoreBrowserTools",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.05,
+        "upfront": 0,
+        "summary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Browser Session (1), Memory per Browser Session (GB) (2)"
+      },
+      {
+        "code": "agentCoreCodeInterpreter",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.03,
+        "upfront": 0,
+        "summary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Code Interpreter Session (1), Memory per Code Interpreter Session (GB) (2)"
+      },
+      {
+        "code": "agentCoreMemory",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "Number of agent sessions per month (1000000), Average number of turns per session (real time) (10), Average Session Duration (seconds) (60)"
+      },
+      {
+        "code": "stabilityAi",
+        "template": "Stability AI",
+        "region": "us-east-1",
+        "monthly": 240,
+        "upfront": 0,
+        "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)"
+      },
+      {
+        "code": "novaCanvas",
+        "template": "template_bedrock",
+        "region": "us-east-1",
+        "monthly": 4,
+        "upfront": 0,
+        "summary": "Number of images edited/ generated in a month (100)"
+      },
+      {
+        "code": "amazonAuroraBackup",
+        "template": "AuroraBackup",
+        "region": "us-east-2",
+        "monthly": 6.75,
+        "upfront": 0,
+        "summary": "Total Aurora storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "agentCoreObservability",
+        "monthly": 8.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "agentCoreIdentity",
+        "monthly": 6,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "agentCoreGateway",
+        "monthly": 0.18,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "agentCoreRuntime",
+        "monthly": 1.66,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "agentCoreBrowserTools",
+        "monthly": 0.05,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "agentCoreCodeInterpreter",
+        "monthly": 0.03,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "agentCoreMemory",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "stabilityAi",
+        "monthly": 240,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "novaCanvas",
+        "monthly": 4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonAuroraBackup",
+        "monthly": 6.75,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 267.17,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=85464b408655320ed75913b72a2ea06ca4f6371b",
+    "title": "axi-e2e Prep B 05",
+    "monthly": "267.17 USD",
+    "upfront": "0.00 USD",
+    "annual": "3,206.04 USD",
+    "monthlyValue": 267.17,
+    "upfrontValue": 0,
+    "annualValue": 3206.04,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "85464b408655320ed75913b72a2ea06ca4f6371b",
+    "services": [
+      {
+        "name": "AgentCore Observability",
+        "upfront": "0.00 USD",
+        "monthly": "8.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Observability vended logs ingested (GB/month) (10 GB per month), Observability spans ingested (GB/month) (10 GB per month)",
+        "status": null
+      },
+      {
+        "name": "AgentCore Identity",
+        "upfront": "0.00 USD",
+        "monthly": "6.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000), Average number of tool invocations per session (5), Average tokens requested per Tool use (100), Average tokens per user (100)",
+        "status": null
+      },
+      {
+        "name": "AgentCore Gateway",
+        "upfront": "0.00 USD",
+        "monthly": "0.18 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000), Total Number of tools defined (10), Average number of Search API requests invoked per session (5), Average number of tool invocations per session (10)",
+        "status": null
+      },
+      {
+        "name": "AgentCore Runtime",
+        "upfront": "0.00 USD",
+        "monthly": "1.66 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), Average vCPU excluding I/O wait time (1), Average Session Memory (in GB) (2)",
+        "status": null
+      },
+      {
+        "name": "AgentCore Browser Tools",
+        "upfront": "0.00 USD",
+        "monthly": "0.05 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Browser Session (1), Memory per Browser Session (GB) (2)",
+        "status": null
+      },
+      {
+        "name": "AgentCore Code Interpreter",
+        "upfront": "0.00 USD",
+        "monthly": "0.03 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Code Interpreter Session (1), Memory per Code Interpreter Session (GB) (2)",
+        "status": null
+      },
+      {
+        "name": "AgentCore Memory",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000000), Average number of turns per session (real time) (10), Average Session Duration (seconds) (60)",
+        "status": null
+      },
+      {
+        "name": "StabilityAI",
+        "upfront": "0.00 USD",
+        "monthly": "240.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)",
+        "status": null
+      },
+      {
+        "name": "Nova Canvas",
+        "upfront": "0.00 USD",
+        "monthly": "4.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of images edited/ generated in a month (100)",
+        "status": null
+      },
+      {
+        "name": "Aurora",
+        "upfront": "0.00 USD",
+        "monthly": "6.75 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total Aurora storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:05:19.783Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=85464b408655320ed75913b72a2ea06ca4f6371b",
+    "savedKey": "85464b408655320ed75913b72a2ea06ca4f6371b",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=85464b408655320ed75913b72a2ea06ca4f6371b",
+      "title": "axi-e2e Prep B 05",
+      "monthly": "267.17 USD",
+      "upfront": "0.00 USD",
+      "annual": "3,206.04 USD",
+      "monthlyValue": 267.17,
+      "upfrontValue": 0,
+      "annualValue": 3206.04,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 267.17,
+      "loadedEstimateId": "85464b408655320ed75913b72a2ea06ca4f6371b",
+      "services": [
+        {
+          "name": "AgentCore Observability",
+          "upfront": "0.00 USD",
+          "monthly": "8.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Observability vended logs ingested (GB/month) (10 GB per month), Observability spans ingested (GB/month) (10 GB per month)",
+          "status": "-"
+        },
+        {
+          "name": "AgentCore Identity",
+          "upfront": "0.00 USD",
+          "monthly": "6.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of agent sessions per month (1000), Average number of tool invocations per session (5), Average tokens requested per Tool use (100), Average tokens per user (100)",
+          "status": "-"
+        },
+        {
+          "name": "AgentCore Gateway",
+          "upfront": "0.00 USD",
+          "monthly": "0.18 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of agent sessions per month (1000), Total Number of tools defined (10), Average number of Search API requests invoked per session (5), Average number of tool invocations per session (10)",
+          "status": "-"
+        },
+        {
+          "name": "AgentCore Runtime",
+          "upfront": "0.00 USD",
+          "monthly": "1.66 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), Average vCPU excluding I/O wait time (1), Average Session Memory (in GB) (2)",
+          "status": "-"
+        },
+        {
+          "name": "AgentCore Browser Tools",
+          "upfront": "0.00 USD",
+          "monthly": "0.05 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Browser Session (1), Memory per Browser Session (GB) (2)",
+          "status": "-"
+        },
+        {
+          "name": "AgentCore Code Interpreter",
+          "upfront": "0.00 USD",
+          "monthly": "0.03 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Code Interpreter Session (1), Memory per Code Interpreter Session (GB) (2)",
+          "status": "-"
+        },
+        {
+          "name": "AgentCore Memory",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of agent sessions per month (1000000), Average number of turns per session (real time) (10), Average Session Duration (seconds) (60)",
+          "status": "-"
+        },
+        {
+          "name": "StabilityAI",
+          "upfront": "0.00 USD",
+          "monthly": "240.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)",
+          "status": "-"
+        },
+        {
+          "name": "Nova Canvas",
+          "upfront": "0.00 USD",
+          "monthly": "4.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of images edited/ generated in a month (100)",
+          "status": "-"
+        },
+        {
+          "name": "Aurora",
+          "upfront": "0.00 USD",
+          "monthly": "6.75 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total Aurora storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:05:21.063Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 267.17,
+      "serviceRowsMonthly": 267.17,
+      "stateTotalMonthly": 267.17,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e Prep B 05",
+    "monthly": 267.17,
+    "upfront": 0,
+    "annual": 3206.04,
+    "services": [
+      {
+        "name": "AgentCore Observability",
+        "monthly": 8.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Observability vended logs ingested (GB/month) (10 GB per month), Observability spans ingested (GB/month) (10 GB per month)"
+      },
+      {
+        "name": "AgentCore Identity",
+        "monthly": 6,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000), Average number of tool invocations per session (5), Average tokens requested per Tool use (100), Average tokens per user (100)"
+      },
+      {
+        "name": "AgentCore Gateway",
+        "monthly": 0.18,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000), Total Number of tools defined (10), Average number of Search API requests invoked per session (5), Average number of tool invocations per session (10)"
+      },
+      {
+        "name": "AgentCore Runtime",
+        "monthly": 1.66,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), Average vCPU excluding I/O wait time (1), Average Session Memory (in GB) (2)"
+      },
+      {
+        "name": "AgentCore Browser Tools",
+        "monthly": 0.05,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Browser Session (1), Memory per Browser Session (GB) (2)"
+      },
+      {
+        "name": "AgentCore Code Interpreter",
+        "monthly": 0.03,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000), Average Session Duration (seconds) (60), I/O Wait Time (%) (0.1), vCPU per Code Interpreter Session (1), Memory per Code Interpreter Session (GB) (2)"
+      },
+      {
+        "name": "AgentCore Memory",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of agent sessions per month (1000000), Average number of turns per session (real time) (10), Average Session Duration (seconds) (60)"
+      },
+      {
+        "name": "StabilityAI",
+        "monthly": 240,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)"
+      },
+      {
+        "name": "Nova Canvas",
+        "monthly": 4,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of images edited/ generated in a month (100)"
+      },
+      {
+        "name": "Aurora",
+        "monthly": 6.75,
+        "region": "US East (Ohio)",
+        "configSummary": "Total Aurora storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

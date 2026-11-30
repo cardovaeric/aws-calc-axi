@@ -90,13 +90,21 @@ const SUPPORTED_INPUT = new Set([
   // write no value. The maths behind them (below) is differentially checked
   // against the executed live bundle functions in the same file.
   //
-  // Deliberately NOT listed, and why (see `analysis/FINDINGS.md`):
-  //   dedicatedHostsReviewTable, dedicatedHostsCostTable, dedicatedHostsMath,
-  //   sqlSummary, windowsSummary
-  // Live fills `dhRecommendationWorkflow` only from the server-side
-  // `WSPCDedicatedHost` recommendation job whose grouping algorithm is not in
-  // the bundle, so none of the dedicated-host cards can be produced headlessly
-  // and the engine fails closed on them.
+  // The dedicated-host surface, now listed: live fills `dhRecommendationWorkflow`
+  // from the `WSPCDedicatedHost` job, and that job is publicly callable. A probe
+  // recorded all five operations and their responses (analysis/W18 report,
+  // receipts/w18-dedicated-hosts-probe.json), and src/data/dedicated-host-job.ts
+  // replays them; src/engine/dedicated-hosts.ts maps the response and prices the
+  // rows from dedicatedhost-calc and ec2-winsql-calc. The job's internal packing
+  // is not reproduced - the job is called instead of imitated - and an
+  // unreachable job fails closed rather than emptying the layout. Proofs are in
+  // tests/dedicated-hosts.test.ts: the recorded five-operation pairs, the
+  // mapping, the capacity and licence arithmetic, failover, both endpoints down,
+  // polling timeout and a rejected batch.
+  "dedicatedHostsReviewTable",
+  "dedicatedHostsCostTable",
+  "sqlSummary",
+  "windowsSummary",
   "workloadsConditionalComponent",
   "conditionalCheckboxes",
   "workloadDropdown",
@@ -135,6 +143,14 @@ const SUPPORTED_MATHS = new Set([
   "ec2PriceDisplay",
   "ec2Variable",
   "ec2AdvPricingStrategyMath",
+  // `dedicatedHostsMath` (module 703, bundle 2845333) sums the dedicated-host
+  // cost table. Live fills that table from the WSPCDedicatedHost job and
+  // `dedicatedhost-calc`; the engine calls the same public job, maps the
+  // response and prices the rows, so the component has a table to add up.
+  // Proofs in tests/dedicated-hosts.test.ts, including failover, both endpoints
+  // down and a rejected batch, and it refuses rather than reporting zero when
+  // the job is unreachable.
+  "dedicatedHostsMath",
   // Windows workload maths and its cost tables. `workloadInstanceMath` (module
   // 561) and `workloadStorageMath` (module 562) are differentially checked
   // against the executed live functions for four pricing plans x two

@@ -14,8 +14,7 @@ no calculator surface.
 
 | Class | Services |
 | --- | ---: |
-| blocked:subtype | 1 |
-| clean | 440 |
+| clean | 441 |
 
 | Priority | Services |
 | --- | ---: |
@@ -25,17 +24,12 @@ no calculator surface.
 | Plan phase | Services |
 | --- | ---: |
 | Done - ledger receipt | 436 |
-| Phase 1 - certify | 2 |
+| Phase 1 - certify | 3 |
 | Phase 1 - receipts | 2 |
-| Phase 3 - EC2 module | 1 |
 
 | Blocker | Services |
 | --- | ---: |
-| dedicatedHostsReviewTable | 1 |
-| dedicatedHostsCostTable | 1 |
-| dedicatedHostsMath | 1 |
-| sqlSummary | 1 |
-| windowsSummary | 1 |
+
 
 Priority rules:
 
@@ -146,7 +140,6 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 
 | priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | reverify | conformance_receipt | plan_phase | next_action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 89.6% | blocked:subtype | - | - | ok | ok | no | - | no | Phase 3 - EC2 module | Blocked on the server-side WSPCDedicatedHost recommendation job: the five remaining subtypes are the dedicated-host cards (review table, host cost table, their maths, sqlSummary, windowsSummary) and live only fills them from that job, whose host grouping is not in the bundle; the two savings plans are refused because live never fetches a Windows savings rate (analysis/FINDINGS.md section 21) |
 | P0 | amazonAuroraMySQLCompatible | Amazon Aurora MySQL-Compatible | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonEc2DedicatedHosts | Amazon EC2 Dedicated Hosts | no | 100.0% | clean | - | - | not-cached | not-cached | no | - | no | Phase 1 - certify | No live page; research probe is the ceiling: #/addService/amazonEc2DedicatedHosts is rewritten (bundle alias table) to #/addService/ec2Enhancement then #/createCalculator/ec2-enhancement, and an estimate posted under the code renders a Read-only row the live editor never recomputes, so a render receipt would only echo the payload; the probe is receipts/probes/w29-amazon-ec2-dedicated-hosts.json, which records the redirect chain, the EC2 row the form produces, the posted figure and the Read-only row |
 | P0 | amazonElasticBlockStore | Amazon Elastic Block Store (EBS) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
@@ -177,6 +170,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P0 | transitGatewayVpc | Transit Gateway | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | vpcRouteServer | VPC Route Server | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | vpnConnectionVpc | VPN Connection | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 100.0% | clean | - | - | ok | ok | no | - | no | Phase 1 - certify | Blocked on the server-side WSPCDedicatedHost recommendation job: the five remaining subtypes are the dedicated-host cards (review table, host cost table, their maths, sqlSummary, windowsSummary) and live only fills them from that job, whose host grouping is not in the bundle; the two savings plans are refused because live never fetches a Windows savings rate (analysis/FINDINGS.md section 21) |
 
 ## P1 - visible blocked or partial
 

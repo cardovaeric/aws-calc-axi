@@ -1,0 +1,128 @@
+{
+  "estimate": "axi-e2e fallback-transcribe-batch-minutes",
+  "specHash": "5acb0816cd5b34f2",
+  "payloadHash": "3301f4385d2f0f13",
+  "url": "https://calculator.aws/#/estimate?id=2d7abd748a65d3fc7041509a512a858f52995619",
+  "savedKey": "2d7abd748a65d3fc7041509a512a858f52995619",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:09.504Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 0.6,
+    "upfront": 0,
+    "total12m": 7.2,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonTranscribe",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 0.6,
+        "upfront": 0,
+        "summary": "Total number of minutes processed in batch by standard Amazon Transcribe (100 per month), How many minutes out of the total batch minutes will use Content/PII Redaction? (100 per month), How many minutes out of the total batch minutes will be processed with Custom Language Models? (100 per month), Total number of streaming minutes processed by standard Amazon Transcribe (0 per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonTranscribe",
+        "monthly": 0.6,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 0.6,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=2d7abd748a65d3fc7041509a512a858f52995619",
+    "title": "axi-e2e fallback-transcribe-batch-minutes",
+    "monthly": "0.60 USD",
+    "upfront": "0.00 USD",
+    "annual": "7.20 USD",
+    "monthlyValue": 0.6,
+    "upfrontValue": 0,
+    "annualValue": 7.2,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "2d7abd748a65d3fc7041509a512a858f52995619",
+    "services": [
+      {
+        "name": "Amazon Transcribe",
+        "upfront": "0.00 USD",
+        "monthly": "0.60 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of minutes processed in batch by standard Amazon Transcribe (100 per month), How many minutes out of the total batch minutes will use Content/PII Redaction? (100 per month), How many minutes out of the total batch minutes will be processed with Custom Language Models? (100 per month), Total number of streaming minutes processed by standard Amazon Transcribe (0 per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:11.163Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=2d7abd748a65d3fc7041509a512a858f52995619",
+    "savedKey": "2d7abd748a65d3fc7041509a512a858f52995619",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=2d7abd748a65d3fc7041509a512a858f52995619",
+      "title": "axi-e2e fallback-transcribe-batch-minutes",
+      "monthly": "0.60 USD",
+      "upfront": "0.00 USD",
+      "annual": "7.20 USD",
+      "monthlyValue": 0.6,
+      "upfrontValue": 0,
+      "annualValue": 7.2,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 0.6,
+      "loadedEstimateId": "2d7abd748a65d3fc7041509a512a858f52995619",
+      "services": [
+        {
+          "name": "Amazon Transcribe",
+          "upfront": "0.00 USD",
+          "monthly": "0.60 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Total number of minutes processed in batch by standard Amazon Transcribe (100 per month), How many minutes out of the total batch minutes will use Content/PII Redaction? (100 per month), How many minutes out of the total batch minutes will be processed with Custom Language Models? (100 per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:12.138Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 0.6,
+      "serviceRowsMonthly": 0.6,
+      "stateTotalMonthly": 0.6,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e fallback-transcribe-batch-minutes",
+    "monthly": 0.6,
+    "upfront": 0,
+    "annual": 7.2,
+    "services": [
+      {
+        "name": "Amazon Transcribe",
+        "monthly": 0.6,
+        "region": "US East (Ohio)",
+        "configSummary": "Total number of minutes processed in batch by standard Amazon Transcribe (100 per month), How many minutes out of the total batch minutes will use Content/PII Redaction? (100 per month), How many minutes out of the total batch minutes will be processed with Custom Language Models? (100 per month), Total number of streaming minutes processed by standard Amazon Transcribe (0 per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

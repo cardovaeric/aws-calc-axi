@@ -1,0 +1,153 @@
+{
+  "estimate": "axi-e2e prep-c-12-professional-services",
+  "specHash": "a1b5c6f376c58069",
+  "payloadHash": "7a787bf22967ac29",
+  "url": "https://calculator.aws/#/estimate?id=1c1b214fd0f476f18cd700ef43cce3ab4ff8b0a4",
+  "savedKey": "1c1b214fd0f476f18cd700ef43cce3ab4ff8b0a4",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:57:47.103Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 0,
+    "upfront": 0,
+    "total12m": 0,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "awsProfessionalServices",
+        "template": "awsProServeSelector",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "awsProfessionalServices",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "proServeYear1Cost",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "proServeYear2Cost",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "proServeYear3Cost",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "proServeYear4Cost",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "proServeYear5Cost",
+        "monthly": 0,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 0,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=1c1b214fd0f476f18cd700ef43cce3ab4ff8b0a4",
+    "title": "axi-e2e prep-c-12-professional-services",
+    "monthly": "0.00 USD",
+    "upfront": "0.00 USD",
+    "annual": "0.00 USD",
+    "monthlyValue": 0,
+    "upfrontValue": 0,
+    "annualValue": 0,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "1c1b214fd0f476f18cd700ef43cce3ab4ff8b0a4",
+    "services": [
+      {
+        "name": "AWS Professional Services",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:57:49.344Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=1c1b214fd0f476f18cd700ef43cce3ab4ff8b0a4",
+    "savedKey": "1c1b214fd0f476f18cd700ef43cce3ab4ff8b0a4",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=1c1b214fd0f476f18cd700ef43cce3ab4ff8b0a4",
+      "title": "axi-e2e prep-c-12-professional-services",
+      "monthly": "0.00 USD",
+      "upfront": "0.00 USD",
+      "annual": "0.00 USD",
+      "monthlyValue": 0,
+      "upfrontValue": 0,
+      "annualValue": 0,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 0,
+      "loadedEstimateId": "1c1b214fd0f476f18cd700ef43cce3ab4ff8b0a4",
+      "services": [
+        {
+          "name": "AWS Professional Services",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 USD/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 USD/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 USD/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 USD/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 USD/Unit)), ProServe units (1)",
+          "status": "Cost updated"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:57:50.486Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 0,
+      "serviceRowsMonthly": 0,
+      "stateTotalMonthly": 0,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep-c-12-professional-services",
+    "monthly": 0,
+    "upfront": 0,
+    "annual": 0,
+    "services": [
+      {
+        "name": "AWS Professional Services",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1) Service year (August 1 2024 to Jul 31 2025 (16,652 [currency]/Unit)), ProServe units (1)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

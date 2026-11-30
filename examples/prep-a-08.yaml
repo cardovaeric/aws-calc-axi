@@ -1,0 +1,203 @@
+name: axi-e2e Prep A 08
+currency: USD
+locale: en_US
+services:
+  - code: amazonKendra
+    region: us-east-2
+    set:
+      amazonKendraEnterpriseEditionTotalDocuments: 10
+      amazonKendraEnterpriseEditionTotalSearchesPerDay: 10
+      amazonKendraGenAIEditionTotalDocuments: 10
+      amazonKendraGenAIEditionTotalUsers: 10
+      edition: developerEdition
+  - code: amazonPersonalize
+    region: us-east-2
+    set:
+      Average_amount_of_data_ingested_ucor:
+        value: 20
+        unit: kb|month
+      Number_of_Users_in_dataset_ucor: 20
+      Number_of_hours_recommender_is_active_per_month: 20
+      Number_of_additional_recommendations: 20
+      Number_of_hours_with_additional_recommendations_per_month: 20
+      number_of_recommended_hours_enabled_metadata: 20
+      number_of_additional_recommended_hours_enabled_metadata: 20
+      Average_amount_of_data_ingested_us:
+        value: 20
+        unit: kb|month
+      Average_Training_hours_per_month_us: 20
+      Number_of_Users_in_dataset: 20
+      Average_amount_of_data_ingested:
+        value: 20
+        unit: kb|month
+      Average_Training_hours_per_month: 20
+      Number_of_recommendation_for_batch: 20
+      Tps_hours_for_real_time: 7200
+      realtime_recommedation_request: 20
+      theme_output_content_generator: 20
+  - code: amazonFSx
+    region: us-east-2
+    set:
+      storageCapacity:
+        value: 32
+        unit: gb|NA
+  - code: awsCloudTrail
+    region: us-east-2
+    set:
+      numberOfWriteEvents:
+        value: 20
+        unit: perMonth
+      numberOfWriteTrails: 5
+      numberOfReadEvents:
+        value: 20
+        unit: perMonth
+      numberOfReadTrails: 5
+      numberOfS3Ops:
+        value: 20
+        unit: perMonth
+      numberOfS3Trails: 5
+      numberOfLambdaOps:
+        value: 20
+        unit: perMonth
+      numberOfLambdaTrails: 5
+      numberOfNetworkActivityEvents:
+        value: 20
+        unit: perMonth
+      numberOfNetworkActivityTrails: 5
+      numberOfWMEvents:
+        value: 20
+        unit: perMonth
+      numberOfInsightTrails: 20
+      dataIngestedCloudtrail:
+        value: 20
+        unit: gb|NA
+      dataIngestedOther:
+        value: 20
+        unit: gb|NA
+      dataRetention:
+        value: 20
+        unit: gb|NA
+      dataIngested7YearRetention:
+        value: 20
+        unit: gb|NA
+      dataScannedUsingQueries:
+        value: 20
+        unit: gb|NA
+  - code: amazonManagedServiceForPrometheus
+    region: us-east-2
+    set:
+      numberof_collectors: 10
+  - code: amazonKinesisFirehose
+    region: us-east-2
+    set:
+      numberOfRecordsIngested:
+        value: 20
+        unit: perSecond
+      dataPerRecord:
+        value: 20
+        unit: bytes|NA
+      dataDigestGB:
+        value: 20
+        unit: kb|NA
+      numberOfRecordsIngested_2:
+        value: 20
+        unit: perSecond
+      dataPerRecord_2:
+        value: 20
+        unit: bytes|NA
+      sizeObjectDelivered:
+        value: 128
+        unit: mb|NA
+      hrsJQprocessing: 20
+      numberOfSubnets: 16
+      ratioDataRetry: 20
+  - code: amazonGuardDuty
+    region: us-east-2
+    set:
+      managementEventsAnalysis:
+        value: 20
+        unit: perMonth
+      vpcFlowLogs_EC2:
+        value: 20
+        unit: mb|month
+      dnsLogs_EC2:
+        value: 20
+        unit: mb|month
+      s3Events:
+        value: 20
+        unit: perMonth
+      KubernetesEvents:
+        value: 20
+        unit: perMonth
+      malwareDataScan:
+        value: 20
+        unit: mb|month
+      s3Data:
+        value: 20
+        unit: mb|month
+      s3put:
+        value: 20
+        unit: perMonth
+      ebsBackupDataScan:
+        value: 20
+        unit: mb|month
+      ec2BackupDataScan:
+        value: 20
+        unit: mb|month
+      s3BackupDataScan:
+        value: 20
+        unit: mb|month
+      vCPURDS:
+        value: 20
+        unit: perMonth
+      auroraServerless:
+        value: 20
+        unit: perMonth
+      vpcFlowLogs_lambda:
+        value: 20
+        unit: mb|month
+      eksInstances:
+        value: 20
+        unit: perMonth
+      ecsInstances:
+        value: 20
+        unit: perMonth
+      ec2Instances:
+        value: 20
+        unit: perMonth
+      aiDataEvents:
+        value: 20
+        unit: mb|month
+  - code: migrationHubRefactorSpaces
+    region: us-east-2
+    set:
+      numberOfEnvironments: 10
+      dataProcessedPerTransitGatewayAttachment:
+        value: 10
+        unit: gb|hour
+  - code: amazonKinesisVideoStreams
+    region: us-east-2
+    set:
+      numberOfDevices: 10
+      bitRate:
+        value: 10
+        unit: mbps
+      streamDurationStorage:
+        value: 10
+        unit: sec
+      playbackDuration:
+        value: 10
+        unit: sec
+      otherDuration:
+        value: 10
+        unit: sec
+      retentionLength:
+        value: 10
+        unit: hr
+  - code: amazonBraket
+    region: us-east-1
+    set:
+      ionqforteReservationHours: 10
+      iqmGarnetTasksCount: 10
+      iqmGarnetShotsCount: 10
+      iqmReservationHours: 10

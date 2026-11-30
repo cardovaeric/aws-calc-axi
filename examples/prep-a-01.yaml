@@ -1,0 +1,52 @@
+name: axi-e2e Prep A 01
+currency: USD
+locale: en_US
+services:
+  - code: amazonCodeWhisperer
+    region: us-east-1
+    set:
+      Number_of_users_per_month: 10
+  - code: amazonTranscribeMedical
+    region: us-east-2
+    set:
+      numberofMedicalMinutes4:
+        value: 20
+        unit: perMonth
+  - code: amazonDetective
+    region: us-east-2
+    set:
+      dataIngested:
+        value: 20
+        unit: mb|month
+  - code: amazonFileCache
+    region: us-east-2
+    set:
+      storageCapacity:
+        value: 3600
+        unit: gb|month
+  - code: amazonWorkmail
+    region: us-east-1
+    set:
+      numberOfEnabledUsers: 20
+  - code: awsResilienceHub
+    region: us-east-2
+    set:
+      Number_of_applications_assessed_for_resilience: 10
+  - code: awsServiceCatalog
+    region: us-east-2
+    set:
+      Number_of_API_calls_per_month:
+        value: 10
+        unit: perMonth
+  - code: awsCodeDeploy
+    region: us-east-2
+  - code: amazonIVSChat
+    region: us-east-1
+    set:
+      chatRequests: 20
+      chatDeliveries: 20
+  - code: amazonLookoutForMetrics
+    region: us-east-2
+    set:
+      numberOfMetrics: 20
+      numberOfdimensions: 20

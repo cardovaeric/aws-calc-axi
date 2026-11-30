@@ -1,0 +1,98 @@
+name: axi-e2e Prep A 03
+currency: USD
+locale: en_US
+services:
+  - code: amazonManagedGrafana
+    region: us-east-2
+  - code: awsB2BDataInterchange
+    region: us-east-2
+    set:
+      Number_of_partnerships: 20
+      Number_of_EDI_translations_per_month: 20
+      Number_of_EDI_mappings_per_month: 20
+  - code: amazonAugmentedAi
+    region: us-east-2
+    set:
+      Number_of_reviewed_images_per_month:
+        value: 20
+        unit: perMonth
+      Number_of_reviewed_pages_per_month:
+        value: 20
+        unit: perMonth
+      Number_of_reviewed_objects_per_month:
+        value: 20
+        unit: perMonth
+  - code: amazonQuantumLedgerDatabaseQldb
+    region: us-east-2
+    set:
+      Number_of_Write_I/Os:
+        value: 20
+        unit: millionPerMonth
+      Number_of_Read_I/Os:
+        value: 20
+        unit: millionPerMonth
+      Journal_Storage:
+        value: 20
+        unit: gb|month
+      Indexed_Storage:
+        value: 20
+        unit: gb|month
+  - code: amazonSecurityLake
+    region: us-east-2
+    set:
+      cloudTrailLogEvents:
+        value: 20
+        unit: gb|NA
+      cloudTrailLogEventsOther:
+        value: 20
+        unit: gb|NA
+  - code: amazonVerifiedPermissions
+    region: us-east-2
+    set:
+      numberofSingleAuhthorizationRequest:
+        value: 20
+        unit: millionPerMonth
+      numberofAuthorizationRequest:
+        value: 20
+        unit: millionPerMonth
+      numberofPolicyManagementRequest:
+        value: 20
+        unit: thousandPerMonth
+  - code: awsBillingConductor
+    region: us-east-1
+    set:
+      Number_of_Accounts:
+        value: 10
+        unit: perMonth
+  - code: amazonAppFlow
+    region: us-east-2
+    set:
+      VolumeDataFlow:
+        value: 10
+        unit: kb|NA
+      numberOfFlow:
+        value: 10
+        unit: perDay
+  - code: amazonSimpleWorkflowService
+    region: us-east-2
+    set:
+      workflowExecutions:
+        value: 20
+        unit: perMonth
+      totalTasksMarkersTimersSignals: 20
+      workflowLifetime:
+        value: 20
+        unit: days
+      workflowRetention:
+        value: 20
+        unit: days
+  - code: awsIoTEvents
+    region: us-east-2
+    set:
+      numberOfDevices: 20
+      numberOfMessages: 20
+      numberOfModels: 20
+      dataPerMessage:
+        value: 10
+        unit: bytes|NA
+      Number_of_actions_triggered_per_message: 20

@@ -1,0 +1,73 @@
+name: axi-e2e Prep A 05
+currency: USD
+locale: en_US
+services:
+  - code: amazonForecast
+    region: us-east-2
+    set:
+      frequencyOfForecasting:
+        value: 10
+        unit: perMonth
+  - code: amazonNetworkFirewall
+    region: us-east-2
+    set:
+      networkfirewallendpoints: 20
+      usage:
+        value: 20
+        unit: hr
+      advanceInspection:
+        value: 20
+        unit: hr
+      Number_of_Network_Firewall_secondary_endpoints: 20
+      Usage_per_secondary_endpoint:
+        value: 20
+        unit: hr
+      dataProcessed:
+        value: 20
+        unit: gb|NA
+  - code: awsIamAccessAnalyzer
+    region: us-east-2
+    set:
+      numberOfAccountsToMonitor: 10
+      avgRolesPerAccount: 10
+      avgUsersPerAccount: 10
+  - code: awsIoTGreengrass
+    region: us-east-2
+  - code: awsShield
+    region: us-east-2
+  - code: amazonLookoutForVision
+    region: us-east-2
+  - code: amazonLex
+    region: us-east-1
+    set:
+      numberOfSpeechInteractions: 20
+      numberOfTextInteractions: 20
+      numberOfSpeechConversations: 20
+      numberOfTextConversations: 20
+      numberOfTrainingMinutesChatbot: 20
+  - code: awsAmplify
+    region: us-east-2
+    set:
+      numberOfBuildMinutes:
+        value: 20
+        unit: perMonth
+      storedAmount:
+        value: 20
+        unit: mb|NA
+      servedAmount:
+        value: 20
+        unit: mb|NA
+      numberOfSSRRequests:
+        value: 20
+        unit: perHour
+      durationOfEachRequest: 20
+  - code: amazonWorkdocs
+    region: us-east-1
+  - code: awsSecurityHub
+    region: us-east-2
+    set:
+      noOfAccounts: 20
+      noOfSecurityChecks: 20
+      noOfIngestion: 20
+      noOfautomationrules: 20
+      noOfcriteria: 20

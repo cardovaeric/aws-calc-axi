@@ -1,0 +1,199 @@
+name: axi-e2e Prep A 09
+currency: USD
+locale: en_US
+services:
+  - code: awsIoTSiteWise
+    region: us-east-2
+    set:
+      number_of_gateways: 20
+      number_of_daily_measurements: 20
+      Number_of_tags_sensors: 20
+      cloud_data_availability:
+        value: 20
+        unit: sec
+      data_buffered_at_the_edge: 20
+      buffer_period:
+        value: 20
+        unit: min
+      numberofmessages_egressapicalls:
+        value: 20
+        unit: perDay
+      numberofmessages_apicalls_2:
+        value: 20
+        unit: perDay
+      volumeofdatascanned_query:
+        value: 20
+        unit: perDay
+      numberof_computations_1:
+        value: 20
+        unit: perDay
+      volume_of_monthly_data: 20
+      count_of_monthly_activeusers: 20
+      number_of_egress: 20
+      number_of_sitewise_assistant: 20
+      anomaly_training_minutes:
+        value: 20
+        unit: min
+      anomaly_low_frequency_inferences:
+        value: 20
+        unit: perMonth
+      anomaly_high_frequency_hours:
+        value: 20
+        unit: hr
+  - code: amazonEFS
+    region: us-east-2
+    set:
+      standardStorageSize:
+        value: 10
+        unit: gb|NA
+  - code: amazonRoute53
+    region: us-east-2
+    set:
+      numberOfHostedZones: 20
+      RRsetRecord: 20
+      numberOfPolicyRecordsForTrafficFlow: 20
+      numberOfStandardQueries:
+        value: 20
+        unit: millionPerMonth
+      numberOfLatencyBasedRoutingQueries:
+        value: 20
+        unit: millionPerMonth
+      numberOfGeoDNSQueries:
+        value: 20
+        unit: millionPerMonth
+      numberOfIPRoutingQueries:
+        value: 20
+        unit: millionPerMonth
+      numberOf_IP_blocks: 20
+      numberOfHostedZonesMVP: 20
+      numberOfStandardQueriesMVP:
+        value: 20
+        unit: millionPerMonth
+      numberOfBasicChecksWithinAWS: 20
+      numberOfBasicChecksOutsideAWS: 20
+      numberOfHTTPSChecksWithinAWS: 20
+      numberOfHTTPSChecksOutsideAWS: 20
+      numberOfStringMatchingChecksWithinAWS: 20
+      numberOfStringMatchingChecksOutsideAWS: 20
+      numberOfFastIntervalChecksWithinAWS: 20
+      numberOfFastIntervalChecksOutsideAWS: 20
+      numberOfLatencyMeasurementChecksWithinAWS: 20
+      numberOfLatencyMeasurementChecksOutsideAWS: 20
+      numberOfBasicChecksWithinAWSMVP: 20
+      numberOfBasicChecksOutsideAWSMVP: 20
+      numberOfHTTPSChecksWithinAWSMVP: 20
+      numberOfHTTPSChecksOutsideAWSMVP: 20
+      numberOfStringMatchingChecksWithinAWSMVP: 20
+      numberOfStringMatchingChecksOutsideAWSMVP: 20
+      numberOfFastIntervalChecksWithinAWSMVP: 20
+      numberOfFastIntervalChecksOutsideAWSMVP: 20
+      numberOfLatencyMeasurementChecksWithinAWSMVP: 20
+      numberOfLatencyMeasurementChecksOutsideAWSMVP: 20
+      numberOfElasticNetworkInterfaces: 20
+      numberOfRecursiveAverageDNSQueries:
+        value: 20
+        unit: millionPerMonth
+      numberOfDNSFirewallDomains: 20
+      numberOfFirewallDNSQueries:
+        value: 20
+        unit: millionPerMonth
+      numberOfVPCs: 20
+      numberOFhours:
+        value: 20
+        unit: hr
+  - code: amazonTextract
+    region: us-east-2
+    set:
+      numberOfPages: 20
+      percentWithText: 20
+      percentWithQueries: 20
+      percentWithTables: 20
+      percentWithTablesQueries: 20
+      percentWithForms: 20
+      percentWithFormsQueries: 20
+      percentWithFormsTables: 20
+      percentWithTablesFormsQueries: 20
+      percentWithLayout: 20
+      percentWithLayoutForms: 20
+      percentWithLayoutTables: 20
+      percentWithLayoutQueries: 20
+      percentWithLayoutFormsTables: 20
+      percentWithLayoutTablesQueries: 20
+      percentWithLayoutFormsQueries: 20
+      percentWithLayoutFormsTablesQueries: 20
+      expenseAPI: 20
+      analyzeIdAPI: 20
+      lendingdocIdAPI: 20
+      SigndocIdAPI: 20
+      cq: 20
+      cqpt: 20
+      cqpf: 20
+      cqpfpt: 20
+  - code: amazonKinesisDataStreams
+    region: us-east-2
+    set:
+      averageRecordSizeOnDemand:
+        value: 10
+        unit: kb|NA
+      numberOfRecordsOnDemand:
+        value: 10
+        unit: perSecond
+  - code: amazonFSxForOpenZfs
+    region: us-east-2
+    set:
+      desired_storage_capacity:
+        value: 64
+        unit: gb|NA
+  - code: amazonCloudFront
+    region: us-east-2
+    set:
+      Enter_Quantity_hp: 3
+      Enter_Quantity_prop: 20
+      Enter_Quantity_pp: 20
+      Enter_Quantity_premp: 20
+      Enter_Quantity_prem750m75tb: 20
+      Enter_Quantity_prem125b125tb: 20
+      Enter_Quantity_prem2b200tb: 20
+      Enter_Quantity_prem35b350tb: 20
+      Enter_Quantity_prem6b600tb: 20
+  - code: amazonFSxForNetAppOntap
+    region: us-east-2
+  - code: amazonSimpleEmailService
+    region: us-east-2
+    set:
+      number_of_endpoints:
+        value: 20
+        unit: perMonth
+      number_of_emails:
+        value: 20
+        unit: perDay
+      numberOfEmailMessagesSentFromEC2:
+        value: 20
+        unit: perMonth
+      averageSizeOfEmailAttachmentSentFromEC2:
+        value: 20
+        unit: gb|month
+      numberOfEmailMessagesSentFromEmailClient:
+        value: 20
+        unit: perMonth
+      averageSizeOfEmailAttachmentSentFromEmailClient:
+        value: 20
+        unit: gb|month
+      numberOfEmailMessagesReceived:
+        value: 20
+        unit: perMonth
+      averageSizeOfEmailReceived:
+        value: 20
+        unit: kb|NA
+      numberOfEmailSentDedicatedIPs:
+        value: 20
+        unit: perMonth
+      numberOfDedicatedIPAddresses:
+        value: 20
+        unit: perMonth
+      number_of_GB_inserted_and_indexed:
+        value: 20
+        unit: perMonth
+      number_of_GB_stored:
+        value: 20
+        unit: perMonth

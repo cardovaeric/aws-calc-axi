@@ -1,0 +1,81 @@
+name: axi-e2e Prep A 11
+currency: USD
+locale: en_US
+services:
+  - code: awsSystemsManager
+    region: us-east-2
+    subServices:
+      - code: awsSystemsManagerOnPremisesInstanceManagement
+      - code: awsSystemsManagerParameterStore
+        set:
+          sysManagerParamStore_numberOfStandardParameters: 20
+          sysManagerParamStore_numberOfAdvParameters: 20
+          sysManagerParamStore_numberOfAPIInteractions:
+            value: 20
+            unit: perMinute
+  - code: locationService
+    region: us-east-2
+    subServices:
+      - code: locationServiceMaps
+        set:
+          numberOfDynamicMapTiles:
+            value: 20
+            unit: thousandPerMonth
+          numberOfStaticMapTiles:
+            value: 20
+            unit: thousandPerMonth
+          numberOfOpenMapTiles:
+            value: 20
+            unit: thousandPerMonth
+  - code: amazonQuickSight
+    region: us-east-2
+    subServices:
+      - code: amazonQuickSightReadersAuthorsSpice
+  - code: awsIoTCore
+    region: us-east-1
+    subServices:
+      - code: awsIoTCoreMqtt
+        set:
+          numberOfDevices: 20
+          numberOfConnectionMinutes: 20
+          numberOfMessages: 20
+          dataPerMessage:
+            value: 20
+            unit: bytes|NA
+          numberOfShadowOperations: 20
+          dataPerShadowOperation:
+            value: 20
+            unit: bytes|NA
+          numberOfRegRequests: 20
+          dataPerRequest:
+            value: 20
+            unit: bytes|NA
+          numberOfRules: 20
+          numberOfActions: 10
+          dataPerRule:
+            value: 20
+            unit: bytes|NA
+          averageNumberOfLocationUpdates:
+            value: 20
+            unit: perMonth
+  - code: amazonComprehend
+    region: us-east-2
+    subServices:
+      - code: piiDetection
+        set:
+          CustomerComments_sync_PII: 20
+          CustomerChars_sync_PII: 20
+          CustomerComments_async_PII: 20
+          CustomerChars_async_PII: 20
+  - code: awsBackup
+    region: us-east-2
+    subServices:
+      - code: amazonEfsBackup
+        set:
+          dataSize:
+            value: 100
+            unit: mb|NA
+  - code: amazonBedrock
+    region: us-east-1
+    subServices:
+      - code: ai21

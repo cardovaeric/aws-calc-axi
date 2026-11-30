@@ -1,20 +1,22 @@
 /**
  * The no-silent-zero contract for metered prices.
  *
- * Three cases have to be told apart, and only the middle one is an error:
+ * Three cases are told apart, and only the last one is an error:
  *
  * 1. the meter is present in the loaded regional map, even at price `0`
  *    (`amazonSimpleEmailService`'s free-tier rows and `standardTopics`'
  *    "Amazon SQS Notifications" are zero-priced meters in the us-east-2 map);
- * 2. the meter is absent from a map that loaded - a missing price, raised with
- *    the meter, the component, and the region;
- * 3. the component is not applicable: hidden by `displayIf`, a composed name
- *    that dropped an operand hidden on the current tier (MediaConvert Basic's
- *    Professional add-ons), or one mapping variant of a line another map serves
- *    (Bedrock's Marketplace model price against the first-party map).
+ * 2. the meter is absent from a bucket that loaded - live bills 0
+ *    (`map[meter] || 0`, bundle offset 497900), so we bill 0 and record the
+ *    substitution; `analysis/W22_PRICE_DATA.md` lists nine live-verified lines
+ *    that do exactly that;
+ * 3. our own data gap - a mapping, or the region bucket inside it, never
+ *    loaded - which fails closed because live always has a map for the region
+ *    it renders.
  *
- * A silent zero used to become a receipt that looked plausible and a coverage
- * row that looked proved; live either charges a figure or refuses to price.
+ * A zero is never silent: it is either a real zero price (case 1) or a
+ * substitution listed by `cost --full` (case 2). The detector for a wrong zero
+ * is the receipt, not a refusal.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -122,7 +124,7 @@ test("case 1: a meter present with a zero price bills zero, not a missing price"
   assert.equal(result.values.get("combo"), 0);
 });
 
-test("case 2: singlePricePoint names the meter, component, and region when the map lacks the meter", () => {
+test("an absent singlePricePoint meter prices 0 and records the substitution", () => {
   const prices = resolverFor({
     test: { regions: { [OHIO]: { "Some Other Meter": { price: "1" } } } },
   });
@@ -137,26 +139,24 @@ test("case 2: singlePricePoint names the meter, component, and region when the m
       } as unknown as Component,
     ],
   });
-  const error = catchError(() => evaluate(definition, prices));
-  assert.equal(error.name, "MissingPriceError");
-  assert.ok(error instanceof MissingPriceError);
-  const missing = error as MissingPriceError & {
-    componentId?: string;
-    serviceCode?: string;
-    templateId?: string;
-  };
-  assert.equal(missing.meter, "Storage ONTAP");
-  assert.equal(missing.region, OHIO);
-  assert.equal(missing.mappingDefinition, "test");
-  assert.equal(missing.componentId, "backupWarmPrice");
-  assert.equal(missing.serviceCode, "test");
-  assert.equal(missing.templateId, "t");
-  assert.match(error.message, /component "backupWarmPrice" in test\/t requires it/);
+  const result = evaluate(definition, prices);
+  assert.equal(result.values.get("backupWarmPrice"), 0);
+  assert.deepEqual(result.zeroSubstitutions, [
+    {
+      reason: "absent-meter",
+      serviceCode: "test",
+      componentId: "backupWarmPrice",
+      region: OHIO,
+      meter: "Storage ONTAP",
+      mapping: "test",
+    },
+  ]);
 });
 
-test("case 2: pricingComboV2 refuses a composed meter the region does not carry", () => {
-  // This is the silent zero the old engine billed: the composed name is a real
-  // meter name, the map loaded, and the map simply does not carry it.
+test("pricingComboV2 prices an absent composed meter at 0 and records it", () => {
+  // W22's cases: Q Business, Pinpoint, Personalize, DeviceFarm, MDC and the
+  // rest keep their card visible through sibling meters, lack the key, and
+  // render the line at 0. Live's lookup is `map[meter] || 0`.
   const prices = resolverFor({
     mediaconnect: { regions: { [OHIO]: {} } },
   });
@@ -177,10 +177,111 @@ test("case 2: pricingComboV2 refuses a composed meter the region does not carry"
       } as unknown as Component,
     ],
   });
+  const result = evaluate(definition, prices);
+  assert.equal(result.values.get("price"), 0);
+  assert.equal(result.zeroSubstitutions.length, 1);
+  assert.equal(result.zeroSubstitutions[0]?.reason, "absent-meter");
+  assert.equal(result.zeroSubstitutions[0]?.meter, "DataProcessedReservedMbps1Yr");
+  assert.equal(result.zeroSubstitutions[0]?.componentId, "price");
+});
+
+test("case 2 covers a real meter name in a loaded bucket, so FSx backup and CLM price 0", () => {
+  // The names below are the ones that used to refuse: FSx backup's
+  // "Storage ONTAP" (the fsx map is token-keyed) and Transcribe's CLM rate and
+  // Firewall Manager's Shield subscription (W20 live 0.60 / 19,556.85). Live
+  // bills each at 0; the receipt is what catches it if we are wrong.
+  const prices = resolverFor({
+    fsx: { regions: { [OHIO]: { "Some Token": { price: "0.013" } } } },
+    transcribe: { regions: { [OHIO]: { lE9QExfQWkbR0y6d3XfUZHCpKW1voj3UKj6FgOmHV0c: { price: "0.006" } } } },
+    "shield-calc": { regions: { [OHIO]: { FA_6qS1ypkPvBTbuHBXKbI_EEt9oWKlIJG2kT7h3y2E: { price: "0.05" } } } },
+  });
+  const definition = templateFor({
+    inputs: [
+      {
+        type: "pricing",
+        subType: "singlePricePoint",
+        id: "backupWarmPrice",
+        mappingDefinitionName: "fsx",
+        meteredUnit: { allRegions: "Storage ONTAP" },
+      } as unknown as Component,
+      {
+        type: "pricing",
+        subType: "singlePricePoint",
+        id: "clmRate",
+        mappingDefinitionName: "transcribe",
+        meteredUnit: { allRegions: "XC42fGFbdS2iKyuZuxRZ-FtqrCej3FW21HFWnKO5OoA" },
+      } as unknown as Component,
+      {
+        type: "pricing",
+        subType: "singlePricePoint",
+        id: "shieldSubscription",
+        mappingDefinitionName: "shield-calc",
+        meteredUnit: { allRegions: "1US4UFGAZu80jiSAQZ4GlAqvMRPp_PUzac9A01CbjNI" },
+      } as unknown as Component,
+    ],
+  });
+  const result = evaluate(definition, prices);
+  assert.equal(result.values.get("backupWarmPrice"), 0);
+  assert.equal(result.values.get("clmRate"), 0);
+  assert.equal(result.values.get("shieldSubscription"), 0);
+  assert.deepEqual(
+    result.zeroSubstitutions.map((entry) => entry.componentId),
+    ["backupWarmPrice", "clmRate", "shieldSubscription"]
+  );
+});
+
+test("a mapping with no region bucket still fails closed", () => {
+  // Live has a price map for the region it renders, so an unloaded bucket is
+  // our data gap, not live's zero. The message names meter, component, region.
+  const prices = resolverFor({
+    test: { regions: { "US West (Oregon)": { Meter: { price: "1" } } } },
+  });
+  const definition = templateFor({
+    inputs: [
+      {
+        type: "pricing",
+        subType: "singlePricePoint",
+        id: "line",
+        mappingDefinitionName: "test",
+        meteredUnit: { allRegions: "Meter" },
+      } as unknown as Component,
+    ],
+  });
   const error = catchError(() => evaluate(definition, prices));
   assert.equal(error.name, "MissingPriceError");
-  assert.match(error.message, /no price for metered unit "DataProcessedReservedMbps1Yr"/);
-  assert.match(error.message, /component "price" in test\/t requires it/);
+  const missing = error as MissingPriceError & { componentId?: string };
+  assert.equal(missing.meter, "Meter");
+  assert.equal(missing.region, OHIO);
+  assert.equal(missing.mappingDefinition, "test");
+  assert.equal(missing.componentId, "line");
+  assert.match(error.message, /component "line" in test\/t requires it/);
+});
+
+test("pricingComboV2 fails closed the same way when the mapping has no region bucket", () => {
+  const prices = resolverFor({
+    mediaconnect: { regions: { "US West (Oregon)": { Meter: { price: "1" } } } },
+  });
+  const definition = templateFor({
+    maths: [
+      {
+        type: "pricing",
+        subType: "concatenate",
+        id: "meter",
+        operands: [{ constant: "DataProcessedReserved" }, { constant: "Mbps1Yr" }],
+      } as unknown as Component,
+      {
+        type: "pricing",
+        subType: "pricingComboV2",
+        id: "price",
+        mappingDefinitionName: "mediaconnect",
+        refers: [{ variableId: "meter" }],
+      } as unknown as Component,
+    ],
+  });
+  assert.throws(
+    () => evaluate(definition, prices),
+    /no price for metered unit "DataProcessedReservedMbps1Yr" in US East \(Ohio\)/
+  );
 });
 
 test("tieredPricing follows live's zero fallback and reports the substituted tier", () => {
@@ -375,9 +476,11 @@ test("case 3: a composed name that dropped an operand hidden on this tier bills 
   assert.equal(result.values.get("addOnPrice"), 0);
 });
 
-test("case 3 stays narrow: the same shape fails closed when the operand is present", () => {
-  // With the add-on dropdown visible the composed name is complete, so an
-  // absent meter is a real missing price again.
+test("a complete composed name that the map lacks also prices 0, with no operand signal", () => {
+  // The old rule used the hidden-operand signal to separate "not applicable"
+  // from "missing". Live does not: both compose a name, both miss, both bill 0.
+  // MediaConvert Basic's " 4K Transcode minute" and a fully composed name are
+  // the same case, so the engine needs no operand tracking to decide.
   const prices = resolverFor({
     mediaconvert: { regions: { [OHIO]: { "0 4K Transcode minute": { price: "0" } } } },
   });
@@ -407,7 +510,8 @@ test("case 3 stays narrow: the same shape fails closed when the operand is prese
       } as unknown as Component,
     ],
   });
-  const error = catchError(() => evaluate(definition, prices));
-  assert.equal(error.name, "MissingPriceError");
-  assert.match(error.message, /no price for metered unit "Dolby Vision 4K Transcode minute"/);
+  const result = evaluate(definition, prices);
+  assert.equal(result.values.get("addOnPrice"), 0);
+  assert.equal(result.zeroSubstitutions.length, 1);
+  assert.equal(result.zeroSubstitutions[0]?.meter, "Dolby Vision 4K Transcode minute");
 });

@@ -980,6 +980,21 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "one estimate for the 339-component OpenAI model page, split off so a single mismatch cannot hide inside a bundle; fixture is examples/prep-c-20-bedrock-openai.yaml",
   },
+  {
+    id: "publish2-prep-c-26-location-routes-use2",
+    service: "locationServiceRouting",
+    template: "template_0",
+    region: "us-east-2",
+    fixture:
+      "10 origins and 100 destinations with core, advanced, and premium route calls, 650,000 units on the RoutingConvert row (6,512.60)",
+    specPath: "examples/prep-c-26-location-routes.yaml",
+    receiptPath: "receipts/prep-c-26-location-routes.json",
+    expectedMonthlyCents: 65126000,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "split out of the slice C bundle because the RoutingConvert row is a Monthly display row at 650,000 units, so it gets one estimate of its own; fixture is examples/prep-c-26-location-routes.yaml",
+  },
 ];
 
 /**

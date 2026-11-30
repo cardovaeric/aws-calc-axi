@@ -1376,3 +1376,121 @@ render receipt impossible, and there is no editor to be an oracle.
 One boundary is deliberately fail-closed: only the `consistent` workload pattern is implemented.
 `daily`, `weekly` and `monthly` are separate editors with their own baseline/peak/duration model;
 the engine refuses them rather than guess the hours they bill.
+
+## 21. `windowsWorkloads`: the dedicated-host job is the wall (2026-11-30)
+
+Windows Server and SQL Server on Amazon EC2 (`windowsWorkloads`, definition version 1.0.35) is
+one template (`sharedTenancy`), 11 cards, 48 components, 29 distinct subtypes. It is a real
+editor, not a mislabelled row. The shared-tenancy half is now implemented and differentially
+proved against the executed bundle (`analysis/W14_WINDOWS_WORKLOADS_REPORT.md`); the
+dedicated-host half cannot be produced headlessly, and this section records exactly why.
+
+Offsets are byte offsets into `analysis/bundle.js` (sha256 `adbd5f41...`, the live
+`42c3e45d-.../static/js/bundle.js`).
+
+### 21.1 The tenancy answer decides which cards exist
+
+Card 0 stores a `workflow` value (`shared` or `dedicated`) through
+`workloadsConditionalComponent` (`Zi`, 682880) from the licence checkboxes and the two purchase
+date radios. The result gates the card tags: every card tagged `host` (bulk upload, review table,
+dedicated-host pricing strategy, cost table, `sqlSummary`, `windowsSummary`) exists only on
+`dedicated`, and every card tagged `shared` (machine specification, pricing strategy, the
+calculation cards) only on `shared` (module 713 at 2892696, `shouldComponentUpdate`). Both
+branches are reachable from the definition's own defaults:
+
+| answers | tenancy |
+| --- | --- |
+| no Windows BYOL (default) | `shared` |
+| Windows BYOL, purchased before 2019-10-01 | `dedicated` |
+| SQL BYOL without Software Assurance | `dedicated` (the SQL date radio defaults to `before`) |
+| SQL BYOL with Software Assurance | `shared` |
+
+### 21.2 The dedicated-host cards read a component only the job writes
+
+The review table, the cost table, the cost maths and both licence summaries all read one virtual
+component, `dhRecommendationWorkflow`. No definition-declared input writes it, and it is not in
+the `cs` id list (780985) that the rehydration path treats as ordinary saved components: it is
+injected by `dedicatedHostsReviewTable`'s own `onChange` (`onPricingChange`, bundle 766113) as
+`dhPricingMap` / `dhCostTableAllItems` / `dhRecommendationWorkflow`.
+
+Its value shape is the mapping at bundle 747000: `{recommendationResult, recommendationInProgress,
+hostToServersMapping, hostToLicensesMapping, machineSpecs}`. The review table (733412) renders
+`recommendationResult` rows (`hostFamily`, `description` = `Host N`, `instances`, `licenseCount`,
+`unusedVCPUs`, `unusedVCPUsPercentage`, `usedVCPUs`, `usedCapacity`); the cost table (764473)
+prices each `hostFamily`; `dedicatedHostsMath` (module 703) sums those rows; `sqlSummary` (771509)
+and `windowsSummary` (772538) sum `hostToLicensesMapping[*][].licenseCount` per
+`LicensedSoftware` value. The review table's empty state is the live text "Dedicated Hosts
+generate automatically when your machine specification are uploaded." and the cost table's is
+"Dedicated hosts costs will generate automatically as soon as machine specifications have been
+uploaded." (755500), which is what a session without the job shows.
+
+### 21.3 What fills it: a server-side recommendation service
+
+`Sa` (bundle 740000) is the only writer. It calls a separate service over a CloudFront endpoint:
+
+```text
+new WSPCDedicatedHost({credentials, region, endpoint})     // 747360
+  .createDedicatedHostRecommendations({licenseInformation,
+        dedicatedHostPreferences: {PreferredRegion}, sessionID})   // 743119 -> DedicatedHostJobId
+  .batchAssociateServer({InputServers, DedicatedHostJobId, sessionID})   // 743392 -> FailedServers
+  .startDedicatedHostRecommendations({TotalServerCount, DedicatedHostJobId, sessionID})
+  .describeDedicatedHostRecommendations({DedicatedHostJobId, sessionID})  // JobStatus, polled 18 x 5s
+  .listDedicatedHostJobRecommendations({DedicatedHostJobId, sessionID, NextToken})
+        -> DedicatedHostRecommendationSummaryList                            // paginated
+```
+
+The endpoint is a randomly picked host from module 225 (1078):
+`production` = `https://d3pv0p0lgn4sbz.cloudfront.net` (us-east-1) /
+`https://d1cec4jo95y6k9.cloudfront.net` (us-west-2), `default` =
+`https://d1jsol0ugtvlyg.cloudfront.net` / `https://d2xkhmkdbp06as.cloudfront.net`. The client is
+constructed with literal placeholder credentials (`{accessKeyId: "key", secretAccessKey:
+"creds"}`, 748190), so it is a public calculator API, not an account-scoped one. A bare `GET` of
+both production hosts answers `403` (2026-11-30); there is no browsable index. Batching is capped
+at 999 servers per `batchAssociateServer` call.
+
+Each returned summary carries what the editor needs and what this repository cannot compute:
+`DedicatedHostInstanceFamily`, `ServerMatches[]` (`ServerId`, `InstanceType`),
+`DedicatedHostLicenseInformation[]` (`LicensedSoftware`, `LicenseCount`),
+`UnallocatedVirtualCores` and `UnallocatedVirtualCoresPercentage`. The bin-packing that decides
+which servers share a host, how many licences each host needs, and how much of the host stays
+unallocated is **not in the bundle**: it is the job's algorithm, reached only through that API.
+Nothing in the bundle re-derives it, and there is no local fallback.
+
+Deliberately not done: the job was not called. It needs a session id, it creates a server-side
+job, and the task is to record the limit rather than start consuming an undocumented write API.
+
+### 21.4 Eight pricing plans, two of which live never fetches for this service
+
+`workloadPriceSetFetcher` (709727) asks the price pipeline for
+`pricingModel: ["OnDemand","Reserved"]` only (`createGetPricePayload`, 707166), with
+`license: "No License required"` and tenancy `Shared`. Savings rates are a separate top-up:
+`x()` (709200) builds
+
+```text
+/computesavingsplan/{currency}/current/compute-instance-savings-plan-ec2-calc
+    /{instanceType}/{regionName}/{operatingSystem}/{preInstalledSw}/{tenancy}/index.json
+```
+
+behind the `CALCULATORS.WINDOWS_WORKLOADS.LEGACY_SAVINGS_PLAN` feature flag (2343103), and
+`j()` (709300) keys the result as `computeSavings:1yr:NoUpfront` / `instanceSavings:...`. That
+path does not exist in the live data plane: the tree is
+`/computesavingsplan/{currency}/current/{compute,instance}-ec2-calc/...` (no instance type
+segment), and the combined name above answers `404 NoSuchKey` for every Windows workload probed
+(`m5.large`, `m5.xlarge`, `m7i-flex.xlarge`, Windows / NA and Windows / SQL Std, 2026-11-30).
+
+Consequence, and it is visible in the bundle: `instance.price` never carries a savings-plan key,
+so module 561's rate maths (`b`, 2423480) returns `null` for a savings plan and skips the machine
+(`if (!p) continue`), while the strategy input marks itself "not available" when the selected
+`attributeId` is absent from `availablePricingOptions` (module 728 at 548680). The live page
+therefore shows a Select pricing strategy error rather than a price for those two plans.
+On-demand, standard reserved and convertible reserved are fetched and priced normally.
+
+### 21.5 What the engine does with this
+
+Implemented and proved (19 subtypes, 43 of 48 components): the licence/tenancy graph, the
+dropdowns, the storage repeater, the passive-node field, the instance search, the EC2 price
+prefetch, the instance and storage maths, the cost tables and the BYOL licence summary. The five
+dedicated-host subtypes stay fail-closed with the reason above, and the two savings plans are
+refused at the pricing-strategy input with the 404 evidence. Receipts are still missing because
+the publish budget is spent; `analysis/W14_WINDOWS_WORKLOADS_REPORT.md` carries the engine-level
+differential (56 instance-maths, 22 storage and 8 recommendation cases, zero mismatches).

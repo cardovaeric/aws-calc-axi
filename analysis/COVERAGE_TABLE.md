@@ -23,8 +23,8 @@ no calculator surface.
 
 | Plan phase | Services |
 | --- | ---: |
-| Done - ledger receipt | 437 |
-| Phase 1 - certify | 2 |
+| Done - ledger receipt | 436 |
+| Phase 1 - certify | 3 |
 | Phase 1 - receipts | 2 |
 
 | Blocker | Services |
@@ -170,7 +170,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P0 | transitGatewayVpc | Transit Gateway | no | 100.0% | clean | - | - | needs-input | needs-input | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | vpcRouteServer | VPC Route Server | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | vpnConnectionVpc | VPN Connection | no | 100.0% | clean | - | - | ok | ok | yes | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 100.0% | clean | - | - | ok | ok | yes | unmapped | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 100.0% | clean | - | - | ok | ok | no | - | no | Phase 1 - certify | Blocked on the server-side WSPCDedicatedHost recommendation job: the five remaining subtypes are the dedicated-host cards (review table, host cost table, their maths, sqlSummary, windowsSummary) and live only fills them from that job, whose host grouping is not in the bundle; the two savings plans are refused because live never fetches a Windows savings rate (analysis/FINDINGS.md section 21) |
 
 ## P1 - visible blocked or partial
 

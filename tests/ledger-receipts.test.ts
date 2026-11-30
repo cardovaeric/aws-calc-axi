@@ -173,6 +173,23 @@ test("service codes match case-insensitively on both sides", () => {
   assert.equal(sets.ledger.has("amazonWorkSpaces"), true);
 });
 
+test("a superseded receipt never proves anything, whatever its old verdict", () => {
+  // A landing merged a superseded receipt whose old verdict was pass, and the
+  // recursive receipt read let it mark windowsWorkloads as proved. The folder is
+  // the rule: receipts/superseded/ is history, not evidence.
+  const code = "windowsWorkloads";
+  const passing = {
+    verdict: "pass",
+    native: { services: [{ code, template: "EC2WinSQL", region: "us-east-2", monthly: 1 }] },
+  };
+  const superseded = classifyReceipts([
+    { path: "receipts/superseded/w42-windows-shared-superseded-4.json", parsed: passing },
+  ]);
+  assert.equal(superseded.ledger.has(code), false, "a superseded pass proves nothing");
+  const live = classifyReceipts([{ path: "receipts/w42-windows-shared.json", parsed: passing }]);
+  assert.equal(live.ledger.has(code), true, "the same receipt outside the folder does prove it");
+});
+
 test("every receipt the ledger declares marks the tracker rows the ledger points at", async () => {
   // The defect this guards: the tracker classified receipts by filename, so the
   // files the ledger names as its own evidence never counted and 16 services

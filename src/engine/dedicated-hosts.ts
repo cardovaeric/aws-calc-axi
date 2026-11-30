@@ -258,6 +258,30 @@ export function parseDedicatedHostUpload(value: unknown): DedicatedHostUploadRow
   return validated;
 }
 
+/**
+ * The CSV text live keeps in `dhRecommendationWorkflow.value.allText`: the
+ * upload as the table holds it, header included and with no trailing newline.
+ * Live's parser splits on `\n` and validates every row, so a trailing blank
+ * row crashes the page on rehydration (probe uploadShape.liveUiTrap); the text
+ * this returns is what live can parse again.
+ */
+export function dedicatedHostUploadText(rows: DedicatedHostUploadRow[]): string {
+  const lines = [UPLOAD_HEADERS.join(",")];
+  for (const row of rows) {
+    lines.push(
+      [
+        row.machineSpecification,
+        row.operatingSystem,
+        row.sqlEdition,
+        String(row.vCPU),
+        String(row.memoryGiB),
+        String(row.quantity),
+      ].join(",")
+    );
+  }
+  return lines.join("\n");
+}
+
 export interface DedicatedHostMachineSpec {
   id: number;
   machineSpecification: string;

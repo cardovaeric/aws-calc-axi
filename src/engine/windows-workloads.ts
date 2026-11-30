@@ -34,9 +34,11 @@
  * - save formats for the workload maths: 8965450
  */
 import { Decimal } from "decimal.js";
+import type { CalculationComponents } from "../contract.ts";
 import type { Card, Component, Template } from "../data/definitions.ts";
 import { EngineError } from "./errors.ts";
 import type { Ec2Instance, Ec2PriceData } from "../data/ec2-pricing.ts";
+import type { DedicatedHostWorkflowValue } from "./dedicated-hosts.ts";
 
 export const HOURS_IN_MONTH = 730;
 export const HOURS_IN_YEAR = 8760;
@@ -1064,6 +1066,233 @@ export function sumDedicatedHostCosts(items: unknown): {
 /** Two decimals for a value live keeps as a `toFixed` string. */
 export function fixed2(value: number): string {
   return Number(value).toFixed(2);
+}
+
+/* ------------------------------------------------------------------------- *
+ * Live's save format for the workload maths and the review workflow
+ * ------------------------------------------------------------------------- */
+
+/**
+ * The `workloadInstanceMath` entry live's save format stores on every path.
+ *
+ * Live's save builder (`handleAddService`, bundle 8965450) rewrites the
+ * in-memory entry to these five fields and copies the values through unchanged:
+ * the quantity and vCPU count are the text the quantity/optimize inputs hold, so
+ * they are strings in the payload (`"1"`, `"4"`). The `subType` key is part of
+ * the saved entry (`clearSharedTenancySubtotals`, bundle 766613, writes it too).
+ */
+export function savedWorkloadInstanceMath(
+  machines: Map<string, WindowsMachine>,
+  ids: string[]
+): Record<string, unknown> {
+  const value: Record<string, unknown> = {};
+  for (const id of ids) {
+    const machine = machines.get(id);
+    if (!machine) continue;
+    value[id] = {
+      instanceType: machine.instance.instanceType,
+      quantity: String(machine.quantity),
+      sqlServer: machine.sqlServerVersion,
+      vcpus: String(machine.optimizeCpus),
+      windowsServer: machine.operatingSystem,
+    };
+  }
+  return value;
+}
+
+/** The `workloadStorageMath` entry live's save format stores (bundle 8965450). */
+export function savedWorkloadStorageMath(
+  machines: Map<string, WindowsMachine>,
+  ids: string[]
+): Record<string, unknown> {
+  const value: Record<string, unknown> = {};
+  for (const id of ids) {
+    const machine = machines.get(id);
+    if (!machine) continue;
+    const perType: Record<string, unknown> = {};
+    const grouped = groupStorageVolumes(machine.storage);
+    for (const [type, groups] of Object.entries(grouped)) {
+      perType[type] = groups.map((group) => ({
+        ...(group.iops === undefined ? {} : { iops: group.iops }),
+        ...(group.throughput === undefined ? {} : { throughput: group.throughput }),
+        volumeCount: group.quantity * machine.quantity,
+        volumeSize: group.volumeSize,
+      }));
+    }
+    value[id] = perType;
+  }
+  return value;
+}
+
+/**
+ * The `dhRecommendationWorkflow` entry live saves on both tenancy paths.
+ *
+ * Live initialises the virtual component from the hidden workflow instruction
+ * card on shared tenancy (`subType: "workflowInstruction"`, `uploadedFile:
+ * null`, no `allText`) and from the bulk-upload table on dedicated
+ * (`subType: "uploadTable"`, `uploadedFile: {}` because a `File` serialises to
+ * an empty object, and the CSV text in `allText`). Reference payloads:
+ * receipts/probes/w42-windows-save-format.json.
+ */
+export function savedDedicatedHostWorkflow(
+  workflow: DedicatedHostWorkflowValue | undefined,
+  options: { workflow: WindowsWorkflow; allText?: string | undefined }
+): Record<string, unknown> {
+  const dedicated = options.workflow === "dedicated";
+  const value = dedicated
+    ? {
+        uploadedFile: workflow && options.allText ? {} : null,
+        recommendationResult: workflow?.recommendationResult ?? [],
+        hostToServersMapping: workflow?.hostToServersMapping ?? {},
+        hostToLicensesMapping: workflow?.hostToLicensesMapping ?? {},
+        machineSpecs: Object.fromEntries(
+          Object.entries(workflow?.machineSpecs ?? {}).map(([id, spec]) => [
+            id,
+            { ...spec, vCPU: String(spec.vCPU), memoryGiB: String(spec.memoryGiB) },
+          ])
+        ),
+        recommendationInProgress: false,
+        ...(options.allText ? { allText: options.allText } : {}),
+      }
+    : {
+        uploadedFile: null,
+        recommendationResult: [],
+        hostToServersMapping: {},
+        hostToLicensesMapping: {},
+        machineSpecs: {},
+        recommendationInProgress: false,
+      };
+  return {
+    value,
+    initialState: null,
+    calculationString: null,
+    configSummaryString: null,
+    subType: dedicated ? "uploadTable" : "workflowInstruction",
+    isInError: false,
+    userState: null,
+    conversionStrings: null,
+    touched: null,
+  };
+}
+
+/**
+ * Live's config summary for `windowsWorkloads`, from its own saved payload
+ * (bundle 404871). The calculator writes this sentence instead of joining the
+ * per-component summaries every other service uses, and reads the saved
+ * components back to build it - which is why the maths entries and both
+ * pricing strategies have to be in the payload too.
+ */
+export function windowsConfigSummary(
+  components: CalculationComponents
+): string {
+  const label: Record<string, string> = {
+    linux: "EC2 Linux",
+    rhel: "EC2 RHEL LI",
+    suse: "EC2 SUSE LI",
+    "windows-li": "EC2 Windows LI",
+    "windows-byol": "EC2 Windows BYOL",
+    "std-li": "with SQL Server Standard LI",
+    "std-byol": "with SQL Server Standard BYOL",
+    "enterprise-li": "with SQL Server Enterprise LI",
+    "enterprise-byol": "with SQL Server Enterprise BYOL",
+    "web-li": "with SQL Server Web LI",
+    "web-byol": "with SQL Server Web BYOL",
+    "developer-li": "with SQL Server Developer LI",
+    "developer-byol": "with SQL Server Developer BYOL",
+    "General Purpose": "EBS gp2",
+    "General Purpose (gp3)": "EBS gp3",
+    "Provisioned IOPS": "EBS io1",
+    "Provisioned IOPS (io2)": "EBS io2",
+    "Throughput Optimized HDD": "EBS st1",
+    "dh-label": "Dedicated Host",
+    "ubuntu-pro": "Ubuntu pro",
+  };
+  const name = (id: unknown): string => {
+    const key = String(id ?? "");
+    return label[key] ?? key;
+  };
+  const pair = (os: unknown, sql: unknown): string =>
+    sql === "no-sql" ? name(os) : `${name(os)} ${name(sql)}`;
+  const savedValue = (id: string): unknown => components[id]?.["value"];
+  const parts: string[] = [];
+
+  if (savedValue("workflow") === "dedicated") {
+    parts.push(
+      pair(
+        savedValue("bringWindowsLicense") === true ? "windows-byol" : "windows-li",
+        savedValue("bringSQLLicense") === true ? "std-byol" : "std-li"
+      )
+    );
+    const hosts = asRecord(savedValue("dhRecommendationWorkflow"))?.["recommendationResult"];
+    for (const entry of Array.isArray(hosts) ? hosts : []) {
+      const host = asRecord(entry) ?? {};
+      parts.push(
+        `${String(host["hostFamily"] ?? "").toUpperCase()} ${name("dh-label")} (${String(
+          host["instances"]
+        )})`
+      );
+    }
+    return parts.join(", ");
+  }
+
+  const instanceMath = asRecord(savedValue("workloadInstanceMath")) ?? {};
+  const storageMath = asRecord(savedValue("workloadStorageMath")) ?? {};
+
+  // Live groups the machines by licence/instance combination and sums their
+  // quantities (`h`, bundle 404871).
+  const grouped: Record<string, Record<string, number>> = {};
+  let byolCores = 0;
+  for (const [id, entry] of Object.entries(instanceMath)) {
+    const machine = asRecord(entry) ?? {};
+    const quantity = Number.parseInt(String(machine["quantity"] ?? ""), 10) || 0;
+    const vcpus = Number.parseInt(String(machine["vcpus"] ?? ""), 10);
+    const flavour = pair(machine["windowsServer"], machine["sqlServer"]);
+    grouped[flavour] ??= {};
+    grouped[flavour]![String(machine["instanceType"])] =
+      quantity + (grouped[flavour]![String(machine["instanceType"])] ?? 0);
+    // Live reads `initialState.value` of the passive-node component. In memory
+    // that is the typed text, so the string "0" is truthy and the BYOL core
+    // sentence is suppressed even when there are no passive nodes. The saved
+    // payload only carries `value`, whose presence stands in for it here.
+    const passive = components[`machineSpecificationSqlPassiveNode_${id}`]?.["value"];
+    const passiveText = passive === undefined || passive === null ? "" : String(passive);
+    if (
+      passiveText === "" &&
+      String(machine["sqlServer"] ?? "").endsWith("byol") &&
+      machine["sqlServer"] !== "developer-byol"
+    ) {
+      byolCores += Math.max(4, Number.isFinite(vcpus) ? vcpus : 0) * quantity;
+    }
+  }
+  for (const [flavour, instances] of Object.entries(grouped)) {
+    const rows = Object.entries(instances).map(([type, quantity]) => `${type} x ${quantity}`);
+    parts.push(`${flavour} (${rows.join(", ")})`);
+  }
+  if (byolCores) {
+    parts.push(`SQL Server BYOL (${byolCores} ${byolCores === 1 ? "core" : "cores"})`);
+  }
+
+  // Storage summary (`m`, bundle 404871): one line per volume type, totalled
+  // over every machine card, with the summed volume size in GiB.
+  const storage: Record<string, { volumeCount: number; volumeSize: number }> = {};
+  for (const card of Object.values(storageMath)) {
+    for (const [type, rows] of Object.entries(asRecord(card) ?? {})) {
+      storage[type] ??= { volumeCount: 0, volumeSize: 0 };
+      for (const row of Array.isArray(rows) ? rows : []) {
+        const volume = asRecord(row) ?? {};
+        storage[type]!.volumeCount += Number(volume["volumeCount"] ?? 0) || 0;
+        storage[type]!.volumeSize += Number.parseInt(String(volume["volumeSize"] ?? ""), 10) || 0;
+      }
+    }
+  }
+  for (const [type, totals] of Object.entries(storage)) {
+    parts.push(
+      `${name(type)} (${totals.volumeCount} ${
+        totals.volumeCount === 1 ? "volume" : "volumes"
+      }, ${totals.volumeSize} GiB)`
+    );
+  }
+  return parts.join(", ");
 }
 
 export function asNumber(value: unknown): number {

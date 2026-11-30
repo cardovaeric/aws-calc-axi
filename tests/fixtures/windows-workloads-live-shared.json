@@ -1,0 +1,147 @@
+{
+  "note": "Live's own saved payload for windowsWorkloads, fetched from the retrieve endpoint for the probe links recorded in receipts/probes/w42-windows-save-format.json. It is the save-format specification: ids are per-instance (the card id and volume id differ on every save), everything else is canonical.",
+  "service": {
+    "calculationComponents": {
+      "sharedTenancy": {
+        "value": [
+          "2f004c12-4435-4082-afe1-0a1b99fc857c"
+        ]
+      },
+      "windowsLicenseCheckboxes": {
+        "checkedStates": {
+          "bringWindowsLicense": false
+        }
+      },
+      "bringWindowsLicense": {
+        "value": false
+      },
+      "sqlLicenseCheckboxes": {
+        "checkedStates": {
+          "bringSQLLicense": true,
+          "haveSoftwareAssurance": true
+        }
+      },
+      "bringSQLLicense": {
+        "value": true
+      },
+      "haveSoftwareAssurance": {
+        "value": true
+      },
+      "workflow": {
+        "value": "shared"
+      },
+      "pricingStrategyDedicatedHosts": {
+        "value": {
+          "model": "reserved",
+          "term": "1 Year",
+          "upfrontPayment": "None"
+        }
+      },
+      "pricingStrategy": {
+        "value": {
+          "model": "reserved",
+          "term": "1 Year",
+          "upfrontPayment": "None"
+        }
+      },
+      "dhRecommendationWorkflow": {
+        "value": {
+          "uploadedFile": null,
+          "recommendationResult": [],
+          "hostToServersMapping": {},
+          "hostToLicensesMapping": {},
+          "machineSpecs": {},
+          "recommendationInProgress": false
+        },
+        "initialState": null,
+        "calculationString": null,
+        "configSummaryString": null,
+        "subType": "workflowInstruction",
+        "isInError": false,
+        "userState": null,
+        "conversionStrings": null,
+        "touched": null
+      },
+      "workloadInstanceMath": {
+        "subType": "workloadInstanceMath",
+        "value": {
+          "2f004c12-4435-4082-afe1-0a1b99fc857c": {
+            "instanceType": "m7i-flex.xlarge",
+            "quantity": "1",
+            "sqlServer": "std-byol",
+            "vcpus": "4",
+            "windowsServer": "windows-li"
+          }
+        }
+      },
+      "workloadStorageMath": {
+        "subType": "workloadStorageMath",
+        "value": {
+          "2f004c12-4435-4082-afe1-0a1b99fc857c": {
+            "General Purpose (gp3)": [
+              {
+                "iops": 0,
+                "throughput": 0,
+                "volumeCount": 1,
+                "volumeSize": 1000
+              }
+            ]
+          }
+        }
+      },
+      "machineSpecificationDescription_2f004c12-4435-4082-afe1-0a1b99fc857c": {
+        "value": "Server 1"
+      },
+      "machineSpecificationStorage_2f004c12-4435-4082-afe1-0a1b99fc857c": {
+        "value": {
+          "d2daaae5-2758-46fa-9136-b693b2cb26cd": {
+            "volumeType": {
+              "value": "General Purpose (gp3)"
+            },
+            "provisionedIops": {},
+            "volumeSize": {
+              "value": "1000"
+            },
+            "volumeThroughput": {}
+          }
+        }
+      },
+      "machineSpecificationOperatingSystem_2f004c12-4435-4082-afe1-0a1b99fc857c": {
+        "value": "windows-li"
+      },
+      "machineSpecificationSQLServerVersion_2f004c12-4435-4082-afe1-0a1b99fc857c": {
+        "value": "std-byol"
+      },
+      "instanceSelectionChoice_2f004c12-4435-4082-afe1-0a1b99fc857c": {
+        "value": "quickView"
+      },
+      "machineSpecificationQuantity_2f004c12-4435-4082-afe1-0a1b99fc857c": {
+        "value": "1"
+      },
+      "cpuInput_2f004c12-4435-4082-afe1-0a1b99fc857c": {
+        "value": "4"
+      },
+      "memoryInput_2f004c12-4435-4082-afe1-0a1b99fc857c": {
+        "value": "16"
+      },
+      "machineSpecificationSqlPassiveNode_2f004c12-4435-4082-afe1-0a1b99fc857c": {
+        "value": "0"
+      },
+      "optimizeCpus_2f004c12-4435-4082-afe1-0a1b99fc857c": {
+        "value": "4"
+      }
+    },
+    "serviceCode": "windowsWorkloads",
+    "region": "us-east-2",
+    "estimateFor": "sharedTenancy",
+    "version": "1.0.35",
+    "description": null,
+    "serviceCost": {
+      "monthly": 300.08,
+      "upfront": 0
+    },
+    "serviceName": "Windows Server and SQL Server on Amazon EC2",
+    "regionName": "US East (Ohio)",
+    "configSummary": "EC2 Windows LI with SQL Server Standard BYOL (m7i-flex.xlarge x 1), EBS gp3 (1 volume, 1000 GiB)"
+  }
+}

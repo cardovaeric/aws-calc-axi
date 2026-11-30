@@ -1,0 +1,168 @@
+{
+  "estimate": "axi-e2e EC2 dedicated hosts (ec2Enhancement tenancy host)",
+  "specHash": "e1d21fb58c4a0e34",
+  "payloadHash": "55ea79ceb0b2de89",
+  "payloadVersion": 2,
+  "url": "https://calculator.aws/#/estimate?id=0f2eb4a08888c39faccc31e76d6960eb9d0420fe",
+  "savedKey": "0f2eb4a08888c39faccc31e76d6960eb9d0420fe",
+  "origin": "published",
+  "publishedAt": "2026-11-30T15:28:13.504Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 5467.9,
+    "upfront": 2359,
+    "total12m": 67973.8,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "ec2Enhancement",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 5402.2,
+        "upfront": 0,
+        "summary": "Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 2), Advance EC2 instance (c5), Pricing strategy (On-Demand Utilization: 100 percentagePerMonth), General Purpose SSD (gp3) - IOPS (5000), General Purpose SSD (gp3) - Throughput (125 MBps), Storage amount (2924 GB)"
+      },
+      {
+        "code": "ec2Enhancement",
+        "template": "template",
+        "region": "us-east-2",
+        "monthly": 65.7,
+        "upfront": 2359,
+        "summary": "Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 1), Advance EC2 instance (a1), Pricing strategy (Standard Reserved Instances 3yr  Partial Upfront)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "ec2Enhancement",
+        "monthly": 5402.2,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "ec2Enhancement",
+        "monthly": 65.7,
+        "upfront": 2359
+      }
+    ],
+    "totalCost": {
+      "monthly": 5467.9,
+      "upfront": 2359
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=0f2eb4a08888c39faccc31e76d6960eb9d0420fe",
+    "title": "axi-e2e EC2 dedicated hosts (ec2Enhancement tenancy host)",
+    "monthly": "5,467.90 USD",
+    "upfront": "2,359.00 USD",
+    "annual": "67,973.80 USD",
+    "monthlyValue": 5467.9,
+    "upfrontValue": 2359,
+    "annualValue": 67973.8,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "0f2eb4a08888c39faccc31e76d6960eb9d0420fe",
+    "services": [
+      {
+        "name": "Amazon EC2",
+        "upfront": "0.00 USD",
+        "monthly": "5,402.20 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 2), Advance EC2 instance (c5), Pricing strategy (On-Demand Utilization: 100 percentagePerMonth), General Purpose SSD (gp3) - IOPS (5000), General Purpose SSD (gp3) - Throughput (125 MBps), Storage amount (2924 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon EC2",
+        "upfront": "2,359.00 USD",
+        "monthly": "65.70 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 1), Advance EC2 instance (a1), Pricing strategy (Standard Reserved Instances 3yr  Partial Upfront)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T15:28:15.625Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=0f2eb4a08888c39faccc31e76d6960eb9d0420fe",
+    "savedKey": "0f2eb4a08888c39faccc31e76d6960eb9d0420fe",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=0f2eb4a08888c39faccc31e76d6960eb9d0420fe",
+      "title": "axi-e2e EC2 dedicated hosts (ec2Enhancement tenancy host)",
+      "monthly": "5,467.90 USD",
+      "upfront": "2,359.00 USD",
+      "annual": "67,973.80 USD",
+      "monthlyValue": 5467.9,
+      "upfrontValue": 2359,
+      "annualValue": 67973.8,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 5467.9,
+      "loadedEstimateId": "0f2eb4a08888c39faccc31e76d6960eb9d0420fe",
+      "services": [
+        {
+          "name": "Amazon EC2",
+          "upfront": "0.00 USD",
+          "monthly": "5,402.20 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 2), Advance EC2 instance (c5), Pricing strategy (On-Demand Utilization: 100 percentagePerMonth), EBS Storage amount (2924 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon EC2",
+          "upfront": "2,359.00 USD",
+          "monthly": "65.70 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 1), Advance EC2 instance (a1), Pricing strategy (Standard Reserved Instances 3yr Partial Upfront)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T15:28:16.858Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 5467.9,
+      "serviceRowsMonthly": 5467.9,
+      "stateTotalMonthly": 5467.9,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e EC2 dedicated hosts (ec2Enhancement tenancy host)",
+    "monthly": 5467.9,
+    "upfront": 2359,
+    "annual": 67973.8,
+    "services": [
+      {
+        "name": "Amazon EC2 ",
+        "monthly": 5402.2,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 2), Advance EC2 instance (c5), Pricing strategy (On-Demand Utilization: 100 percentagePerMonth), General Purpose SSD (gp3) - IOPS (5000), General Purpose SSD (gp3) - Throughput (125 MBps), Storage amount (2924 GB)"
+      },
+      {
+        "name": "Amazon EC2 ",
+        "monthly": 65.7,
+        "upfront": 2359,
+        "region": "US East (Ohio)",
+        "configSummary": "Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 1), Advance EC2 instance (a1), Pricing strategy (Standard Reserved Instances 3yr  Partial Upfront)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

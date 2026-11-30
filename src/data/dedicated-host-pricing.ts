@@ -20,11 +20,19 @@
 import { fetchCachedJson, type CacheOptions } from "../cache.ts";
 import { CURRENCY, pricingUrl } from "../endpoints.ts";
 import { EngineError } from "../engine/errors.ts";
+import { rateKey } from "../engine/ec2.ts";
 import type {
   DedicatedHostPlan,
   DedicatedHostPriceSet,
   DedicatedHostRate,
 } from "../engine/dedicated-hosts.ts";
+import {
+  paymentToken,
+  reservedRate,
+  type Ec2Instance,
+  type Ec2PlanRequest,
+  type Ec2PriceData,
+} from "./ec2-pricing.ts";
 
 interface PriceRecord {
   price?: string;
@@ -33,6 +41,8 @@ interface PriceRecord {
   PurchaseOption?: string;
   Unit?: string;
   "Instance Type"?: string;
+  "Instance Family"?: string;
+  Tenancy?: string;
 }
 
 interface PriceIndex {
@@ -73,6 +83,43 @@ function recordPrice(record: PriceRecord, url: string, what: string): number {
   return price;
 }
 
+/** One host family as `dedicatedhost-calc` keys its rates. */
+export interface DedicatedHostFamilyShape {
+  family: string;
+  vCPU: string;
+  physicalCores: string;
+  /** `General purpose`, `Compute optimized`, ... */
+  instanceFamily: string;
+}
+
+/**
+ * Every host family the region's `dedicatedhost-calc` aggregation file lists,
+ * with the vCPU and physical-core path segments its rate index is keyed by.
+ */
+async function hostFamilyShapes(
+  currency: string,
+  regionName: string,
+  cache: CacheOptions
+): Promise<Map<string, DedicatedHostFamilyShape>> {
+  const url = pricingUrl(`${hostBase(currency, regionName)}/primary-selector-aggregations.json`);
+  const file = await fetchCachedJson<AggregationFile>(url, cache);
+  const shapes = new Map<string, DedicatedHostFamilyShape>();
+  for (const entry of file.aggregations ?? []) {
+    const selectors = entry.selectors ?? {};
+    const family = selectors["Instance Type"];
+    const vCPU = selectors["vCPU"];
+    const physicalCores = selectors["Physical Cores"];
+    if (!family || !vCPU || !physicalCores || shapes.has(family)) continue;
+    shapes.set(family, {
+      family,
+      vCPU,
+      physicalCores,
+      instanceFamily: selectors["Instance Family"] ?? "",
+    });
+  }
+  return shapes;
+}
+
 /**
  * The `dedicatedhost-calc` aggregation row for a family supplies the vCPU and
  * physical-core path segments the index is keyed by.
@@ -83,21 +130,21 @@ async function familyShape(
   family: string,
   cache: CacheOptions
 ): Promise<{ vCPU: string; physicalCores: string }> {
-  const url = pricingUrl(`${hostBase(currency, regionName)}/primary-selector-aggregations.json`);
-  const file = await fetchCachedJson<AggregationFile>(url, cache);
-  const row = (file.aggregations ?? []).find(
-    (entry) => entry.selectors?.["Instance Type"] === family
-  );
-  const vCPU = row?.selectors?.["vCPU"];
-  const physicalCores = row?.selectors?.["Physical Cores"];
-  if (!row || !vCPU || !physicalCores) {
+  const shapes = await hostFamilyShapes(currency, regionName, cache);
+  const shape = shapes.get(family);
+  if (!shape) {
     throw new EngineError(
       `dedicatedhost-calc has no host shape for family "${family}" in ${regionName}`,
       "MISSING_PRICE",
-      { mappingDefinitionName: "dedicatedhost-calc", family, regionName, url }
+      {
+        mappingDefinitionName: "dedicatedhost-calc",
+        family,
+        regionName,
+        url: pricingUrl(`${hostBase(currency, regionName)}/primary-selector-aggregations.json`),
+      }
     );
   }
-  return { vCPU, physicalCores };
+  return { vCPU: shape.vCPU, physicalCores: shape.physicalCores };
 }
 
 function findRecord(
@@ -262,3 +309,237 @@ export async function loadDedicatedHostPrices(
 export type DedicatedHostPriceLoader = (
   options: LoadDedicatedHostPricesOptions
 ) => Promise<DedicatedHostPriceSet>;
+
+/* ------------------------------------------------------------------ *
+ * The EC2 form's dedicated-host index (`ec2Enhancement`, tenancy host)
+ * ------------------------------------------------------------------ */
+
+/**
+ * The EC2 form hides its operating-system dropdown on `tenancy=host` and prices
+ * the host from `dedicatedhost-calc` alone: one OnDemand record per family and,
+ * for reservations, one `Reserved` record set per family (hourly `Hrs` records
+ * and `Quantity` upfront records, keyed by term and payment option).
+ *
+ * `dedicatedhost-calc` publishes no offering-class selector, so a convertible
+ * host reservation has no record of its own; and there is no host savings-plan
+ * tree anywhere in the calculator's data plane (`computesavingsplan` carries
+ * instance types, and a host family such as `a1` appears in none of them). Both
+ * refuse instead of borrowing an unrelated rate.
+ */
+export interface LoadEc2HostPricesOptions {
+  regionName: string;
+  /** Host families to index. `dedicatedhost-calc` prices each one separately. */
+  families: string[];
+  /** The reservation to price besides On-Demand; omit for On-Demand only. */
+  plan?: Ec2PlanRequest;
+  currency?: string;
+  cache?: CacheOptions;
+}
+
+export type Ec2HostPriceLoader = (
+  options: LoadEc2HostPricesOptions
+) => Promise<Ec2PriceData>;
+
+function hostRecordAttributes(
+  shape: DedicatedHostFamilyShape,
+  record: PriceRecord
+): Record<string, string> {
+  const attributes: Record<string, string> = {
+    "aws:ec2:instanceType": shape.family,
+    "aws:ec2:vcpu": shape.vCPU,
+    "aws:ec2:physicalCores": shape.physicalCores,
+    // The EC2 instance search defaults to the first current-generation entry;
+    // host families carry no generation flag, and every served family is
+    // current.
+    "aws:ec2:currentGeneration": "Yes",
+  };
+  const copy = (key: string, value: unknown): void => {
+    if (typeof value === "string" && value !== "") attributes[key] = value;
+  };
+  copy("aws:ec2:instanceFamily", record["Instance Family"] ?? shape.instanceFamily);
+  copy("aws:ec2:tenancy", record["Tenancy"]);
+  return attributes;
+}
+
+async function hostRecords(
+  currency: string,
+  regionName: string,
+  shape: DedicatedHostFamilyShape,
+  termPath: "OnDemand" | "Reserved",
+  cache: CacheOptions
+): Promise<{ url: string; records: Record<string, PriceRecord> }> {
+  const url = pricingUrl(
+    `${hostBase(currency, regionName)}/${termPath}/${encodePathPart(shape.family)}/` +
+      `${encodePathPart(shape.vCPU)}/${encodePathPart(shape.physicalCores)}/index.json`
+  );
+  const file = await fetchCachedJson<PriceIndex>(url, cache);
+  return {
+    url,
+    records: file.regions?.[regionName] ?? Object.values(file.regions ?? {})[0] ?? {},
+  };
+}
+
+/**
+ * The EC2 form's instance index for `tenancy=host`.
+ *
+ * Every rate comes from `dedicatedhost-calc`; a family without an On-Demand
+ * record, or a requested reservation the family has no record for, raises
+ * `MISSING_PRICE` with the URL instead of pricing the host line at zero.
+ */
+export async function loadEc2HostPriceData(
+  options: LoadEc2HostPricesOptions
+): Promise<Ec2PriceData> {
+  const currency = options.currency ?? CURRENCY;
+  const cache = options.cache ?? {};
+  const plan = options.plan;
+  if (plan && (plan.model === "computeSavings" || plan.model === "instanceSavings")) {
+    throw new EngineError(
+      "dedicatedhost-calc publishes no savings plan rate for dedicated hosts " +
+        `(there is no host entry in the computesavingsplan tree), so the ` +
+        `${plan.model} ${plan.term} ${plan.payment} plan cannot be priced. ` +
+        "Select On-Demand or a Standard Reserved host.",
+      "UNSUPPORTED_COMPONENT",
+      { mappingDefinitionName: "dedicatedhost-calc", plan, families: options.families }
+    );
+  }
+  if (plan && plan.model === "convertible") {
+    throw new EngineError(
+      "dedicatedhost-calc publishes one Reserved record set per host family and " +
+        "no convertible offering class, so a Convertible Reserved host cannot be " +
+        "priced. Select On-Demand or a Standard Reserved host.",
+      "UNSUPPORTED_COMPONENT",
+      { mappingDefinitionName: "dedicatedhost-calc", plan, families: options.families }
+    );
+  }
+
+  const shapes = await hostFamilyShapes(currency, options.regionName, cache);
+  const instances = new Map<string, Ec2Instance>();
+  const planKeys: string[] = [];
+
+  for (const family of options.families) {
+    const shape = shapes.get(family);
+    if (!shape) {
+      throw new EngineError(
+        `dedicatedhost-calc has no host shape for family "${family}" in ${options.regionName}`,
+        "MISSING_PRICE",
+        { mappingDefinitionName: "dedicatedhost-calc", family, regionName: options.regionName }
+      );
+    }
+    const onDemandFile = await hostRecords(currency, options.regionName, shape, "OnDemand", cache);
+    const onDemand = findRecord(
+      onDemandFile.records,
+      (entry) => entry.TermType === "OnDemand" && entry.Unit === "Hrs"
+    );
+    if (!onDemand) {
+      throw new EngineError(
+        `no On-Demand dedicatedhost-calc rate for family "${family}" in ${options.regionName}`,
+        "MISSING_PRICE",
+        {
+          mappingDefinitionName: "dedicatedhost-calc",
+          family,
+          regionName: options.regionName,
+          url: onDemandFile.url,
+        }
+      );
+    }
+    const instance: Ec2Instance = {
+      instanceType: family,
+      attributes: hostRecordAttributes(shape, onDemand),
+      onDemandRate: recordPrice(onDemand, onDemandFile.url, `On-Demand ${family}`),
+      price: {},
+      spotAvgDiscount: 0,
+    };
+
+    if (plan) {
+      const reserved = await hostRecords(currency, options.regionName, shape, "Reserved", cache);
+      const key = rateKey(plan.model, plan.term, plan.payment);
+      planKeys.push(key);
+      const option = paymentToken(plan.payment);
+      const hourlyRecord =
+        plan.payment === "All Upfront"
+          ? undefined
+          : findRecord(
+              reserved.records,
+              (entry) =>
+                entry.TermType === "Reserved" &&
+                entry.LeaseContractLength === plan.term &&
+                entry.PurchaseOption === option &&
+                entry.Unit === "Hrs"
+            );
+      const upfrontRecord =
+        plan.payment === "No Upfront"
+          ? undefined
+          : findRecord(
+              reserved.records,
+              (entry) =>
+                entry.TermType === "Reserved" &&
+                entry.LeaseContractLength === plan.term &&
+                entry.PurchaseOption === option &&
+                entry.Unit === "Quantity"
+            );
+      if (
+        (plan.payment !== "All Upfront" && !hourlyRecord) ||
+        (plan.payment !== "No Upfront" && !upfrontRecord)
+      ) {
+        throw new EngineError(
+          `no dedicatedhost-calc ${plan.term} ${plan.payment} record for family "${family}" ` +
+            `in ${options.regionName}`,
+          "MISSING_PRICE",
+          {
+            mappingDefinitionName: "dedicatedhost-calc",
+            family,
+            regionName: options.regionName,
+            plan,
+            url: reserved.url,
+          }
+        );
+      }
+      const rate = reservedRate(
+        hourlyRecord
+          ? recordPrice(hourlyRecord, reserved.url, `${family} ${plan.term} ${plan.payment}`)
+          : 0,
+        upfrontRecord
+          ? recordPrice(
+              upfrontRecord,
+              reserved.url,
+              `${family} ${plan.term} ${plan.payment} upfront`
+            )
+          : 0,
+        plan.term
+      );
+      if (!rate) {
+        throw new EngineError(
+          `no dedicatedhost-calc ${plan.term} ${plan.payment} rate for family "${family}" ` +
+            `in ${options.regionName}`,
+          "MISSING_PRICE",
+          {
+            mappingDefinitionName: "dedicatedhost-calc",
+            family,
+            regionName: options.regionName,
+            plan,
+            url: reserved.url,
+          }
+        );
+      }
+      instance.price[key] = rate;
+    }
+
+    instances.set(family, instance);
+  }
+
+  return {
+    instances,
+    order: [...instances.values()]
+      .sort((left, right) => left.onDemandRate - right.onDemandRate)
+      .map((instance) => instance.instanceType),
+    requested: {
+      regionName: options.regionName,
+      tenancy: "Host",
+      // The form hides the OS on host tenancy; the dedicated host price does
+      // not depend on it, and this only labels diagnostics.
+      operatingSystem: "Linux",
+      preInstalledSw: "NA",
+      plans: planKeys,
+    },
+  };
+}

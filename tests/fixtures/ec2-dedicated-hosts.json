@@ -1,0 +1,3096 @@
+{
+ "what": "The EC2 Dedicated Hosts surface live actually serves: ec2Enhancement with tenancy=host. The template is the live definition 0.0.68 card \"EC2 specifications\" (tenancy, workload, instanceType, pricingStrategy, ec2PriceFetcher and its six maths rows), and the price files are the dedicatedhost-calc PLC_2.0 records live serves for US East (Ohio).",
+ "source": "receipts/probes/w46-amazon-ec2-dedicated-hosts-live-writes.json and analysis/FINDINGS.md section 20",
+ "region": "US East (Ohio)",
+ "regionCode": "us-east-2",
+ "definition": {
+  "version": "0.0.68",
+  "serviceName": "Amazon EC2",
+  "serviceCode": "ec2Enhancement",
+  "mappingDefinitions": [
+   {
+    "mappingDefinitionName": "dedicatedhost-calc",
+    "mappingDefinitionVersion": "PLC_2.0",
+    "mappingDefinitionURL": "pricing/2.0/meteredUnitMaps/ec2/[currency]/current/dedicatedhost-calc/metadata.json"
+   }
+  ],
+  "templates": [
+   {
+    "id": "template",
+    "title": "EC2 specifications",
+    "cards": [
+     {
+      "title": "EC2 specifications",
+      "inputSection": {
+       "components": [
+        {
+         "type": "input",
+         "subType": "dropdown",
+         "label": "Tenancy",
+         "id": "tenancy",
+         "options": [
+          {
+           "label": "Shared Instances",
+           "id": "shared"
+          },
+          {
+           "label": "Dedicated Instances",
+           "id": "dedicated"
+          },
+          {
+           "label": "Dedicated Hosts",
+           "id": "host"
+          }
+         ],
+         "displayInConfigSummary": true,
+         "defaultDropDownItem": "shared",
+         "attributeId": "aws:ec2:tenancy",
+         "validations": {
+          "required": true
+         },
+         "description": "Choose the tenancy type to run your Amazon EC2 instances on."
+        },
+        {
+         "displayIf": {
+          "or": [
+           {
+            "==": [
+             {
+              "type": "component",
+              "id": "tenancy"
+             },
+             "shared"
+            ]
+           },
+           {
+            "==": [
+             {
+              "type": "component",
+              "id": "tenancy"
+             },
+             "dedicated"
+            ]
+           }
+          ]
+         },
+         "type": "input",
+         "subType": "dropdown",
+         "label": "Operating system",
+         "id": "selectedOS",
+         "options": [
+          {
+           "label": "Linux",
+           "id": "linux"
+          },
+          {
+           "label": "Windows Server",
+           "id": "windows"
+          },
+          {
+           "label": "Windows Server with SQL Server Standard",
+           "id": "windows-std"
+          },
+          {
+           "label": "Windows Server with SQL Server Web",
+           "id": "windows-web"
+          },
+          {
+           "label": "Windows Server with SQL Server Enterprise",
+           "id": "windows-enterprise"
+          },
+          {
+           "label": "Red Hat Enterprise Linux",
+           "id": "rhel"
+          },
+          {
+           "label": "SUSE Linux Enterprise Server",
+           "id": "suse"
+          },
+          {
+           "label": "Linux with SQL Server Standard",
+           "id": "linux-std"
+          },
+          {
+           "label": "Linux with SQL Server Web",
+           "id": "linux-web"
+          },
+          {
+           "label": "Linux with SQL Server Enterprise",
+           "id": "linux-enterprise"
+          },
+          {
+           "label": "Red Hat Enterprise Linux with HA",
+           "id": "rhel-ha"
+          },
+          {
+           "label": "Red Hat Enterprise Linux with SQL Server Web",
+           "id": "rhel-web"
+          },
+          {
+           "label": "Red Hat Enterprise Linux with SQL Server Standard",
+           "id": "rhel-std"
+          },
+          {
+           "label": "Red Hat Enterprise Linux with SQL Server Enterprise",
+           "id": "rhel-enterprise"
+          },
+          {
+           "label": "Red Hat Enterprise Linux with HA and SQL Server Standard",
+           "id": "rhel-ha-std"
+          },
+          {
+           "label": "Red Hat Enterprise Linux with HA and SQL Server Enterprise",
+           "id": "rhel-ha-enterprise"
+          },
+          {
+           "label": "Ubuntu Pro",
+           "id": "ubuntu-pro"
+          }
+         ],
+         "displayInConfigSummary": true,
+         "defaultDropDownItem": "linux",
+         "attributeId": "aws:ec2:operatingSystem",
+         "validations": {
+          "required": true
+         },
+         "description": "Choose the operating system to run your Amazon EC2 instances on."
+        },
+        {
+         "type": "pricing",
+         "subType": "ec2PriceFetcher",
+         "id": "advancedEstimate_generated_25",
+         "label": "EC2 price fetcher",
+         "refers": [
+          {
+           "variableLabel": "Operating system",
+           "variableId": "selectedOS"
+          },
+          {
+           "variableLabel": "Tenancy",
+           "variableId": "tenancy"
+          }
+         ]
+        },
+        {
+         "displayIf": {
+          "or": [
+           {
+            "==": [
+             {
+              "type": "component",
+              "id": "tenancy"
+             },
+             "shared"
+            ]
+           },
+           {
+            "==": [
+             {
+              "type": "component",
+              "id": "tenancy"
+             },
+             "dedicated"
+            ]
+           }
+          ]
+         },
+         "type": "input",
+         "subType": "radioTiles",
+         "fieldLabel": "Workloads",
+         "fieldDescription": "Choose the graph that best represents your monthly workload",
+         "defaultSelection": "consistent",
+         "errorText": "fieldDescription",
+         "validation": true,
+         "radioOptionsColCount": 4,
+         "displayView": "popover",
+         "label": "Advance workload selection",
+         "radioOptions": [
+          {
+           "label": "Constant usage",
+           "value": "consistent",
+           "fileName": "workload-consistent.png",
+           "description": "This workload is suitable for use cases that have a constant, predicable load. This includes use cases such as logging traffic to a website or running processes in the background.",
+           "img": "https://s3.us-east-2.amazonaws.com/aws.calculator.platform.assets/workload-consistent.png"
+          },
+          {
+           "label": "Daily spike traffic",
+           "value": "daily",
+           "fileName": "workload-daily.png",
+           "description": "This workload is best for usage patterns that peak once a day. This is suitable for scenarios where, for example, you need to run several jobs at midnight or have a morning news spike.",
+           "img": "https://s3.us-east-2.amazonaws.com/aws.calculator.platform.assets/workload-daily.png"
+          },
+          {
+           "label": "Weekly spike traffic",
+           "value": "weekly",
+           "fileName": "workload-weekly.png",
+           "description": "This workload is best for patterns that peak once a week. This is suitable for scenarios such as blogs that post once a week and weekly television shows.",
+           "img": "https://s3.us-east-2.amazonaws.com/aws.calculator.platform.assets/workload-weekly.png"
+          },
+          {
+           "label": "Monthly spike traffic",
+           "value": "monthly",
+           "fileName": "workload-monthly.png",
+           "description": "This workload is best for traffic that spikes once a month, such as monthly invoices, payroll, or other monthly reports.",
+           "img": "https://s3.us-east-2.amazonaws.com/aws.calculator.platform.assets/workload-monthly.png"
+          }
+         ],
+         "id": "workloadSelection"
+        },
+        {
+         "displayIf": {
+          "or": [
+           {
+            "==": [
+             {
+              "type": "component",
+              "id": "tenancy"
+             },
+             "shared"
+            ]
+           },
+           {
+            "==": [
+             {
+              "type": "component",
+              "id": "tenancy"
+             },
+             "dedicated"
+            ]
+           },
+           {
+            "==": [
+             {
+              "type": "component",
+              "id": "tenancy"
+             },
+             "host"
+            ]
+           }
+          ]
+         },
+         "type": "input",
+         "subType": "workload",
+         "label": "Advance workloads",
+         "displayInConfigSummary": true,
+         "refers": [
+          {
+           "variableLabel": "Advance workload selection",
+           "variableId": "workloadSelection"
+          },
+          {
+           "variableLabel": "Tenancy",
+           "variableId": "tenancy"
+          }
+         ],
+         "id": "workload"
+        },
+        {
+         "type": "input",
+         "label": "Advance EC2 instance",
+         "subType": "ec2InstanceSearch",
+         "displayInConfigSummary": true,
+         "refers": [
+          {
+           "variableLabel": "Operating system",
+           "path": "value",
+           "variableId": "selectedOS"
+          },
+          {
+           "variableLabel": "Tenancy",
+           "variableId": "tenancy"
+          }
+         ],
+         "columnDefinitions": [
+          {
+           "id": "instanceType",
+           "header": "Instance name",
+           "attributeId": "attributes.aws:ec2:instanceType"
+          },
+          {
+           "id": "instanceFamily",
+           "header": "Instance Family",
+           "attributeId": "attributes.aws:ec2:instanceType",
+           "tenancy": "host"
+          },
+          {
+           "id": "instanceCategory",
+           "header": "Instance Category",
+           "attributeId": "attributes.aws:ec2:instanceFamily",
+           "tenancy": "host"
+          },
+          {
+           "id": "vcpu",
+           "header": "vCPUs",
+           "attributeId": "attributes.aws:ec2:vcpu",
+           "tenancy": "host"
+          },
+          {
+           "id": "physicalCores",
+           "header": "Physical Cores",
+           "attributeId": "attributes.aws:ec2:physicalCores",
+           "tenancy": "host"
+          },
+          {
+           "id": "memory",
+           "header": "Memory",
+           "attributeId": "attributes.aws:ec2:memory"
+          },
+          {
+           "id": "networkPerformance",
+           "header": "Network Performance",
+           "attributeId": "attributes.aws:ec2:networkPerformance"
+          },
+          {
+           "id": "storage",
+           "header": "Storage",
+           "attributeId": "attributes.aws:ec2:storage"
+          },
+          {
+           "id": "onDemandRate",
+           "header": "On-Demand Hourly Cost",
+           "attributeId": "onDemandRate.[currency]",
+           "tenancy": "host"
+          },
+          {
+           "id": "currentGeneration",
+           "header": "CurrentGeneration",
+           "attributeId": "attributes.aws:ec2:currentGeneration"
+          },
+          {
+           "id": "potentialRate",
+           "header": "Potential Effective Hourly Cost",
+           "attributeId": "attributes.aws:ec2:currentGeneration"
+          }
+         ],
+         "id": "instanceType"
+        },
+        {
+         "type": "input",
+         "subType": "ec2AdvPricingStrategyV2",
+         "label": "Advance pricing strategy",
+         "options": [
+          {
+           "type": "reserveOptions",
+           "value": "compute-savings",
+           "label": "Compute Savings Plans",
+           "description": "One plan that automatically applies to all usage on EC2, Fargate, and Lambda. Up to 66% discount. <a href='https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html' target='_blank' aria-label='Learn more about Compute Savings Plan. Opens in a new tab'>Learn more</a>",
+           "disabledOnTenancy": [
+            "dedicated"
+           ]
+          },
+          {
+           "type": "reserveOptions",
+           "value": "instance-savings",
+           "label": "EC2 Instance Savings Plans",
+           "description": "Get deeper discount when you only need one instance family and region. Up to 72% discount. <a href='https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html' target='_blank' aria-label='Learn more about Instance Savings Plans. Opens in a new tab'>Learn more</a>",
+           "disabledOnTenancy": [
+            "dedicated"
+           ]
+          },
+          {
+           "type": "onDemand",
+           "value": "on-demand",
+           "label": "On-Demand",
+           "description": "Maximize flexibility. <a href='https://aws.amazon.com/ec2/pricing/on-demand/' target='_blank' aria-label='Learn more about On-Demand Intances. Opens in a new tab'>Learn more</a>"
+          },
+          {
+           "type": "spot",
+           "value": "spot",
+           "label": "Spot Instances",
+           "description": "Minimize cost by leveraging EC2's spare capacity. Recommended for fault tolerant and interruption tolerant applications. <a href='https://aws.amazon.com/ec2/spot/' target='_blank' aria-label='Learn more about Spot Instances. Opens in a new tab'>Learn more</a>",
+           "disabledOnTenancy": [
+            "host"
+           ]
+          },
+          {
+           "type": "reserveOptions",
+           "value": "standard",
+           "label": "Standard Reserved Instances",
+           "description": "Learn about <a href='https://aws.amazon.com/ec2/pricing/reserved-instances/' target='_blank'>Standard Reserved Instances</a>.",
+           "hiddenOnTenancy": [
+            "shared"
+           ]
+          },
+          {
+           "type": "reserveOptions",
+           "value": "convertible",
+           "label": "Convertible Reserved Instances",
+           "description": "<a href='https://aws.amazon.com/ec2/pricing/reserved-instances/' target='_blank' aria-label='Learn more about Convertible Reserved Instances. Opens in a new tab'>Learn more</a>",
+           "hiddenOnTenancy": [
+            "shared"
+           ],
+           "disabledOnTenancy": [
+            "host"
+           ]
+          }
+         ],
+         "refers": [
+          {
+           "variableLabel": "Advance EC2 instance",
+           "path": "value",
+           "variableId": "instanceType"
+          },
+          {
+           "variableLabel": "Advance workloads",
+           "path": "value",
+           "variableId": "workload"
+          },
+          {
+           "variableLabel": "Tenancy",
+           "path": "value",
+           "variableId": "tenancy"
+          }
+         ],
+         "id": "pricingStrategy"
+        }
+       ]
+      },
+      "mathsSection": [
+       {
+        "components": [
+         {
+          "type": "maths",
+          "subType": "ec2AdvPricingStrategyMath",
+          "label": "EC2 advanced pricing strategy math",
+          "displayInConfigSummary": false,
+          "id": "advancedEstimate_generated_28",
+          "operands": [
+           {
+            "variableLabel": "Advance pricing strategy",
+            "variableId": "pricingStrategy"
+           },
+           {
+            "variableLabel": "Tenancy",
+            "variableId": "tenancy"
+           }
+          ]
+         },
+         {
+          "type": "ec2PriceDisplay",
+          "subType": "ec2PriceDisplay",
+          "label": "Amazon EC2 On-Demand instances cost",
+          "costType": "Monthly",
+          "referLabel": "EC2 advanced pricing strategy math",
+          "path": "onDemandCost",
+          "refer": "advancedEstimate_generated_28",
+          "id": "advancedEstimate_generated_29"
+         },
+         {
+          "type": "ec2PriceDisplay",
+          "subType": "ec2PriceDisplay",
+          "label": "Amazon EC2 upfront cost",
+          "costType": "Upfront",
+          "path": "upfrontCost",
+          "referLabel": "EC2 advanced pricing strategy math",
+          "refer": "advancedEstimate_generated_28",
+          "id": "advancedEstimate_generated_30"
+         },
+         {
+          "type": "ec2PriceDisplay",
+          "subType": "ec2PriceDisplay",
+          "label": "Amazon EC2 Reserved instances cost",
+          "costType": "Monthly",
+          "path": "monthlyCost",
+          "referLabel": "EC2 advanced pricing strategy math",
+          "refer": "advancedEstimate_generated_28",
+          "id": "advancedEstimate_generated_31"
+         },
+         {
+          "type": "ec2PriceDisplay",
+          "subType": "ec2PriceDisplay",
+          "label": "Amazon EC2 Instance Savings Plans",
+          "costType": "Monthly",
+          "path": "instanceSavingsCost",
+          "referLabel": "EC2 advanced pricing strategy math",
+          "refer": "advancedEstimate_generated_28",
+          "id": "advancedEstimate_generated_32"
+         },
+         {
+          "type": "ec2PriceDisplay",
+          "subType": "ec2PriceDisplay",
+          "label": "Amazon EC2 Compute Savings Plans",
+          "costType": "Monthly",
+          "path": "computeSavingsCost",
+          "referLabel": "EC2 advanced pricing strategy math",
+          "refer": "advancedEstimate_generated_28",
+          "id": "advancedEstimate_generated_33"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "priceFiles": [
+  {
+   "url": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/dedicatedhost-calc/US%20East%20(Ohio)/primary-selector-aggregations.json",
+   "body": {
+    "manifest": {
+     "serviceId": "ec2",
+     "accessType": "publish",
+     "esIndex": "plc-dedicatedhost-calc-artifact-usd-20261124231417",
+     "hawkFilePublicationDate": "2026-11-24T23:14:17Z",
+     "ETLIngestionTriggerDate": "2026-11-24T23:14:17Z",
+     "currencyCode": "USD",
+     "source": "dedicatedhost-calc"
+    },
+    "aggregations": [
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "a1",
+       "vCPU": "16",
+       "Physical Cores": "16"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c4",
+       "vCPU": "36",
+       "Physical Cores": "20"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c5",
+       "vCPU": "72",
+       "Physical Cores": "36"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c5d",
+       "vCPU": "72",
+       "Physical Cores": "36"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c5n",
+       "vCPU": "72",
+       "Physical Cores": "36"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c6a",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c6g",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c6gd",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c6gn",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c6i",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c6id",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c6in",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c7a",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c7g",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c7gd",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c7gn",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c7i",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c8a",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c8g",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c8gb",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c8gd",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c8gn",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c8i",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c8id",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c8in",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c9g",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "c9gd",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "d2",
+       "vCPU": "36",
+       "Physical Cores": "24"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "g3",
+       "vCPU": "64",
+       "Physical Cores": "36"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "g4ad",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "g4dn",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "g5",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "g6",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "g6e",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "g7",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "g7e",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "h1",
+       "vCPU": "64",
+       "Physical Cores": "36"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "i2",
+       "vCPU": "32",
+       "Physical Cores": "20"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "i3",
+       "vCPU": "64",
+       "Physical Cores": "36"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "i3en",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "i4g",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "i4i",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "i7i",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "i7ie",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "i8g",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "i8ge",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "im4gn",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "inf1",
+       "vCPU": "96",
+       "Physical Cores": "0"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "inf2",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m4",
+       "vCPU": "40",
+       "Physical Cores": "24"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m5",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m5d",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m5dn",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m5n",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m5zn",
+       "vCPU": "48",
+       "Physical Cores": "24"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m6a",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m6g",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m6gd",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m6i",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m6id",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m6idn",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m6in",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m7a",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m7g",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m7gd",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m7i",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m8a",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m8azn",
+       "vCPU": "96",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m8g",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m8gd",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m8i",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m8ib",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m8id",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m8idb",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m8idn",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m8in",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m9g",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "m9gd",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "mac-m4",
+       "vCPU": "10",
+       "Physical Cores": "10"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "mac-m4pro",
+       "vCPU": "14",
+       "Physical Cores": "14"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "mac1",
+       "vCPU": "12",
+       "Physical Cores": "6"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "mac2",
+       "vCPU": "8",
+       "Physical Cores": "8"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "mac2-m2",
+       "vCPU": "8",
+       "Physical Cores": "8"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "mac2-m2pro",
+       "vCPU": "12",
+       "Physical Cores": "12"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "p2",
+       "vCPU": "64",
+       "Physical Cores": "36"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "p3",
+       "vCPU": "64",
+       "Physical Cores": "36"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "p4d",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r3",
+       "vCPU": "32",
+       "Physical Cores": "20"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r4",
+       "vCPU": "64",
+       "Physical Cores": "36"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r5",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r5b",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r5d",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r5dn",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r5n",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r6a",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r6g",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r6gd",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r6i",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r6id",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r6idn",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r6in",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r7a",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r7g",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r7gd",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r7i",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r7iz",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r8a",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r8g",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r8gd",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r8i",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r8ib",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r8id",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r8idb",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r8idn",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r8in",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r9g",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "r9gd",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "t3",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "trn1",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "u-12tb1",
+       "vCPU": "448",
+       "Physical Cores": "224"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "u-18tb1",
+       "vCPU": "448",
+       "Physical Cores": "224"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "u-24tb1",
+       "vCPU": "448",
+       "Physical Cores": "224"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "u-6tb1",
+       "vCPU": "448",
+       "Physical Cores": "224"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "u-9tb1",
+       "vCPU": "448",
+       "Physical Cores": "224"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "u7i-12tb",
+       "vCPU": "896",
+       "Physical Cores": "448"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "u7i-6tb",
+       "vCPU": "448",
+       "Physical Cores": "224"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "u7i-8tb",
+       "vCPU": "448",
+       "Physical Cores": "224"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "u7in-16tb",
+       "vCPU": "896",
+       "Physical Cores": "448"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "u7in-24tb",
+       "vCPU": "896",
+       "Physical Cores": "448"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "x1",
+       "vCPU": "128",
+       "Physical Cores": "72"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "x1e",
+       "vCPU": "128",
+       "Physical Cores": "72"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "x2gd",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "x2idn",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "x2iedn",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "x8g",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "x8i",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "OnDemand",
+       "Instance Type": "z1d",
+       "vCPU": "48",
+       "Physical Cores": "24"
+      },
+      "total_count": 1
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "a1",
+       "vCPU": "16",
+       "Physical Cores": "16"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c5",
+       "vCPU": "72",
+       "Physical Cores": "36"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c5d",
+       "vCPU": "72",
+       "Physical Cores": "36"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c5n",
+       "vCPU": "72",
+       "Physical Cores": "36"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c6a",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c6g",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c6gd",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c6gn",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c6i",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c6id",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c6in",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c7a",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c7g",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c7gd",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c7gn",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c7i",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c8g",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c8gb",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c8gn",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c8in",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c9g",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "c9gd",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "g4ad",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "g4dn",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "g5",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "g6",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "g6e",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "i3en",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "i4g",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "i4i",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "im4gn",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "inf1",
+       "vCPU": "96",
+       "Physical Cores": "0"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "inf2",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m5",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m5d",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m5dn",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m5n",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m5zn",
+       "vCPU": "48",
+       "Physical Cores": "24"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m6a",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m6g",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m6gd",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m6i",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m6id",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m6idn",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m6in",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m7a",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m7g",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m7gd",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m7i",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m8a",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m8g",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m8ib",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m8idb",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m8idn",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m8in",
+       "vCPU": "384",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m9g",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "m9gd",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "p4d",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r5",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r5b",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r5d",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r5dn",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r5n",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r6a",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r6g",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r6gd",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r6i",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r6id",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r6idn",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r6in",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r7a",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r7g",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r7gd",
+       "vCPU": "64",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r7i",
+       "vCPU": "192",
+       "Physical Cores": "96"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r7iz",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r8g",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r9g",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "r9gd",
+       "vCPU": "192",
+       "Physical Cores": "384"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "t3",
+       "vCPU": "96",
+       "Physical Cores": "48"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "trn1",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "u-6tb1",
+       "vCPU": "448",
+       "Physical Cores": "224"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "u7i-12tb",
+       "vCPU": "896",
+       "Physical Cores": "448"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "u7in-16tb",
+       "vCPU": "896",
+       "Physical Cores": "448"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "u7in-24tb",
+       "vCPU": "896",
+       "Physical Cores": "448"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "x2gd",
+       "vCPU": "64",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "x2idn",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "x2iedn",
+       "vCPU": "128",
+       "Physical Cores": "64"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "x8g",
+       "vCPU": "192",
+       "Physical Cores": "192"
+      },
+      "total_count": 10
+     },
+     {
+      "selectors": {
+       "TermType": "Reserved",
+       "Instance Type": "z1d",
+       "vCPU": "48",
+       "Physical Cores": "24"
+      },
+      "total_count": 10
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/dedicatedhost-calc/US%20East%20(Ohio)/OnDemand/a1/16/16/index.json",
+   "body": {
+    "manifest": {
+     "serviceId": "ec2",
+     "accessType": "publish",
+     "hawkFilePublicationDate": "2026-11-24T23:14:17Z",
+     "ETLIngestionTriggerDate": "2026-11-24T23:14:17Z",
+     "currencyCode": "USD",
+     "source": "dedicatedhost-calc"
+    },
+    "regions": {
+     "US East (Ohio)": {
+      "OnDemand General purpose a1 Hrs": {
+       "rateCode": "BHB67TMG5S6GCJWA.JRTCKXETXF.6YS6EN2CT7",
+       "price": "0.4490000000",
+       "TermType": "OnDemand",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "",
+       "PurchaseOption": "",
+       "plc:LeaseContractLength": "",
+       "plc:PurchaseOption": "",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Host",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      }
+     }
+    },
+    "sets": {
+     "US East (Ohio) OnDemand a1 16 16": [
+      "OnDemand General purpose a1 Hrs"
+     ]
+    }
+   }
+  },
+  {
+   "url": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/dedicatedhost-calc/US%20East%20(Ohio)/OnDemand/c5/72/36/index.json",
+   "body": {
+    "manifest": {
+     "serviceId": "ec2",
+     "accessType": "publish",
+     "hawkFilePublicationDate": "2026-11-24T23:14:17Z",
+     "ETLIngestionTriggerDate": "2026-11-24T23:14:17Z",
+     "currencyCode": "USD",
+     "source": "dedicatedhost-calc"
+    },
+    "regions": {
+     "US East (Ohio)": {
+      "OnDemand Compute optimized c5 Hrs": {
+       "rateCode": "4S36S96KQB5T6A8Q.JRTCKXETXF.6YS6EN2CT7",
+       "price": "3.3660000000",
+       "TermType": "OnDemand",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "",
+       "PurchaseOption": "",
+       "plc:LeaseContractLength": "",
+       "plc:PurchaseOption": "",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Host",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      }
+     }
+    },
+    "sets": {
+     "US East (Ohio) OnDemand c5 72 36": [
+      "OnDemand Compute optimized c5 Hrs"
+     ]
+    }
+   }
+  },
+  {
+   "url": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/dedicatedhost-calc/US%20East%20(Ohio)/Reserved/a1/16/16/index.json",
+   "body": {
+    "manifest": {
+     "serviceId": "ec2",
+     "accessType": "publish",
+     "hawkFilePublicationDate": "2026-11-24T23:14:17Z",
+     "ETLIngestionTriggerDate": "2026-11-24T23:14:17Z",
+     "currencyCode": "USD",
+     "source": "dedicatedhost-calc"
+    },
+    "regions": {
+     "US East (Ohio)": {
+      "Reserved General purpose a1 3yr AllUpfront Quantity": {
+       "rateCode": "ABHAGXR2MP7BPVKY.A5N8VPGMRK.2TG2D8R56U",
+       "price": "4435",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "3yr",
+       "PurchaseOption": "AllUpfront",
+       "plc:LeaseContractLength": "3 year",
+       "plc:PurchaseOption": "All Upfront",
+       "Unit": "Quantity",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      },
+      "Reserved General purpose a1 3yr NoUpfront Hrs": {
+       "rateCode": "ABHAGXR2MP7BPVKY.PKMSUWYE48.6YS6EN2CT7",
+       "price": "0.1940000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "3yr",
+       "PurchaseOption": "NoUpfront",
+       "plc:LeaseContractLength": "3 year",
+       "plc:PurchaseOption": "No Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      },
+      "Reserved General purpose a1 3yr PartialUpfront Hrs": {
+       "rateCode": "ABHAGXR2MP7BPVKY.R6AKCSNU9E.6YS6EN2CT7",
+       "price": "0.0900000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "3yr",
+       "PurchaseOption": "PartialUpfront",
+       "plc:LeaseContractLength": "3 year",
+       "plc:PurchaseOption": "Partial Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      },
+      "Reserved General purpose a1 1yr NoUpfront Hrs": {
+       "rateCode": "ABHAGXR2MP7BPVKY.6UMEV7DJNR.6YS6EN2CT7",
+       "price": "0.2830000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "1yr",
+       "PurchaseOption": "NoUpfront",
+       "plc:LeaseContractLength": "1 year",
+       "plc:PurchaseOption": "No Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      },
+      "Reserved General purpose a1 3yr AllUpfront Hrs": {
+       "rateCode": "ABHAGXR2MP7BPVKY.A5N8VPGMRK.6YS6EN2CT7",
+       "price": "0.0000000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "3yr",
+       "PurchaseOption": "AllUpfront",
+       "plc:LeaseContractLength": "3 year",
+       "plc:PurchaseOption": "All Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      },
+      "Reserved General purpose a1 1yr AllUpfront Quantity": {
+       "rateCode": "ABHAGXR2MP7BPVKY.AHT2P9WVDP.2TG2D8R56U",
+       "price": "2312",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "1yr",
+       "PurchaseOption": "AllUpfront",
+       "plc:LeaseContractLength": "1 year",
+       "plc:PurchaseOption": "All Upfront",
+       "Unit": "Quantity",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      },
+      "Reserved General purpose a1 1yr PartialUpfront Quantity": {
+       "rateCode": "ABHAGXR2MP7BPVKY.JKEYCZ7TXH.2TG2D8R56U",
+       "price": "1179",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "1yr",
+       "PurchaseOption": "PartialUpfront",
+       "plc:LeaseContractLength": "1 year",
+       "plc:PurchaseOption": "Partial Upfront",
+       "Unit": "Quantity",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      },
+      "Reserved General purpose a1 1yr AllUpfront Hrs": {
+       "rateCode": "ABHAGXR2MP7BPVKY.AHT2P9WVDP.6YS6EN2CT7",
+       "price": "0.0000000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "1yr",
+       "PurchaseOption": "AllUpfront",
+       "plc:LeaseContractLength": "1 year",
+       "plc:PurchaseOption": "All Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      },
+      "Reserved General purpose a1 1yr PartialUpfront Hrs": {
+       "rateCode": "ABHAGXR2MP7BPVKY.JKEYCZ7TXH.6YS6EN2CT7",
+       "price": "0.1350000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "1yr",
+       "PurchaseOption": "PartialUpfront",
+       "plc:LeaseContractLength": "1 year",
+       "plc:PurchaseOption": "Partial Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      },
+      "Reserved General purpose a1 3yr PartialUpfront Quantity": {
+       "rateCode": "ABHAGXR2MP7BPVKY.R6AKCSNU9E.2TG2D8R56U",
+       "price": "2359",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "General purpose",
+       "Instance Type": "a1",
+       "LeaseContractLength": "3yr",
+       "PurchaseOption": "PartialUpfront",
+       "plc:LeaseContractLength": "3 year",
+       "plc:PurchaseOption": "Partial Upfront",
+       "Unit": "Quantity",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "16",
+       "vCPU": "16"
+      }
+     }
+    },
+    "sets": {
+     "US East (Ohio) Reserved a1 16 16": [
+      "Reserved General purpose a1 3yr AllUpfront Quantity",
+      "Reserved General purpose a1 3yr NoUpfront Hrs",
+      "Reserved General purpose a1 3yr PartialUpfront Hrs",
+      "Reserved General purpose a1 1yr NoUpfront Hrs",
+      "Reserved General purpose a1 3yr AllUpfront Hrs",
+      "Reserved General purpose a1 1yr AllUpfront Quantity",
+      "Reserved General purpose a1 1yr PartialUpfront Quantity",
+      "Reserved General purpose a1 1yr AllUpfront Hrs",
+      "Reserved General purpose a1 1yr PartialUpfront Hrs",
+      "Reserved General purpose a1 3yr PartialUpfront Quantity"
+     ]
+    }
+   }
+  },
+  {
+   "url": "https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/dedicatedhost-calc/US%20East%20(Ohio)/Reserved/c5/72/36/index.json",
+   "body": {
+    "manifest": {
+     "serviceId": "ec2",
+     "accessType": "publish",
+     "hawkFilePublicationDate": "2026-11-24T23:14:17Z",
+     "ETLIngestionTriggerDate": "2026-11-24T23:14:17Z",
+     "currencyCode": "USD",
+     "source": "dedicatedhost-calc"
+    },
+    "regions": {
+     "US East (Ohio)": {
+      "Reserved Compute optimized c5 1yr NoUpfront Hrs": {
+       "rateCode": "Q93747SJFW54SU44.6UMEV7DJNR.6YS6EN2CT7",
+       "price": "2.1210000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "1yr",
+       "PurchaseOption": "NoUpfront",
+       "plc:LeaseContractLength": "1 year",
+       "plc:PurchaseOption": "No Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      },
+      "Reserved Compute optimized c5 3yr AllUpfront Hrs": {
+       "rateCode": "Q93747SJFW54SU44.A5N8VPGMRK.6YS6EN2CT7",
+       "price": "0.0000000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "3yr",
+       "PurchaseOption": "AllUpfront",
+       "plc:LeaseContractLength": "3 year",
+       "plc:PurchaseOption": "All Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      },
+      "Reserved Compute optimized c5 3yr AllUpfront Quantity": {
+       "rateCode": "Q93747SJFW54SU44.A5N8VPGMRK.2TG2D8R56U",
+       "price": "32263",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "3yr",
+       "PurchaseOption": "AllUpfront",
+       "plc:LeaseContractLength": "3 year",
+       "plc:PurchaseOption": "All Upfront",
+       "Unit": "Quantity",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      },
+      "Reserved Compute optimized c5 1yr AllUpfront Hrs": {
+       "rateCode": "Q93747SJFW54SU44.AHT2P9WVDP.6YS6EN2CT7",
+       "price": "0.0000000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "1yr",
+       "PurchaseOption": "AllUpfront",
+       "plc:LeaseContractLength": "1 year",
+       "plc:PurchaseOption": "All Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      },
+      "Reserved Compute optimized c5 1yr AllUpfront Quantity": {
+       "rateCode": "Q93747SJFW54SU44.AHT2P9WVDP.2TG2D8R56U",
+       "price": "17338",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "1yr",
+       "PurchaseOption": "AllUpfront",
+       "plc:LeaseContractLength": "1 year",
+       "plc:PurchaseOption": "All Upfront",
+       "Unit": "Quantity",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      },
+      "Reserved Compute optimized c5 1yr PartialUpfront Hrs": {
+       "rateCode": "Q93747SJFW54SU44.JKEYCZ7TXH.6YS6EN2CT7",
+       "price": "1.0100000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "1yr",
+       "PurchaseOption": "PartialUpfront",
+       "plc:LeaseContractLength": "1 year",
+       "plc:PurchaseOption": "Partial Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      },
+      "Reserved Compute optimized c5 1yr PartialUpfront Quantity": {
+       "rateCode": "Q93747SJFW54SU44.JKEYCZ7TXH.2TG2D8R56U",
+       "price": "8846",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "1yr",
+       "PurchaseOption": "PartialUpfront",
+       "plc:LeaseContractLength": "1 year",
+       "plc:PurchaseOption": "Partial Upfront",
+       "Unit": "Quantity",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      },
+      "Reserved Compute optimized c5 3yr NoUpfront Hrs": {
+       "rateCode": "Q93747SJFW54SU44.PKMSUWYE48.6YS6EN2CT7",
+       "price": "1.4100000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "3yr",
+       "PurchaseOption": "NoUpfront",
+       "plc:LeaseContractLength": "3 year",
+       "plc:PurchaseOption": "No Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      },
+      "Reserved Compute optimized c5 3yr PartialUpfront Hrs": {
+       "rateCode": "Q93747SJFW54SU44.R6AKCSNU9E.6YS6EN2CT7",
+       "price": "0.6530000000",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "3yr",
+       "PurchaseOption": "PartialUpfront",
+       "plc:LeaseContractLength": "3 year",
+       "plc:PurchaseOption": "Partial Upfront",
+       "Unit": "Hrs",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      },
+      "Reserved Compute optimized c5 3yr PartialUpfront Quantity": {
+       "rateCode": "Q93747SJFW54SU44.R6AKCSNU9E.2TG2D8R56U",
+       "price": "17161",
+       "TermType": "Reserved",
+       "Location": "US East (Ohio)",
+       "Instance Family": "Compute optimized",
+       "Instance Type": "c5",
+       "LeaseContractLength": "3yr",
+       "PurchaseOption": "PartialUpfront",
+       "plc:LeaseContractLength": "3 year",
+       "plc:PurchaseOption": "Partial Upfront",
+       "Unit": "Quantity",
+       "Pre Installed S/W": "NA",
+       "Tenancy": "Reserved",
+       "Operating System": "Linux",
+       "Physical Cores": "36",
+       "vCPU": "72"
+      }
+     }
+    },
+    "sets": {
+     "US East (Ohio) Reserved c5 72 36": [
+      "Reserved Compute optimized c5 1yr NoUpfront Hrs",
+      "Reserved Compute optimized c5 3yr AllUpfront Hrs",
+      "Reserved Compute optimized c5 3yr AllUpfront Quantity",
+      "Reserved Compute optimized c5 1yr AllUpfront Hrs",
+      "Reserved Compute optimized c5 1yr AllUpfront Quantity",
+      "Reserved Compute optimized c5 1yr PartialUpfront Hrs",
+      "Reserved Compute optimized c5 1yr PartialUpfront Quantity",
+      "Reserved Compute optimized c5 3yr NoUpfront Hrs",
+      "Reserved Compute optimized c5 3yr PartialUpfront Hrs",
+      "Reserved Compute optimized c5 3yr PartialUpfront Quantity"
+     ]
+    }
+   }
+  }
+ ],
+ "liveFigures": {
+  "onDemandC5TwoHosts": {
+   "entered": "Tenancy Dedicated Hosts, Advance EC2 instance c5, Workload consistent 2, On-Demand, Storage General Purpose gp3 2924 GB, gp3 IOPS 5000, US East (Ohio)",
+   "monthly": 5402.2,
+   "upfront": 0.0,
+   "decomposition": "2 hosts x 3.366/hour x 730 = 4914.36 host cost, plus 2 x (2924 GB x 0.08 + 2000 provisioned gp3 IOPS x 0.005) = 487.84 EBS, total 5402.20",
+   "source": "receipts/probes/w46-amazon-ec2-dedicated-hosts-live-writes.json uiCreatedEstimates[1]"
+  },
+  "computeSavingsA1": {
+   "entered": "Tenancy Dedicated Hosts, Advance EC2 instance a1, Workload consistent 1, Compute Savings Plans 3yr Partial Upfront, no EBS, US East (Ohio)",
+   "monthly": 75.19,
+   "upfront": 2706.84,
+   "source": "receipts/probes/w46-amazon-ec2-dedicated-hosts-live-writes.json uiCreatedEstimates[0]",
+   "note": "Not reproducible from the served host rates: dedicatedhost-calc publishes OnDemand and Reserved records only (no savings plan tree exists for hosts), and a1 has no savings plan rate in computesavings-plan either, so the engine refuses this model with a named reason instead of inventing 75.19."
+  }
+ }
+}

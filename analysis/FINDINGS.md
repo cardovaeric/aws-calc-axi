@@ -1719,14 +1719,15 @@ Verified live on 2026-11-30 with `agent-browser`, read-only:
   literal alias table to `#/addService/ec2Enhancement` and then
   `#/createCalculator/ec2-enhancement`, so the EC2 form loads and a saved row is produced with no
   trace of the requested code. The chain, the bundle offsets and the editor echo are measured in
-  section 27.
+  section 28.
 - The controls render normally: `#/addService/amazonS3Standard` (active) shows the S3 Standard
   form, and `#/addService/amazonDevOpsGuru` and `#/addService/awsOutposts` (advisory-only pages)
   show their Info card. So the error is the route refusing the code, not a broken page or a
   cold cache.
 - Advisory-only pages are therefore *provable*: they have no chargeable surface, live computes
   0.00, and a zero receipt with an editor recompute is real evidence that we do not invent a
-  charge. They are not in this class.
+  charge. They are not in this class. Section 29 proves the four remaining advisory rows
+  (`amazonDevOpsGuru`, `awsOutposts`, `awsSnowmobile`, `modularDataCenter`) one link each.
 
 ### The flag is a configuration wall, not a render wall
 
@@ -1736,7 +1737,7 @@ passed the read-only render and the recompute, and the page is live today with t
 banner. The share page rehydrates `calculationComponents` and never consults the Add-service
 list, so an API publish can still produce a page for a code no user can configure. What that page
 proves depends on the code: for the two `ec2Down` codes the recompute is vacuous (the row is
-read-only and keeps the posted cost, section 27), and the Chime receipt's own oracle holds one
+read-only and keeps the posted cost, section 28), and the Chime receipt's own oracle holds one
 read-only row too, so the same doubt is worth applying before a receipt like it is called proof.
 
 ### The two zero publishes (2026-11-30)
@@ -1791,9 +1792,6 @@ page": the tracker keeps the ledger action and appends the context note from
 `STALE_ENTRY_REASONS`, so `noLivePage()` does not match it and only `isProved()` keeps it out of
 the queue. `tests/receipt-queue.test.ts` asserts that the two unproved rows name their reason and
 are absent from the queue. The per-row evidence is D-PREP-E-1..E-2 in
-queue (`noLivePage()`), which covers these three rows and the two `ec2Down` rows (section 27).
-`tests/receipt-queue.test.ts` asserts that each of the three names its reason
-and is absent from the queue. The per-row evidence is D-PREP-E-1..E-2 in
 `analysis/PREPARED_E.json`.
 
 ## 26. The MDC rack reports a one-year price as a monthly line (2026-11-30)
@@ -1909,7 +1907,7 @@ services any more, so a render receipt would only echo the payload back. Evidenc
 byte offsets into the same `42c3e45d-.../static/js/bundle.js` build section 21 cites
 (sha256 `adbd5f41...`).
 
-### 27.1 The redirect chain is an explicit alias table
+### 28.1 The redirect chain is an explicit alias table
 
 Both codes are rewritten in two steps, and both land on the same EC2 form:
 
@@ -1940,7 +1938,7 @@ cards, Amazon EC2 and Amazon Elastic Graphics. There is no Amazon EC2 Dedicated 
 `ec2Enhancement` catalog entry carries `searchKeywords: ["EC2 Dedicated Hosts", "Dedicated Hosts",
 "EC2"]`, so the retired product's search terms were moved onto the new service.
 
-### 27.2 What the form produces when the request came from the code
+### 28.2 What the form produces when the request came from the code
 
 Nothing that identifies the code. With the redirected form at its defaults, `Save and add service`
 produces the same row from both requests:
@@ -1965,7 +1963,7 @@ summary `Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 2
 instance (c5), ...`. So the dedicated-host surface is alive, but it is the EC2 service
 (`ec2Enhancement`), and it never produces an `amazonEc2DedicatedHosts` row.
 
-### 27.3 A saved estimate under the code still renders, and the editor echoes it
+### 28.3 A saved estimate under the code still renders, and the editor echoes it
 
 The save endpoint does accept the legacy codes, so the earlier shorthand "no saved estimate can
 exist under their own code" was wrong. What cannot exist is a user route that creates one. Two
@@ -1998,7 +1996,7 @@ run on these codes reports `pass` by echoing the payload. The W9 note that "the 
 engine's figures" was true but weak: the page carries whatever was posted, and it would have carried
 a wrong figure just as happily.
 
-### 27.4 Why the tracker keeps these rows unproved
+### 28.4 Why the tracker keeps these rows unproved
 
 A `verdict: "pass"` publication receipt is currently obtainable - measured for
 `amazonEc2DedicatedHosts` on 2026-11-30 (render pass, editor oracle pass), and reachable for
@@ -2023,3 +2021,83 @@ What would change this, and how to check it in a minute:
 3. If either check fails, the service is served again and a normal render plus editor oracle becomes
    possible; the probe is then replaceable by a receipt. The same applies if Bulk import's
    `EC2 Dedicated Hosts` template ever starts saving `amazonEc2DedicatedHosts` rows.
+
+## 29. Four advisory-only pages prove a zero, not a chargeable surface (2026-11-30)
+
+The last four unproved P3 rows were `amazonDevOpsGuru`, `awsOutposts`, `awsSnowmobile`, and
+`modularDataCenter`. Each definition carries exactly one card whose only component is an
+`input`/`alert`; there are no inputs, no maths, and no `mappingDefinitions` at all. Nothing can be
+configured and nothing can be priced, so the page can only ever total 0.00. Measured live on
+2026-11-30, one estimate per code:
+
+| Service | Version | Only card | Declared region(s) | Fixture region | Native | Live page | Editor recompute |
+| --- | --- | --- | --- | --- | ---: | ---: | --- |
+| `amazonDevOpsGuru` | 0.0.8 | info alert "DevOps Guru pricing estimates" | us-east-1 | us-east-1 | 0.00 | 0.00 | pass |
+| `awsOutposts` | 0.0.19 | info alert "Outposts pricing estimates" | us-east-1, us-gov-west-1, us-gov-east-1 | us-east-1 | 0.00 | 0.00 | pass |
+| `awsSnowmobile` | 0.0.8 | info alert "Snowmobile pricing estimates" | us-gov-west-1 | us-gov-west-1 | 0.00 | 0.00 | pass |
+| `modularDataCenter` | 0.0.25 | headerless info alert | us-east-1 | us-east-1 | 0.00 | 0.00 | pass |
+
+Each row was published on its own, never bundled. Section 25 records the narrower reason (two
+definitions that both fall back to `template_0` collide and the page keeps one), but one link per
+row is the method either way: a bundle lets a dropped row hide behind a sibling that loaded, and
+these four rows have no inputs whose values could distinguish them.
+
+| Row | Fixture | Receipt | Link |
+| --- | --- | --- | --- |
+| amazonDevOpsGuru | `examples/advisory-zero-amazon-devops-guru.yaml` | `receipts/advisory-zero-amazon-devops-guru.json` | <https://calculator.aws/#/estimate?id=20551f7ccc5a0769625ed2cf3a747674dde35f3e> |
+| awsOutposts | `examples/advisory-zero-aws-outposts.yaml` | `receipts/advisory-zero-aws-outposts.json` | <https://calculator.aws/#/estimate?id=ce03e4c434dd230a85f3728e46f89fb5a0fe1fac> |
+| awsSnowmobile | `examples/advisory-zero-aws-snowmobile.yaml` | `receipts/advisory-zero-aws-snowmobile.json` | <https://calculator.aws/#/estimate?id=d4bb2c4c34de3c9237d1e2b7a0b7758f24ffd088> |
+| modularDataCenter | `examples/advisory-zero-modular-data-center.yaml` | `receipts/advisory-zero-modular-data-center.json` | <https://calculator.aws/#/estimate?id=407230e1b2969b428b3f7f1cbe3e6176502285d6> |
+
+### What the pass means, and what it does not
+
+A pass proves that live does not charge for an advisory page. It does **not** prove that the
+service has a chargeable surface: every one of these pages exists only to send the reader
+somewhere else. DevOps Guru's alert points at the console Cost estimator; Outposts' alert asks
+for a quote through `aws-outposts-ordering@amazon.com`; Snowmobile's alert describes a per-GB
+capacity model and asks for an AWS TAM or `snow-bdm@amazon.com`; MDC's alert points at the AWS MDC
+Management Console in GovCloud. The service therefore may (and does) charge, but not through
+anything the calculator publishes. The ledger note and the tracker note say exactly that, so
+neither can be read as "this service is free".
+
+### None of the four is a `codeGuruReviewer`
+
+Every link rehydrated one service row at 0.00 and the editor recomputed the same 0.00 with zero
+mismatches; the read-only page never showed "Empty Estimate", "Sorry, something went wrong", or
+`services: []`. The rows rendered under their definition names (`Amazon DevOps Guru`,
+`AWS Outposts`, `AWS Snowmobile`, `AWS Modular Data Center (MDC)`), not a template id. The two
+no-live-page exclusions therefore stand unchanged for `amazonElasticIP` (cannot price in any
+region) and `codeGuruReviewer` (the app discards it at rehydration).
+
+### The GovCloud label defect this fixture found
+
+The first Snowmobile publish (still live at
+<https://calculator.aws/#/estimate?id=d50d9bb87ebc17ecd0eae125371580ee87140552>) failed on one
+field only: `service:AWS Snowmobile:region`, expected `AWS GovCloud (US)`, actual
+`AWS GovCloud (US-West)`. The locations file carries both strings: `us-gov-west-1` is *named*
+`AWS GovCloud (US)` (the key every price map buckets, for example `fms` and `sagemaker`) and
+*labelled* `AWS GovCloud (US-West)` (what the page prints). `regionLookup` used the name for both
+display and pricing, so the expectation could never match a GovCloud row.
+
+The fix keeps the price-map name for every lookup and displays the label:
+`locationDisplayName` in `src/data/catalog.ts` prefers `label` and falls back to `name`;
+`src/engine/service.ts` sets the evaluated `regionName` (display only) from it. Commercial regions
+are unchanged because their label equals their name. `tests/catalog.test.ts` pins both the
+GovCloud pair and the fallback. The failing receipt was overwritten by the successful re-publish,
+which is why the failing link above is named here; the fixture itself is unchanged apart from its
+header comment, so its `specHash` did not move.
+
+### The tracker rule
+
+`scripts/coverage.ts` names each code in `ADVISORY_ONLY_REASONS` and, because these rows now hold
+a ledger receipt, writes:
+
+```
+the receipt proves live's 0.00 for an information-only page (<reason>); it does not prove the
+service has a chargeable surface
+```
+
+An unproved advisory row gets `Add a fixture and a rendered receipt for the information-only page`
+plus the reason, so the action never implies the page has inputs to configure. The four rows leave
+`analysis/RECEIPT_QUEUE.md` because `isProved()` is true; `noLivePage()` does not match them, and it
+must not: the page accepted the estimate.

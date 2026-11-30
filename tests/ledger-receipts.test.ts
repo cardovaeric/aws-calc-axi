@@ -216,3 +216,31 @@ test("the WorkSpaces menu row is matched by the receipt that spells it different
   const receiptsText = await readFile(join(ROOT, "receipts/p1-utilization-workSpaces.json"), "utf8");
   assert.match(receiptsText, /"serviceCode": "amazonWorkspaces"/);
 });
+
+test("an advisory-only receipt proves the page's zero, not a chargeable surface", async () => {
+  const codes = ["amazonDevOpsGuru", "awsOutposts", "awsSnowmobile", "modularDataCenter"];
+  for (const code of codes) {
+    const entry = LEDGER.find((candidate) => candidate.service.startsWith(code));
+    assert.ok(entry, `${code} has a ledger entry`);
+    assert.equal(entry.expectedMonthlyCents, 0, `${code} is the live 0.00`);
+    assert.match(
+      entry.notes ?? "",
+      /not that the service has a chargeable surface/,
+      `${code}'s ledger note says what the zero proves and does not prove`
+    );
+    // The page accepted the estimate: one rehydrated row at 0.00, not an
+    // Empty Estimate and not services: []. The editor recompute agrees, so the
+    // 0.00 is live's own figure rather than our payload echoed back.
+    const receipt = JSON.parse(await readFile(join(ROOT, entry.receiptPath), "utf8")) as {
+      verdict?: string;
+      native?: { monthly?: number; services?: unknown[] };
+      rendered?: { monthly?: string; services?: unknown[] };
+      oracle?: { verdict?: string };
+    };
+    assert.equal(receipt.verdict, "pass", `${code}'s receipt passes`);
+    assert.equal(receipt.native?.monthly, 0);
+    assert.equal(receipt.rendered?.monthly, "0.00 USD", `${code}'s page renders 0.00`);
+    assert.equal(receipt.rendered?.services?.length, 1, `${code}'s page keeps one row`);
+    assert.equal(receipt.oracle?.verdict, "pass", `${code}'s editor recompute agrees`);
+  }
+});

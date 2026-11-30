@@ -1,7 +1,7 @@
 import type { CacheOptions } from "../cache.ts";
 import { loadDefinition, templateById, type ServiceDefinition } from "../data/definitions.ts";
 import { loadServiceMappings, createPriceResolver } from "../data/pricing.ts";
-import { loadLocations } from "../data/catalog.ts";
+import { loadLocations, locationDisplayName } from "../data/catalog.ts";
 import { CURRENCY } from "../endpoints.ts";
 import type { Catalog } from "../data/catalog.ts";
 import type { Cost } from "../contract.ts";
@@ -40,7 +40,10 @@ export function isSelectorDefinition(definition: ServiceDefinition): boolean {
 }
 
 interface RegionLookup {
+  /** The price-map bucket key. GovCloud West is "AWS GovCloud (US)" here. */
   name: string;
+  /** The name the page renders: the location label, not the price-map key. */
+  label: string;
   nameByCode: Map<string, string>;
   codeByName: Map<string, string>;
 }
@@ -58,7 +61,12 @@ async function regionLookup(regionCode: string, cache?: CacheOptions): Promise<R
   }
   const nameByCode = new Map(records.map((entry) => [entry.code, entry.name]));
   const codeByName = new Map(records.map((entry) => [entry.name, entry.code]));
-  return { name: record.name, nameByCode, codeByName };
+  return {
+    name: record.name,
+    label: locationDisplayName(record),
+    nameByCode,
+    codeByName,
+  };
 }
 
 /**
@@ -174,7 +182,9 @@ async function evaluateSimpleService(
     estimateFor: template.id,
     version: definition.version,
     region: spec.region,
-    regionName,
+    // Display only: the page renders the location label, while every price
+    // lookup above uses the map key (`regions.name`).
+    regionName: regions.label,
     serviceName: serviceRowName(definition, template.id, options.catalog, definition.serviceCode),
     description: null,
     calculationComponents: evaluated.calculationComponents,
@@ -193,7 +203,6 @@ export async function evaluateService(
 ): Promise<EvaluatedService> {
   const definition = await loadDefinition(spec.code, options.cache ?? {});
   const regions = await regionLookup(spec.region, options.cache);
-  const regionName = regions.name;
 
   if (!isSelectorDefinition(definition)) {
     if (spec.subServices && spec.subServices.length > 0) {
@@ -250,7 +259,7 @@ export async function evaluateService(
     estimateFor,
     version: definition.version,
     region: spec.region,
-    regionName,
+    regionName: regions.label,
     serviceName: serviceRowName(definition, estimateFor, options.catalog, definition.serviceCode),
     description: null,
     calculationComponents: {},

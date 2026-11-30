@@ -1,0 +1,13 @@
+# modularDataCenter is an advisory-only page: its one card is an info alert
+# (with no header of its own) and no inputs, no maths, and no price mapping.
+# The page can only ever total 0.00, so this estimate proves that live does not
+# charge for the page. It does not prove the service has a chargeable surface:
+# MDC is quoted from the AWS MDC Management Console in GovCloud
+# (analysis/FINDINGS.md section 29). Published on its own because a bundle of
+# advisory rows would only show one of them.
+name: axi-e2e advisory zero modular data center
+currency: USD
+locale: en_US
+services:
+  - code: modularDataCenter
+    region: us-east-1

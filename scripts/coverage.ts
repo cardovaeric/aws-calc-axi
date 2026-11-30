@@ -533,15 +533,19 @@ async function runtimeFor(
  * filename pump can leave the tracker disagreeing with the ledger.
  */
 async function receipts(): Promise<{ sets: ReceiptSets; files: ReceiptFile[] }> {
+  // `receipts/probes/` holds the research probes; both directories are read so
+  // a probe can be found and named, even though the classifier skips it.
   let names: string[] = [];
   try {
-    names = (await readdir("receipts")).sort();
+    names = (await readdir("receipts", { recursive: true }))
+      .map((name) => String(name).replace(/\\/g, "/"))
+      .filter((name) => name.endsWith(".json"))
+      .sort();
   } catch {
     return { sets: classifyReceipts([]), files: [] };
   }
   const evidence: ReceiptFile[] = [];
   for (const file of names) {
-    if (!file.endsWith(".json")) continue;
     try {
       const parsed = JSON.parse(await readFile(join("receipts", file), "utf8")) as unknown;
       evidence.push({ path: join("receipts", file), parsed });
@@ -557,25 +561,41 @@ async function receipts(): Promise<{ sets: ReceiptSets; files: ReceiptFile[] }> 
  *
  * `calculatorNotification: "ec2Down"` is set on `eC2Next` and
  * `amazonEc2DedicatedHosts`. Both definitions still load and price natively,
- * but `#/addService/<code>` redirects to the EC2 enhancement form, so there is
- * no page to render and no editor to recompute: a research probe is the only
- * possible evidence.
+ * and a saved estimate posted under the code still renders, but the live
+ * calculator has no page of its own for either: `#/addService/<code>` is
+ * rewritten by the alias table in the bundle to the EC2 form, and the live
+ * editor marks a posted row Read-only instead of recomputing it. A render
+ * receipt would therefore echo the payload back, so a research probe is the
+ * ceiling. The measurements are in `receipts/probes/` and `analysis/FINDINGS.md`
+ * section 27.
  */
 function downService(definition: ServiceDefinition): boolean {
   return text(definition["calculatorNotification"]) === "ec2Down";
 }
 
-/** The research probe that records a down service's native figures, if kept. */
+/**
+ * The research probe that records what a down service's code does, if kept.
+ *
+ * Probes live in `receipts/probes/`; an older flat probe is still found, but a
+ * probe in the dedicated directory wins so a newer measurement is the one the
+ * tracker names when both match a code.
+ */
 function probeFor(code: string, files: ReceiptFile[]): string | undefined {
   const key = (value: string): string => value.toLowerCase().replace(/[^a-z0-9]/g, "");
   const wanted = key(code);
+  if (wanted === "") return undefined;
+  const matches: string[] = [];
   for (const file of files) {
     if (asRecord(file.parsed)?.["kind"] !== "research-probe") continue;
     const path = file.path.replace(/\\/g, "/");
     const name = key(path.split("/").pop() ?? "");
-    if (wanted !== "" && name.includes(wanted)) return path;
+    if (name.includes(wanted)) matches.push(path);
   }
-  return undefined;
+  matches.sort((a, b) => {
+    const directed = Number(b.includes("/probes/")) - Number(a.includes("/probes/"));
+    return directed !== 0 ? directed : a.localeCompare(b);
+  });
+  return matches[0];
 }
 
 /**
@@ -651,11 +671,16 @@ function withEvidenceNotes(
   let action = base;
   if (downService(definition) && !ledger) {
     const probe = probeFor(code, probeFiles);
-    action = "Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form)";
+    action =
+      `No live page; research probe is the ceiling: #/addService/${code} is rewritten ` +
+      "(bundle alias table) to #/addService/ec2Enhancement then " +
+      "#/createCalculator/ec2-enhancement, and an estimate posted under the code " +
+      "renders a Read-only row the live editor never recomputes, so a render receipt " +
+      "would only echo the payload";
     notes.push(
       probe
-        ? `the native figures are evidenced by ${probe}`
-        : "a research probe is the only possible evidence"
+        ? `the probe is ${probe}, which records the redirect chain, the EC2 row the form produces, the posted figure and the Read-only row`
+        : "no research probe is kept yet, so the redirect chain and the posted figure are recorded only in analysis/FINDINGS.md section 27"
     );
   } else if (staleEntry(entry)) {
     const why = STALE_ENTRY_REASONS[code]
@@ -1117,8 +1142,10 @@ is not in the bundle. The service therefore reads \`blocked:subtype\` with exact
 those five named, which is the honest state rather than a clean row built on an
 unreproducible job.
 A service the calculator has shut down (\`calculatorNotification: "ec2Down"\`)
-has no page to render; its action says so and points at the research probe that
-carries the native figures.
+has no page of its own and no editor that recomputes it; its action says so and
+points at the research probe in \`receipts/probes/\` that carries the redirect
+chain, the row the EC2 form produces and the posted figure, plus what the probe
+does not prove.
 
 Selector rules (\`subServiceSelector\` rows, \`kind: selector\`):
 

@@ -1,0 +1,129 @@
+{
+  "kind": "research-probe",
+  "subject": "What the live calculator does with #/addService/amazonEc2DedicatedHosts, and the strongest evidence it permits for the amazonEc2DedicatedHosts row",
+  "serviceCode": "amazonEc2DedicatedHosts",
+  "recordedAt": "2026-11-30",
+  "region": "us-east-2 (US East (Ohio))",
+  "measurements": "Every figure and string below was read out of the live page on 2026-11-30 with agent-browser, in a session that had dismissed nothing and changed nothing. The bundle offsets are byte offsets into https://calculator.aws/42c3e45d-da28-4f7f-9043-598b787291c1/static/js/bundle.js, sha256 adbd5f41de571332731f4900784216ad1e26b0473d17449e21e271d61f0ada9c (the build analysis/FINDINGS.md section 21 already cites).",
+  "machineChecked": "tests/receipts.test.ts parses every receipts/**/*.json file. scripts/coverage.ts finds this file through probeFor() and names it in the tracker's next_action. src/ledger.ts skips kind research-probe, so this file proves no coverage and the row stays unproved.",
+  "verdict": "The calculator has no page of its own for this code: #/addService/amazonEc2DedicatedHosts is rewritten by an alias table to the EC2 form, and the form then saves an Amazon EC2 row that has nothing to do with dedicated hosts. A saved estimate posted under the legacy code still renders, and it renders the native figure to the cent, but the live editor marks the row Read-only and never recomputes it: a posted serviceCost of 1.00 stays 1.00 after Update estimate. A render receipt for this row would therefore echo the payload back, which is why the research probe is the ceiling and no ledger receipt is honest.",
+  "redirect": {
+    "requested": "https://calculator.aws/#/addService/amazonEc2DedicatedHosts",
+    "chain": [
+      "#/addService/amazonEc2DedicatedHosts",
+      "#/addService/ec2Enhancement",
+      "#/createCalculator/ec2-enhancement"
+    ],
+    "finalUrl": "https://calculator.aws/#/createCalculator/ec2-enhancement",
+    "finalTitle": "Create estimate: Configure Amazon EC2",
+    "howItWasMeasured": "Opened https://calculator.aws/#/ in a browser session, instrumented history.pushState/replaceState and the hashchange/popstate events, then set location.hash to #/addService/amazonEc2DedicatedHosts. The three entries above are the distinct hashes the app visited; the whole rewrite takes under 400 ms.",
+    "mechanism": "The bundle carries an explicit alias table in renderAddServicesModal: offset 9334215 is `{EC2:\"ec2-enhancement\",eC2Next:\"ec2Enhancement\",EC2DedicatedHosts:\"ec2-enhancement\",amazonEc2DedicatedHosts:\"ec2Enhancement\"}` and offset 9334517 is `if(Object(qv.f)()&&r in t)return a.a.createElement(Rb,{to:\"/addService/\".concat(t[r]).concat(e.location.search)})`. The guard `qv.f()` is on in this build. Offset 9347827 shows the same flag choosing the calculator route: `const e = qv.f()?\"ec2Enhancement\":\"amazonEc2DedicatedHosts\"`, so /createCalculator/EC2DedicatedHosts is redirected too.",
+    "controls": [
+      {
+        "requested": "#/addService/zzzNotARealService",
+        "result": "#/addService (the service picker)",
+        "meaning": "An unknown code falls back to the picker, so the EC2 form is not the generic failure page."
+      },
+      {
+        "requested": "#/addService/amazonChime",
+        "result": "#/addService carrying the live error page text 'Sorry, something went wrong. Return to the AWS Pricing Calculator.'",
+        "meaning": "An inactive service that is not in the alias table fails differently; the two EC2 codes are special-cased, not merely hidden."
+      }
+    ],
+    "search": "Searching the Add service page for 'Dedicated Hosts' returns two cards, Amazon EC2 and Amazon Elastic Graphics. There is no Amazon EC2 Dedicated Hosts card. The ec2Enhancement catalog entry carries searchKeywords [\"EC2 Dedicated Hosts\", \"Dedicated Hosts\", \"EC2\"], so the product name now resolves to the EC2 form. Screenshot: receipts/screenshots/w29-addservice-search-dedicated-hosts.png"
+  },
+  "formRow": {
+    "what": "What the EC2 form produces when the request came from this code: the redirect destination was configured with its defaults (nothing typed) and saved with 'Save and add service'.",
+    "toast": "Successfully added Amazon EC2 estimate.",
+    "row": {
+      "serviceName": "Amazon EC2",
+      "status": "-",
+      "upfront": "0.00 USD",
+      "monthly": "1.53 USD",
+      "region": "US East (Ohio)",
+      "configSummary": "Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t4g.nano), Pricing strategy (Compute Savings Plans 3yr  No Upfront), Enable monitoring (disabled), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+    },
+    "totals": {
+      "upfront": "0.00 USD",
+      "monthly": "1.53 USD",
+      "total12m": "18.36 USD"
+    },
+    "sameAsEC2Next": "The eC2Next request produced the identical row, name and config summary included (receipts/probes/w29-ec2-next.json). The code leaves no trace in the row.",
+    "dedicatedHostsTenancy": "The form's Tenancy dropdown does offer 'Dedicated Hosts', and choosing it prices an EC2 instance on a dedicated host: a1, 137 instances offered, 'Total Monthly cost: 75.19 USD'. That is the instance product, not this service, whose unit is a host (m5 OnDemand = 3,700.37 USD/month).",
+    "screenshot": "receipts/screenshots/w29-row-from-amazon-ec2-dedicated-hosts.png"
+  },
+  "bulkImport": {
+    "what": "The one user-reachable place the words 'EC2 Dedicated Hosts' still appear as a service to configure: the Bulk import page (#/bulk-import) offers EC2 Instances, EC2 Dedicated Hosts and Elastic Block Store (EBS).",
+    "path": "Add service -> Bulk import -> EC2 Dedicated Hosts -> Download Excel Template -> upload -> Save and add service. The template's metadata sheet maps every row to `template` / `tenancy` / `Dedicated Hosts`, so it configures the EC2 service with dedicated-host tenancy, not this service.",
+    "measured": "The unmodified template (two sample rows: Beta us-east-1 c5 x2 On-Demand gp3 2924 GB; Gamma us-west-2 a1 x1 3yr All Upfront gp2 2924 GB) imported to Total Monthly cost 5,402.20 USD and saved a group 'Bulk Import 1' -> 'Beta' -> one row: serviceName 'Amazon EC2', status '-', monthly '5,402.20 USD', region 'US East (N. Virginia)', configSummary 'Tenancy (Dedicated Hosts), Workload (Consistent, Number of instances: 2), Advance EC2 instance (c5), Pricing strategy (On-Demand Utilization: undefined Hours/Week), EBS Storage amount (2924 GB)'. The estimate total read 5,417.99 USD because two eC2Next rows were already present.",
+    "conclusion": "Bulk import creates an Amazon EC2 (ec2Enhancement) row, never an amazonEc2DedicatedHosts row. It is a real dedicated-host surface, but it is the EC2 service, so it cannot prove this row either.",
+    "screenshots": [
+      "receipts/screenshots/w29-bulk-import-dedicated-hosts.png",
+      "receipts/screenshots/w29-bulk-import-dedicated-hosts-saved.png"
+    ]
+  },
+  "savedEstimate": {
+    "what": "A configuration that represents the service, posted to the public save endpoint under the service's own code. This is the only way the calculator will hold this service: the UI route cannot create it.",
+    "url": "https://calculator.aws/#/estimate?id=d6c52348af253007b216e36b8eee7306b833a93d",
+    "savedKey": "d6c52348af253007b216e36b8eee7306b833a93d",
+    "publishedAt": "2026-11-30",
+    "postedServiceCode": "amazonEc2DedicatedHosts",
+    "postedTemplate": "ec2dedicatedHost",
+    "configuration": "1 dedicated host, host type m5, pricing model OnDemand, storage amount 30 GB, region us-east-2",
+    "renderedRow": {
+      "name": "ec2dedicatedHost",
+      "status": null,
+      "upfront": "0.00 USD",
+      "monthly": "3,703.37 USD",
+      "region": "US East (Ohio)",
+      "configSummary": "Number of dedicated hosts (1), Host type (m5), Pricing strategy (OnDemand), Storage amount (30 GB)"
+    },
+    "renderedTotals": {
+      "upfront": "0.00 USD",
+      "monthly": "3,703.37 USD",
+      "total12m": "44,440.44 USD"
+    },
+    "native": {
+      "monthly": 3703.37,
+      "upfront": 0,
+      "total12m": 44440.44,
+      "breakdown": "3,700.37 = 5.069 x 730 hours for the m5 host (ec2DedicatedHost_generated_0), plus 3.00 = 30 GB gp2 (EC2Dedicated_25)"
+    },
+    "readOnlyStatus": "status null is what the read-only page shows in the status column; the same row reads 'Read-only Info' once Update estimate turns the page into the editor (see editor).",
+    "rowName": "The row is named by the template id, not the service name, because the catalog entry is isActive: false and live rebuilds an inactive service from a stub with no serviceName (src/engine/service.ts, bundle offset 2975652: `serviceName: R.serviceName || O` where O is estimateFor). The engine predicts this name, so its render diff agrees.",
+    "screenshot": "receipts/screenshots/w29-dedicated-hosts-live.png"
+  },
+  "editor": {
+    "what": "The public page was opened, 'Update estimate' was clicked (the live UI oracle), and the recomputed DOM was read.",
+    "banner": "One of more services in your estimate are not compatible with the latest calculator release(s) and are available as read-only. You can continue to modify or add services to your estimate.",
+    "readOnlyNoticeAfterClick": false,
+    "rowStatusAfterClick": "Read-only Info",
+    "totalsAfterClick": {
+      "monthly": "3,703.37 USD",
+      "total12m": "44,440.44 USD"
+    },
+    "whyItIsNotEvidence": "The row is read-only because the service is not in the current release, so Update estimate keeps the saved figure instead of recomputing it. The bundle's rehydration write is `serviceName: R.serviceName || O, oldServiceCost: I()(D || P)` (offset 2975652): the posted cost is stored back as the row's old cost when the service cannot be rebuilt. The row status string is the bundle's `readOnly:\"Read-only\"` (offset 60671).",
+    "screenshot": "receipts/screenshots/w29-dedicated-hosts-editor.png"
+  },
+  "postedCostEcho": {
+    "what": "The discriminating experiment: post the same configuration with a knowingly wrong serviceCost and ask the live editor to recompute it. If the editor recomputed the service, the wrong figure would be corrected.",
+    "url": "https://calculator.aws/#/estimate?id=f793bfa9c4a453084ff683ef514df7bb65872184",
+    "savedKey": "f793bfa9c4a453084ff683ef514df7bb65872184",
+    "postedServiceCost": "monthly 1.00 (totalCost and groupSubtotal also 1.00)",
+    "readOnlyPage": "Monthly cost 1.00 USD, row ec2dedicatedHost, status '-'",
+    "afterUpdateEstimate": "Monthly cost 1.00 USD, row status 'Read-only Info', same banner as above",
+    "conclusion": "The live editor did not recompute 3,703.37. It displayed the posted 1.00. So an editor oracle on this code passes by echoing the payload, not by agreeing with the calculator's own maths, and the pass must not be turned into a ledger receipt.",
+    "screenshot": "receipts/screenshots/w29-dedicated-hosts-posted-cost-editor.png"
+  },
+  "proves": [
+    "The calculator rewrites #/addService/amazonEc2DedicatedHosts to the EC2 form through an explicit alias table, and the form's own save creates an Amazon EC2 row (1.53 USD), not a dedicated-host row.",
+    "A saved estimate carrying serviceCode amazonEc2DedicatedHosts is still served: the public page renders it, labels the row by its template id (ec2dedicatedHost), and shows 3,703.37 USD/month, which matches this engine's native figure to the cent.",
+    "The live editor refuses to recompute the row: it is 'Read-only Info' and keeps whatever serviceCost was posted (1.00 in the experiment)."
+  ],
+  "doesNotProve": [
+    "That the live calculator can price a dedicated host from a user-entered configuration today under this service. There is no reachable form for the code, so nobody can type this configuration in the UI; the payload was posted by this tool. The reachable dedicated-host surface (Bulk import) produces an Amazon EC2 row instead, and the EC2 form's Dedicated Hosts tenancy prices an instance (a1, 75.19 USD).",
+    "That a passing publish receipt means the live maths agreed. For this code the editor oracle is vacuous, so a `verdict: pass` receipt would be a false proof; do not add a ledger row from one.",
+    "Anything about the price of other host types, other regions, or other terms. Only m5 OnDemand in us-east-2 was measured, plus the EC2 form row above."
+  ],
+  "whatWouldChangeThis": "If the calculator ever serves the code under its own route again (the alias table entry removed, qv.f() off, or an isActive: true catalog entry), the form would be reachable and a normal render plus editor oracle would become possible. The check is cheap: open #/addService/amazonEc2DedicatedHosts and see whether it still lands on #/createCalculator/ec2-enhancement, then open a saved estimate under the code and see whether the row still reads 'Read-only Info'. A second thing to watch: if Bulk import's EC2 Dedicated Hosts template ever starts saving amazonEc2DedicatedHosts rows, the service would be reachable through that page and the probe could be replaced by a receipt."
+}

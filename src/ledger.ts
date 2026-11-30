@@ -2045,6 +2045,36 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "the rehydration probe: the old placeholder price with the saved values would read 4,323, the fixed column price with the saved values reads 6,122, and the same price with the definition defaults reads 6,272, so the editor agreeing on 6,122 is what proves the payload carries the saved values rather than falling back to the defaults",
   },
+  {
+    id: "w46-windows-workloads-shared-use2",
+    service: "windowsWorkloads (shared tenancy)",
+    template: "sharedTenancy",
+    region: "us-east-2",
+    fixture:
+      "the shared reference configuration live itself saved: Windows Server LI, SQL Server Standard BYOL, 4 vCPU, 16 GiB, one 1,000 GiB gp3 volume, quantity 1, Standard 1yr No Upfront",
+    specPath: "analysis/fixtures/windows-workloads-live-shared.yaml",
+    receiptPath: "receipts/w46-windows-workloads-shared.json",
+    expectedMonthlyCents: 30008,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "windowsWorkloads rehydration: live's own saved payload for 7512ec0c... is the save-format reference (receipts/probes/w42-windows-save-format.json), and the editor recomputes 300.08 with row status '-' and state total 300.08. Before the format match the editor echoed the posted cost and marked the row Read-only Info",
+  },
+  {
+    id: "w46-windows-workloads-dedicated-use2",
+    service: "windowsWorkloads (dedicated hosts)",
+    template: "sharedTenancy",
+    region: "us-east-2",
+    fixture:
+      "the dedicated reference configuration live itself saved: Windows Server BYOL (before), SQL Server licence included, the probe's 2vCPU/4GB and 192vCPU/768GB upload, Standard 1yr No Upfront",
+    specPath: "analysis/fixtures/windows-workloads-live-dedicated.yaml",
+    receiptPath: "receipts/w46-windows-workloads-dedicated.json",
+    expectedMonthlyCents: 615390,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "the dedicated-host surface: live's saved payload for 8681331f... is the save-format reference, and the editor recomputes 6,153.90 with row status '-', state total 6,153.90 and a banner equal to its own rows. The host layout is rehydrated from dhRecommendationWorkflow, so the WSPCDedicatedHost job does not run on the re-read; the upload text carries no trailing newline because live re-parses it on load",
+  },
 ];
 
 /**

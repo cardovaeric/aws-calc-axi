@@ -1,0 +1,32 @@
+# The configuration of the shared-tenancy live reference link recorded in
+# receipts/probes/w42-windows-save-format.json and recomputed by
+# receipts/w46-windows-workloads-shared.json:
+#
+#   EC2 Windows LI with SQL Server Standard BYOL (m7i-flex.xlarge x 1),
+#   EBS gp3 (1 volume, 1000 GiB)
+#
+# It is the service page's defaults: Windows Server LI, SQL Server Standard
+# BYOL, 4 vCPU, 16 GiB, one 1,000 GiB gp3 volume, quantity 1, Standard 1yr No
+# Upfront. The live reference stored this at 300.08 USD monthly.
+name: axi-e2e windowsWorkloads live shared reference
+currency: USD
+locale: en_US
+services:
+  - code: windowsWorkloads
+    region: us-east-2
+    template: sharedTenancy
+    set:
+      bringSQLLicense: true
+      haveSoftwareAssurance: true
+      machines:
+        - machineSpecificationDescription: Server 1
+          machineSpecificationOperatingSystem: windows-li
+          machineSpecificationSQLServerVersion: std-byol
+          cpuInput: 4
+          memoryInput: 16
+          machineSpecificationQuantity: 1
+          instanceSelectionChoice: quickView
+          machineSpecificationStorage:
+            v1:
+              volumeType: General Purpose (gp3)
+              volumeSize: 1000

@@ -1,0 +1,130 @@
+{
+  "estimate": "axi-e2e windowsWorkloads live dedicated reference",
+  "specHash": "c4a45f9f31e0b897",
+  "payloadHash": "9eccbbf7358e425f",
+  "payloadVersion": 2,
+  "url": "https://calculator.aws/#/estimate?id=0d1aed4eccb8023e445f30afc5914b24a819a0fa",
+  "savedKey": "0d1aed4eccb8023e445f30afc5914b24a819a0fa",
+  "origin": "existing-link",
+  "publishedAt": "2026-11-30T14:12:04.279Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 6153.9,
+    "upfront": 0,
+    "total12m": 73846.8,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "windowsWorkloads",
+        "template": "sharedTenancy",
+        "region": "us-east-2",
+        "monthly": 6153.9,
+        "upfront": 0,
+        "summary": "EC2 Windows BYOL with SQL Server Standard LI, M6A Dedicated Host (1), C5D Dedicated Host (1)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "windowsWorkloads",
+        "monthly": 6153.9,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 6153.9,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=0d1aed4eccb8023e445f30afc5914b24a819a0fa",
+    "title": "axi-e2e windowsWorkloads live dedicated reference",
+    "monthly": "6,153.90 USD",
+    "upfront": "0.00 USD",
+    "annual": "73,846.80 USD",
+    "monthlyValue": 6153.9,
+    "upfrontValue": 0,
+    "annualValue": 73846.8,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "0d1aed4eccb8023e445f30afc5914b24a819a0fa",
+    "services": [
+      {
+        "name": "Windows Server and SQL Server on Amazon EC2",
+        "upfront": "0.00 USD",
+        "monthly": "6,153.90 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "EC2 Windows BYOL with SQL Server Standard LI, M6A Dedicated Host (1), C5D Dedicated Host (1)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T14:17:13.605Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=0d1aed4eccb8023e445f30afc5914b24a819a0fa",
+    "savedKey": "0d1aed4eccb8023e445f30afc5914b24a819a0fa",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=0d1aed4eccb8023e445f30afc5914b24a819a0fa",
+      "title": "axi-e2e windowsWorkloads live dedicated reference",
+      "monthly": "6,153.90 USD",
+      "upfront": "0.00 USD",
+      "annual": "73,846.80 USD",
+      "monthlyValue": 6153.9,
+      "upfrontValue": 0,
+      "annualValue": 73846.8,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 6153.9,
+      "loadedEstimateId": "0d1aed4eccb8023e445f30afc5914b24a819a0fa",
+      "services": [
+        {
+          "name": "Windows Server and SQL Server on Amazon EC2",
+          "upfront": "0.00 USD",
+          "monthly": "6,153.90 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "EC2 Windows BYOL with SQL Server Standard LI, M6A Dedicated Host (1), C5D Dedicated Host (1)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T14:17:14.770Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 6153.9,
+      "serviceRowsMonthly": 6153.9,
+      "stateTotalMonthly": 6153.9,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e windowsWorkloads live dedicated reference",
+    "monthly": 6153.9,
+    "upfront": 0,
+    "annual": 73846.8,
+    "services": [
+      {
+        "name": "Windows Server and SQL Server on Amazon EC2",
+        "monthly": 6153.9,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "EC2 Windows BYOL with SQL Server Standard LI, M6A Dedicated Host (1), C5D Dedicated Host (1)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

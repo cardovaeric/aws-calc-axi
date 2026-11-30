@@ -47,6 +47,17 @@ const SUPPORTED_INPUT = new Set([
   "utilization",
   "columnFormIPM",
   "dataTransferV2",
+  // EC2 advanced pricing. `workload` is deliberately absent: its live editor
+  // offers four graphs and only `consistent` is implemented (see
+  // `closedOptions`), so listing it would repeat the original defect in
+  // reverse. Everything below has a handler, unit tests, and a live receipt.
+  "radioTiles",
+  "ec2InstanceSearch",
+  "ec2AdvPricingStrategyV2",
+  "ec2AdvPricingMetrics",
+  "priceSelector",
+  "instanceFinder",
+  "pricingStrategy",
 ]);
 
 const SUPPORTED_PRICING = new Set([
@@ -55,6 +66,7 @@ const SUPPORTED_PRICING = new Set([
   "replace",
   "concatenate",
   "pricingComboV2",
+  "ec2PriceFetcher",
 ]);
 
 const SUPPORTED_MATHS = new Set([
@@ -66,6 +78,9 @@ const SUPPORTED_MATHS = new Set([
   "conversionDisplay",
   "priceDisplay",
   "snapShotMaths",
+  "ec2PriceDisplay",
+  "ec2Variable",
+  "ec2AdvPricingStrategyMath",
 ]);
 
 const TOP_CODES = new Set([
@@ -463,15 +478,15 @@ async function runtimeFor(
  * ledger's declared `receiptPath` decides what counts as ledger evidence, so no
  * filename pump can leave the tracker disagreeing with the ledger.
  */
-async function receipts(): Promise<ReceiptSets> {
-  let files: string[] = [];
+async function receipts(): Promise<{ sets: ReceiptSets; files: ReceiptFile[] }> {
+  let names: string[] = [];
   try {
-    files = (await readdir("receipts")).sort();
+    names = (await readdir("receipts")).sort();
   } catch {
-    return classifyReceipts([]);
+    return { sets: classifyReceipts([]), files: [] };
   }
   const evidence: ReceiptFile[] = [];
-  for (const file of files) {
+  for (const file of names) {
     if (!file.endsWith(".json")) continue;
     try {
       const parsed = JSON.parse(await readFile(join("receipts", file), "utf8")) as unknown;
@@ -480,16 +495,111 @@ async function receipts(): Promise<ReceiptSets> {
       // Old or partial receipts are ignored; the table records what parsed.
     }
   }
-  return classifyReceipts(evidence);
+  return { sets: classifyReceipts(evidence), files: evidence };
+}
+
+/**
+ * Declared option surfaces the engine still refuses, named for `next_action`.
+ *
+ * These are features of a component, not missing subtypes, so they cannot be
+ * expressed by the static class: the row keeps the subtype that is genuinely
+ * unimplemented (`workload`, or `ec2AdvPricingStrategy` for eC2Next) and this
+ * note says which part of it remains. Derived from the definition so the text
+ * cannot drift from what the live form offers.
+ */
+const UNIMPLEMENTED_WORKLOAD_PATTERNS = new Set(["daily", "weekly", "monthly"]);
+
+function closedOptions(definition: ServiceDefinition): string[] {
+  const notes = new Set<string>();
+  for (const template of definition.templates ?? []) {
+    if (typeof template === "string") continue;
+    for (const card of (template.cards ?? []) as Card[]) {
+      const components = card.inputSection?.components ?? [];
+      const hasWorkload = components.some((component) => text(component.subType) === "workload");
+      for (const component of components) {
+        if (hasWorkload && text(component.subType) === "radioTiles") {
+          const patterns = asArray(component["radioOptions"])
+            .map((option) => text(asRecord(option)?.["value"]))
+            .filter((value) => UNIMPLEMENTED_WORKLOAD_PATTERNS.has(value));
+          if (patterns.length > 0) {
+            notes.add(
+              `the ${patterns.join(", ")} workload patterns (only consistent is implemented)`
+            );
+          }
+        }
+        for (const key of ["options", "radioOptions"]) {
+          const values = asArray(component[key]).map((option) => text(asRecord(option)?.["value"]));
+          if (values.includes("cost-optimized")) {
+            notes.add("the cost-optimized pricing plan (a Reserved and On-Demand mix)");
+          }
+        }
+      }
+    }
+  }
+  return [...notes];
+}
+
+/**
+ * A service the calculator has shut down.
+ *
+ * `calculatorNotification: "ec2Down"` is set on `eC2Next` and
+ * `amazonEc2DedicatedHosts`. Both definitions still load and price natively,
+ * but `#/addService/<code>` redirects to the EC2 enhancement form, so there is
+ * no page to render and no editor to recompute: a research probe is the only
+ * possible evidence.
+ */
+function downService(definition: ServiceDefinition): boolean {
+  return text(definition["calculatorNotification"]) === "ec2Down";
+}
+
+/** The research probe that records a down service's native figures, if kept. */
+function probeFor(code: string, files: ReceiptFile[]): string | undefined {
+  const key = (value: string): string => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const wanted = key(code);
+  for (const file of files) {
+    if (asRecord(file.parsed)?.["kind"] !== "research-probe") continue;
+    const path = file.path.replace(/\\/g, "/");
+    const name = key(path.split("/").pop() ?? "");
+    if (wanted !== "" && name.includes(wanted)) return path;
+  }
+  return undefined;
+}
+
+/**
+ * Fold the evidence and fail-closed notes into the row's action so a reader can
+ * tell what a `blocked` or `clean` class does and does not claim.
+ */
+function withEvidenceNotes(
+  code: string,
+  definition: ServiceDefinition,
+  base: string,
+  ledger: boolean,
+  probeFiles: ReceiptFile[]
+): string {
+  const notes: string[] = [];
+  let action = base;
+  if (downService(definition) && !ledger) {
+    const probe = probeFor(code, probeFiles);
+    action = "Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form)";
+    notes.push(
+      probe
+        ? `the native figures are evidenced by ${probe}`
+        : "a research probe is the only possible evidence"
+    );
+  }
+  const closed = closedOptions(definition);
+  if (closed.length > 0) notes.push(`fails closed: ${closed.join("; ")}`);
+  return notes.length > 0 ? `${action}; ${notes.join("; ")}` : action;
 }
 
 const args = parseArgs(process.argv.slice(2));
 const cache = { offline: args.offline };
-const [catalog, regionMap, receiptSets] = await Promise.all([
+const [catalog, regionMap, receiptEvidence] = await Promise.all([
   loadCatalog(cache),
   loadRegionMap(cache),
   receipts(),
 ]);
+const receiptSets = receiptEvidence.sets;
 const visible1 = new Set(
   visibleServices(catalog, regionMap, { region: "us-east-1" }).map((entry) => entry.serviceCode)
 );
@@ -588,7 +698,13 @@ for (const [code, definition] of definitions) {
   const gapsColumn = isSelector ? (rollup?.deepGaps ?? "") : gaps;
   const action = isSelector
     ? rollup?.nextAction || ""
-    : nextAction(staticClass, missing, hard, gaps, ledger, sim, conform, isSelector);
+    : withEvidenceNotes(
+        code,
+        definition,
+        nextAction(staticClass, missing, hard, gaps, ledger, sim, conform, isSelector),
+        ledger,
+        receiptEvidence.files
+      );
   const row: Row = {
     priority: priorityFor(code, visible, staticClass, verified),
     plan_phase: phaseForRow(code, staticClass, ledger, sim, conform, action),
@@ -875,10 +991,24 @@ dependent selectors, reserved/upfront payment models, selector price patterns,
 through its own option tree exactly like every other row (live
 \`getInitialValue\`), so a declared default that is a \`remap.keyValue\` token
 lands on the label the aggregation rows carry instead of failing the match. It
-is \`blocked\` when the engine cannot reach a price at all. Runtime
+is \`blocked\` when the engine cannot reach a price at all, or when a declared
+component is only partly implemented (the subtype stays listed in
+\`missing_subtypes\` and \`next_action\` says which part). Runtime
 \`needs-input\` is not a failure; it means the service needs a fixture with
 explicit required values. Runtime \`not-cached\` is a property of this offline
 run, not of the service.
+
+The \`SUPPORTED_*\` allowlists name component subtypes the engine implements, and
+a component whose declared option surface is only partly implemented is not
+listed: its row keeps the subtype and \`next_action\` names the remaining
+surface. The EC2 advanced-pricing rows are the current example: every
+component has a handler except the \`workload\` pattern editor (only
+\`consistent\` runs; the daily, weekly and monthly graphs fail closed), so they
+stay \`blocked:subtype\` on that one subtype even though both price at runtime
+and the enhancement row holds a passing editor receipt. A service the
+calculator has shut down (\`calculatorNotification: "ec2Down"\`) has no page to
+render; its action says so and points at the research probe that carries the
+native figures.
 
 Selector rules (\`subServiceSelector\` rows, \`kind: selector\`):
 

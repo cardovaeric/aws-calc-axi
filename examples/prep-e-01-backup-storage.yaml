@@ -1,0 +1,88 @@
+# Slice E bundle 1, rank 1: the backup-storage family.
+# One shape each - a primary storage size plus four retention dropdowns -
+# one price map and one meter family, so a bad row is obvious.
+# AWS Backup rows set 100 GB of primary storage plus one nonzero retention
+# per plan; the EBS/S3/Storage Gateway/RDS/VMware rows also set the live
+# growth inputs (10% annual growth, 5% daily change).
+name: axi-e2e prep E 01 backup storage
+currency: USD
+locale: en_US
+services:
+  - code: amazonDocumentDbBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonNeptuneBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonDynamoDbBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonEbsBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      expectedAnnaulGrowthRate: 10
+      expectedDailyChangeRate: 5
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonRdsBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      expectedAnnaulGrowthRate: 10
+      expectedDailyChangeRate: 5
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonS3Backup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      expectedAnnaulGrowthRate: 10
+      expectedDailyChangeRate: 5
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonStorageGatewayBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      expectedAnnaulGrowthRate: 10
+      expectedDailyChangeRate: 5
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonVMwareBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      expectedAnnaulGrowthRate: 10
+      expectedDailyChangeRate: 5
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+      transitionColdStorageHours: { value: 30, unit: day }
+      transitionColdStorageDays: { value: 90, unit: day }
+      transitionColdStorageWeeks: { value: 26, unit: week }
+      transitionColdStorageMonths: { value: 6, unit: month }

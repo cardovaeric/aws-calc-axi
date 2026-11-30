@@ -1,0 +1,1782 @@
+{
+ "slice": "E",
+ "sliceSize": 43,
+ "sliceDefinition": "The 43 P3 \"clean\" long-tail service rows with 1,853 components in total: the AWS Backup sub-service family, the S3 storage classes and management features, the first-party Bedrock model pages, Chime, IVS, Device Farm, SageMaker Geospatial, AWS Budgets/CodeCommit, and five zero- or advisory-only rows.",
+ "preparedAt": "2026-11-30T08:45:32.174Z",
+ "branch": "cardovaeric/prep-e",
+ "baseCommit": "9291463",
+ "publishNote": "Nothing here is published and no receipt is written: the daily publish budget is exhausted (25 of 25, resets at 00:00 UTC). Every number below is the repo's own native engine, computed with `node bin/aws-calc-axi.js cost <fixture> --full` against the live definition and price data cached 2026-11-30T03:58Z.",
+ "howToReproduce": [
+  "node bin/aws-calc-axi.js cost examples/prep-e-01-backup-storage.yaml --full",
+  "node bin/aws-calc-axi.js cost examples/prep-e-02-s3-storage-classes.yaml --full",
+  "node bin/aws-calc-axi.js cost examples/prep-e-03-ai-and-dev-tools.yaml --full",
+  "node bin/aws-calc-axi.js cost examples/prep-e-04-comms-and-live-zeros.yaml --full",
+  "Each row was also run alone as a one-service estimate and matched its bundle figure."
+ ],
+ "regions": {
+  "policy": "Each row is priced in a region its live definition offers, preferring us-east-2, then us-east-1, then the definition's only region. Backup, S3 class and S3 management rows are us-east-2. Titan rows and both Chime rows are us-east-1 (the Chime TCO definition offers only us-east-1; the Chime SDK audio meter resolves in us-east-1 and not in us-east-2). Nova rows, IVS and CodeCommit/Budgets are us-east-2. Device Farm and SageMaker Geospatial are us-west-2, their only live region. AWS MDC Rack is us-east-1: its Compute meters are only in the GovCloud buckets of the mdc map, see D-PREP-E-4.",
+  "counts": {
+   "us-east-2": 27,
+   "us-east-1": 7,
+   "us-west-2": 2
+  }
+ },
+ "counts": {
+  "rows": 43,
+  "sliceComponents": 1853,
+  "bundledRows": 36,
+  "bundledServices": 36,
+  "unbundledRows": 7,
+  "advisoryOnlyRows": 4,
+  "noLivePageRows": 3,
+  "fixtures": 4,
+  "bundles": 4,
+  "bundlesPriced": 4,
+  "bundlesRefused": 0,
+  "entries": 36,
+  "entriesPriced": 36,
+  "entriesRefused": 0,
+  "entriesLiveZero": 4,
+  "entriesWithSubstitutedZeroLines": 6,
+  "monthlyTotalAcrossBundles": 101742.9,
+  "upfrontTotalAcrossBundles": 1.18
+ },
+ "publishOrder": [
+  {
+   "rank": 1,
+   "fixture": "examples/prep-e-01-backup-storage.yaml",
+   "monthly": 468.77,
+   "upfront": 0,
+   "entries": 8
+  },
+  {
+   "rank": 2,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "monthly": 22.62,
+   "upfront": 1.18,
+   "entries": 10
+  },
+  {
+   "rank": 3,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "monthly": 2209.05,
+   "upfront": 0,
+   "entries": 10
+  },
+  {
+   "rank": 4,
+   "fixture": "examples/prep-e-04-comms-and-live-zeros.yaml",
+   "monthly": 99042.46,
+   "upfront": 0,
+   "entries": 8
+  }
+ ],
+ "bundles": [
+  {
+   "fixture": "examples/prep-e-01-backup-storage.yaml",
+   "estimate": "axi-e2e prep E 01 backup storage",
+   "rank": 1,
+   "why": "Plainest rows in slice E: one storage size plus four retention dropdowns, all from the same AWS Backup meter family, all in us-east-2. Every figure is nonzero and none relies on a substituted meter. Publish first.",
+   "entries": 8,
+   "servicesPriced": 8,
+   "servicesLiveZero": 0,
+   "monthly": 468.77,
+   "upfront": 0,
+   "total12m": 5625.24,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "amazonDocumentDbBackup",
+    "amazonNeptuneBackup",
+    "amazonDynamoDbBackup",
+    "amazonEbsBackup",
+    "amazonRdsBackup",
+    "amazonS3Backup",
+    "amazonStorageGatewayBackup",
+    "amazonVMwareBackup"
+   ],
+   "status": "priced",
+   "substitutions": 0,
+   "entriesWithSubstitutions": 0,
+   "entriesPricedIndividually": 8,
+   "entriesRefusedIndividually": 0
+  },
+  {
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "rank": 2,
+   "why": "S3 storage classes and management features: one page each, storage plus request and retrieval counts. Plain inputs, but three rows carry a substituted zero line because the shared lifecycle-transition meter is not published under its definition name.",
+   "entries": 10,
+   "servicesPriced": 10,
+   "servicesLiveZero": 0,
+   "monthly": 22.62,
+   "upfront": 1.18,
+   "total12m": 272.62,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "amazonS3Glacier",
+    "amazonS3GlacierDeepArhive",
+    "amazonS3IntelligentTiering",
+    "amazonS3StandardInfrequentAccess",
+    "s3GlacierInstantRetrieval",
+    "s3OneZoneInfrequentAccess",
+    "s3Tables",
+    "s3Annotations",
+    "s3Vector",
+    "amazonS3StorageManagement"
+   ],
+   "status": "priced",
+   "substitutions": 3,
+   "entriesWithSubstitutions": 3,
+   "entriesPricedIndividually": 10,
+   "entriesRefusedIndividually": 0
+  },
+  {
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "rank": 3,
+   "why": "Bedrock model pages (token and image counts), SageMaker Geospatial and three small scalar services. The inputs are few but two rows carry substituted zero lines (SageMaker notebook hours and the Device Farm device-slot line).",
+   "entries": 10,
+   "servicesPriced": 10,
+   "servicesLiveZero": 0,
+   "monthly": 2209.05,
+   "upfront": 0,
+   "total12m": 26508.6,
+   "currency": "USD",
+   "publishOracle": "--oracle",
+   "oracleReason": "No data transfer table in this bundle.",
+   "codes": [
+    "lite",
+    "express",
+    "novaMicro",
+    "novaPro",
+    "multimodalEmbeddings",
+    "imageGenerator",
+    "sagemakerGeospatialCapabilities",
+    "awsCodeCommit",
+    "awsBudgets",
+    "awsDeviceFarm"
+   ],
+   "status": "priced",
+   "substitutions": 2,
+   "entriesWithSubstitutions": 2,
+   "entriesPricedIndividually": 10,
+   "entriesRefusedIndividually": 0
+  },
+  {
+   "fixture": "examples/prep-e-04-comms-and-live-zeros.yaml",
+   "estimate": "axi-e2e prep E 04 comms and live zeros",
+   "rank": 4,
+   "why": "Exotic last: two Chime rows in us-east-1, IVS (333 components), the AWS MDC rack, and four FSx backup rows whose only price card live itself hides. Read the FSx rows as zero proofs. The Chime TCO page is a comparison tool, so use the editor recompute on this bundle.",
+   "entries": 8,
+   "servicesPriced": 4,
+   "servicesLiveZero": 4,
+   "monthly": 99042.46,
+   "upfront": 0,
+   "total12m": 1188509.52,
+   "currency": "USD",
+   "publishOracle": "--oracle-editor",
+   "oracleReason": "The Chime TCO page renders a comparison view, so open the published link with \"Update estimate\" and diff the editor page.",
+   "codes": [
+    "chimeSdk",
+    "amazonChimeTCO",
+    "amazonIVS",
+    "amazonFSxLustreBackup",
+    "amazonFSxNetAppOntapBackup",
+    "amazonFSxOpenZfsBackup",
+    "amazonFSxWindowsBackup",
+    "amazonTechnic"
+   ],
+   "status": "priced",
+   "substitutions": 5,
+   "entriesWithSubstitutions": 1,
+   "entriesPricedIndividually": 8,
+   "entriesRefusedIndividually": 0
+  }
+ ],
+ "services": [
+  {
+   "code": "amazonDocumentDbBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 24,
+   "fixture": "examples/prep-e-01-backup-storage.yaml",
+   "estimate": "axi-e2e prep E 01 backup storage",
+   "region": "us-east-2",
+   "template": "DocumentDBBackup",
+   "monthly": 6.75,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "Total DocumentDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+   "note": "Total DocumentDB storage 100 GB, hourly retention 1 day, daily 7 days, weekly 4 weeks, monthly 1 month.",
+   "checks": {
+    "soloMonthly": 6.75,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonNeptuneBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 24,
+   "fixture": "examples/prep-e-01-backup-storage.yaml",
+   "estimate": "axi-e2e prep E 01 backup storage",
+   "region": "us-east-2",
+   "template": "NeptuneBackup",
+   "monthly": 6.75,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "Total Neptune storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+   "note": "Total Neptune storage 100 GB, same four retention windows. The native figure equals the DocumentDB row because both services share one backup storage meter.",
+   "checks": {
+    "soloMonthly": 6.75,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonDynamoDbBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 66,
+   "fixture": "examples/prep-e-01-backup-storage.yaml",
+   "estimate": "axi-e2e prep E 01 backup storage",
+   "region": "us-east-2",
+   "template": "DynamoDBBackup",
+   "monthly": 32.14,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "Total DynamoDB storage (100 GB), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (0 Days), Daily - Transition to cold storage (0 Days), Weekly - Transition to cold storage (0 Days), Monthly - Transition to cold storage (0 Days)",
+   "note": "Total DynamoDB storage 100 GB, same four retention windows; the four cold-storage transition inputs stay at the live 0 default.",
+   "checks": {
+    "soloMonthly": 32.14,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonEbsBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 35,
+   "fixture": "examples/prep-e-01-backup-storage.yaml",
+   "estimate": "axi-e2e prep E 01 backup storage",
+   "region": "us-east-2",
+   "template": "EBSBackup",
+   "monthly": 41.86,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "expectedAnnaulGrowthRate": 10,
+    "expectedDailyChangeRate": 5,
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "Total EBS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+   "note": "Total EBS storage 100 GB, 10% expected annual growth, 5% expected daily change, same four retention windows.",
+   "checks": {
+    "soloMonthly": 41.86,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonRdsBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 35,
+   "fixture": "examples/prep-e-01-backup-storage.yaml",
+   "estimate": "axi-e2e prep E 01 backup storage",
+   "region": "us-east-2",
+   "template": "RDSBackup",
+   "monthly": 70.04,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "expectedAnnaulGrowthRate": 10,
+    "expectedDailyChangeRate": 5,
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "Total RDS storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+   "note": "Total RDS storage 100 GB, 10% annual growth, 5% daily change, same four retention windows.",
+   "checks": {
+    "soloMonthly": 70.04,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonS3Backup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 35,
+   "fixture": "examples/prep-e-01-backup-storage.yaml",
+   "estimate": "axi-e2e prep E 01 backup storage",
+   "region": "us-east-2",
+   "template": "S3Backup",
+   "monthly": 41.86,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "expectedAnnaulGrowthRate": 10,
+    "expectedDailyChangeRate": 5,
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "Total S3 storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+   "note": "Total S3 storage 100 GB, 10% annual growth, 5% daily change, same four retention windows.",
+   "checks": {
+    "soloMonthly": 41.86,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonStorageGatewayBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 35,
+   "fixture": "examples/prep-e-01-backup-storage.yaml",
+   "estimate": "axi-e2e prep E 01 backup storage",
+   "region": "us-east-2",
+   "template": "StorageGatewayBackup",
+   "monthly": 41.86,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "expectedAnnaulGrowthRate": 10,
+    "expectedDailyChangeRate": 5,
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "Total Storage Gateway storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months)",
+   "note": "Total Storage Gateway storage 100 GB, 10% annual growth, 5% daily change, same four retention windows.",
+   "checks": {
+    "soloMonthly": 41.86,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonVMwareBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 77,
+   "fixture": "examples/prep-e-01-backup-storage.yaml",
+   "estimate": "axi-e2e prep E 01 backup storage",
+   "region": "us-east-2",
+   "template": "VMwareBackup",
+   "monthly": 227.51,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "expectedAnnaulGrowthRate": 10,
+    "expectedDailyChangeRate": 5,
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    },
+    "transitionColdStorageHours": {
+     "value": 30,
+     "unit": "day"
+    },
+    "transitionColdStorageDays": {
+     "value": 90,
+     "unit": "day"
+    },
+    "transitionColdStorageWeeks": {
+     "value": 26,
+     "unit": "week"
+    },
+    "transitionColdStorageMonths": {
+     "value": 6,
+     "unit": "month"
+    }
+   },
+   "configuration": "Total VMware storage (100 GB), Expected annual growth rate - optional (0.1), Expected daily change rate (0.05), Hourly backup retention period (1 Days), Daily backup retention period (7 Days), Weekly backup retention period (4 Weeks), Monthly backup retention period (1 Months), Hourly - Transition to cold storage (30 Days), Daily - Transition to cold storage (90 Days), Weekly - Transition to cold storage (26 Weeks), Monthly - Transition to cold storage (6 Months)",
+   "note": "Total VMware storage 100 GB, 10% annual growth, 5% daily change, four retention windows, and one nonzero cold-storage transition per plan (30 days hourly, 90 days daily, 26 weeks weekly, 6 months monthly).",
+   "checks": {
+    "soloMonthly": 227.51,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonS3Glacier",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 52,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "region": "us-east-2",
+   "template": "S3Glacier",
+   "monthly": 0.41,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "s3GlacierStorage": {
+     "value": 100,
+     "unit": "gb|month"
+    },
+    "S3_Glacier_Average_Object_Size": {
+     "value": 16,
+     "unit": "mb|NA"
+    },
+    "moveToStorageClassMethod": "No movement required",
+    "s3GlacierPutRequests": 1000,
+    "s3GlacierLifecycleTransitions": 100,
+    "s3GlacierDataRetrievalRequestsStandard": 10,
+    "s3GlacierDataRetrievalsStandard": {
+     "value": 1,
+     "unit": "gb|month"
+    },
+    "s3GlacierProvisionedCapacityUnits": "0"
+   },
+   "configuration": "S3 Glacier Flexible Retrieval storage (100 GB per month), S3 Glacier Flexible Retrieval Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Flexible Retrieval (1000), Lifecycle Transitions into S3 Glacier Flexible Retrieval (100), Restore requests (Standard) (10), Data retrievals (Standard) (1 GB per month), Provisioned Capacity Units (0)",
+   "note": "Flexible Retrieval: 100 GB/month storage, live 16 MB average object size, 1,000 PUTs, 100 lifecycle transitions, 10 standard restore requests, 1 GB standard retrievals, provisioned capacity units \"0\" (the only live option offered).",
+   "checks": {
+    "soloMonthly": 0.41,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonS3GlacierDeepArhive",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 42,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "region": "us-east-2",
+   "template": "s3GlacierDeepArhive",
+   "monthly": 0.18,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "s3GlacierDeepArchiveStorageSize": {
+     "value": 100,
+     "unit": "gb|month"
+    },
+    "S3_Glacier_Deep_Archive_Average_Object_Size": {
+     "value": 16,
+     "unit": "mb|NA"
+    },
+    "moveToStorageClassMethod": "No movement required",
+    "s3GlacierDeepArchivePutRequests": 1000,
+    "s3GlacierDeepArchiveLifecycleTransitions": 100,
+    "s3GlacierDeepArchiveRestoreRequestsStandard": 10,
+    "s3GlacierDeepArchiveDataRetrievalsStandard": {
+     "value": 1,
+     "unit": "gb|month"
+    }
+   },
+   "configuration": "S3 Glacier Deep Archive storage (100 GB per month), S3 Glacier Deep Archive Average Object Size (16 MB), PUT, COPY, POST, LIST requests to S3 Glacier Deep Archive (1000), Lifecycle Transitions into S3 Glacier Deep Archive (100), Restore requests (Standard) (10), Data retrievals (Standard) (1 GB per month)",
+   "note": "Deep Archive: 100 GB/month storage, live 16 MB average object size, 1,000 PUTs, 100 lifecycle transitions, 10 standard restore requests, 1 GB standard retrievals.",
+   "checks": {
+    "soloMonthly": 0.18,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonS3IntelligentTiering",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 80,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "region": "us-east-2",
+   "template": "s3IntelligentTiering",
+   "monthly": 2.02,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 1,
+   "set": {
+    "s3IntStorage": {
+     "value": 100,
+     "unit": "gb|month"
+    },
+    "S3_Intelligent_Tiering_Average_Object_Size": {
+     "value": 16,
+     "unit": "mb|NA"
+    },
+    "s3FreqPercentStorageAccessed": 80,
+    "s3IntPercentStorageNotAccessed": 10,
+    "s3ArchivePercentStorageInstantAccessed": 5,
+    "s3ArchivePercentStorageAccessed": 3,
+    "s3DeepArchivePercentStorageAccessed": 2,
+    "s3IntPutRequests": 1000,
+    "s3IntGetRequests": 10000,
+    "s3IntLifecycleTransitionRequests": 100
+   },
+   "configuration": "S3 INT storage (100 GB per month), S3 INT Average Object Size (16 MB), Percentage of Storage in INT-Frequent Access Tier (0.8), Percentage of Storage in INT-Infrequent Access Tier (% of storage that hasn't been accessed in the last 30 days) (0.1), Percentage of Storage in INT-Archive Instant Access Tier (% of storage that hasn't been accessed in the last 90 days) (0.05), Percentage of Storage in INT-Archive Access Tier (% of storage that hasn't been accessed for a minimum of 90 days) (0.03), Percentage of Storage in INT-Deep Archive Access Tier (% of storage that hasn't been accessed for a minimum of 180 days) (0.02), PUT, COPY, POST, LIST requests to S3 INT (1000), GET, SELECT, and all other requests from S3 INT (10000), Lifecycle Transition requests (100)",
+   "note": "Intelligent-Tiering: 100 GB/month storage, live 16 MB average object size, tier split 80/10/5/3/2 so the live percentage alert stays silent, 1,000 PUTs, 10,000 GETs, 100 lifecycle transitions. The lifecycle-transition line prices 0 (D-PREP-E-5).",
+   "checks": {
+    "soloMonthly": 2.02,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonS3StandardInfrequentAccess",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 31,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "region": "us-east-2",
+   "template": "s3StandardInfrequentAccess",
+   "monthly": 1.37,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 1,
+   "set": {
+    "s3IaStorageSize": {
+     "value": 100,
+     "unit": "gb|month"
+    },
+    "s3IaPutRequests": 1000,
+    "s3IaGetRequests": 10000,
+    "s3IaLifecycleTransitionRequests": 100,
+    "s3IaDataRetrievalsSize": {
+     "value": 10,
+     "unit": "gb|month"
+    }
+   },
+   "configuration": "S3 Standard-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Standard-IA (1000), GET, SELECT, and all other requests from S3 Standard-IA (10000), Lifecycle Transition requests (100), Data retrievals (10 GB per month)",
+   "note": "Standard-IA: 100 GB/month storage, 1,000 PUTs, 10,000 GETs, 100 lifecycle transitions, 10 GB/month retrievals. The lifecycle-transition line prices 0 (D-PREP-E-5).",
+   "checks": {
+    "soloMonthly": 1.37,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "s3GlacierInstantRetrieval",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 30,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "region": "us-east-2",
+   "template": "s3GlacierInstantRetrieval",
+   "monthly": 0.82,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "s3GIRStorageSize": {
+     "value": 100,
+     "unit": "gb|month"
+    },
+    "s3GIRPutRequests": 1000,
+    "s3GIRGetRequests": 10000,
+    "s3GIRLifecycleTransitionRequests": 100,
+    "s3GIRDataRetrievals": {
+     "value": 10,
+     "unit": "gb|month"
+    }
+   },
+   "configuration": "S3 Glacier Instant Retrieval storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 Glacier Instant Retrieval (1000), GET, SELECT, and all other requests from S3 Glacier Instant Retrieval (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)",
+   "note": "Glacier Instant Retrieval: 100 GB/month storage, 1,000 PUTs, 10,000 GETs, 100 lifecycle transitions, 10 GB/month retrievals.",
+   "checks": {
+    "soloMonthly": 0.82,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "s3OneZoneInfrequentAccess",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 31,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "region": "us-east-2",
+   "template": "s3OneZoneInfrequentAccess",
+   "monthly": 1.12,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 1,
+   "set": {
+    "s3OneZoneIAStorageSize": {
+     "value": 100,
+     "unit": "gb|month"
+    },
+    "s3OneZoneIAPutRequests": 1000,
+    "s3OneZoneIaGetRequests": 10000,
+    "s3OneZoneIaLifecycleTransitionRequests": 100,
+    "s3OneZoneIaDataRetrievals": {
+     "value": 10,
+     "unit": "gb|month"
+    }
+   },
+   "configuration": "S3 One Zone-IA storage (100 GB per month), PUT, COPY, POST, LIST requests to S3 One Zone-IA (1000), GET, SELECT, and all other requests from S3 One Zone-IA (10000), Lifecycle Transition requests (100), Data Retrievals (10 GB per month)",
+   "note": "One Zone-IA: 100 GB/month storage, 1,000 PUTs, 10,000 GETs, 100 lifecycle transitions, 10 GB/month retrievals. The lifecycle-transition line prices 0 (D-PREP-E-5).",
+   "checks": {
+    "soloMonthly": 1.12,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "s3Tables",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 70,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "region": "us-east-2",
+   "template": "s3Tables",
+   "monthly": 3.06,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "s3TablesStdStorage": {
+     "value": 100,
+     "unit": "gb|month"
+    },
+    "s3TablesIntStorage": {
+     "value": 10,
+     "unit": "gb|month"
+    },
+    "s3TablesStdTier1Requests": 1000,
+    "s3TablesStdTier2Requests": 10000,
+    "s3TablesIntTier1Requests": 100,
+    "s3TablesIntTier2Requests": 1000,
+    "s3TablesMonitoredObjects": 1000,
+    "s3TablesCompactedObjects": 100,
+    "s3TablesProcessedBytes": {
+     "value": 10,
+     "unit": "gb|NA"
+    },
+    "s3TablesSortCompactedObjects": 50,
+    "s3TablesSortProcessedBytes": {
+     "value": 5,
+     "unit": "gb|NA"
+    },
+    "s3TablesReplicationUpdates": 10
+   },
+   "configuration": "S3 Tables standard storage (100 GB per month), S3 Tables INT total storage (10 GB per month), Percentage in Frequent Access tier (1), PUT, COPY, POST, LIST requests (Tier 1) (1000), GET, SELECT, and all other requests (Tier 2) (10000), PUT, COPY, POST, LIST requests (Tier 1) (100), GET, SELECT, and all other requests (Tier 2) (1000), Number of objects monitored per month (1000), Standard compacted objects per month (100), Standard compaction data processed (10 GB), Sort/Z-order compacted objects per month (50), Sort/Z-order compaction data processed (5 GB), Table updates replicated per month (10)",
+   "note": "S3 Tables: 100 GB/month standard storage, 10 GB/month Intelligent-Tiering storage, 1,000 Tier 1 and 10,000 Tier 2 standard requests, 100 Tier 1 and 1,000 Tier 2 INT requests, 1,000 monitored objects, 100 compacted objects on 10 GB, 50 sort/Z-order compacted objects on 5 GB, 10 replicated table updates.",
+   "checks": {
+    "soloMonthly": 3.06,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "s3Annotations",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 35,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 7.09,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "annotationsStored": 1000000,
+    "annotationsAvgSizeKB": {
+     "value": 4,
+     "unit": "kb|NA"
+    }
+   },
+   "configuration": "Number of annotations stored per month (1000000), Average annotation size (4 KB), Enable Annotations Table (No)",
+   "note": "S3 Annotations: 1,000,000 annotations stored per month at 4 KB each, annotations table left at the live \"no\" default.",
+   "checks": {
+    "soloMonthly": 7.09,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "s3Vector",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 59,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 1.8,
+   "upfront": 1.18,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "number_of_indexes": 1,
+    "number_of_vectors": 1000000,
+    "vector_dimensions": 1024,
+    "filterable_metadata": {
+     "value": 1,
+     "unit": "kb"
+    },
+    "non_filterable_metadata": {
+     "value": 1,
+     "unit": "kb"
+    },
+    "key_size": {
+     "value": 0.2,
+     "unit": "kb"
+    },
+    "percent_vectors_replaced": 10,
+    "number_of_queries": {
+     "value": 100000,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Number of indexes (1), Number of vectors per index (1000000), Vector Dimensions (1024), Filterable metadata (KB) per vector (1 KB), Non-filterable metadata (KB) per vector (1 KB), Key size (KB) per vector (0.2 KB), Percentage of vectors overwritten per month (0.1), Total number of queries per month (across all indexes) (100000 per month)",
+   "note": "S3 Vectors: 1 index, 1,000,000 vectors, 1,024 dimensions, 1 KB filterable and 1 KB non-filterable metadata per vector, 0.2 KB key, 10% vectors overwritten per month, 100,000 queries per month. This row is the only one in the slice with a nonzero upfront figure (1.18 storage upfront).",
+   "checks": {
+    "soloMonthly": 1.8,
+    "soloUpfront": 1.18,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonS3StorageManagement",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 78,
+   "fixture": "examples/prep-e-02-s3-storage-classes.yaml",
+   "estimate": "axi-e2e prep E 02 s3 storage classes",
+   "region": "us-east-2",
+   "template": "s3StorageManagementFeatures",
+   "monthly": 4.75,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "S3StorageLensObjects": {
+     "value": 1,
+     "unit": "perMonth"
+    },
+    "S3BatchJobs": {
+     "value": 10,
+     "unit": "perMonth"
+    },
+    "S3BatchOperationsObjects": {
+     "value": 1,
+     "unit": "perMonth"
+    },
+    "dataEncrypted": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "s3Inventory": {
+     "value": 1,
+     "unit": "perMonth"
+    },
+    "s3Analytics": {
+     "value": 1,
+     "unit": "perMonth"
+    },
+    "s3ObjectTagging": {
+     "value": 1000,
+     "unit": "perMonth"
+    },
+    "metadataExistingObjects": 1000,
+    "metadataUpdatePercent": 10
+   },
+   "configuration": "S3 Storage Lens Objects (1 million per month), S3 Batch Operations Jobs (10 per month), S3 Batch Operations Objects (1 million per month), Size of encrypted data (100 GB), S3 General Purpose Buckets (2 per month), S3 Inventory (1 million per month), S3 Storage Class Analysis (1 million per month), S3 Object Tagging (1000 thousand per month), Existing Objects in Bucket (1000), Journal Updates (% of the objects) (10), Live Inventory (Yes)",
+   "note": "Storage Lens 1M objects, 10 Batch Operations jobs on 1M objects, 100 GB encrypted, the live 2 general purpose buckets, 1M inventory objects, 1M Storage Class Analysis objects, 1,000 thousand object-tagging operations, 1,000 existing objects with 10% journal updates, live inventory yes (the live default).",
+   "checks": {
+    "soloMonthly": 4.75,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "lite",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 37,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "region": "us-east-1",
+   "template": "template_bedrock",
+   "monthly": 2.5,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "noOfInputTokens_1": {
+     "value": 10,
+     "unit": "millionPerMonth"
+    },
+    "noOfOutputtokens_1": {
+     "value": 5,
+     "unit": "millionPerMonth"
+    }
+   },
+   "configuration": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+   "note": "Titan Lite: 10M input tokens and 5M output tokens per month, us-east-1. Custom model dropdown left at the live 0 default.",
+   "checks": {
+    "soloMonthly": 2.5,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "express",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 37,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "region": "us-east-1",
+   "template": "template_bedrock",
+   "monthly": 5,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "noOfInputTokens_1": {
+     "value": 10,
+     "unit": "millionPerMonth"
+    },
+    "noOfOutputtokens_1": {
+     "value": 5,
+     "unit": "millionPerMonth"
+    }
+   },
+   "configuration": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+   "note": "Titan Express: 10M input tokens and 5M output tokens per month, us-east-1.",
+   "checks": {
+    "soloMonthly": 5,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "novaMicro",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 37,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "region": "us-east-2",
+   "template": "template_bedrock",
+   "monthly": 1.05,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "noOfInputTokens_1": {
+     "value": 10,
+     "unit": "millionPerMonth"
+    },
+    "noOfOutputtokens_1": {
+     "value": 5,
+     "unit": "millionPerMonth"
+    }
+   },
+   "configuration": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+   "note": "Nova Micro: 10M input tokens and 5M output tokens per month, us-east-2. The custom-model training meters resolve now, so no substitution.",
+   "checks": {
+    "soloMonthly": 1.05,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "novaPro",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 37,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "region": "us-east-2",
+   "template": "template_bedrock",
+   "monthly": 24,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "noOfInputTokens_1": {
+     "value": 10,
+     "unit": "millionPerMonth"
+    },
+    "noOfOutputtokens_1": {
+     "value": 5,
+     "unit": "millionPerMonth"
+    }
+   },
+   "configuration": "Number of Input tokens (10 million per month), Number of output tokens (5 million per month)",
+   "note": "Nova Pro: 10M input tokens and 5M output tokens per month, us-east-2.",
+   "checks": {
+    "soloMonthly": 24,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "multimodalEmbeddings",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 35,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "region": "us-east-1",
+   "template": "template_bedrock",
+   "monthly": 68,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "noOfInputImages_1": {
+     "value": 1,
+     "unit": "millionPerMonth"
+    },
+    "noOfInputtokens_5": {
+     "value": 10,
+     "unit": "millionPerMonth"
+    }
+   },
+   "configuration": "Number of Input Images (1 million per month), Number of input tokens (10 million per month)",
+   "note": "Titan Multimodal Embeddings: 1M input images and 10M input tokens per month, us-east-1 only.",
+   "checks": {
+    "soloMonthly": 68,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "imageGenerator",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 66,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "region": "us-east-1",
+   "template": "template_bedrock",
+   "monthly": 100,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "noOfimages_training": 1000,
+    "noOfimagesedited_1": 10000
+   },
+   "configuration": "Number of images edited/ generated in a month (10000), Number of images in your training data corpus (1000)",
+   "note": "Titan Image Generator: 10,000 images edited/generated per month and 1,000 training images, us-east-1 only.",
+   "checks": {
+    "soloMonthly": 100,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "sagemakerGeospatialCapabilities",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 28,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "region": "us-west-2",
+   "template": "template_0",
+   "monthly": 1797.5,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 1,
+   "set": {
+    "Number_of_users": 10,
+    "Number_of_hours_instances_is_used": 100,
+    "Number_of_hours_geospatial_job_is_run": 100,
+    "Number_of_hours_model_is_run": 100,
+    "Storage_Volume": {
+     "value": 100,
+     "unit": "gb"
+    },
+    "Number_of_Positions_reveresed": 1000,
+    "Number_of_Map_Matching_requests": 1000
+   },
+   "configuration": "Number of users (10), Number of hours ml.geospatial.interactive is used (100), Number of hours ml.geospatial.jobs is run (100), Number of hours ml.geospatial.models is run (100), Storage Volume (100 GB), Number of reverse-geocoded positions (stored results) (1000), Number of Map Matching requests (1000)",
+   "note": "10 users, 100 hours each of the interactive notebook, geospatial job and model, 100 GB storage, 1,000 reverse-geocoded positions and 1,000 map-matching requests, us-west-2 only. The notebook line prices 0 (D-PREP-E-7).",
+   "checks": {
+    "soloMonthly": 1797.5,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "awsCodeCommit",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 6,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 5,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "activeUsers": 10
+   },
+   "configuration": "Number of active users (10)",
+   "note": "10 active users, the only input. The codecommit price file still 404s, but the W25 region-less bucket fallback resolves the tier meter, so the row prices 5.00 with no substitution.",
+   "checks": {
+    "soloMonthly": 5,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "awsBudgets",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 12,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "region": "us-east-2",
+   "template": "template_0",
+   "monthly": 31,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "Number_of_action-enabled_budgets": 10,
+    "Number_of_Budgets_Reports": {
+     "value": 100,
+     "unit": "perMonth"
+    }
+   },
+   "configuration": "Number of action-enabled budgets (10), Number of budgets reports (100 Monthly)",
+   "note": "10 action-enabled budgets and 100 budget reports per month, both inputs in the live per-month unit.",
+   "checks": {
+    "soloMonthly": 31,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "awsDeviceFarm",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 23,
+   "fixture": "examples/prep-e-03-ai-and-dev-tools.yaml",
+   "estimate": "axi-e2e prep E 03 ai and dev tools",
+   "region": "us-west-2",
+   "template": "template_0",
+   "monthly": 175,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 1,
+   "set": {
+    "DeviceOS": "android",
+    "usageType": "PayAsYouGo",
+    "deviceMinutes": 1000,
+    "browsers": "automated testing minutes on Windows OS and Chrome per minutes",
+    "browserMinutes": 1000
+   },
+   "configuration": "Device OS (Android), Usage type (Pay as you go), Number of devices minutes per month (1000), Browser type (Chrome), Number of browser instance minutes per month (Pay as you go) (1000)",
+   "note": "Android pay-as-you-go: 1,000 device minutes, Chrome browser type, 1,000 browser minutes, us-west-2 only. Same configuration slice B used. The device-slot line prices 0 (D-PREP-E-6).",
+   "checks": {
+    "soloMonthly": 175,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "chimeSdk",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 80,
+   "fixture": "examples/prep-e-04-comms-and-live-zeros.yaml",
+   "estimate": "axi-e2e prep E 04 comms and live zeros",
+   "region": "us-east-1",
+   "template": "Template4",
+   "monthly": 1021.42,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "attendees": 100,
+    "durationMins": {
+     "value": 60,
+     "unit": "min"
+    },
+    "numberOfEventsPerMonth": 100,
+    "standardMessagesPersisted": 1000,
+    "standardMessagesNonPersisted": 1000,
+    "calltoListChannelMessages": 100
+   },
+   "configuration": "Number of attendees (100), Number of sessions per month (100), Number of persisted standard messages sent per month (1000), Number of non-persisted standard messages sent per month (1000), Number of calls to List Channel Messages per month (100), Average Lambda request invocations per call (20), Average Lambda request invocations per call (20)",
+   "note": "100 attendees, 60-minute sessions, 100 events per month, 1,000 persisted and 1,000 non-persisted standard messages, 100 List Channel Messages calls, us-east-1. The SDK audio meter resolves in us-east-1 (it does not in us-east-2), and the Lambda lines stay at their live 20/5 s defaults.",
+   "checks": {
+    "soloMonthly": 1021.42,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonChimeTCO",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 76,
+   "fixture": "examples/prep-e-04-comms-and-live-zeros.yaml",
+   "estimate": "axi-e2e prep E 04 comms and live zeros",
+   "region": "us-east-1",
+   "template": "template_0",
+   "monthly": 29.24,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "_generated_0": 100,
+    "_generated_1": 20,
+    "_generated_2": 1000,
+    "_generated_3": 0.01,
+    "_generated_4": 0.1,
+    "_generated_22": 10,
+    "_generated_23": 3,
+    "_generated_24": 1000,
+    "_generated_25": 0.01,
+    "_generated_26": 1000,
+    "_generated_27": 0.01,
+    "_generated_49": 10,
+    "_generated_50": 3,
+    "_generated_51": 1000,
+    "_generated_52": 0.01
+   },
+   "configuration": "Number of Phone Numbers in Use (10), Current Cost Per Phone Number (3), Number of inbound US audio minutes (1000), Current Rate for inbound US audio minutes (0.01), Number of outbound US audio minutes (1000), Current Rate for outbound US audio minutes (0.01), Number of Phone Numbers in use for business calling (10), Current Cost Per Phone Number for business calling (3), Number of inbound US audio minutes for business calling (1000), Current Rate for inbound US audio minutes for business calling (0.01)",
+   "note": "100 users at 20 per license, 1,000 US toll-free audio minutes at 0.01 with 0.1 surcharges, 10 phone numbers at 3 with 1,000 inbound and 1,000 outbound minutes at 0.01, and the same shape for business calling, us-east-1 (the only offered region). The \"Chime Conferencing\" card is hidden because the chime map carries no \"AmazonChime\" meter, so two cards price: 17.02 Voice Connector and 12.22 Business Calling.",
+   "checks": {
+    "soloMonthly": 29.24,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonIVS",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 333,
+   "fixture": "examples/prep-e-04-comms-and-live-zeros.yaml",
+   "estimate": "axi-e2e prep E 04 comms and live zeros",
+   "region": "us-east-2",
+   "template": "lowLatencyStreaming",
+   "monthly": 315.8,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 0,
+   "set": {
+    "llInput_NorthAmerica_Basic": 100,
+    "llInput_NorthAmerica_Standard": 100,
+    "llInput_NorthAmerica_AdvancedHD": 100,
+    "llOut_NorthAmerica_SD": 100,
+    "llOut_NorthAmerica_HD": 100
+   },
+   "configuration": "Basic input hours North America (100), Standard input hours North America (100), AdvancedHD input hours North America (100), SD output hours North America (100), HD output hours North America (100)",
+   "note": "Low-latency streaming, 100 hours each of North America Basic, Standard and AdvancedHD input, plus 100 hours each of SD and HD output. 333 components is the largest definition in the slice, but only the channel input/output group carries prices; every other regional input stays at the live blank default.",
+   "checks": {
+    "soloMonthly": 315.8,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonFSxLustreBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 35,
+   "fixture": "examples/prep-e-04-comms-and-live-zeros.yaml",
+   "estimate": "axi-e2e prep E 04 comms and live zeros",
+   "region": "us-east-2",
+   "template": "FSxLustreBackup",
+   "monthly": 0,
+   "upfront": 0,
+   "status": "liveZero",
+   "liveZero": true,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "expectedAnnaulGrowthRate": 10,
+    "expectedDailyChangeRate": 5,
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "",
+   "note": "Live-zero row: the definition has one price line (\"Per GB-Mo Persistent Lustre Storage with Throughput Capacity\") that no bucket of the fsx map carries, so live hides the only card and renders the service with no inputs and 0.00 (verified live in analysis/W22_PRICE_DATA.md). The 100 GB / retention configuration therefore produces 0.00 on both sides - a zero proof, not a priced configuration.",
+   "checks": {
+    "soloMonthly": 0,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonFSxNetAppOntapBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 35,
+   "fixture": "examples/prep-e-04-comms-and-live-zeros.yaml",
+   "estimate": "axi-e2e prep E 04 comms and live zeros",
+   "region": "us-east-2",
+   "template": "FSxNetAppONTAPBackup",
+   "monthly": 0,
+   "upfront": 0,
+   "status": "liveZero",
+   "liveZero": true,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "expectedAnnaulGrowthRate": 10,
+    "expectedDailyChangeRate": 5,
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "",
+   "note": "Live-zero row, same rule: none of the four fsx backup meters exists in any of the 40 fsx buckets, live hides the card and renders 0.00 (verified live in analysis/W22_PRICE_DATA.md).",
+   "checks": {
+    "soloMonthly": 0,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonFSxOpenZfsBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 35,
+   "fixture": "examples/prep-e-04-comms-and-live-zeros.yaml",
+   "estimate": "axi-e2e prep E 04 comms and live zeros",
+   "region": "us-east-2",
+   "template": "FSxNetAppONTAPBackup",
+   "monthly": 0,
+   "upfront": 0,
+   "status": "liveZero",
+   "liveZero": true,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "expectedAnnaulGrowthRate": 10,
+    "expectedDailyChangeRate": 5,
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "",
+   "note": "Live-zero row, same rule: the OpenZFS backup meter is absent from the fsx map in every bucket, live hides the card and renders 0.00 (verified live in analysis/W22_PRICE_DATA.md).",
+   "checks": {
+    "soloMonthly": 0,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonFSxWindowsBackup",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 35,
+   "fixture": "examples/prep-e-04-comms-and-live-zeros.yaml",
+   "estimate": "axi-e2e prep E 04 comms and live zeros",
+   "region": "us-east-2",
+   "template": "FSxWindowsBackup",
+   "monthly": 0,
+   "upfront": 0,
+   "status": "liveZero",
+   "liveZero": true,
+   "substitutions": 0,
+   "set": {
+    "totalStorage": {
+     "value": 100,
+     "unit": "gb|NA"
+    },
+    "expectedAnnaulGrowthRate": 10,
+    "expectedDailyChangeRate": 5,
+    "hourlyBackupDuration": {
+     "value": 1,
+     "unit": "day"
+    },
+    "dailyBackupDuration": {
+     "value": 7,
+     "unit": "day"
+    },
+    "weeklyBackupDuration": {
+     "value": 4,
+     "unit": "week"
+    },
+    "monthlyBackupDuration": {
+     "value": 1,
+     "unit": "month"
+    }
+   },
+   "configuration": "",
+   "note": "Live-zero row, same rule: the Windows backup meter is absent from the fsx map in every bucket, live hides the card and renders 0.00 (verified live in analysis/W22_PRICE_DATA.md).",
+   "checks": {
+    "soloMonthly": 0,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  },
+  {
+   "code": "amazonTechnic",
+   "kind": "service",
+   "priority": "P3",
+   "trackerClass": "clean",
+   "trackerComponents": 21,
+   "fixture": "examples/prep-e-04-comms-and-live-zeros.yaml",
+   "estimate": "axi-e2e prep E 04 comms and live zeros",
+   "region": "us-east-1",
+   "template": "Technic",
+   "monthly": 97676,
+   "upfront": 0,
+   "status": "priced",
+   "liveZero": false,
+   "substitutions": 5,
+   "set": {
+    "termSelect": "1Year Price",
+    "deliveryLocation": "t1Region",
+    "numberOfRacks": 1,
+    "additionalCost": "yes"
+   },
+   "configuration": "Payment duration (1 Year Commit Upfront Pricing), Delivery Location (Tier 1 Region), Number of racks (1), Would you like to renew for an additional year for a lower price? (Yes)",
+   "note": "AWS MDC Rack, 1-year commit, Tier 1 delivery, 1 rack, additional year yes. Only the renewal meter \"Compute 1 Year T1ContUse\" exists in the commercial mdc bucket, so the additional-year answer has to be yes to reach a priced meter; the other four Compute lines are absent and price 0. The definition maths multiplies racks by a \"1 year upfront cost\" price while the service declares costType Monthly, so the 97,676.00 is a one-year price reported as a monthly line (D-PREP-E-4). Same configuration as slice B.",
+   "checks": {
+    "soloMonthly": 97676,
+    "soloUpfront": 0,
+    "matchesBundleRow": true
+   }
+  }
+ ],
+ "unbundled": [
+  {
+   "code": "amazonDevOpsGuru",
+   "kind": "service",
+   "priority": "P3",
+   "trackerComponents": 1,
+   "region": "us-east-1",
+   "reason": "Definition has no priceable input: one card, one info alert (devops_infoAlert), no inputs and no mathsSection, so the engine returns 0.00 with no calculationComponents and no subtotals.",
+   "defect": "Tracker defect (D-PREP-E-1): an advisory-only page is queued as a clean service row. A receipt could only prove 0.00."
+  },
+  {
+   "code": "awsOutposts",
+   "kind": "service",
+   "priority": "P3",
+   "trackerComponents": 1,
+   "region": "us-east-1",
+   "reason": "Definition has no priceable input: one card, one info alert (outposts_infoAlert), no inputs and no mathsSection. The definition lists us-east-1, us-gov-west-1 and us-gov-east-1.",
+   "defect": "Tracker defect (D-PREP-E-1), same class."
+  },
+  {
+   "code": "awsSnowmobile",
+   "kind": "service",
+   "priority": "P3",
+   "trackerComponents": 1,
+   "region": "us-gov-west-1",
+   "reason": "Definition has no priceable input: one card, one info alert (snowmobile_infoAlert), no inputs and no mathsSection. The definition lists only us-gov-west-1.",
+   "defect": "Tracker defect (D-PREP-E-1), same class."
+  },
+  {
+   "code": "modularDataCenter",
+   "kind": "service",
+   "priority": "P3",
+   "trackerComponents": 1,
+   "region": "us-east-1",
+   "reason": "Definition has no priceable input: one card, one info alert (MDC_infoAlert), no inputs and no mathsSection. The real rack pricing lives in the separate amazonTechnic row.",
+   "defect": "Tracker defect (D-PREP-E-1), same class."
+  },
+  {
+   "code": "amazonS3",
+   "kind": "service",
+   "priority": "P3",
+   "trackerComponents": 7,
+   "region": "us-east-2",
+   "reason": "Stale duplicate definition. Its single card carries one tieredPricing component whose meters (\"General Purpose Standard 0\", \"General Purpose Standard 51200\", \"General Purpose Standard 512000\") exist in no bucket of the s3 map (the live meters are \"Standard Storage First 50 TB per GB Mo\" and siblings), so live hides the only card and the row is 0.00. The catalog entry is isActive=false and the live S3 entry is amazonSimpleStorageServiceGroup.",
+   "defect": "Tracker defect plus a live data gap (D-PREP-E-2): a stale catalog row that no user can add."
+  },
+  {
+   "code": "amazonElasticIP",
+   "kind": "service",
+   "priority": "P3",
+   "trackerComponents": 20,
+   "region": "us-east-2",
+   "reason": "Cannot price anywhere: the service's price file is an empty shell. https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/elasticip.json serves {\"manifest\":{...},\"sets\":{},\"regions\":{}} - no region buckets and no meters - so the engine fails closed in every region tested (us-east-1, us-east-2, us-west-2, eu-west-1) on the meter \"Additional Elastic IP address attached to a running instance\". The catalog entry is also isActive=false, so Add service no longer offers it.",
+   "defect": "Live data gap plus a stale catalog row (D-PREP-E-2): the published price file is empty and the catalog entry is inactive, so the row cannot be reached or priced."
+  },
+  {
+   "code": "codeGuruReviewer",
+   "kind": "service",
+   "priority": "P3",
+   "trackerComponents": 15,
+   "region": "us-east-2",
+   "reason": "Stale \"Amazon CodeGuru Reviewer Test\" definition. Its single price line wants the meter \"CodeGuru per 100LinesOfCode\", which the codeguru map does not carry (it carries \"CodeGuru per hours\" and the MachineLearning build-model meters), so live hides the only card and the row is 0.00. The catalog entry is isActive=false and the live service is amazonCodeGuru.",
+   "defect": "Tracker defect plus a live data gap (D-PREP-E-2). The W25 no-silent-zero rounds moved the tracker row from missing-price to a live zero, but a zero receipt on a \"Test\" definition proves nothing."
+  }
+ ],
+ "liveDataGaps": [
+  "fsx: no bucket carries any of the four backup meters (D-PREP-E-3).",
+  "elasticip: the ec2/elasticip price file is an empty shell (empty sets and regions), so no meter resolves in any region (D-PREP-E-2).",
+  "s3: the map no longer carries the \"General Purpose Standard *\" tier meters the stale amazonS3 definition asks for (D-PREP-E-2).",
+  "codeguru: the map carries \"CodeGuru per hours\" but not \"CodeGuru per 100LinesOfCode\" (D-PREP-E-2).",
+  "s3 / s3-onezone-infrequent: no lifecycle-transition meter under the definition name; s3-standard-infrequent publishes a shorter label (D-PREP-E-5).",
+  "devicefarm: no \"androidPayAsYouGo\" meter in its only bucket (D-PREP-E-6).",
+  "sagemaker-geospatial: no \"geospatial notebook usage charges\" meter in its only bucket (D-PREP-E-7).",
+  "chime: no \"AmazonChime\" meter, so the ChimeTCO conferencing card hides (D-PREP-E-8).",
+  "mdc: the commercial bucket carries only \"Compute 1 Year T1ContUse\"; the T1, T2, US, T2ContUse and USContUse labels exist only under the two GovCloud buckets (D-PREP-E-4)."
+ ],
+ "defects": [
+  {
+   "id": "D-PREP-E-1",
+   "service": "amazonDevOpsGuru, awsOutposts, awsSnowmobile, modularDataCenter",
+   "kind": "tracker",
+   "detail": "Four P3 \"clean\" rows are advisory-only pages: one card, one info alert, no inputs and no mathsSection. The engine returns 0.00 with empty calculationComponents, so the static pass calls them clean and queues a receipt that can only prove 0.00. They belong in an advisory class, not the receipt queue (same class as D-PREP-B-1)."
+  },
+  {
+   "id": "D-PREP-E-2",
+   "service": "amazonS3, amazonElasticIP, codeGuruReviewer",
+   "kind": "tracker plus live data",
+   "detail": "Three catalog entries are isActive=false, so Add service no longer offers them and a saved estimate for them is not user-reachable. amazonS3 is a stale duplicate of amazonSimpleStorageServiceGroup whose tier meters (\"General Purpose Standard 0/51200/512000\") do not appear in the s3 map (which publishes \"Standard Storage First 50 TB per GB Mo\" and siblings), so live hides its only card. amazonElasticIP's price file (ec2/elasticip) is an empty shell - {\"sets\":{},\"regions\":{}} - so it fails closed on the additional-address meter in every region. codeGuruReviewer is an \"Amazon CodeGuru Reviewer Test\" definition whose only meter (\"CodeGuru per 100LinesOfCode\") is not in the codeguru map (which carries \"CodeGuru per hours\"), so its card hides and the row is 0.00; the live replacement is amazonCodeGuru."
+  },
+  {
+   "id": "D-PREP-E-3",
+   "service": "amazonFSxLustreBackup, amazonFSxNetAppOntapBackup, amazonFSxOpenZfsBackup, amazonFSxWindowsBackup",
+   "kind": "live data",
+   "detail": "None of the four FSx backup meters is in any of the 40 buckets of the fsx map (\"Per GB-Mo Persistent Lustre Storage with Throughput Capacity\", \"Storage ONTAP\", \"Storage OpenZFS\", \"Backup storage Windows\"). Live hides the only card and renders each service with no inputs and 0.00 (verified live in analysis/W22_PRICE_DATA.md). The engine reproduces that, so these rows are live-zero proofs; the bundled configuration (100 GB plus retention) never reaches the page."
+  },
+  {
+   "id": "D-PREP-E-4",
+   "service": "amazonTechnic",
+   "kind": "definition plus live data",
+   "detail": "The MDC rack maths multiplies numberOfRacks by a \"1 year upfront cost\" price (\"1 year upfront cost for T1 Region\") while the service declares costType [\"Monthly\"], so the engine reports an annual price as a monthly line: 1 rack with the additional-year answer on prices 97,676.00 \"monthly\" in us-east-1. Of the five Compute meters only the renewal one (\"Compute 1 Year T1ContUse\") exists in the commercial mdc bucket (US East (N. Virginia)); \"Compute 1 Year T1\", \"T2\", \"US\", \"T2ContUse\" and \"USContUse\" are absent, so the additional-year answer must be yes to reach a priced meter and the other four lines price 0 as substitutions. The two GovCloud buckets carry the full set, so the same configuration prices 1,562,830.00 for 10 racks (156,283.00 for one) in us-gov-west-1. The row is also hidden from the repo Add-service list (HIDDEN_SERVICE_CODES)."
+  },
+  {
+   "id": "D-PREP-E-5",
+   "service": "amazonS3IntelligentTiering, amazonS3StandardInfrequentAccess, s3OneZoneInfrequentAccess",
+   "kind": "live data (label drift)",
+   "detail": "The definitions name one shared meter \"Lifecycle Transition Requests into Standard Infrequent Access or One Zone - Infrequent Access or Intelligent Tiering per Requests\". The s3-standard-infrequent map publishes only \"Lifecycle Transition Requests into Standard Infrequent Access per Requests\"; the s3-intelligent-tiering and s3-onezone-infrequent maps carry no lifecycle-transition meter at all. Each of the three rows therefore carries one absent-meter line that prices 0, and live bills 0 on the same lookup (analysis/W25_HASHED_METERS.md item 6)."
+  },
+  {
+   "id": "D-PREP-E-6",
+   "service": "awsDeviceFarm",
+   "kind": "live data (definition replace gap)",
+   "detail": "The DeviceSlotPrice pricingComboV2 resolves the devicefarm map meter \"androidPayAsYouGo\", which is absent from the map's only bucket (US West (Oregon)), so the device-slot line prices 0 and is recorded as a substitution. The device-minute line (175.00) prices normally."
+  },
+  {
+   "id": "D-PREP-E-7",
+   "service": "sagemakerGeospatialCapabilities",
+   "kind": "live data",
+   "detail": "The geospatial notebook line resolves the meter \"geospatial notebook usage charges\", which is absent from the sagemaker-geospatial map's only bucket (US West (Oregon)), so it prices 0 and is recorded as a substitution. The per-user, job, model and storage lines all price."
+  },
+  {
+   "id": "D-PREP-E-8",
+   "service": "amazonChimeTCO",
+   "kind": "live data",
+   "detail": "The \"Chime Conferencing\" card hides because the chime map carries no \"AmazonChime\" meter (it carries \"AmazonChime minutes sdk\" and siblings), so only the Voice Connector and Business Calling cards price. The native figure is the sum of those two cards (17.02 + 12.22); the TCO page is a comparison view, so the receipt should use --oracle-editor."
+  },
+  {
+   "id": "D-PREP-E-9",
+   "service": "amazonIVS",
+   "kind": "coverage note",
+   "detail": "amazonIVS offers two templates. The fixture prices the first (lowLatencyStreaming, 81 regional input pairs, five set); realTimeStreaming is not covered by this slice and would need its own fixture if the tracker wants it proved."
+  }
+ ],
+ "risks": [
+  {
+   "risk": "The five AWS Backup rows with growth inputs (amazonEbsBackup, amazonRdsBackup, amazonS3Backup, amazonStorageGatewayBackup, amazonVMwareBackup) carry percentage config summaries such as \"Expected annual growth rate - optional (0.1)\". The engine keeps the fraction in the summary on purpose (comment in src/engine/inputs.ts, D-026), but no passing receipt in receipts/ has ever exercised a percentage summary, so if the live page prints \"10%\" instead of \"0.1\" the verify diff will report a configSummary mismatch even though the money matches. Cost: one re-publish with --force-publish if it happens."
+  },
+  {
+   "risk": "Six rows carry at least one absent-meter line that prices 0 and is recorded as a substitution (D-PREP-E-5..E-8). Those zeros follow live's own price lookup (D-039: absent meter means live bills 0), so a mismatch means the live page found a price this repo's map does not carry - the engine would be right to fail, but the row would need the meter added, not a config change."
+  },
+  {
+   "risk": "The four FSx backup rows are live zeros: they prove 0.00 with no card at all. If the publisher wants a priced FSx backup instead, none exists - no bucket of the fsx map carries any of the four backup meters."
+  },
+  {
+   "risk": "amazonChimeTCO is a comparison page and hides its conferencing card in us-east-1, so the estimate is the sum of two cards. The read-only estimate page may render the comparison differently from the editor, which is why bundle 4 is marked --oracle-editor."
+  },
+  {
+   "risk": "amazonTechnic reports a one-year upfront price (97,676.00 for one rack) as a monthly line because the definition declares costType Monthly. The figure matches whatever live computes from the same definition, but a reader can misread it as a monthly rack fee. Slice B used the same one-rack additional-year configuration."
+  }
+ ]
+}

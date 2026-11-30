@@ -1,0 +1,98 @@
+# Slice E bundle 4, rank 4 (last): the exotic rows and the live zeros.
+# Chime SDK, the Chime cost comparison tool and IVS are real figures. The
+# four FSx backup rows are 0.00 because the fsx map carries none of their
+# backup meters, so live hides their only price card and renders the service
+# with no inputs (verified live in analysis/W22_PRICE_DATA.md). AWS MDC Rack
+# answers yes to the additional-year question because only the renewal meter
+# (Compute 1 Year T1ContUse) exists in the commercial mdc bucket; the other
+# four Compute meters are absent and price 0 (analysis/PREPARED_E.json,
+# defect D-PREP-E-4).
+# Publish this bundle last and read the zero rows as zero proofs, not as
+# priced configurations. The Chime TCO page is a comparison tool, so use the
+# editor recompute (--oracle-editor) on this bundle.
+name: axi-e2e prep E 04 comms and live zeros
+currency: USD
+locale: en_US
+services:
+  - code: chimeSdk
+    region: us-east-1
+    set:
+      attendees: 100
+      durationMins: { value: 60, unit: min }
+      numberOfEventsPerMonth: 100
+      standardMessagesPersisted: 1000
+      standardMessagesNonPersisted: 1000
+      calltoListChannelMessages: 100
+  - code: amazonChimeTCO
+    region: us-east-1
+    set:
+      _generated_0: 100
+      _generated_1: 20
+      _generated_2: 1000
+      _generated_3: 0.01
+      _generated_4: 0.1
+      _generated_22: 10
+      _generated_23: 3
+      _generated_24: 1000
+      _generated_25: 0.01
+      _generated_26: 1000
+      _generated_27: 0.01
+      _generated_49: 10
+      _generated_50: 3
+      _generated_51: 1000
+      _generated_52: 0.01
+  - code: amazonIVS
+    region: us-east-2
+    set:
+      llInput_NorthAmerica_Basic: 100
+      llInput_NorthAmerica_Standard: 100
+      llInput_NorthAmerica_AdvancedHD: 100
+      llOut_NorthAmerica_SD: 100
+      llOut_NorthAmerica_HD: 100
+  - code: amazonFSxLustreBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      expectedAnnaulGrowthRate: 10
+      expectedDailyChangeRate: 5
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonFSxNetAppOntapBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      expectedAnnaulGrowthRate: 10
+      expectedDailyChangeRate: 5
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonFSxOpenZfsBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      expectedAnnaulGrowthRate: 10
+      expectedDailyChangeRate: 5
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonFSxWindowsBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb|NA }
+      expectedAnnaulGrowthRate: 10
+      expectedDailyChangeRate: 5
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }
+  - code: amazonTechnic
+    region: us-east-1
+    set:
+      termSelect: 1Year Price
+      deliveryLocation: t1Region
+      numberOfRacks: 1
+      additionalCost: yes

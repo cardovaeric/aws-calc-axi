@@ -784,7 +784,11 @@ const STALE_ENTRY_REASONS: Record<string, string> = {
     "the definition is an Amazon CodeGuru Reviewer Test page, live sells amazonCodeGuru, " +
     "and a saved estimate drops the row (the page renders Empty Estimate)",
   amazonElasticIP:
-    "the ec2/elasticip price file is an empty shell, so the engine fails closed in every region",
+    "live retired the calculator and its own alert says estimates from it are inaccurate and " +
+    "points at the VPC calculator; the ec2/elasticip map is an empty shell and none of the " +
+    "three meters the definition names exists in any live price map, so the engine fails " +
+    "closed in every region; live sells the same product as publicIpv4Address, which the " +
+    "engine prices identically",
 };
 
 /**

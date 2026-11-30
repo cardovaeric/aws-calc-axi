@@ -1,0 +1,461 @@
+{
+  "estimate": "axi-e2e W23 amazonBedrock children 1 of 2",
+  "specHash": "4322299ec5553b1f",
+  "payloadHash": "789355214976add2",
+  "url": "https://calculator.aws/#/estimate?id=05753e717c3fb7a00fde1b29f083a66d376cdee0",
+  "savedKey": "05753e717c3fb7a00fde1b29f083a66d376cdee0",
+  "origin": "published",
+  "publishedAt": "2026-11-30T07:58:39.473Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 3305.52,
+    "upfront": 0,
+    "total12m": 39666.24,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "ai21",
+        "template": "ai21",
+        "region": "us-east-1",
+        "monthly": 864,
+        "upfront": 0,
+        "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "amazon",
+        "template": "Amazon",
+        "region": "us-east-2",
+        "monthly": 125.28,
+        "upfront": 0,
+        "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "anthropic",
+        "template": "anthropic",
+        "region": "us-east-2",
+        "monthly": 504,
+        "upfront": 0,
+        "summary": "Select the inference route (Global), Select the inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "cohere",
+        "template": "cohere",
+        "region": "us-east-1",
+        "monthly": 288,
+        "upfront": 0,
+        "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "deepseek",
+        "template": "DeepSeek",
+        "region": "us-east-2",
+        "monthly": 315.36,
+        "upfront": 0,
+        "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "lumaAi",
+        "template": "Luma AI",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)"
+      },
+      {
+        "code": "meta",
+        "template": "meta",
+        "region": "us-east-2",
+        "monthly": 69.84,
+        "upfront": 0,
+        "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "mistral",
+        "template": "mistral",
+        "region": "us-east-1",
+        "monthly": 36,
+        "upfront": 0,
+        "summary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "openAi",
+        "template": "OpenAI",
+        "region": "us-east-2",
+        "monthly": 1008,
+        "upfront": 0,
+        "summary": "Select your inference route (Global), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "code": "qwen",
+        "template": "qwen",
+        "region": "us-east-2",
+        "monthly": 95.04,
+        "upfront": 0,
+        "summary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "ai21",
+        "monthly": 864,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazon",
+        "monthly": 125.28,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "anthropic",
+        "monthly": 504,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "cohere",
+        "monthly": 288,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "deepseek",
+        "monthly": 315.36,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "lumaAi",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "meta",
+        "monthly": 69.84,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "mistral",
+        "monthly": 36,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "openAi",
+        "monthly": 1008,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "qwen",
+        "monthly": 95.04,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 3305.52,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=05753e717c3fb7a00fde1b29f083a66d376cdee0",
+    "title": "axi-e2e W23 amazonBedrock children 1 of 2",
+    "monthly": "3,305.52 USD",
+    "upfront": "0.00 USD",
+    "annual": "39,666.24 USD",
+    "monthlyValue": 3305.52,
+    "upfrontValue": 0,
+    "annualValue": 39666.24,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "05753e717c3fb7a00fde1b29f083a66d376cdee0",
+    "services": [
+      {
+        "name": "AI21 Labs",
+        "upfront": "0.00 USD",
+        "monthly": "864.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "Amazon",
+        "upfront": "0.00 USD",
+        "monthly": "125.28 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "Anthropic",
+        "upfront": "0.00 USD",
+        "monthly": "504.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select the inference route (Global), Select the inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "Cohere",
+        "upfront": "0.00 USD",
+        "monthly": "288.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "DeepSeek",
+        "upfront": "0.00 USD",
+        "monthly": "315.36 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "LumaAI",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)",
+        "status": null
+      },
+      {
+        "name": "Meta",
+        "upfront": "0.00 USD",
+        "monthly": "69.84 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "Mistral",
+        "upfront": "0.00 USD",
+        "monthly": "36.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "OpenAI",
+        "upfront": "0.00 USD",
+        "monthly": "1,008.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Global), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      },
+      {
+        "name": "Qwen",
+        "upfront": "0.00 USD",
+        "monthly": "95.04 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T07:58:41.372Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=05753e717c3fb7a00fde1b29f083a66d376cdee0",
+    "savedKey": "05753e717c3fb7a00fde1b29f083a66d376cdee0",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=05753e717c3fb7a00fde1b29f083a66d376cdee0",
+      "title": "axi-e2e W23 amazonBedrock children 1 of 2",
+      "monthly": "3,305.52 USD",
+      "upfront": "0.00 USD",
+      "annual": "39,666.24 USD",
+      "monthlyValue": 3305.52,
+      "upfrontValue": 0,
+      "annualValue": 39666.24,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 3305.52,
+      "loadedEstimateId": "05753e717c3fb7a00fde1b29f083a66d376cdee0",
+      "services": [
+        {
+          "name": "AI21 Labs",
+          "upfront": "0.00 USD",
+          "monthly": "864.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon",
+          "upfront": "0.00 USD",
+          "monthly": "125.28 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Requests per batch (1), Number of documents per month (1), Average tokens per document (1000), Requests per batch (1), Number of documents per month (1), Average tokens per document (1000), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1)",
+          "status": "-"
+        },
+        {
+          "name": "Anthropic",
+          "upfront": "0.00 USD",
+          "monthly": "504.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select the inference route (Global), Select the inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1)",
+          "status": "-"
+        },
+        {
+          "name": "Cohere",
+          "upfront": "0.00 USD",
+          "monthly": "288.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Number of documents per month (1), Average tokens per document (1000)",
+          "status": "-"
+        },
+        {
+          "name": "DeepSeek",
+          "upfront": "0.00 USD",
+          "monthly": "315.36 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1)",
+          "status": "-"
+        },
+        {
+          "name": "LumaAI",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)",
+          "status": "-"
+        },
+        {
+          "name": "Meta",
+          "upfront": "0.00 USD",
+          "monthly": "69.84 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1)",
+          "status": "-"
+        },
+        {
+          "name": "Mistral",
+          "upfront": "0.00 USD",
+          "monthly": "36.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)",
+          "status": "-"
+        },
+        {
+          "name": "OpenAI",
+          "upfront": "0.00 USD",
+          "monthly": "1,008.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select your inference route (Global), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1)",
+          "status": "-"
+        },
+        {
+          "name": "Qwen",
+          "upfront": "0.00 USD",
+          "monthly": "95.04 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1), Total Number of Records (1), Average input tokens per record (1), Average output tokens per record (1)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T07:58:42.784Z"
+    },
+    "mismatches": [],
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 3305.52,
+      "serviceRowsMonthly": 3305.52,
+      "stateTotalMonthly": 3305.52,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e W23 amazonBedrock children 1 of 2",
+    "monthly": 3305.52,
+    "upfront": 0,
+    "annual": 39666.24,
+    "services": [
+      {
+        "name": "AI21 Labs",
+        "monthly": 864,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "Amazon",
+        "monthly": 125.28,
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "Anthropic",
+        "monthly": 504,
+        "region": "US East (Ohio)",
+        "configSummary": "Select the inference route (Global), Select the inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "Cohere",
+        "monthly": 288,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "DeepSeek",
+        "monthly": 315.36,
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "LumaAI",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Requests per batch (100)"
+      },
+      {
+        "name": "Meta",
+        "monthly": 69.84,
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "Mistral",
+        "monthly": 36,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "OpenAI",
+        "monthly": 1008,
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Global), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      },
+      {
+        "name": "Qwen",
+        "monthly": 95.04,
+        "region": "US East (Ohio)",
+        "configSummary": "Select your inference route (Geo Cross Region Inference), Select your inference type (On Demand - Standard), Average requests per minute (10), Hours per day at this rate (8), Average input tokens per request (1000), Average output tokens per request (500)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

@@ -1,0 +1,93 @@
+# P3 slice B bundle 05: AgentCore and Bedrock image models
+#
+# Session-shaped inputs with percent and decimal vCPU/memory values, plus Stability AI's
+# pricing combo and Nova Canvas dropdowns.
+#
+# Generated from the live definitions by slice B of the P3 receipt preparation.
+# Every value below was accepted by the live definition's own validation.
+name: "axi-e2e Prep B 05"
+currency: USD
+locale: en_US
+services:
+  # agentCoreObservability: 10 GB of vended logs and 10 GB of spans
+  - code: agentCoreObservability
+    region: us-east-2
+    set:
+      sizeOfVendedLogsDataIngested: { value: 10, unit: gb }
+      Number_of_spans_per_month: { value: 10, unit: gb }
+  # agentCoreIdentity: 1,000 sessions, 5 tool calls, 100 tokens per tool and per user
+  - code: agentCoreIdentity
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 1000
+      Average_tool_invocations_per_session: 5
+      Average_tokens_per_tool: 100
+      Average_tokens_per_user: 100
+  # agentCoreGateway: 1,000 sessions, 10 tools, 5 searches and 10 tool invocations per session
+  - code: agentCoreGateway
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 1000
+      Total_number_of_tools: 10
+      Average_search_API_requests_per_session: 5
+      Average_tool_invocations_per_session: 10
+  # agentCoreRuntime: 1,000 sessions of 60 seconds with 10% I/O wait, 1 vCPU and 2 GB
+  - code: agentCoreRuntime
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 1000
+      Average_session_duration_seconds: 60
+      IO_wait_time_percentage: 10
+      Average_vCPU_excluding_IO_wait: 1
+      Average_session_memory_GB: 2
+  # agentCoreBrowserTools: 1,000 sessions of 60 seconds with 10% I/O wait, 1 vCPU and 2 GB
+  - code: agentCoreBrowserTools
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 1000
+      Average_session_duration_seconds: 60
+      IO_wait_time_percentage: 10
+      vCPU_per_browser_session: 1
+      Memory_per_browser_session_GB: 2
+  # agentCoreCodeInterpreter: 1,000 sessions of 60 seconds with 10% I/O wait, 1 vCPU and 2 GB
+  - code: agentCoreCodeInterpreter
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 1000
+      Average_session_duration_seconds: 60
+      IO_wait_time_percentage: 10
+      vCPU_per_code_interpreter_session: 1
+      Memory_per_code_interpreter_session_GB: 2
+  # agentCoreMemory: 1,000,000 sessions of 10 turns and 60 seconds
+  - code: agentCoreMemory
+    region: us-east-2
+    set:
+      Number_of_agentsessions_per_month: 1000000
+      Average_turns_per_session: 10
+      Average_session_duration_seconds: 60
+  # stabilityAi: Stable Diffusion 3.5 Large in region, 100 requests per daily batch
+  - code: stabilityAi
+    region: us-east-1
+    set:
+      location: ir
+      tierIR: standard
+      modelSelection: FTu04He5_b2UoGiT0TW-LiNs8rMBgugi2h7tfj3BNFg
+      selectedImageModel: FTu04He5_b2UoGiT0TW-LiNs8rMBgugi2h7tfj3BNFg
+      requestsPerBatch: 100
+      batchFrequency: "30"
+  # novaCanvas: 100 images at 1024 standard quality
+  - code: novaCanvas
+    region: us-east-1
+    set:
+      noOfimagesedited_1: 100
+      model_1: "1"
+      model_2: Standard_Quality
+  # amazonAuroraBackup: 100 GB storage with 1 day, 1 week and 1 month retention
+  - code: amazonAuroraBackup
+    region: us-east-2
+    set:
+      totalStorage: { value: 100, unit: gb }
+      hourlyBackupDuration: { value: 1, unit: day }
+      dailyBackupDuration: { value: 7, unit: day }
+      weeklyBackupDuration: { value: 4, unit: week }
+      monthlyBackupDuration: { value: 1, unit: month }

@@ -1,0 +1,89 @@
+# P3 slice B bundle 07: S3 variants and Comprehend Medical
+#
+# S3 Express One Zone byte-sized inputs, S3 Object Lambda Lambda duration and memory, and the
+# five medical APIs whose card 0 selects sync/async before the document cards render.
+#
+# Generated from the live definitions by slice B of the P3 receipt preparation.
+# Every value below was accepted by the live definition's own validation.
+name: "axi-e2e Prep B 07"
+currency: USD
+locale: en_US
+services:
+  # s3Files: 1 TB bucket, 10% read, 20% small objects, 10 GB written
+  - code: s3Files
+    region: us-east-2
+    set:
+      bucketSizeGB: { value: 1000, unit: gb }
+      hotDataPct: 10
+      smallObjectsPct: 20
+      totalWriteGB: { value: 10, unit: gb }
+  # s3ExpressOneZone: 100 GB for a month, 10,000 PUT and 10,000 GET requests of 1 KB
+  - code: s3ExpressOneZone
+    region: us-east-2
+    set:
+      s3expressonezoneSize: { value: 100, unit: gb|month }
+      s3ExpressonePutRequests: 10000
+      s3ExpressoneGetRequests: 10000
+      s3ExpressPUTSize: { value: 1, unit: kb }
+      s3ExpressGETSize: { value: 1, unit: kb }
+  # s3ObjectLambda: 10,000 GET requests, 100 ms of Lambda at 512 MB returning 100 MB
+  - code: s3ObjectLambda
+    region: us-east-2
+    set:
+      GET_requests_from_S3_Object_Lambda: 10000
+      durationOfEachRequest_s3: 100
+      sizeOfMemoryAllocated_s3: { value: 512, unit: mb }
+      Size_of_data_returned_by_Lambda_function: { value: 100, unit: mb }
+  # medicalIcd10CmOntologyLinkingApi: synchronous detection, 100 documents of 500 characters in both cards
+  - code: medicalIcd10CmOntologyLinkingApi
+    region: us-east-2
+    set:
+      Type_of_API_call: "1"
+      Number_of_text_(utf-8)_documents: 100
+      Average_characters_in_a_document: 500
+      Number_of_text_(utf-8)_documents_a: 100
+      Average_characters_in_a_document_a: 500
+  # medicalNamedEntityAndRelationshipExtractionNeReApi: synchronous detection, 100 documents of 500 characters in both cards
+  - code: medicalNamedEntityAndRelationshipExtractionNeReApi
+    region: us-east-2
+    set:
+      Type_of_API_call: "1"
+      Number_of_text_(utf-8)_documents: 100
+      Average_characters_in_a_document: 500
+      Number_of_text_(utf-8)_documents_a: 100
+      Average_characters_in_a_document_a: 500
+  # medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi: synchronous detection, 100 documents of 500 characters in both cards
+  - code: medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi
+    region: us-east-2
+    set:
+      Type_of_API_call: "1"
+      Number_of_text_(utf-8)_documents: 100
+      Average_characters_in_a_document: 500
+      Number_of_text_(utf-8)_documents_a: 100
+      Average_characters_in_a_document_a: 500
+  # medicalRxNormOntologyLinkingApi: synchronous detection, 100 documents of 500 characters in both cards
+  - code: medicalRxNormOntologyLinkingApi
+    region: us-east-2
+    set:
+      Type_of_API_call: "1"
+      Number_of_text_(utf-8)_documents: 100
+      Average_characters_in_a_document: 500
+      Number_of_text_(utf-8)_documents_a: 100
+      Average_characters_in_a_document_a: 500
+  # medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi: synchronous detection, 100 documents of 500 characters in both cards
+  - code: medicalSystematizedNomenclatureOfMedicineClinicalTermsSnomedCtApi
+    region: us-east-2
+    set:
+      Type_of_API_call: "1"
+      Number_of_text_(utf-8)_documents: 100
+      Average_characters_in_a_document: 500
+      Number_of_text_(utf-8)_documents_a: 100
+      Average_characters_in_a_document_a: 500
+  # snowballEdgeStorageOptimizedDataTransferOnly: one Edge Storage Optimized device for 10 days and 100 GB of export storage
+  - code: snowballEdgeStorageOptimizedDataTransferOnly
+    region: us-east-2
+    set:
+      snowBallDevice: Snowball Edge Storage Optimized Data Transfer Only
+      numberOfDays: 10
+      numberOfDevices_onDemand: 1
+      storageAmount: { value: 100, unit: gb }

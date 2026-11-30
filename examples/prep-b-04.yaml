@@ -1,0 +1,83 @@
+# P3 slice B bundle 04: Glue data plane and Systems Manager
+#
+# Duration and million-unit inputs. Glue version dropdowns use hashed metered unit ids, so
+# those two rows are the ones to check first if the page disagrees.
+#
+# Generated from the live definitions by slice B of the P3 receipt preparation.
+# Every value below was accepted by the live definition's own validation.
+name: "axi-e2e Prep B 04"
+currency: USD
+locale: en_US
+services:
+  # awsGlueCrawlers: 1 crawler, 10 minutes per crawl
+  - code: awsGlueCrawlers
+    region: us-east-2
+    set:
+      numberOfDPU: 1
+      durationForCrawl: { value: 10, unit: min }
+  # awsGlueDataCatalogOptimization: 2 workers, 10 minutes each
+  - code: awsGlueDataCatalogOptimization
+    region: us-east-2
+    set:
+      numberOfDPU: 2
+      durationForWorker: { value: 10, unit: min }
+  # awsGlueDataCatalogStatistics: 2 workers, 10 minutes each
+  - code: awsGlueDataCatalogStatistics
+    region: us-east-2
+    set:
+      numberOfDPU: 2
+      durationForWorker: { value: 10, unit: min }
+  # awsGlueDataCatalogStorageRequests: 10 million objects stored and 10 million access requests per month (the live unit is millions)
+  - code: awsGlueDataCatalogStorageRequests
+    region: us-east-2
+    set:
+      numberOfObjectsStored: { value: 10, unit: perMonth }
+      numberOfAccessRequests: { value: 10, unit: perMonth }
+  # awsGlueDataBrewInteractiveSessions: 1 session and 5 nodes for 10 minutes
+  - code: awsGlueDataBrewInteractiveSessions
+    region: us-east-2
+    set:
+      numberOfISessionsForDataBrew: 1
+      numberOfnodesForDataBrew: 5
+      durationForDataBrewJob: { value: 10, unit: min }
+  # awsGlueEtlForRayJobsAndInteractiveSessions: 6 M-DPUs for the Ray ETL job and 5 for the interactive session, 10 minutes each
+  - code: awsGlueEtlForRayJobsAndInteractiveSessions
+    region: us-east-1
+    set:
+      numberOfMDPUsForRayETLJob: 6
+      durationForRayETLJob: { value: 10, unit: min }
+      numberOfMDPUsForRayInteractiveSession: 5
+      durationForRayInteractiveSession: { value: 10, unit: min }
+  # awsGlueEtlJobsMemoryOptimizedWorkers: Glue 5.1 x86 memory-optimized job of 10 M-DPUs and a 5 M-DPU interactive session, 10 minutes each
+  - code: awsGlueEtlJobsMemoryOptimizedWorkers
+    region: us-east-2
+    set:
+      glueVersionMemoryOptimizedJobs: Gdqng3b6WDDL23gfC6nNGiDUzJyWnQgLDQK72ZTsUzo
+      workerArchitectureMemoryOptimizedJobs: x86
+      numberOfMDPUsForMemoryOptimizedSparkJob: 10
+      durationForMemoryOptimizedSparkJob: { value: 10, unit: min }
+      glueVersionMemoryOptimizedInteractiveSessions: Gdqng3b6WDDL23gfC6nNGiDUzJyWnQgLDQK72ZTsUzo
+      workerArchitectureMemoryOptimizedInteractiveSessions: x86
+      numberOfMDPUsForMemoryOptimizedInteractiveSession: 5
+      durationForMemoryOptimizedInteractiveSession: { value: 10, unit: min }
+  # awsEtlJobsFlexExecutionOption: Glue 5.1 Flex job, 10 DPUs, 10 minutes
+  - code: awsEtlJobsFlexExecutionOption
+    region: us-east-2
+    set:
+      glueVersionFlexJobs: ETL Job run Flex
+      numberOfDPUsForApacheSparkFlex: 10
+      durationForApacheSparkJobFlexOption: { value: 10, unit: min }
+  # awsSystemsManagerOpsCenter: 100 OpsItems and 1,000 OpsItem API requests per month
+  - code: awsSystemsManagerOpsCenter
+    region: us-east-2
+    set:
+      sysManagerOpsCenter_numberOfOpsItems: { value: 100, unit: perMonth }
+      sysManagerOpsCenter_numberOfOpsItemAPIRequests: { value: 1000, unit: perMonth }
+  # awsSystemsManagerDistributor: 10 non-AWS packages of 1 GB, 1,000 API requests and 1 install per month
+  - code: awsSystemsManagerDistributor
+    region: us-east-2
+    set:
+      sysManagerDist_numberOfNonAWSPackages: 10
+      sysManagerDist_nonAWSPackSize: { value: 1, unit: gb }
+      sysManagerDist_numberOfGetDescAPIRequests: { value: 1000, unit: perMonth }
+      sysManagerDist_numberOfInstalls: { value: 1, unit: perMonth }

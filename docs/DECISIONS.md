@@ -993,3 +993,55 @@ Two standards came out of this, and they apply to the next guard rather than to 
   before restoring it. One of them, `MAX_ROUNDING_RESIDUE_CENTS`, was exactly the identifier that
   had already outlived its removal by a merge.
 
+## D-043: `npm run ledger-audit` is the ledger's honesty gate, and its two halves answer different questions (2026-11-30)
+
+A ledger row is a claim about one payload: this fixture, this template, this region, this figure.
+Two things can quietly stop being true while every test stays green. The engine can move under a
+receipt, so the link can no longer be re-read at the figure the row states - found by accident once,
+in the Glue row, which said `pass` at 537.80 while the engine built 514.21. And the row's own figure
+can drift from what the build produces while the link stays current, which no refusal announces at
+all, because `--reuse` only compares the payload.
+
+`npm run ledger-audit` audits every ledger row against a fresh build. Four buckets:
+
+- `refused`: the receipt's recorded payload is no longer what the build produces, with the ledger's
+  figure, the build's figure and the direction. A refusal where those agree is cosmetic; where they
+  disagree the row is labelled FALSE PASS, because the refusal alone would have called it merely
+  stale.
+- `staleLedger`: must be empty. The payload is current, so `--reuse` accepts the link, and the
+  ledger still states a figure the build no longer makes. Nothing else reports this state.
+- `reverified` and `unreadable` (`--live` only): the link re-read and matched the build, or could not
+  be read at all. An unreadable link is a fact about the site, never a defect in the ledger, and
+  never fails the run.
+
+"The offline half proves the ledger matches the build and says nothing about whether the links still
+resolve." A green default run therefore means the ledger is honest and current, not that the receipts
+are still good; only `--live` makes any claim about the links. The default run prints each skipped
+bucket with the word `skipped` rather than as a zero, because a zero that means "not run" is the same
+lie as a pass that means "not checked".
+
+Run `npm run ledger-audit` after any engine or pricing change and before a release; a CI step wants
+`npm run --silent ledger-audit -- --json`, because npm prints its own banner on stdout and would
+corrupt the document. A non-empty `falsePass` array or a non-empty `staleLedger` bucket is a release
+blocker. The command
+prints the row count it audited, the commit it audited at, and whether the worktree was dirty,
+because two runs at the same commit are comparable only when neither is.
+
+Two distinctions the audit had to make, both because a row can be silent rather than wrong:
+
+- The narrowed reuse guard compares the *priced* configuration, so a stored payload can match a spec
+  whose estimate name has changed. A re-read that passes is not proof that the name is unchanged: the
+  name is diffed at read time, or not at all.
+- A ledger row that states a monthly figure and omits an upfront one is not claiming a zero, so the
+  audit reports it as `ledgerIncomplete` rather than comparing it against a figure the ledger never
+  wrote. Five rows were in that state on the first run and now declare the upfront their receipts
+  record (`dependent-selectors-use2`, `w10-step1-dynamodb-children-use2`,
+  `w10-step1-sagemaker-children-use2`, `p0-ec2-advanced-use2`, `w10-step2-rds-family-use2`).
+  `ledgerIncomplete` is reported and does not fail the run.
+
+The first full run also closed the tracker's last two `unmapped` rows: `receipts/rds-native2.json`
+proved `amazonRdsForOracle` and `amazonRdsCustomForOracle` and no ledger entry declared it, so the
+reverify column could not tie either to a fixture. `examples/rds-native2.yaml` was reconstructed from
+that receipt's own config summaries - it reproduces 354.24 + 165.90 = 520.14 exactly - and
+`rds-native2-use2` now declares both services in one row, because the ledger holds one row per
+receipt. The column reads `yes` for both.

@@ -16,6 +16,7 @@
     "e2e": "node --test --test-concurrency=1 --test-reporter=spec 'e2e/**/*.test.ts'",
     "ledger": "node --experimental-strip-types scripts/ledger.ts",
     "coverage": "node --experimental-strip-types scripts/coverage.ts",
+    "ledger-audit": "node --experimental-strip-types scripts/ledger-audit.ts",
     "receipt-queue": "node --experimental-strip-types scripts/receipt-queue.ts"
   },
   "dependencies": {

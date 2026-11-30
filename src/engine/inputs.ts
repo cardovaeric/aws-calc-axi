@@ -26,18 +26,23 @@ import { asColumnFormComponent, evaluateColumnForm } from "./column-form.ts";
 import type { Component } from "../data/definitions.ts";
 import type { Ec2Instance } from "../data/ec2-pricing.ts";
 import {
+  breakevenHours,
   ec2Tenancy,
+  modelOfOption,
+  normalizeWorkload,
   planOf,
   rateFor,
   resolvePricingStrategy,
   splitWorkload,
   strategyUtilization,
   termOf,
+  workloadSummary,
   type Ec2Model,
   type Ec2PricingStrategy,
   type Ec2StrategyState,
   type Ec2Workload,
 } from "./ec2.ts";
+import type { Ec2Term } from "../data/ec2-pricing.ts";
 import type { Ec2Prefetch } from "./ec2-loader.ts";
 import { CURRENCY } from "../endpoints.ts";
 import type { CalculationComponentValue } from "../contract.ts";
@@ -655,41 +660,19 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
     }
 
     case "workload": {
-      const record =
-        typeof override.value === "object" && override.value !== null
-          ? (override.value as Record<string, unknown>)
-          : {};
       const selection = referenceValue(component, 0, context);
-      const workloadType = String(record["workloadType"] ?? selection ?? "consistent");
-      if (workloadType !== "consistent") {
-        throw new EngineError(
-          `the EC2 "${workloadType}" workload pattern is not implemented; only ` +
-            `"consistent" can be priced`,
-          "UNSUPPORTED_INPUT",
-          { componentId: component.id, workloadType }
-        );
-      }
-      const raw = record["data"] ?? override.value ?? "1";
-      if (typeof raw === "object" && raw !== null) {
-        throw new EngineError(
-          `the EC2 "${workloadType}" workload pattern needs a scalar instance count`,
-          "UNSUPPORTED_INPUT",
-          { componentId: component.id }
-        );
-      }
-      const data = String(raw);
-      const value = { workloadType, data };
+      const requested =
+        override.value === undefined
+          ? { workloadType: selection ?? "consistent", data: undefined }
+          : override.value;
+      const shapes = normalizeWorkload(requested, component.id);
       return {
-        value,
+        value: shapes.raw,
         present: true,
-        saved: { value },
-        ...(displayInSummary
-          ? {
-              configSummary: `Workload (${workloadType.charAt(0).toUpperCase()}${workloadType.slice(
-                1
-              )}, Number of instances: ${data})`,
-            }
-          : {}),
+        // Live saves `initialState.value`, which is the display shape: daily
+        // patterns keep their selected days as a day-name array.
+        saved: { value: shapes.display },
+        ...(displayInSummary ? { configSummary: workloadSummary(shapes.display) } : {}),
       };
     }
 
@@ -735,11 +718,15 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
           );
         }
       }
-      const split = splitWorkload(workload, strategy.model);
+      const split = splitWorkload(workload, strategy.model, planBreakeven(plan, rate, instance));
+      // Live reads the utilization hours only for a `consistent` on-demand
+      // workload; a graph workload contributes the split's own hours
+      // (`O()` in the V2 component hands `onDemandHours` the split total).
+      const splitHours = (split.onDemandHours || 0) + (split.reservedHours || 0);
       const onDemandHours =
-        strategy.model === "onDemand"
+        strategy.model === "onDemand" && workload.workloadType === "consistent"
           ? strategy.utilization.hours
-          : (split.onDemandHours || 0) + (split.reservedHours || 0);
+          : splitHours;
       const spotDiscount =
         strategy.model === "spot"
           ? strategy.spotDiscount >= 0
@@ -775,7 +762,7 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
     case "ec2AdvPricingStrategy": {
       const ec2 = requireEc2(context, component);
       const selection = String(referenceValueById(component, "pricingStrategySelection", context) ?? "");
-      const strategy = v1Strategy(component, selection);
+      const strategy = v1Strategy(selection);
       const instanceType = instanceTypeOf(referenceValueById(component, "instanceType", context));
       const instance = ec2.data.instances.get(instanceType);
       if (!instance) {
@@ -798,7 +785,7 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
           );
         }
       }
-      const split = splitWorkload(workload, strategy.model);
+      const split = splitWorkload(workload, strategy.model, planBreakeven(plan, rate, instance));
       // The legacy component holds the split's total hours for every strategy.
       const onDemandHours = (split.onDemandHours || 0) + (split.reservedHours || 0);
       const spotDiscount = strategy.model === "spot" ? (ec2.spot[instanceType] ?? 0) : -1;
@@ -822,9 +809,9 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
         value: state,
         present: true,
         saved: { value: savedV1Strategy(strategy, spotDiscount) },
-        ...(displayInSummary
-          ? { configSummary: v1StrategySummary(component, strategy, spotDiscount) }
-          : {}),
+        // The live legacy component writes its summary on every change, like
+        // the V2 component, even without `displayInConfigSummary`.
+        configSummary: v1StrategySummary(strategy),
       };
     }
 
@@ -1101,20 +1088,28 @@ function instanceRuntimeValue(instance: Ec2Instance, currency: string): Record<s
 }
 
 function asWorkload(value: unknown, componentId: string): Ec2Workload {
-  if (typeof value === "object" && value !== null) {
-    const record = value as Record<string, unknown>;
-    const workloadType = String(record["workloadType"] ?? "consistent");
-    if (workloadType !== "consistent") {
-      throw new EngineError(
-        `the EC2 "${workloadType}" workload pattern is not implemented; only ` +
-          `"consistent" can be priced`,
-        "UNSUPPORTED_INPUT",
-        { componentId, workloadType }
-      );
-    }
-    return { workloadType, data: record["data"] ?? "1" };
-  }
-  return { workloadType: "consistent", data: value ?? "1" };
+  return normalizeWorkload(value, componentId).raw;
+}
+
+/**
+ * The breakeven hours live `calculateCosts` hands the workload splitter
+ * (`analysis/bundle.js` offset 143824): the selected row's upfront, effective
+ * hourly rate, on-demand rate and term. Savings plans and the cost-optimized
+ * mix classify each workload bucket against it; reserved and on-demand/spot
+ * strategies ignore it because their splitter branch does not compare hours.
+ */
+function planBreakeven(
+  plan: { term: Ec2Term } | undefined,
+  rate: { upfrontRate: number; effectiveHourlyRate: number } | undefined,
+  instance: Ec2Instance
+): number {
+  if (!plan || !rate) return 0;
+  return breakevenHours({
+    upfrontRate: rate.upfrontRate,
+    onDemandRate: instance.onDemandRate,
+    effectiveHourlyRate: rate.effectiveHourlyRate,
+    term: plan.term,
+  });
 }
 
 function modelOfState(value: unknown): Ec2Model {
@@ -1129,7 +1124,8 @@ function modelOfState(value: unknown): Ec2Model {
       if (
         model === "computeSavings" ||
         model === "instanceSavings" ||
-        model === "onDemand"
+        model === "onDemand" ||
+        model === "costOptimized"
       ) {
         return model;
       }
@@ -1192,24 +1188,13 @@ function strategySummary(
 }
 
 /** `ec2AdvPricingStrategy` (V1) always starts on 1 year / no upfront. */
-function v1Strategy(component: Component, selection: string): Ec2PricingStrategy {
-  const model: Ec2Model =
-    selection === "instance-savings"
-      ? "instanceSavings"
-      : selection === "compute-savings"
-        ? "computeSavings"
-        : selection === "reserved"
-          ? "standard"
-          : selection === "on-demand"
-            ? "onDemand"
-            : selection === "spot"
-              ? "spot"
-              : "computeSavings";
+function v1Strategy(selection: string): Ec2PricingStrategy {
+  const selectedOption = selection === "" ? "instance-savings" : selection;
   return {
-    selectedOption: selection === "" ? "instance-savings" : selection,
+    selectedOption,
     term: "1 Year",
     upfrontPayment: "None",
-    model,
+    model: modelOfOption(selectedOption),
     spotDiscount: -1,
     utilization: strategyUtilization(undefined),
   };
@@ -1220,9 +1205,16 @@ function savedV1Strategy(
   spotDiscount: number
 ): Record<string, unknown> {
   if (strategy.model === "spot") return { spotDiscountPercentage: spotDiscount };
-  if (strategy.model === "standard" || strategy.model === "convertible") {
+  if (
+    strategy.model === "standard" ||
+    strategy.model === "convertible" ||
+    strategy.model === "costOptimized"
+  ) {
     return {
       term: strategy.term,
+      // Live saves the selected row's model, mapped `No` -> standard and
+      // `Yes` -> convertible (`convertToSaveFormat`, offset 619721); the
+      // cost-optimized default row is standard.
       model: strategy.model === "convertible" ? "convertible" : "standard",
       upfrontPayment: strategy.upfrontPayment,
     };
@@ -1235,15 +1227,26 @@ function savedV1Strategy(
   };
 }
 
-function v1StrategySummary(
-  component: Component,
-  strategy: Ec2PricingStrategy,
-  spotDiscount: number
-): string {
-  const label = String(component["label"] ?? "Pricing strategy");
-  if (strategy.model === "spot") return `${label} (Spot Instances Discount: ${spotDiscount}%)`;
-  if (strategy.model === "onDemand") return `${label} (On-Demand)`;
-  return `${label} (${strategy.term}  ${strategy.upfrontPayment} Upfront)`;
+/**
+ * The six labels live hardcodes for the legacy strategy summary (offset
+ * 3002234) and the summary text its onChange writes (`Pricing strategy (...)`).
+ */
+const V1_OPTION_LABELS: Record<string, string> = {
+  "instance-savings": "EC2 Instance Savings Plans",
+  "compute-savings": "Compute Savings Plans",
+  "cost-optimized": "On-Demand and Reserved",
+  reserved: "All Reserved",
+  "on-demand": "On-Demand",
+  spot: "Spot",
+};
+
+function v1StrategySummary(strategy: Ec2PricingStrategy): string {
+  const label = "Pricing strategy";
+  const option = V1_OPTION_LABELS[strategy.selectedOption] ?? strategy.selectedOption;
+  if (strategy.model === "spot" || strategy.model === "onDemand") {
+    return `${label} (${option})`;
+  }
+  return `${label} (${option} ${strategy.term}  ${strategy.upfrontPayment} upfront)`;
 }
 
 /** Build the live `h()` price path for a `priceSelector` component. */

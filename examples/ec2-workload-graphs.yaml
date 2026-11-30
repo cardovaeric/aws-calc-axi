@@ -1,0 +1,113 @@
+name: axi-e2e EC2 workload graphs
+currency: USD
+locale: en_US
+services:
+  # Constant usage: one instance for the whole month.
+  - code: ec2Enhancement
+    region: us-east-2
+    template: template
+    set:
+      tenancy: shared
+      selectedOS: linux
+      instanceType: t4g.nano
+      workload:
+        value:
+          workloadType: consistent
+          data: "1"
+      pricingStrategy:
+        value:
+          selectedOption: compute-savings
+          term: 3 Year
+          upfrontPayment: None
+          model: computeSavings
+  # Daily spike: baseline 1, peak 2 for 8h30m on Mon-Fri.
+  - code: ec2Enhancement
+    region: us-east-2
+    template: template
+    set:
+      tenancy: shared
+      selectedOS: linux
+      instanceType: t4g.nano
+      workload:
+        value:
+          workloadType: daily
+          data:
+            - id: daily-default
+              baseline: "1"
+              peak: "2"
+              hours: "8"
+              minutes: "30"
+              days: [Monday, Tuesday, Wednesday, Thursday, Friday]
+          selectedDays: [Monday, Tuesday, Wednesday, Thursday, Friday]
+      pricingStrategy:
+        value:
+          selectedOption: compute-savings
+          term: 3 Year
+          upfrontPayment: None
+          model: computeSavings
+  # Weekly spike: baseline 1, peak 2 for 3 days each week.
+  - code: ec2Enhancement
+    region: us-east-2
+    template: template
+    set:
+      tenancy: shared
+      selectedOS: linux
+      instanceType: t4g.nano
+      workload:
+        value:
+          workloadType: weekly
+          data:
+            baseline:
+              value: "1"
+              isInError: false
+            peak:
+              value: "2"
+              isInError: false
+            days:
+              value: "3"
+              isInError: false
+            hours:
+              value: "0"
+              isInError: false
+            minutes:
+              value: "0"
+              isInError: false
+      pricingStrategy:
+        value:
+          selectedOption: compute-savings
+          term: 3 Year
+          upfrontPayment: None
+          model: computeSavings
+  # Monthly spike: baseline 1, peak 2 for 3 days each month.
+  - code: ec2Enhancement
+    region: us-east-2
+    template: template
+    set:
+      tenancy: shared
+      selectedOS: linux
+      instanceType: t4g.nano
+      workload:
+        value:
+          workloadType: monthly
+          data:
+            baseline:
+              value: "1"
+              isInError: false
+            peak:
+              value: "2"
+              isInError: false
+            days:
+              value: "3"
+              isInError: false
+            hours:
+              value: "0"
+              isInError: false
+            minutes:
+              value: "0"
+              isInError: false
+      pricingStrategy:
+        value:
+          selectedOption: compute-savings
+          term: 3 Year
+          upfrontPayment: None
+          model: computeSavings

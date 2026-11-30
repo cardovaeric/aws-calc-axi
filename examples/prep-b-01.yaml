@@ -1,0 +1,61 @@
+# P3 slice B bundle 01: request and unit meters
+#
+# Plainest rows in slice B: one card, one to four scalar inputs, one price meter each. All
+# native figures are nonzero and were recomputed from the live definition data. Publish first.
+#
+# Generated from the live definitions by slice B of the P3 receipt preparation.
+# Every value below was accepted by the live definition's own validation.
+name: "axi-e2e Prep B 01"
+currency: USD
+locale: en_US
+services:
+  # appSyncApiCall: one million API requests per month
+  - code: appSyncApiCall
+    region: us-east-2
+    set:
+      noOfSearches: { value: 1000000, unit: perMonth }
+  # novaReel: 10 videos generated
+  - code: novaReel
+    region: us-east-1
+    set:
+      Number_of_videos_generated_in_a_month: 10
+  # rekognitionFaceLiveness: 1,000 face liveness checks
+  - code: rekognitionFaceLiveness
+    region: us-east-1
+    set:
+      Numberoffacelivenesscheckspermonth: 1000
+  # s3AccessGrants: 100,000 Access Grants requests
+  - code: s3AccessGrants
+    region: us-east-2
+    set:
+      numberofrequests_S3: 100000
+  # justInTimeNodeAccess: 100 managed node hours
+  - code: justInTimeNodeAccess
+    region: us-east-2
+    set:
+      justInTime_numberOfhours: 100
+  # textEmbeddings: 1 million input tokens
+  - code: textEmbeddings
+    region: us-east-1
+    set:
+      noOfInputTokens_4: { value: 1, unit: millionPerMonth }
+  # titanTextEmbeddingsV2: 1 million input tokens
+  - code: titanTextEmbeddingsV2
+    region: us-east-2
+    set:
+      noOfInputTokens_1: { value: 1, unit: millionPerMonth }
+  # amazonQuickSightAnomalyDetection: 1,000 metrics per month
+  - code: amazonQuickSightAnomalyDetection
+    region: us-east-2
+    set:
+      numberOfMetrics: { value: 1000, unit: perMonth }
+  # webApps: 2 web app units
+  - code: webApps
+    region: us-east-2
+    set:
+      numberOfWebApps: 2
+  # awsSystemsManagerIncidentManager: 1 response plan at the default 730 hours
+  - code: awsSystemsManagerIncidentManager
+    region: us-east-2
+    set:
+      numberOfResponsePlans: 1

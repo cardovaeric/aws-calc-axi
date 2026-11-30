@@ -1,0 +1,78 @@
+# P3 slice B bundle 02: Comprehend text analytics
+#
+# Amazon Comprehend children plus topic modeling and Rekognition streaming video. Same
+# tiered-per-unit shape; the sync/async document pairs and the event-type multiplier are the
+# only moving parts.
+#
+# Generated from the live definitions by slice B of the P3 receipt preparation.
+# Every value below was accepted by the live definition's own validation.
+name: "axi-e2e Prep B 02"
+currency: USD
+locale: en_US
+services:
+  # targetedSentiment: 100 documents of 500 characters
+  - code: targetedSentiment
+    region: us-east-2
+    set:
+      CustomerComments_async_targeted: 100
+      CustomerChars_async_targeted: 500
+  # containsPii: 10,000 documents of 500 characters
+  - code: containsPii
+    region: us-east-2
+    set:
+      CustomerComments_sync_PII_cp: 10000
+      CustomerChars_sync_PII_cp: 500
+  # entityRecognition: synchronous detection, 100 documents of 500 characters
+  - code: entityRecognition
+    region: us-east-2
+    set:
+      ApiCall_entity: Syncentity
+      CustomerComments_sync_entity: 100
+      CustomerChars_sync_entity: 500
+  # languageDetection: synchronous detection, 100 documents of 500 characters
+  - code: languageDetection
+    region: us-east-2
+    set:
+      ApiCall_language: Synclanguage
+      CustomerComments_sync_language: 100
+      CustomerChars_sync_language: 500
+  # piiDetection: synchronous detection, 100 documents of 500 characters
+  - code: piiDetection
+    region: us-east-2
+    set:
+      ApiCall_PII: SyncPII
+      CustomerComments_sync_PII: 100
+      CustomerChars_sync_PII: 500
+  # sentimentAnalysis: synchronous detection, 100 documents of 500 characters
+  - code: sentimentAnalysis
+    region: us-east-2
+    set:
+      ApiCall_senti: SyncSenti
+      CustomerComments_sync_senti: 100
+      CustomerChars_sync_senti: 500
+  # syntaxAnalysis: synchronous detection, 100 documents of 500 characters
+  - code: syntaxAnalysis
+    region: us-east-2
+    set:
+      ApiCall_synt: Syncsynt
+      CustomerComments_sync_synt: 100
+      CustomerChars_sync_synt: 500
+  # eventDetectionPerEventType: 100 documents of 500 characters across 5 event types
+  - code: eventDetectionPerEventType
+    region: us-east-2
+    set:
+      documents_event: 100
+      Chars_Event: 500
+      eventTypes: 5
+  # comprehendTopicModeling: 1 MB per job, 10 jobs
+  - code: comprehendTopicModeling
+    region: us-east-2
+    set:
+      documentSize: { value: 1, unit: mb }
+      jobsPerMonth: 10
+  # rekognitionStreamingVideoEvents: 100 minutes of label detection and 100 minutes of face search
+  - code: rekognitionStreamingVideoEvents
+    region: us-east-2
+    set:
+      StreaminglabelDetectionMin: 100
+      StreamingFaceSearchMin: 100

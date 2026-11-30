@@ -1,10 +1,12 @@
 {
   "estimate": "axi-e2e X-Ray",
   "specHash": "3b07387909f2d039",
-  "url": "https://calculator.aws/#/estimate?id=c0c9753c81e715c286d4cb487d6853830c861818",
-  "savedKey": "c0c9753c81e715c286d4cb487d6853830c861818",
-  "publishedAt": "2026-11-23T16:22:32.414Z",
-  "expires": "2027-11-23",
+  "payloadHash": "e87643595ff21367",
+  "url": "https://calculator.aws/#/estimate?id=bce66672a5a621ebf6786877db16cf553ad086c5",
+  "savedKey": "bce66672a5a621ebf6786877db16cf553ad086c5",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:18:05.447Z",
+  "expires": "2027-11-30",
   "native": {
     "monthly": 50,
     "upfront": 0,
@@ -35,7 +37,7 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=c0c9753c81e715c286d4cb487d6853830c861818",
+    "url": "https://calculator.aws/#/estimate?id=bce66672a5a621ebf6786877db16cf553ad086c5",
     "title": "axi-e2e X-Ray",
     "monthly": "50.00 USD",
     "upfront": "0.00 USD",
@@ -43,9 +45,11 @@
     "monthlyValue": 50,
     "upfrontValue": 0,
     "annualValue": 600,
-    "estimateDate": "Estimate date: November 23, 2026",
-    "banner": "last updated on November 23, 2026",
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "bce66672a5a621ebf6786877db16cf553ad086c5",
     "services": [
       {
         "name": "AWS X-Ray",
@@ -59,13 +63,14 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-23T16:22:39.214Z"
+    "capturedAt": "2026-11-30T08:18:07.338Z"
   },
   "oracle": {
-    "url": "https://calculator.aws/#/estimate?id=fa8e6e2ad6e255637d78c51f79fbc3eabd706987",
-    "savedKey": "fa8e6e2ad6e255637d78c51f79fbc3eabd706987",
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=bce66672a5a621ebf6786877db16cf553ad086c5",
+    "savedKey": "bce66672a5a621ebf6786877db16cf553ad086c5",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=fa8e6e2ad6e255637d78c51f79fbc3eabd706987",
+      "url": "https://calculator.aws/#/estimate?id=bce66672a5a621ebf6786877db16cf553ad086c5",
       "title": "axi-e2e X-Ray",
       "monthly": "50.00 USD",
       "upfront": "0.00 USD",
@@ -73,9 +78,11 @@
       "monthlyValue": 50,
       "upfrontValue": 0,
       "annualValue": 600,
-      "estimateDate": "Estimate date: November 23, 2026",
-      "banner": "last updated on November 23, 2026",
-      "readOnlyNotice": true,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 50,
+      "loadedEstimateId": "bce66672a5a621ebf6786877db16cf553ad086c5",
       "services": [
         {
           "name": "AWS X-Ray",
@@ -84,15 +91,21 @@
           "description": "-",
           "region": "US East (Ohio)",
           "configSummary": "Number of requests per month (10000000), Sampling rate (1), Add X-Ray Insights (No)",
-          "status": null
+          "status": "-"
         }
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-23T16:22:41.925Z"
+      "capturedAt": "2026-11-30T08:18:08.290Z"
     },
     "mismatches": [],
-    "verdict": "pass"
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 50,
+      "serviceRowsMonthly": 50,
+      "stateTotalMonthly": 50,
+      "bannerMatchesServiceRows": true
+    }
   },
   "expectation": {
     "title": "axi-e2e X-Ray",

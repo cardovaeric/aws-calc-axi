@@ -9,7 +9,7 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 
 ## What is queued
 
-- **1** clean rows have no proof at all. They are the queue below.
+- **0** clean rows have no proof at all. They are the queue below.
 - **0** clean rows have a stored simulation as their only proof.
   They are listed separately under "Phase 1 - promote simulation": the fix is a
   per-service editor recompute, not another stored render of the same batch.
@@ -22,11 +22,11 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 
 | Priority | Queued |
 | --- | ---: |
-| P0 | 1 |
+| P0 | 0 |
 | P1 | 0 |
 | P2 | 0 |
 | P3 | 0 |
-| all | 1 |
+| all | 0 |
 
 ## Ordering
 
@@ -41,7 +41,6 @@ There is no timestamp on purpose: regenerating when nothing changed leaves no di
 
 | # | Priority | Service | Kind | Components | Selector proved | Next action |
 | ---: | --- | --- | --- | ---: | --- | --- |
-| 1 | P0 | windowsWorkloads | service | 48 | - | Blocked on the server-side WSPCDedicatedHost recommendation job: the five remaining subtypes are the dedicated-host cards (review table, host cost table, their maths, sqlSummary, windowsSummary) and live only fills them from that job, whose host grouping is not in the bundle; the two savings plans are refused because live never fetches a Windows savings rate (analysis/FINDINGS.md section 21) |
 
 ## Phase 1 - promote simulation
 

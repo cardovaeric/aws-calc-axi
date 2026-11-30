@@ -33,18 +33,7 @@ no calculator surface.
 
 | Blocker | Services |
 | --- | ---: |
-| radioTiles | 3 |
-| ec2PriceDisplay | 2 |
-| ec2Variable | 2 |
-| ec2PriceFetcher | 2 |
 | workload | 2 |
-| ec2InstanceSearch | 2 |
-| ec2AdvPricingStrategyMath | 2 |
-| pricingStrategy | 2 |
-| ec2AdvPricingStrategyV2 | 1 |
-| ec2AdvPricingMetrics | 1 |
-| priceSelector | 1 |
-| instanceFinder | 1 |
 | ec2AdvPricingStrategy | 1 |
 | workloadsConditionalComponent | 1 |
 | workloadDropdown | 1 |
@@ -88,10 +77,24 @@ dependent selectors, reserved/upfront payment models, selector price patterns,
 through its own option tree exactly like every other row (live
 `getInitialValue`), so a declared default that is a `remap.keyValue` token
 lands on the label the aggregation rows carry instead of failing the match. It
-is `blocked` when the engine cannot reach a price at all. Runtime
+is `blocked` when the engine cannot reach a price at all, or when a declared
+component is only partly implemented (the subtype stays listed in
+`missing_subtypes` and `next_action` says which part). Runtime
 `needs-input` is not a failure; it means the service needs a fixture with
 explicit required values. Runtime `not-cached` is a property of this offline
 run, not of the service.
+
+The `SUPPORTED_*` allowlists name component subtypes the engine implements, and
+a component whose declared option surface is only partly implemented is not
+listed: its row keeps the subtype and `next_action` names the remaining
+surface. The EC2 advanced-pricing rows are the current example: every
+component has a handler except the `workload` pattern editor (only
+`consistent` runs; the daily, weekly and monthly graphs fail closed), so they
+stay `blocked:subtype` on that one subtype even though both price at runtime
+and the enhancement row holds a passing editor receipt. A service the
+calculator has shut down (`calculatorNotification: "ec2Down"`) has no page to
+render; its action says so and points at the research probe that carries the
+native figures.
 
 Selector rules (`subServiceSelector` rows, `kind: selector`):
 
@@ -130,11 +133,11 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 
 | priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | conformance_receipt | plan_phase | next_action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P0 | ec2Enhancement | Amazon EC2 | yes | 85.1% | blocked:subtype | - | - | ok | ok | yes | no | Phase 3 - EC2 module | Implement maths:ec2PriceDisplay:5;maths:ec2Variable:2;pricing:ec2PriceFetcher:1;input:radioTiles:1;input:workload:1;input:ec2InstanceSearch:1;input:ec2AdvPricingStrategyV2:1;maths:ec2AdvPricingStrategyMath:1;input:ec2AdvPricingMetrics:1 |
-| P0 | eC2Next | Amazon EC2 | no | 80.2% | blocked:subtype | - | - | ok | ok | no | no | Phase 3 - EC2 module | Implement input:priceSelector:5;maths:ec2PriceDisplay:5;pricing:ec2PriceFetcher:2;input:radioTiles:2;input:instanceFinder:1;input:pricingStrategy:1;input:workload:1;input:ec2InstanceSearch:1;input:ec2AdvPricingStrategy:1;maths:ec2AdvPricingStrategyMath:1;maths:ec2Variable:1 |
-| P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 29.2% | blocked:subtype | - | - | unsupported | unsupported | no | no | Phase 3 - EC2 module | Implement input:workloadsConditionalComponent:5;input:workloadDropdown:3;input:conditionalCheckboxes:2;input:pricingStrategy:2;input:workloadPriceSetFetcher:1;pricing:workloadStoragePricing:1;input:workflowInstruction:1;input:uploadTable:1;input:dedicatedHostsReviewTable:1;input:dedicatedHostsCostTable:1;maths:dedicatedHostsMath:1;input:sqlSummary:1;input:windowsSummary:1;input:inputField:1;input:windowsWorkloadStorage:1;input:radioTiles:1;maths:instanceRecommendation:1;input:workloadsInstanceSearch:1;input:sqlPassiveNode:1;maths:workloadInstanceMath:1;maths:instanceCostSummary:1;maths:workloadStorageMath:1;maths:storageCostSummary:1;maths:instanceCostSummaryTable:1;maths:storageCostSummaryTable:1;maths:sqlLicenseSummary:1 |
+| P0 | ec2Enhancement | Amazon EC2 | yes | 98.9% | blocked:subtype | - | - | ok | ok | yes | no | Phase 3 - EC2 module | Implement input:workload:1; fails closed: the daily, weekly, monthly workload patterns (only consistent is implemented) |
+| P0 | eC2Next | Amazon EC2 | no | 98.1% | blocked:subtype | - | - | ok | ok | no | no | Phase 3 - EC2 module | Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form); the native figures are evidenced by receipts/ec2-next-render-probe.json; fails closed: the daily, weekly, monthly workload patterns (only consistent is implemented); the cost-optimized pricing plan (a Reserved and On-Demand mix) |
+| P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 35.4% | blocked:subtype | - | - | unsupported | unsupported | no | no | Phase 3 - EC2 module | Implement input:workloadsConditionalComponent:5;input:workloadDropdown:3;input:conditionalCheckboxes:2;input:workloadPriceSetFetcher:1;pricing:workloadStoragePricing:1;input:workflowInstruction:1;input:uploadTable:1;input:dedicatedHostsReviewTable:1;input:dedicatedHostsCostTable:1;maths:dedicatedHostsMath:1;input:sqlSummary:1;input:windowsSummary:1;input:inputField:1;input:windowsWorkloadStorage:1;maths:instanceRecommendation:1;input:workloadsInstanceSearch:1;input:sqlPassiveNode:1;maths:workloadInstanceMath:1;maths:instanceCostSummary:1;maths:workloadStorageMath:1;maths:storageCostSummary:1;maths:instanceCostSummaryTable:1;maths:storageCostSummaryTable:1;maths:sqlLicenseSummary:1 |
 | P0 | amazonAuroraMySQLCompatible | Amazon Aurora MySQL-Compatible | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonEc2DedicatedHosts | Amazon EC2 Dedicated Hosts | no | 100.0% | clean | - | - | not-cached | not-cached | no | no | Phase 1 - certify | Add fixtures and a rendered receipt |
+| P0 | amazonEc2DedicatedHosts | Amazon EC2 Dedicated Hosts | no | 100.0% | clean | - | - | not-cached | not-cached | no | no | Phase 1 - certify | Keep the native fixture; no live page (ec2Down: #/addService redirects to the EC2 form); a research probe is the only possible evidence |
 | P0 | amazonElasticBlockStore | Amazon Elastic Block Store (EBS) | yes | 100.0% | clean | - | - | ok | ok | yes | yes | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonRDSAuroraPostgreSQLCompatibleDB | Amazon Aurora PostgreSQL-Compatible DB | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonRdsCustomForOracle | Amazon RDS Custom for Oracle | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |

@@ -1,0 +1,478 @@
+{
+  "estimate": "axi-e2e prep D 02 low-component services that need a region or a table",
+  "specHash": "17b03dba3ff35b8d",
+  "payloadHash": "1a03d68de39236ab",
+  "url": "https://calculator.aws/#/estimate?id=af45ea0784edffe3a88b037f522d95c5d07bd547",
+  "savedKey": "af45ea0784edffe3a88b037f522d95c5d07bd547",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:47:32.691Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 923.12,
+    "upfront": 0,
+    "total12m": 11077.44,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonLookoutForEquipment",
+        "template": "lookoutequip",
+        "region": "us-east-1",
+        "monthly": 185.78,
+        "upfront": 0,
+        "summary": "Number of assets (1), Number of data ingestion per month per asset (1), Average amount of data to be ingested per month per asset (2 GB), Average number of training hours per month per asset (Typical is 8-16 hours) (12), Do you have inference? (Yes)"
+      },
+      {
+        "code": "awsIoTThingsGraph",
+        "template": "awsIoTThingsGraph",
+        "region": "us-east-1",
+        "monthly": 0.93,
+        "upfront": 0,
+        "summary": "Number of flows (5), Number of executions per flow (10 per day), Number of steps executed per flow (5), Average number of locations (2), Average number of deployments per location (1 per day)"
+      },
+      {
+        "code": "awsWickr",
+        "template": "Simple",
+        "region": "us-east-1",
+        "monthly": 500,
+        "upfront": 0,
+        "summary": "Number of standard users (100), Add on Guest Users? (Yes), Number of guest users (10)"
+      },
+      {
+        "code": "awsDataPipeline",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 161,
+        "upfront": 0,
+        "summary": "Number of high frequency activities in a month (100), Number of low frequency activities in a month (100), Number of inactive pipelines per month (1)"
+      },
+      {
+        "code": "awsIoTDeviceManagement",
+        "template": "IotDeviceManagementSimple",
+        "region": "us-east-2",
+        "monthly": 1.28,
+        "upfront": 0,
+        "summary": "Number of Fleet Index updates (1000), Number of devices (100), Average size of each index update (1 KB), Number of Fleet Index queries (1000), Number of remote actions (10), Number of secure tunnels created (1), Number of Things registered (100), Number of Commands Executed (100)"
+      },
+      {
+        "code": "amazonFraudDetector",
+        "template": "Frauddetector",
+        "region": "us-east-2",
+        "monthly": 40.39,
+        "upfront": 0,
+        "summary": "Event data processed and stored (100 GB), Number of model versions (1), Training time per model version in hours (1), Number of active model versions (0), Number of monthly predictions with Online Fraud Insights (OFI) model type (1000), Number of monthly predictions with Transaction Fraud Insights (TFI) model type (0), Number of monthly predictions with rules only (no ML model) (0)"
+      },
+      {
+        "code": "awsIoTAnalytics",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 23.64,
+        "upfront": 0,
+        "summary": "Number of IoT devices (monthly) (100), Data generation by each device (100 KB), Number of data pipelines (monthly) (1), Data queried per month (100 GB), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)"
+      },
+      {
+        "code": "amazonPinpoint",
+        "template": "pinpoint",
+        "region": "us-east-2",
+        "monthly": 1.7,
+        "upfront": 0,
+        "summary": "Number of in-app message requests (1000 per day)"
+      },
+      {
+        "code": "awsIoTDeviceDefender",
+        "template": "deviceDefenderTemplate",
+        "region": "us-east-2",
+        "monthly": 2.3,
+        "upfront": 0,
+        "summary": "Number of devices (100), Number of devices (Rules) (100), Number of metrics (Rules) (10), Disconnect Duration (Not Included), Number of devices (ML) (0), Number of metrics (ML) (0)"
+      },
+      {
+        "code": "amazonHealthImaging",
+        "template": "amazonMedicalImaging",
+        "region": "us-east-1",
+        "monthly": 6.1,
+        "upfront": 0,
+        "summary": "Storage per Month (100 GB per month), Percentage of Storage in Frequent Access Tier (0.05), Percentage of Storage in Archive Instant Access Tier (0.95), Average Study Size (200 MB), Number of Series per Study (2), Number of SOP Instances per Series (150)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonLookoutForEquipment",
+        "monthly": 185.78,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIoTThingsGraph",
+        "monthly": 0.93,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsWickr",
+        "monthly": 500,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsDataPipeline",
+        "monthly": 161,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIoTDeviceManagement",
+        "monthly": 1.28,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonFraudDetector",
+        "monthly": 40.39,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIoTAnalytics",
+        "monthly": 23.64,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonPinpoint",
+        "monthly": 1.7,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "awsIoTDeviceDefender",
+        "monthly": 2.3,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonHealthImaging",
+        "monthly": 6.1,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 923.12,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=af45ea0784edffe3a88b037f522d95c5d07bd547",
+    "title": "axi-e2e prep D 02 low-component services that need a region or a table",
+    "monthly": "923.12 USD",
+    "upfront": "0.00 USD",
+    "annual": "11,077.44 USD",
+    "monthlyValue": 923.12,
+    "upfrontValue": 0,
+    "annualValue": 11077.44,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "af45ea0784edffe3a88b037f522d95c5d07bd547",
+    "services": [
+      {
+        "name": "Amazon Lookout for Equipment",
+        "upfront": "0.00 USD",
+        "monthly": "185.78 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of assets (1), Number of data ingestion per month per asset (1), Average amount of data to be ingested per month per asset (2 GB), Average number of training hours per month per asset (Typical is 8-16 hours) (12), Do you have inference? (Yes)",
+        "status": null
+      },
+      {
+        "name": "AWS IoT Things Graph",
+        "upfront": "0.00 USD",
+        "monthly": "0.93 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of flows (5), Number of executions per flow (10 per day), Number of steps executed per flow (5), Average number of locations (2), Average number of deployments per location (1 per day)",
+        "status": null
+      },
+      {
+        "name": "AWS Wickr",
+        "upfront": "0.00 USD",
+        "monthly": "500.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of standard users (100), Add on Guest Users? (Yes), Number of guest users (10)",
+        "status": null
+      },
+      {
+        "name": "AWS Data Pipeline",
+        "upfront": "0.00 USD",
+        "monthly": "161.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of high frequency activities in a month (100), Number of low frequency activities in a month (100), Number of inactive pipelines per month (1)",
+        "status": null
+      },
+      {
+        "name": "AWS IoT Device Management",
+        "upfront": "0.00 USD",
+        "monthly": "1.28 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Fleet Index updates (1000), Number of devices (100), Average size of each index update (1 KB), Number of Fleet Index queries (1000), Number of remote actions (10), Number of secure tunnels created (1), Number of Things registered (100), Number of Commands Executed (100)",
+        "status": null
+      },
+      {
+        "name": "Amazon Fraud Detector",
+        "upfront": "0.00 USD",
+        "monthly": "40.39 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Event data processed and stored (100 GB), Number of model versions (1), Training time per model version in hours (1), Number of active model versions (0), Number of monthly predictions with Online Fraud Insights (OFI) model type (1000), Number of monthly predictions with Transaction Fraud Insights (TFI) model type (0), Number of monthly predictions with rules only (no ML model) (0)",
+        "status": null
+      },
+      {
+        "name": "AWS IoT Analytics",
+        "upfront": "0.00 USD",
+        "monthly": "23.64 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of IoT devices (monthly) (100), Data generation by each device (100 KB), Number of data pipelines (monthly) (1), Data queried per month (100 GB), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)",
+        "status": null
+      },
+      {
+        "name": "Amazon Pinpoint",
+        "upfront": "0.00 USD",
+        "monthly": "1.70 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of in-app message requests (1000 per day)",
+        "status": null
+      },
+      {
+        "name": "AWS IoT Device Defender",
+        "upfront": "0.00 USD",
+        "monthly": "2.30 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of devices (100), Number of devices (Rules) (100), Number of metrics (Rules) (10), Disconnect Duration (Not Included), Number of devices (ML) (0), Number of metrics (ML) (0)",
+        "status": null
+      },
+      {
+        "name": "AWS HealthImaging",
+        "upfront": "0.00 USD",
+        "monthly": "6.10 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Storage per Month (100 GB per month), Percentage of Storage in Frequent Access Tier (0.05), Percentage of Storage in Archive Instant Access Tier (0.95), Average Study Size (200 MB), Number of Series per Study (2), Number of SOP Instances per Series (150)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T08:47:40.021Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=af45ea0784edffe3a88b037f522d95c5d07bd547",
+    "savedKey": "af45ea0784edffe3a88b037f522d95c5d07bd547",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=af45ea0784edffe3a88b037f522d95c5d07bd547",
+      "title": "axi-e2e prep D 02 low-component services that need a region or a table",
+      "monthly": "900.11 USD",
+      "upfront": "0.00 USD",
+      "annual": "10,801.32 USD",
+      "monthlyValue": 900.11,
+      "upfrontValue": 0,
+      "annualValue": 10801.32,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "stateTotalMonthly": 923.12,
+      "loadedEstimateId": "af45ea0784edffe3a88b037f522d95c5d07bd547",
+      "services": [
+        {
+          "name": "Amazon Lookout for Equipment",
+          "upfront": "0.00 USD",
+          "monthly": "185.78 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of assets (1), Number of data ingestion per month per asset (1), Average amount of data to be ingested per month per asset (2 GB), Average number of training hours per month per asset (Typical is 8-16 hours) (12), Do you have inference? (Yes)",
+          "status": "-"
+        },
+        {
+          "name": "AWS IoT Things Graph",
+          "upfront": "0.00 USD",
+          "monthly": "0.93 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of flows (5), Number of executions per flow (10 per day), Number of steps executed per flow (5), Average number of locations (2), Average number of deployments per location (1 per day)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Wickr",
+          "upfront": "0.00 USD",
+          "monthly": "500.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of standard users (100), Add on Guest Users? (Yes), Number of guest users (10)",
+          "status": "-"
+        },
+        {
+          "name": "AWS Data Pipeline",
+          "upfront": "0.00 USD",
+          "monthly": "161.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of high frequency activities in a month (100), Number of low frequency activities in a month (100), Number of inactive pipelines per month (1)",
+          "status": "-"
+        },
+        {
+          "name": "AWS IoT Device Management",
+          "upfront": "0.00 USD",
+          "monthly": "1.28 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Fleet Index updates (1000), Number of devices (100), Average size of each index update (1 KB), Number of Fleet Index queries (1000), Number of remote actions (10), Number of secure tunnels created (1), Number of Things registered (100), Number of Commands Executed (100)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Fraud Detector",
+          "upfront": "0.00 USD",
+          "monthly": "40.39 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Event data processed and stored (100 GB), Number of model versions (1), Training time per model version in hours (1), Number of monthly predictions with Online Fraud Insights (OFI) model type (1000)",
+          "status": "-"
+        },
+        {
+          "name": "AWS IoT Analytics",
+          "upfront": "0.00 USD",
+          "monthly": "0.63 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of IoT devices (monthly) (100), Data generation by each device (100 undefined), Number of data pipelines (monthly) (1), Data queried per month (100 undefined), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)",
+          "status": "Cost updated"
+        },
+        {
+          "name": "Amazon Pinpoint",
+          "upfront": "0.00 USD",
+          "monthly": "1.70 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of in-app message requests (1000 per day)",
+          "status": "-"
+        },
+        {
+          "name": "AWS IoT Device Defender",
+          "upfront": "0.00 USD",
+          "monthly": "2.30 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of devices (100), Number of devices (Rules) (100), Number of metrics (Rules) (10), Disconnect Duration (Not Included)",
+          "status": "-"
+        },
+        {
+          "name": "AWS HealthImaging",
+          "upfront": "0.00 USD",
+          "monthly": "6.10 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Storage per Month (100 GB per month), Percentage of Storage in Frequent Access Tier (0.05), Percentage of Storage in Archive Instant Access Tier (0.95), Average Study Size (200 MB), Number of Series per Study (2), Number of SOP Instances per Series (150)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T08:47:42.388Z"
+    },
+    "mismatches": [
+      {
+        "field": "monthly",
+        "expected": "923.12",
+        "actual": "900.11"
+      },
+      {
+        "field": "annual",
+        "expected": "11077.44",
+        "actual": "10801.32"
+      },
+      {
+        "field": "service:AWS IoT Analytics:monthly",
+        "expected": "23.64",
+        "actual": "0.63"
+      }
+    ],
+    "verdict": "fail",
+    "banner": {
+      "bannerMonthly": 900.11,
+      "serviceRowsMonthly": 900.11,
+      "stateTotalMonthly": 923.12,
+      "bannerMatchesServiceRows": true
+    }
+  },
+  "expectation": {
+    "title": "axi-e2e prep D 02 low-component services that need a region or a table",
+    "monthly": 923.12,
+    "upfront": 0,
+    "annual": 11077.44,
+    "services": [
+      {
+        "name": "Amazon Lookout for Equipment",
+        "monthly": 185.78,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of assets (1), Number of data ingestion per month per asset (1), Average amount of data to be ingested per month per asset (2 GB), Average number of training hours per month per asset (Typical is 8-16 hours) (12), Do you have inference? (Yes)"
+      },
+      {
+        "name": "AWS IoT Things Graph",
+        "monthly": 0.93,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of flows (5), Number of executions per flow (10 per day), Number of steps executed per flow (5), Average number of locations (2), Average number of deployments per location (1 per day)"
+      },
+      {
+        "name": "AWS Wickr",
+        "monthly": 500,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of standard users (100), Add on Guest Users? (Yes), Number of guest users (10)"
+      },
+      {
+        "name": "AWS Data Pipeline",
+        "monthly": 161,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of high frequency activities in a month (100), Number of low frequency activities in a month (100), Number of inactive pipelines per month (1)"
+      },
+      {
+        "name": "AWS IoT Device Management",
+        "monthly": 1.28,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Fleet Index updates (1000), Number of devices (100), Average size of each index update (1 KB), Number of Fleet Index queries (1000), Number of remote actions (10), Number of secure tunnels created (1), Number of Things registered (100), Number of Commands Executed (100)"
+      },
+      {
+        "name": "Amazon Fraud Detector",
+        "monthly": 40.39,
+        "region": "US East (Ohio)",
+        "configSummary": "Event data processed and stored (100 GB), Number of model versions (1), Training time per model version in hours (1), Number of active model versions (0), Number of monthly predictions with Online Fraud Insights (OFI) model type (1000), Number of monthly predictions with Transaction Fraud Insights (TFI) model type (0), Number of monthly predictions with rules only (no ML model) (0)"
+      },
+      {
+        "name": "AWS IoT Analytics",
+        "monthly": 23.64,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of IoT devices (monthly) (100), Data generation by each device (100 KB), Number of data pipelines (monthly) (1), Data queried per month (100 GB), Number of queries (monthly) (100), Data scanned per query (1 GB), Analytics Compute Unit (ACU) type (ACU-1)"
+      },
+      {
+        "name": "Amazon Pinpoint",
+        "monthly": 1.7,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of in-app message requests (1000 per day)"
+      },
+      {
+        "name": "AWS IoT Device Defender",
+        "monthly": 2.3,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of devices (100), Number of devices (Rules) (100), Number of metrics (Rules) (10), Disconnect Duration (Not Included), Number of devices (ML) (0), Number of metrics (ML) (0)"
+      },
+      {
+        "name": "AWS HealthImaging",
+        "monthly": 6.1,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Storage per Month (100 GB per month), Percentage of Storage in Frequent Access Tier (0.05), Percentage of Storage in Archive Instant Access Tier (0.95), Average Study Size (200 MB), Number of Series per Study (2), Number of SOP Instances per Series (150)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "fail",
+  "verdictReason": "oracle: monthly, annual, service:AWS IoT Analytics:monthly"
+}

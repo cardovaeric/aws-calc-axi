@@ -1618,6 +1618,69 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "second half of the split; with part 1 the parent 575.56 is whole, and both halves render and editor-recompute with zero mismatches",
   },
+  {
+    id: "prep-d-01-use2-use1",
+    service:
+      "amazonElasticContainerRegistry + awsWebApplicationFirewall + awsFaultINjectorSimulator + awsCodeArtifact + amazonCodeGuru + awsConfig + awsKeyManagementService + amazonQBusiness + awsAuditManager + awsCloudMap",
+    template: "template_0, awsWaf, CodeArtifact, awsConfig, kms, template, template_auditmanager",
+    region: "us-east-2 (amazonQBusiness in us-east-1)",
+    fixture: "prep D 01: the ten plainest single-input P2 services, one nonzero configuration each, 574.50 monthly",
+    specPath: "examples/prep-d-01.yaml",
+    receiptPath: "receipts/prep-d-01.json",
+    expectedMonthlyCents: 57450,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice D bundle 01: single-card services whose whole surface is one or two inputs. Q Business has no us-east-2 meter, so that row is us-east-1; the fixture sets it and the render agrees",
+  },
+  {
+    id: "prep-d-03-use2-use1",
+    service:
+      "amazonElasticTranscoder + awsCertificateManager + amazonKinesisDataAnalytics + awsDeepRacer + amazonMacie + amazonSageMakerGroundTruth + amazonInspector + awsEntityResolution + amazonHealthlake + awsElementalMediaPackage",
+    template:
+      "amazonElasticTranscoder, certificateManager, template, template_0, template0, sagemakerGT, Inspectorv2, matchingWorkflows, healthlake, mediaPackage",
+    region: "us-east-2 (amazonElasticTranscoder and awsDeepRacer in us-east-1)",
+    fixture: "prep D 03: ten mid-size flat forms, one nonzero configuration each, 5,610.69 monthly",
+    specPath: "examples/prep-d-03.yaml",
+    receiptPath: "receipts/prep-d-03.json",
+    expectedMonthlyCents: 561069,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice D bundle 03: flat single-card forms with ten or more inputs. Elastic Transcoder and DeepRacer have no us-east-2 meter, so those rows are us-east-1 and the fixture sets it",
+  },
+  {
+    id: "prep-d-04-use2",
+    service:
+      "awsFinSpace + awsFargate + amazonApiGateway + amazonManagedWorkflowsForApacheAirflow + amazonKendra + amazonMQ + awsAppRunner + aWSStorageGateway + amazonPersonalize + amazonFSx",
+    template:
+      "FinSpace, template, mwaa, amazonKendra, singleInstanceBroker, AppRunner, fileGateway, template_0, singleAZDeployment",
+    region: "us-east-2",
+    fixture: "prep D 04: ten multi-card forms, one nonzero configuration each, 4,504.24 monthly",
+    specPath: "examples/prep-d-04.yaml",
+    receiptPath: "receipts/prep-d-04.json",
+    expectedMonthlyCents: 450424,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice D bundle 04: services whose form spans several cards. Personalize keeps its one live-matching absent-meter zero in an us-east-2 row (uniform fallback, substituted:N on that row); every other row is nonzero",
+  },
+  {
+    id: "prep-d-05-use2-use1",
+    service:
+      "awsCloudTrail + awsLakeFormation + amazonManagedServiceForPrometheus + amazonKinesisFirehose + amazonGuardDuty + migrationHubRefactorSpaces + amazonKinesisVideoStreams + amazonBraket + aWSDataTransfer",
+    template:
+      "template, prometheusSimple, KinesisDataFirehose, template_0, migrationhub, kinesisVideoStreams, amazonBraket, awsDatatransfer",
+    region: "us-east-2 (amazonBraket in us-west-2)",
+    fixture: "prep D 05: the heaviest forms plus the data transfer table, nine rows, 2,545.67 monthly",
+    specPath: "examples/prep-d-05.yaml",
+    receiptPath: "receipts/prep-d-05.json",
+    expectedMonthlyCents: 254567,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "slice D bundle 05: the two heaviest forms (Braket, Prometheus) and the data transfer table; Braket has no us-east-2 meter, so that row is us-west-2 and the fixture sets it",
+  },
 ];
 
 /**

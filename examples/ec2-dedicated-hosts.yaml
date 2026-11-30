@@ -1,0 +1,50 @@
+name: axi-e2e EC2 dedicated hosts (ec2Enhancement, tenancy=host)
+currency: USD
+locale: en_US
+services:
+  # The Bulk import EC2 Dedicated Hosts template live writes: tenancy=host, two
+  # c5 hosts, On-Demand at the form's default 100% utilization, 2,924 GB gp3
+  # with 5,000 provisioned IOPS and 125 MB/s. Live saves 5,402.20 monthly /
+  # 0.00 upfront for this row (receipts/probes/w46-amazon-ec2-dedicated-hosts-live-writes.json),
+  # and the live editor recomputes the same figure for this spec.
+  - code: ec2Enhancement
+    region: us-east-2
+    template: template
+    set:
+      tenancy: host
+      instanceType: c5
+      workload:
+        value:
+          workloadType: consistent
+          data: "2"
+      pricingStrategy:
+        value:
+          selectedOption: on-demand
+          term: "1 year"
+      storageTypeDH: Storage General Purpose gp3 GB Mo
+      gp3IopsDH: 5000
+      gp3ThroughputDH:
+        value: 125
+        unit: mbps
+      storageAmountDH:
+        value: 2924
+        unit: gb|NA
+  # The same surface with a reservation: one a1 host, Standard Reserved 3yr
+  # Partial Upfront. dedicatedhost-calc serves 0.09/hour and a 2,359 upfront
+  # record, so the row is 65.70 monthly / 2,359.00 upfront.
+  - code: ec2Enhancement
+    region: us-east-2
+    template: template
+    set:
+      tenancy: host
+      instanceType: a1
+      workload:
+        value:
+          workloadType: consistent
+          data: "1"
+      pricingStrategy:
+        value:
+          selectedOption: standard
+          term: 3 Year
+          upfrontPayment: Partial
+          model: standard

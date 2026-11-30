@@ -659,6 +659,35 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "proves the fourth served WorkSpaces child so the parent rollup is whole; Pools has no us-east-2 price map, so that row uses us-east-1",
   },
+  {
+    id: "w13-medialive-addons-anywhere-use2",
+    service: "mediaLiveAudioAddOns + mediaLiveAnywhereChannel",
+    template: "emlAddOnFunctions + medialiveanywhere",
+    region: "us-east-2",
+    fixture:
+      "Advanced Audio add-on, 1 channel x 730 On Demand hours (219.00); MediaLive Anywhere, 2 channels x 730 hours at Up to AVC-SD (97.53)",
+    specPath: "examples/w13-medialive-addons-and-anywhere.yaml",
+    receiptPath: "receipts/w13-medialive-addons-anywhere.json",
+    expectedMonthlyCents: 31653,
+    path: "native",
+    oracle: "probe",
+    notes:
+      "proves the two awsElementalMediaLive children the w11-medialive-output receipt does not cover, so all four served children hold a receipt; each child's own figure is on its native row",
+  },
+  {
+    id: "w13-mediaconvert-output2-use2",
+    service: "outputConfiguration2",
+    template: "elementalMediaConvert_Outputs",
+    region: "us-east-2",
+    fixture: "1,000 minutes per month on the Basic tier (30.00)",
+    specPath: "examples/w13-mediaconvert-output2.yaml",
+    receiptPath: "receipts/w13-mediaconvert-output2.json",
+    expectedMonthlyCents: 3000,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "proves the second elementalMediaConvert child; the Basic tier export needs its own usage input, without it both hidden usage rows stay empty and the row prices 0.00",
+  },
 ];
 
 /**

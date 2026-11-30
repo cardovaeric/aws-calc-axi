@@ -1,0 +1,25 @@
+# The two MediaLive children the w11-medialive-output receipt does not cover:
+# the Advanced Audio add-on and the MediaLive Anywhere channel. Both are
+# declared children of the awsElementalMediaLive selector and both are served
+# by the live calculator. The add-on row needs one channel and 730 On Demand
+# hours; the Anywhere row needs two channels at 730 hours at its default
+# Up to AVC-SD channel type.
+name: axi-e2e W13 MediaLive add-ons and Anywhere channel
+currency: USD
+locale: en_US
+services:
+  - code: mediaLiveAudioAddOns
+    region: us-east-2
+    set:
+      emlAddOn1_numberOfChannels: 1
+      columnFormIPM:
+        Pipeline: Standard
+        Output: Advanced Audio
+        Reserve Type: On Demand
+  - code: mediaLiveAnywhereChannel
+    region: us-east-2
+    set:
+      numberOfChannels_1:
+        value: 2
+        unit: perHour
+      emlAnywhereChannelActiveHours_1: 730

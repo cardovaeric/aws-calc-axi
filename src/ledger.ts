@@ -966,6 +966,20 @@ export const LEDGER: LedgerEntry[] = [
     notes:
       "AI21, Mistral, and Cohere price in us-east-1 only, so those rows carry that region while Writer prices in us-east-2; fixture is examples/prep-c-14-bedrock-providers.yaml",
   },
+  {
+    id: "publish2-prep-c-20-bedrock-openai-use2",
+    service: "openAi",
+    template: "OpenAI",
+    region: "us-east-2",
+    fixture: "10 requests per minute at 1,000 input and 500 output tokens on the one OpenAI model card",
+    specPath: "examples/prep-c-20-bedrock-openai.yaml",
+    receiptPath: "receipts/prep-c-20-bedrock-openai.json",
+    expectedMonthlyCents: 100800,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "one estimate for the 339-component OpenAI model page, split off so a single mismatch cannot hide inside a bundle; fixture is examples/prep-c-20-bedrock-openai.yaml",
+  },
 ];
 
 /**

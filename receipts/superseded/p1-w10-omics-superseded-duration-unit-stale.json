@@ -1,0 +1,228 @@
+{
+  "estimate": "axi-e2e W10 Omics children",
+  "specHash": "645fc5fc3a0f4dbc",
+  "payloadHash": "62ecb3debd698f69",
+  "url": "https://calculator.aws/#/estimate?id=004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
+  "savedKey": "004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
+  "publishedAt": "2026-11-30T04:03:17.009Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 15.76,
+    "upfront": 0,
+    "total12m": 189.12,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "omicsWorkflows",
+        "template": "template_omics_analytics",
+        "region": "us-east-2",
+        "monthly": 1.38,
+        "upfront": 0,
+        "summary": "Omics instance type (omics.c.large), Total tasks using the selected instance (10), Estimated run time per task (1 hours), Run storage per run (1200 GB), Total runs per month (1)"
+      },
+      {
+        "code": "omicsReady2RunWorkflows",
+        "template": "template_0",
+        "region": "us-east-1",
+        "monthly": 6,
+        "upfront": 0,
+        "summary": "Ready2Run workflow (AlphaFold for up to 600 residues), Total runs per month (1)"
+      },
+      {
+        "code": "omicsStorage",
+        "template": "template_omics_storage",
+        "region": "us-east-1",
+        "monthly": 1.38,
+        "upfront": 0,
+        "summary": "How many gigabases per sample? (30), How many existing samples? (10), How many existing samples are accessed every month? (5), How many new samples every month? (2)"
+      },
+      {
+        "code": "omicsAnalytics",
+        "template": "template_omics_analytics",
+        "region": "us-east-1",
+        "monthly": 7,
+        "upfront": 0,
+        "summary": "Data for variant store (100 GB per month), Data for annotation store (100 GB per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "omicsWorkflows",
+        "monthly": 1.38,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "omicsReady2RunWorkflows",
+        "monthly": 6,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "omicsStorage",
+        "monthly": 1.38,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "omicsAnalytics",
+        "monthly": 7,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 15.76,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
+    "title": "axi-e2e W10 Omics children",
+    "monthly": "15.76 USD",
+    "upfront": "0.00 USD",
+    "annual": "189.12 USD",
+    "monthlyValue": 15.76,
+    "upfrontValue": 0,
+    "annualValue": 189.12,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "HealthOmics Private Workflows",
+        "upfront": "0.00 USD",
+        "monthly": "1.38 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Omics instance type (omics.c.large), Total tasks using the selected instance (10), Estimated run time per task (1 hours), Run storage per run (1200 GB), Total runs per month (1)",
+        "status": null
+      },
+      {
+        "name": "HealthOmics Ready2Run Workflows",
+        "upfront": "0.00 USD",
+        "monthly": "6.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Ready2Run workflow (AlphaFold for up to 600 residues), Total runs per month (1)",
+        "status": null
+      },
+      {
+        "name": "HealthOmics Storage",
+        "upfront": "0.00 USD",
+        "monthly": "1.38 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "How many gigabases per sample? (30), How many existing samples? (10), How many existing samples are accessed every month? (5), How many new samples every month? (2)",
+        "status": null
+      },
+      {
+        "name": "HealthOmics Analytics",
+        "upfront": "0.00 USD",
+        "monthly": "7.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Data for variant store (100 GB per month), Data for annotation store (100 GB per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:03:23.818Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
+    "savedKey": "004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
+      "title": "axi-e2e W10 Omics children",
+      "monthly": "15.76 USD",
+      "upfront": "0.00 USD",
+      "annual": "189.12 USD",
+      "monthlyValue": 15.76,
+      "upfrontValue": 0,
+      "annualValue": 189.12,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "HealthOmics Private Workflows",
+          "upfront": "0.00 USD",
+          "monthly": "1.38 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Omics instance type (omics.c.large), Total tasks using the selected instance (10), Estimated run time per task (1 undefined), Run storage per run (1200 GB), Total runs per month (1)",
+          "status": "-"
+        },
+        {
+          "name": "HealthOmics Ready2Run Workflows",
+          "upfront": "0.00 USD",
+          "monthly": "6.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Ready2Run workflow (AlphaFold for up to 600 residues), Total runs per month (1)",
+          "status": "-"
+        },
+        {
+          "name": "HealthOmics Storage",
+          "upfront": "0.00 USD",
+          "monthly": "1.38 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "How many gigabases per sample? (30), How many existing samples? (10), How many existing samples are accessed every month? (5), How many new samples every month? (2)",
+          "status": "-"
+        },
+        {
+          "name": "HealthOmics Analytics",
+          "upfront": "0.00 USD",
+          "monthly": "7.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Data for variant store (100 GB per month), Data for annotation store (100 GB per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:03:50.853Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W10 Omics children",
+    "monthly": 15.76,
+    "upfront": 0,
+    "annual": 189.12,
+    "services": [
+      {
+        "name": "HealthOmics Private Workflows",
+        "monthly": 1.38,
+        "region": "US East (Ohio)",
+        "configSummary": "Omics instance type (omics.c.large), Total tasks using the selected instance (10), Estimated run time per task (1 hours), Run storage per run (1200 GB), Total runs per month (1)"
+      },
+      {
+        "name": "HealthOmics Ready2Run Workflows",
+        "monthly": 6,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Ready2Run workflow (AlphaFold for up to 600 residues), Total runs per month (1)"
+      },
+      {
+        "name": "HealthOmics Storage",
+        "monthly": 1.38,
+        "region": "US East (N. Virginia)",
+        "configSummary": "How many gigabases per sample? (30), How many existing samples? (10), How many existing samples are accessed every month? (5), How many new samples every month? (2)"
+      },
+      {
+        "name": "HealthOmics Analytics",
+        "monthly": 7,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Data for variant store (100 GB per month), Data for annotation store (100 GB per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

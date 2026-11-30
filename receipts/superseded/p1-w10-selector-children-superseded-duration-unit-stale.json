@@ -1,0 +1,376 @@
+{
+  "estimate": "axi-e2e W10 step1 selector children",
+  "specHash": "d1e1f89aee2e2e4f",
+  "payloadHash": "ed634d57e44ed321",
+  "url": "https://calculator.aws/#/estimate?id=4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
+  "savedKey": "4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
+  "publishedAt": "2026-11-30T03:58:03.752Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 217.3,
+    "upfront": 0,
+    "total12m": 2607.6,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonEmrOnEks",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 0.08,
+        "upfront": 0,
+        "summary": "Number of vCPU per hour (4), Amount of memory per hour (GB) (16), Job runtime (2 hours)"
+      },
+      {
+        "code": "amazonEmrServerless",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 1.53,
+        "upfront": 0,
+        "summary": "Number of vCPUs per job run (10), Amount of memory per job run (GB) (40), Total ephemeral storage per job run (GB) (100), Job runtime (2 hours)"
+      },
+      {
+        "code": "webRtcMedia",
+        "template": "template_webRTCmedia",
+        "region": "us-east-1",
+        "monthly": 102,
+        "upfront": 0,
+        "summary": "Number of attendees (10), Number of sessions per month (100)"
+      },
+      {
+        "code": "chimeSdkMessaging",
+        "template": "Template_Messaging",
+        "region": "us-east-1",
+        "monthly": 7.19,
+        "upfront": 0,
+        "summary": "Number of persisted standard messages sent per month (10000)"
+      },
+      {
+        "code": "chimeSdkCallAnalyticsAndRecording",
+        "template": "template_callAnalyticsRecording_chimesdk",
+        "region": "us-east-1",
+        "monthly": 16.5,
+        "upfront": 0,
+        "summary": "Total number of calls per month (100), Average duration of each call (5 minutes), Total number of calls per month (100), Average duration of each call (5 minutes)"
+      },
+      {
+        "code": "standardRealTimeTranslation",
+        "template": "amazonTrans_t",
+        "region": "us-east-2",
+        "monthly": 15,
+        "upfront": 0,
+        "summary": "Number of characters including white spaces and punctuations (Standard Real-Time Translation) (1000000)"
+      },
+      {
+        "code": "standardBatchTranslation",
+        "template": "amazonTranslate_batch",
+        "region": "us-east-2",
+        "monthly": 15,
+        "upfront": 0,
+        "summary": "Number of characters including white spaces and punctuations (Standard Batch Translation) (1000000)"
+      },
+      {
+        "code": "activeCustomBatchTranslation",
+        "template": "amazonTranslate_Activebatch",
+        "region": "us-east-1",
+        "monthly": 60,
+        "upfront": 0,
+        "summary": "Number of characters including white spaces and punctuations (Active Custom Batch Translation) (1000000)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonEmrOnEks",
+        "monthly": 0.08,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonEmrServerless",
+        "monthly": 1.53,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "webRtcMedia",
+        "monthly": 102,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "chimeSdkMessaging",
+        "monthly": 7.19,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "chimeSdkCallAnalyticsAndRecording",
+        "monthly": 16.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "standardRealTimeTranslation",
+        "monthly": 15,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "standardBatchTranslation",
+        "monthly": 15,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "activeCustomBatchTranslation",
+        "monthly": 60,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 217.3,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
+    "title": "axi-e2e W10 step1 selector children",
+    "monthly": "217.30 USD",
+    "upfront": "0.00 USD",
+    "annual": "2,607.60 USD",
+    "monthlyValue": 217.3,
+    "upfrontValue": 0,
+    "annualValue": 2607.6,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "Amazon EMR on EKS",
+        "upfront": "0.00 USD",
+        "monthly": "0.08 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of vCPU per hour (4), Amount of memory per hour (GB) (16), Job runtime (2 hours)",
+        "status": null
+      },
+      {
+        "name": "Amazon EMR Serverless",
+        "upfront": "0.00 USD",
+        "monthly": "1.53 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of vCPUs per job run (10), Amount of memory per job run (GB) (40), Total ephemeral storage per job run (GB) (100), Job runtime (2 hours)",
+        "status": null
+      },
+      {
+        "name": "WebRTC Media",
+        "upfront": "0.00 USD",
+        "monthly": "102.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of attendees (10), Number of sessions per month (100)",
+        "status": null
+      },
+      {
+        "name": "Messaging",
+        "upfront": "0.00 USD",
+        "monthly": "7.19 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of persisted standard messages sent per month (10000)",
+        "status": null
+      },
+      {
+        "name": "Call Analytics and Recording",
+        "upfront": "0.00 USD",
+        "monthly": "16.50 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Total number of calls per month (100), Average duration of each call (5 minutes), Total number of calls per month (100), Average duration of each call (5 minutes)",
+        "status": null
+      },
+      {
+        "name": "Standard Real-Time Translation",
+        "upfront": "0.00 USD",
+        "monthly": "15.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of characters including white spaces and punctuations (Standard Real-Time Translation) (1000000)",
+        "status": null
+      },
+      {
+        "name": "Standard Batch Translation",
+        "upfront": "0.00 USD",
+        "monthly": "15.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of characters including white spaces and punctuations (Standard Batch Translation) (1000000)",
+        "status": null
+      },
+      {
+        "name": "Active Custom Batch Translation",
+        "upfront": "0.00 USD",
+        "monthly": "60.00 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of characters including white spaces and punctuations (Active Custom Batch Translation) (1000000)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T03:58:06.193Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
+    "savedKey": "4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=4289af7116f32f94bdb8f7f94a4e6629784bb5bb",
+      "title": "axi-e2e W10 step1 selector children",
+      "monthly": "217.30 USD",
+      "upfront": "0.00 USD",
+      "annual": "2,607.60 USD",
+      "monthlyValue": 217.3,
+      "upfrontValue": 0,
+      "annualValue": 2607.6,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "Amazon EMR on EKS",
+          "upfront": "0.00 USD",
+          "monthly": "0.08 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of vCPU per hour (4), Amount of memory per hour (GB) (16), Job runtime (2 undefined)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon EMR Serverless",
+          "upfront": "0.00 USD",
+          "monthly": "1.53 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of vCPUs per job run (10), Amount of memory per job run (GB) (40), Total ephemeral storage per job run (GB) (100), Job runtime (2 undefined)",
+          "status": "-"
+        },
+        {
+          "name": "WebRTC Media",
+          "upfront": "0.00 USD",
+          "monthly": "102.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of attendees (10), Number of sessions per month (100)",
+          "status": "-"
+        },
+        {
+          "name": "Messaging",
+          "upfront": "0.00 USD",
+          "monthly": "7.19 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of persisted standard messages sent per month (10000)",
+          "status": "-"
+        },
+        {
+          "name": "Call Analytics and Recording",
+          "upfront": "0.00 USD",
+          "monthly": "16.50 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Total number of calls per month (100), Average duration of each call (5 minutes), Total number of calls per month (100), Average duration of each call (5 minutes)",
+          "status": "-"
+        },
+        {
+          "name": "Standard Real-Time Translation",
+          "upfront": "0.00 USD",
+          "monthly": "15.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of characters including white spaces and punctuations (Standard Real-Time Translation) (1000000)",
+          "status": "-"
+        },
+        {
+          "name": "Standard Batch Translation",
+          "upfront": "0.00 USD",
+          "monthly": "15.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of characters including white spaces and punctuations (Standard Batch Translation) (1000000)",
+          "status": "-"
+        },
+        {
+          "name": "Active Custom Batch Translation",
+          "upfront": "0.00 USD",
+          "monthly": "60.00 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Number of characters including white spaces and punctuations (Active Custom Batch Translation) (1000000)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T03:58:33.283Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W10 step1 selector children",
+    "monthly": 217.3,
+    "upfront": 0,
+    "annual": 2607.6,
+    "services": [
+      {
+        "name": "Amazon EMR on EKS",
+        "monthly": 0.08,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of vCPU per hour (4), Amount of memory per hour (GB) (16), Job runtime (2 hours)"
+      },
+      {
+        "name": "Amazon EMR Serverless",
+        "monthly": 1.53,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of vCPUs per job run (10), Amount of memory per job run (GB) (40), Total ephemeral storage per job run (GB) (100), Job runtime (2 hours)"
+      },
+      {
+        "name": "WebRTC Media",
+        "monthly": 102,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of attendees (10), Number of sessions per month (100)"
+      },
+      {
+        "name": "Messaging",
+        "monthly": 7.19,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of persisted standard messages sent per month (10000)"
+      },
+      {
+        "name": "Call Analytics and Recording",
+        "monthly": 16.5,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Total number of calls per month (100), Average duration of each call (5 minutes), Total number of calls per month (100), Average duration of each call (5 minutes)"
+      },
+      {
+        "name": "Standard Real-Time Translation",
+        "monthly": 15,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of characters including white spaces and punctuations (Standard Real-Time Translation) (1000000)"
+      },
+      {
+        "name": "Standard Batch Translation",
+        "monthly": 15,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of characters including white spaces and punctuations (Standard Batch Translation) (1000000)"
+      },
+      {
+        "name": "Active Custom Batch Translation",
+        "monthly": 60,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Number of characters including white spaces and punctuations (Active Custom Batch Translation) (1000000)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

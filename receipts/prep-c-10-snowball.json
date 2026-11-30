@@ -2,10 +2,10 @@
   "estimate": "axi-e2e prep C snowball",
   "specHash": "a852dca6bcf9422a",
   "payloadHash": "5b9d576e460b6a35",
-  "url": "https://calculator.aws/#/estimate?id=dd4cde5947cb75087c061a9a63a9551458496108",
-  "savedKey": "dd4cde5947cb75087c061a9a63a9551458496108",
+  "url": "https://calculator.aws/#/estimate?id=ba2db882038e734d3373628803a88eaf52e75d6d",
+  "savedKey": "ba2db882038e734d3373628803a88eaf52e75d6d",
   "origin": "published",
-  "publishedAt": "2026-11-30T08:16:25.060Z",
+  "publishedAt": "2026-11-30T08:24:51.206Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 0,
@@ -76,7 +76,7 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=dd4cde5947cb75087c061a9a63a9551458496108",
+    "url": "https://calculator.aws/#/estimate?id=ba2db882038e734d3373628803a88eaf52e75d6d",
     "title": "axi-e2e prep C snowball",
     "monthly": "0.00 USD",
     "upfront": "53,948.00 USD",
@@ -88,7 +88,7 @@
     "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
     "stateTotalMonthly": null,
-    "loadedEstimateId": "dd4cde5947cb75087c061a9a63a9551458496108",
+    "loadedEstimateId": "ba2db882038e734d3373628803a88eaf52e75d6d",
     "services": [
       {
         "name": "Snowball Edge Storage Optimized with EC2 Compute Instances",
@@ -129,14 +129,14 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T08:16:28.951Z"
+    "capturedAt": "2026-11-30T08:24:57.402Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=dd4cde5947cb75087c061a9a63a9551458496108",
-    "savedKey": "dd4cde5947cb75087c061a9a63a9551458496108",
+    "url": "https://calculator.aws/#/estimate?id=ba2db882038e734d3373628803a88eaf52e75d6d",
+    "savedKey": "ba2db882038e734d3373628803a88eaf52e75d6d",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=dd4cde5947cb75087c061a9a63a9551458496108",
+      "url": "https://calculator.aws/#/estimate?id=ba2db882038e734d3373628803a88eaf52e75d6d",
       "title": "axi-e2e prep C snowball",
       "monthly": "0.00 USD",
       "upfront": "53,948.00 USD",
@@ -148,7 +148,7 @@
       "banner": null,
       "readOnlyNotice": false,
       "stateTotalMonthly": 0,
-      "loadedEstimateId": "dd4cde5947cb75087c061a9a63a9551458496108",
+      "loadedEstimateId": "ba2db882038e734d3373628803a88eaf52e75d6d",
       "services": [
         {
           "name": "Snowball Edge Storage Optimized with EC2 Compute Instances",
@@ -189,7 +189,7 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T08:16:30.257Z"
+      "capturedAt": "2026-11-30T08:24:59.063Z"
     },
     "mismatches": [],
     "verdict": "pass",

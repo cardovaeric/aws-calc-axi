@@ -1,10 +1,11 @@
 {
   "estimate": "axi-e2e W10 Omics children",
   "specHash": "645fc5fc3a0f4dbc",
-  "payloadHash": "62ecb3debd698f69",
-  "url": "https://calculator.aws/#/estimate?id=004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
-  "savedKey": "004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
-  "publishedAt": "2026-11-30T04:03:17.009Z",
+  "payloadHash": "8d0d717f52ef4fe5",
+  "url": "https://calculator.aws/#/estimate?id=889ace0f1d42294b170e8ed60dfe78dfafb4a7fe",
+  "savedKey": "889ace0f1d42294b170e8ed60dfe78dfafb4a7fe",
+  "origin": "published",
+  "publishedAt": "2026-11-30T08:26:06.926Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 15.76,
@@ -75,7 +76,7 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
+    "url": "https://calculator.aws/#/estimate?id=889ace0f1d42294b170e8ed60dfe78dfafb4a7fe",
     "title": "axi-e2e W10 Omics children",
     "monthly": "15.76 USD",
     "upfront": "0.00 USD",
@@ -86,6 +87,8 @@
     "estimateDate": "Estimate date: November 30, 2026",
     "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
+    "stateTotalMonthly": null,
+    "loadedEstimateId": "889ace0f1d42294b170e8ed60dfe78dfafb4a7fe",
     "services": [
       {
         "name": "HealthOmics Private Workflows",
@@ -126,14 +129,14 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T04:03:23.818Z"
+    "capturedAt": "2026-11-30T08:26:13.431Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
-    "savedKey": "004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
+    "url": "https://calculator.aws/#/estimate?id=889ace0f1d42294b170e8ed60dfe78dfafb4a7fe",
+    "savedKey": "889ace0f1d42294b170e8ed60dfe78dfafb4a7fe",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=004cc81a3ac9f6729d09860d3d4c68f156f89d1a",
+      "url": "https://calculator.aws/#/estimate?id=889ace0f1d42294b170e8ed60dfe78dfafb4a7fe",
       "title": "axi-e2e W10 Omics children",
       "monthly": "15.76 USD",
       "upfront": "0.00 USD",
@@ -144,6 +147,8 @@
       "estimateDate": "Estimate date: November 30, 2026",
       "banner": null,
       "readOnlyNotice": false,
+      "stateTotalMonthly": 15.76,
+      "loadedEstimateId": "889ace0f1d42294b170e8ed60dfe78dfafb4a7fe",
       "services": [
         {
           "name": "HealthOmics Private Workflows",
@@ -151,7 +156,7 @@
           "monthly": "1.38 USD",
           "description": "-",
           "region": "US East (Ohio)",
-          "configSummary": "Omics instance type (omics.c.large), Total tasks using the selected instance (10), Estimated run time per task (1 undefined), Run storage per run (1200 GB), Total runs per month (1)",
+          "configSummary": "Omics instance type (omics.c.large), Total tasks using the selected instance (10), Estimated run time per task (1 hours), Run storage per run (1200 GB), Total runs per month (1)",
           "status": "-"
         },
         {
@@ -184,10 +189,16 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T04:03:50.853Z"
+      "capturedAt": "2026-11-30T08:26:14.513Z"
     },
     "mismatches": [],
-    "verdict": "pass"
+    "verdict": "pass",
+    "banner": {
+      "bannerMonthly": 15.76,
+      "serviceRowsMonthly": 15.76,
+      "stateTotalMonthly": 15.76,
+      "bannerMatchesServiceRows": true
+    }
   },
   "expectation": {
     "title": "axi-e2e W10 Omics children",

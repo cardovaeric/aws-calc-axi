@@ -1,11 +1,11 @@
 {
   "estimate": "axi-e2e prep C amazon chime selector",
   "specHash": "e58aac89f02308bc",
-  "payloadHash": "b3d9aaf8dffabb17",
-  "url": "https://calculator.aws/#/estimate?id=a8aa8094d1b6057214818cfefa192fab025aeb02",
-  "savedKey": "a8aa8094d1b6057214818cfefa192fab025aeb02",
+  "payloadHash": "587bb194ffcd4514",
+  "url": "https://calculator.aws/#/estimate?id=4c887802634799a753673c93b42846a8eb259d76",
+  "savedKey": "4c887802634799a753673c93b42846a8eb259d76",
   "origin": "published",
-  "publishedAt": "2026-11-30T08:05:32.920Z",
+  "publishedAt": "2026-11-30T08:25:13.367Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 916.15,
@@ -47,7 +47,7 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=a8aa8094d1b6057214818cfefa192fab025aeb02",
+    "url": "https://calculator.aws/#/estimate?id=4c887802634799a753673c93b42846a8eb259d76",
     "title": "axi-e2e prep C amazon chime selector",
     "monthly": "916.15 USD",
     "upfront": "0.00 USD",
@@ -59,7 +59,7 @@
     "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
     "stateTotalMonthly": null,
-    "loadedEstimateId": "a8aa8094d1b6057214818cfefa192fab025aeb02",
+    "loadedEstimateId": "4c887802634799a753673c93b42846a8eb259d76",
     "services": [
       {
         "name": "amazonChimeClassesGroup",
@@ -73,14 +73,14 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T08:05:37.956Z"
+    "capturedAt": "2026-11-30T08:25:16.874Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=a8aa8094d1b6057214818cfefa192fab025aeb02",
-    "savedKey": "a8aa8094d1b6057214818cfefa192fab025aeb02",
+    "url": "https://calculator.aws/#/estimate?id=4c887802634799a753673c93b42846a8eb259d76",
+    "savedKey": "4c887802634799a753673c93b42846a8eb259d76",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=a8aa8094d1b6057214818cfefa192fab025aeb02",
+      "url": "https://calculator.aws/#/estimate?id=4c887802634799a753673c93b42846a8eb259d76",
       "title": "axi-e2e prep C amazon chime selector",
       "monthly": "916.15 USD",
       "upfront": "0.00 USD",
@@ -92,7 +92,7 @@
       "banner": null,
       "readOnlyNotice": false,
       "stateTotalMonthly": 916.15,
-      "loadedEstimateId": "a8aa8094d1b6057214818cfefa192fab025aeb02",
+      "loadedEstimateId": "4c887802634799a753673c93b42846a8eb259d76",
       "services": [
         {
           "name": "amazonChimeClassesGroup",
@@ -106,16 +106,10 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T08:05:38.923Z"
+      "capturedAt": "2026-11-30T08:25:17.879Z"
     },
-    "mismatches": [
-      {
-        "field": "service:Amazon Chime",
-        "expected": "present",
-        "actual": "missing"
-      }
-    ],
-    "verdict": "fail",
+    "mismatches": [],
+    "verdict": "pass",
     "banner": {
       "bannerMonthly": 916.15,
       "serviceRowsMonthly": 916.15,
@@ -130,7 +124,7 @@
     "annual": 10993.8,
     "services": [
       {
-        "name": "Amazon Chime",
+        "name": "amazonChimeClassesGroup",
         "monthly": 916.15,
         "region": "US East (N. Virginia)",
         "configSummary": "Number of users (100), Select country (Toll-free) (United States of America), Number of toll-free audio conferencing minutes per month (1000), Select country (Toll) (United States of America), Number of toll inbound audio conferencing minutes per month (1000) Number of phone numbers required (for Business Calling) (10), Number of inbound audio minutes (for Business Calling) (1000), Select country For outbound Calling (United States of America), Number of outbound audio minutes (for Business Calling) (1000), Select country for sending text (United States of America), Number of US text messages sent (for Business Calling) (1000)"
@@ -139,13 +133,6 @@
     "groups": [],
     "groupRows": []
   },
-  "mismatches": [
-    {
-      "field": "service:Amazon Chime",
-      "expected": "present",
-      "actual": "missing"
-    }
-  ],
-  "verdict": "fail",
-  "verdictReason": "render: service:Amazon Chime; oracle: service:Amazon Chime"
+  "mismatches": [],
+  "verdict": "pass"
 }

@@ -1,0 +1,377 @@
+{
+  "estimate": "axi-e2e W10 step1 simple services",
+  "specHash": "7e054d621df32a28",
+  "payloadHash": "47f07f3c9313d3da",
+  "url": "https://calculator.aws/#/estimate?id=f2b1bded765713e557f563dafb255dbccb4e6f61",
+  "savedKey": "f2b1bded765713e557f563dafb255dbccb4e6f61",
+  "publishedAt": "2026-11-30T04:01:19.007Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 10058.23,
+    "upfront": 0,
+    "total12m": 120698.76,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonAppStream",
+        "template": "appStream2",
+        "region": "us-east-2",
+        "monthly": 41.9,
+        "upfront": 0,
+        "summary": "Instance type (stream.compute.2xlarge), Operating system (Windows), Multi Session Required? (False), License model (Commercial license included), Days in week (0), Peak duration (hours) per day (0), Days in weekend (0), Peak duration (hours) per day  (0)"
+      },
+      {
+        "code": "amazonElasticGraphics",
+        "template": "elasticGraphics",
+        "region": "us-east-2",
+        "monthly": 292,
+        "upfront": 0,
+        "summary": "Number of nodes (1), Instance type (eg1.2xlarge)"
+      },
+      {
+        "code": "amazonElasticVMwareService",
+        "template": "amazonEVS",
+        "region": "us-east-2",
+        "monthly": 2686.4,
+        "upfront": 0,
+        "summary": "Number of Instances (4), Instance Type (i4i.metal), VMware Cloud Foundation (VCF) license options (Bring your own VCF subscription)"
+      },
+      {
+        "code": "amazonGameLift",
+        "template": "gameLiftInstance",
+        "region": "us-east-2",
+        "monthly": 97.11,
+        "upfront": 0,
+        "summary": "Peak concurrent players (peak CCU) (1000), Game sessions per instance (20), Players per game session (8), Instance idle buffer % (0.1), Spot instance % (0.5), Instance type (c6a.large), Operating system (Linux)"
+      },
+      {
+        "code": "amazonGameLiftStreams",
+        "template": "gameLiftstream",
+        "region": "us-east-2",
+        "monthly": 436.32,
+        "upfront": 0,
+        "summary": "Estimated Daily Active Users (10), Stream Class (gen5n_ultra), Estimated stream hours per user (1 hours)"
+      },
+      {
+        "code": "amazonManagedBlockchain",
+        "template": "managedBlockchainHyperledgerFabric",
+        "region": "us-east-1",
+        "monthly": 240.9,
+        "upfront": 0,
+        "summary": "Membership Edition (Starter), Instance type (bc.t3.small), Number of peer node instances (1), Peer node storage (GB-month) (0), Data written (in GB) (0)"
+      },
+      {
+        "code": "amazonMemoryDbForRedis",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 1825.2,
+        "upfront": 0,
+        "summary": "Instance type (db.r6g.large), Number of nodes (2), Instance Family (Memory optimized), Pricing strategy (OnDemand), Nodes (2), Instance type (db.r6gd.xlarge), Pricing strategy (OnDemand), Data Written (100 GB), Snapshot storage (100 GB)"
+      },
+      {
+        "code": "simSpaceWeaver",
+        "template": "template_0",
+        "region": "us-east-2",
+        "monthly": 4438.4,
+        "upfront": 0,
+        "summary": "Number of instances (1), SimSpaceWeaver instance type (sim.c5.24xlarge)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonAppStream",
+        "monthly": 41.9,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonElasticGraphics",
+        "monthly": 292,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonElasticVMwareService",
+        "monthly": 2686.4,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonGameLift",
+        "monthly": 97.11,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonGameLiftStreams",
+        "monthly": 436.32,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonManagedBlockchain",
+        "monthly": 240.9,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonMemoryDbForRedis",
+        "monthly": 1825.2,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "simSpaceWeaver",
+        "monthly": 4438.4,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 10058.23,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=f2b1bded765713e557f563dafb255dbccb4e6f61",
+    "title": "axi-e2e W10 step1 simple services",
+    "monthly": "10,058.23 USD",
+    "upfront": "0.00 USD",
+    "annual": "120,698.76 USD",
+    "monthlyValue": 10058.23,
+    "upfrontValue": 0,
+    "annualValue": 120698.76,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "Amazon WorkSpaces Applications",
+        "upfront": "0.00 USD",
+        "monthly": "41.90 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Instance type (stream.compute.2xlarge), Operating system (Windows), Multi Session Required? (False), License model (Commercial license included), Days in week (0), Peak duration (hours) per day (0), Days in weekend (0), Peak duration (hours) per day  (0)",
+        "status": null
+      },
+      {
+        "name": "Amazon Elastic Graphics",
+        "upfront": "0.00 USD",
+        "monthly": "292.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of nodes (1), Instance type (eg1.2xlarge)",
+        "status": null
+      },
+      {
+        "name": "Amazon Elastic VMware Service",
+        "upfront": "0.00 USD",
+        "monthly": "2,686.40 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Instances (4), Instance Type (i4i.metal), VMware Cloud Foundation (VCF) license options (Bring your own VCF subscription)",
+        "status": null
+      },
+      {
+        "name": "Amazon GameLift Servers",
+        "upfront": "0.00 USD",
+        "monthly": "97.11 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Peak concurrent players (peak CCU) (1000), Game sessions per instance (20), Players per game session (8), Instance idle buffer % (0.1), Spot instance % (0.5), Instance type (c6a.large), Operating system (Linux)",
+        "status": null
+      },
+      {
+        "name": "Amazon GameLift Streams",
+        "upfront": "0.00 USD",
+        "monthly": "436.32 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Estimated Daily Active Users (10), Stream Class (gen5n_ultra), Estimated stream hours per user (1 hours)",
+        "status": null
+      },
+      {
+        "name": "Amazon Managed Blockchain",
+        "upfront": "0.00 USD",
+        "monthly": "240.90 USD",
+        "description": "-",
+        "region": "US East (N. Virginia)",
+        "configSummary": "Membership Edition (Starter), Instance type (bc.t3.small), Number of peer node instances (1), Peer node storage (GB-month) (0), Data written (in GB) (0)",
+        "status": null
+      },
+      {
+        "name": "Amazon MemoryDB",
+        "upfront": "0.00 USD",
+        "monthly": "1,825.20 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Instance type (db.r6g.large), Number of nodes (2), Instance Family (Memory optimized), Pricing strategy (OnDemand), Nodes (2), Instance type (db.r6gd.xlarge), Pricing strategy (OnDemand), Data Written (100 GB), Snapshot storage (100 GB)",
+        "status": null
+      },
+      {
+        "name": "AWS SimSpace Weaver",
+        "upfront": "0.00 USD",
+        "monthly": "4,438.40 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of instances (1), SimSpaceWeaver instance type (sim.c5.24xlarge)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:01:34.368Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=f2b1bded765713e557f563dafb255dbccb4e6f61",
+    "savedKey": "f2b1bded765713e557f563dafb255dbccb4e6f61",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=f2b1bded765713e557f563dafb255dbccb4e6f61",
+      "title": "axi-e2e W10 step1 simple services",
+      "monthly": "10,058.23 USD",
+      "upfront": "0.00 USD",
+      "annual": "120,698.76 USD",
+      "monthlyValue": 10058.23,
+      "upfrontValue": 0,
+      "annualValue": 120698.76,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "Amazon WorkSpaces Applications",
+          "upfront": "0.00 USD",
+          "monthly": "41.90 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Instance type (stream.compute.2xlarge), Operating system (Windows), Multi Session Required? (False), License model (Commercial license included)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Elastic Graphics",
+          "upfront": "0.00 USD",
+          "monthly": "292.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of nodes (1), Instance type (eg1.2xlarge)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Elastic VMware Service",
+          "upfront": "0.00 USD",
+          "monthly": "2,686.40 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Instances (4), Instance Type (i4i.metal), VMware Cloud Foundation (VCF) license options (Bring your own VCF subscription)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon GameLift Servers",
+          "upfront": "0.00 USD",
+          "monthly": "97.11 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Peak concurrent players (peak CCU) (1000), Game sessions per instance (20), Players per game session (8), Instance idle buffer % (0.1), Spot instance % (0.5), Instance type (c6a.large), Operating system (Linux)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon GameLift Streams",
+          "upfront": "0.00 USD",
+          "monthly": "436.32 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Estimated Daily Active Users (10), Stream Class (gen5n_ultra), Estimated stream hours per user (1 undefined)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Managed Blockchain",
+          "upfront": "0.00 USD",
+          "monthly": "240.90 USD",
+          "description": "-",
+          "region": "US East (N. Virginia)",
+          "configSummary": "Membership Edition (Starter), Instance type (bc.t3.small), Number of peer node instances (1)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon MemoryDB",
+          "upfront": "0.00 USD",
+          "monthly": "1,825.20 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Instance type (db.r6g.large), Number of nodes (2), Instance Family (Memory optimized), Pricing strategy (OnDemand), Nodes (2), Instance type (db.r6gd.xlarge), Pricing strategy (OnDemand), Data Written (100 GB), Snapshot storage (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "AWS SimSpace Weaver",
+          "upfront": "0.00 USD",
+          "monthly": "4,438.40 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of instances (1), SimSpaceWeaver instance type (sim.c5.24xlarge)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:02:01.269Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W10 step1 simple services",
+    "monthly": 10058.23,
+    "upfront": 0,
+    "annual": 120698.76,
+    "services": [
+      {
+        "name": "Amazon WorkSpaces Applications",
+        "monthly": 41.9,
+        "region": "US East (Ohio)",
+        "configSummary": "Instance type (stream.compute.2xlarge), Operating system (Windows), Multi Session Required? (False), License model (Commercial license included), Days in week (0), Peak duration (hours) per day (0), Days in weekend (0), Peak duration (hours) per day  (0)"
+      },
+      {
+        "name": "Amazon Elastic Graphics",
+        "monthly": 292,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of nodes (1), Instance type (eg1.2xlarge)"
+      },
+      {
+        "name": "Amazon Elastic VMware Service",
+        "monthly": 2686.4,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Instances (4), Instance Type (i4i.metal), VMware Cloud Foundation (VCF) license options (Bring your own VCF subscription)"
+      },
+      {
+        "name": "Amazon GameLift Servers",
+        "monthly": 97.11,
+        "region": "US East (Ohio)",
+        "configSummary": "Peak concurrent players (peak CCU) (1000), Game sessions per instance (20), Players per game session (8), Instance idle buffer % (0.1), Spot instance % (0.5), Instance type (c6a.large), Operating system (Linux)"
+      },
+      {
+        "name": "Amazon GameLift Streams",
+        "monthly": 436.32,
+        "region": "US East (Ohio)",
+        "configSummary": "Estimated Daily Active Users (10), Stream Class (gen5n_ultra), Estimated stream hours per user (1 hours)"
+      },
+      {
+        "name": "Amazon Managed Blockchain",
+        "monthly": 240.9,
+        "region": "US East (N. Virginia)",
+        "configSummary": "Membership Edition (Starter), Instance type (bc.t3.small), Number of peer node instances (1), Peer node storage (GB-month) (0), Data written (in GB) (0)"
+      },
+      {
+        "name": "Amazon MemoryDB",
+        "monthly": 1825.2,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Instance type (db.r6g.large), Number of nodes (2), Instance Family (Memory optimized), Pricing strategy (OnDemand), Nodes (2), Instance type (db.r6gd.xlarge), Pricing strategy (OnDemand), Data Written (100 GB), Snapshot storage (100 GB)"
+      },
+      {
+        "name": "AWS SimSpace Weaver",
+        "monthly": 4438.4,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of instances (1), SimSpaceWeaver instance type (sim.c5.24xlarge)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

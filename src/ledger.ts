@@ -1550,10 +1550,11 @@ export const LEDGER: LedgerEntry[] = [
     specPath: "examples/prep-c-10-snowball.yaml",
     receiptPath: "receipts/prep-c-10-snowball.json",
     expectedMonthlyCents: 0,
+    expectedUpfrontCents: 5394800,
     path: "native",
     oracle: "editor",
     notes:
-      "re-minted on the column price rule (main e4e620e): the job-fee column used to be read as a price placeholder, so the earlier link cb441a2c rendered 50,749.00 against the editor recompute of 53,948.00; that failing receipt is kept as receipts/prep-c-10-snowball-superseded-oracle-fail.json",
+      "re-minted twice: once on the column price rule (main e4e620e), which took the earlier 50,749.00 to 53,948.00, and again on the saved-duration-unit fix (main 2f0bdbd), which changes the payload but not this figure because all four children keep the on-demand or 1-year commit the fixture selects. The composed 3-year job fee (38,325.00) is proved by tests/column-price.test.ts, not by this fixture. Superseded receipts: receipts/superseded/prep-c-10-snowball-superseded-oracle-fail.json (50,749.00) and ...-superseded-duration-unit-stale.json",
   },
   {
     id: "w23-awsSnowball-children-use1",
@@ -1566,10 +1567,56 @@ export const LEDGER: LedgerEntry[] = [
     specPath: "examples/w23-awsSnowball-children.yaml",
     receiptPath: "receipts/w23-awsSnowball-children.json",
     expectedMonthlyCents: 0,
+    expectedUpfrontCents: 4730400,
     path: "native",
     oracle: "editor",
     notes:
-      "re-minted on the column price rule (main e4e620e): the earlier link 64787243 rendered 44,105.00 against the editor recompute of 47,304.00; that failing receipt is kept as receipts/w23-awsSnowball-children-superseded-oracle-fail.json",
+      "re-minted twice: the column price rule (main e4e620e) took the earlier 44,105.00 to 47,304.00, and the saved-duration-unit fix (main 2f0bdbd) changes the payload without moving this figure, because the compute-optimized child keeps its 1-year commit. Superseded receipts: receipts/superseded/w23-awsSnowball-children-superseded-oracle-fail.json (44,105.00) and ...-superseded-duration-unit-stale.json",
+  },
+  {
+    id: "prep-c-13-amazon-chime-selector-use2",
+    service: "amazonChimeClassesGroup (the amazonChime selector parent)",
+    template: "amazonChimeClassesGroup",
+    region: "us-east-2",
+    fixture: "Prep C 13 solo estimate for the Chime selector parent: one Chime classes group at 916.15 monthly",
+    specPath: "examples/prep-c-13-amazon-chime-selector.yaml",
+    receiptPath: "receipts/prep-c-13-amazon-chime-selector.json",
+    expectedMonthlyCents: 91615,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "proves the row-naming rule (main 2f0bdbd): live labels the row amazonChimeClassesGroup because the catalog entry is inactive and carries no serviceName, and we now post the same. The pre-fix failing receipt is kept at receipts/superseded/prep-c-13-amazon-chime-selector-superseded-row-name-fail.json: 916.15 on both sides, only the label disagreed",
+  },
+  {
+    id: "w23-amazonComprehend-children-part-1-use2",
+    service:
+      "piiDetection + containsPii + entityRecognition + sentimentAnalysis + targetedSentiment + comprehendCustomClassification + comprehendCustomEntities + keyPhraseExtraction + languageDetection + syntaxAnalysis",
+    template: "template_0 + template_targeted",
+    region: "us-east-2",
+    fixture:
+      "part 1 of 2: rows 1-10 of the Comprehend selector children, exactly filling the page 10-row limit (504.96 monthly)",
+    specPath: "examples/w23-amazonComprehend-children-part-1.yaml",
+    receiptPath: "receipts/w23-amazonComprehend-children-part-1.json",
+    expectedMonthlyCents: 50496,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "the 12-row parent estimate cannot render because the page keeps 10 rows, so the selector is proved in two halves: this one and receipts/w23-amazonComprehend-children-part-2.json, which together are the parent 575.56. Part 1 also proves the duration-unit fix: the editor recompute prices both custom-label children at 201.65, not the 1.31 the lost unit produced. The parent failing receipt is kept at receipts/superseded/w23-amazonComprehend-children-superseded-page-limit-and-unit-fail.json",
+  },
+  {
+    id: "w23-amazonComprehend-children-part-2-use2",
+    service: "comprehendTopicModeling + eventDetectionPerEventType",
+    template: "template_0",
+    region: "us-east-2",
+    fixture:
+      "part 2 of 2: rows 11-12 of the Comprehend selector children, Topic Modeling 40.60 and Event Detection 30.00, the two rows the 10-row page cut off (70.60 monthly)",
+    specPath: "examples/w23-amazonComprehend-children-part-2.yaml",
+    receiptPath: "receipts/w23-amazonComprehend-children-part-2.json",
+    expectedMonthlyCents: 7060,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "second half of the split; with part 1 the parent 575.56 is whole, and both halves render and editor-recompute with zero mismatches",
   },
 ];
 

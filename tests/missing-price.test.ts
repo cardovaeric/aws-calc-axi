@@ -183,7 +183,11 @@ test("case 2: pricingComboV2 refuses a composed meter the region does not carry"
   assert.match(error.message, /component "price" in test\/t requires it/);
 });
 
-test("case 2: tieredPricing fails closed and names the component that needed the tier", () => {
+test("tieredPricing follows live's zero fallback and reports the substituted tier", () => {
+  // Live never checks whether a tier meter exists: `f.pricingData[meteredUnit]
+  // ? .price : 0` (bundle offset 2823503). Throwing here was stricter than live
+  // and made ACM, Cognito, Transcribe, MediaTailor and Firewall Manager
+  // unpriceable (analysis/W20_PRICE_DATA_GAPS.md).
   const prices = resolverFor({
     test: { regions: { [OHIO]: { "Tier 1": { price: "1" } } } },
   });
@@ -203,9 +207,40 @@ test("case 2: tieredPricing fails closed and names the component that needed the
       } as unknown as Component,
     ],
   });
+  const result = evaluate(definition, prices);
+  const tiers = result.values.get("tiers") as Array<{ price: number }>;
+  assert.deepEqual(
+    tiers.map((tier) => tier.price),
+    [1, 0]
+  );
+  assert.equal(result.zeroSubstitutions.length, 1);
+  assert.equal(result.zeroSubstitutions[0]?.reason, "tier-fallback");
+  assert.equal(result.zeroSubstitutions[0]?.meter, "Tier 2");
+  assert.equal(result.zeroSubstitutions[0]?.componentId, "tiers");
+  assert.equal(result.zeroSubstitutions[0]?.region, OHIO);
+});
+
+test("tieredPricing still fails closed when the mapping never loaded its region", () => {
+  // A map that is absent for the region is a data gap, not live's live zero.
+  const prices = resolverFor({
+    test: { regions: { "US West (Oregon)": { "Tier 1": { price: "1" } } } },
+  });
+  const definition = templateFor({
+    inputs: [
+      {
+        type: "pricing",
+        subType: "tieredPricing",
+        id: "tiers",
+        mappingDefinitionName: "test",
+        tiers: {
+          "us-east-2": [{ startOfTier: 0, endOfTier: -1, meteredUnit: "Tier 1" }],
+        },
+      } as unknown as Component,
+    ],
+  });
   const error = catchError(() => evaluate(definition, prices));
   assert.equal(error.name, "MissingPriceError");
-  assert.match(error.message, /no price for metered unit "Tier 2"/);
+  assert.match(error.message, /no price for metered unit "Tier 1" in US East \(Ohio\)/);
   assert.match(error.message, /component "tiers"/);
 });
 

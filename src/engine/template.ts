@@ -14,15 +14,18 @@ import { evaluateDisplayIf, type EngineValue, type ExprContext, type Operand } f
 import { evaluateInput } from "./inputs.ts";
 import { evaluateMaths, applyMathsDecimals, resolveOperandValue } from "./maths.ts";
 import {
+  exemptZeroSubstitution,
   isVariantPriceLine,
   magicPrice,
   MissingMeterPriceError,
   resolveTiers,
   singlePricePoint,
   tieredCost,
+  zeroSubstitution,
   type PricingContext,
   type Tier,
 } from "./pricing-engine.ts";
+import type { ZeroSubstitution } from "./zero-substitutions.ts";
 import { EngineError, UnsupportedComponentError } from "./errors.ts";
 import { componentLabel, type EvaluatedTemplate, type Subtotal } from "./types.ts";
 import {
@@ -73,6 +76,8 @@ interface Runtime {
   tiers: Map<string, Tier[]>;
   cards: string[];
   hasUpfront: boolean;
+  /** Meters priced at 0 by a live-matching fallback, in evaluation order. */
+  zeroSubstitutions: ZeroSubstitution[];
   /**
    * Concatenate components whose composed string dropped an operand that is
    * absent from state (a dropdown hidden on the current tier). The composed
@@ -108,6 +113,7 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
     cards: [],
     hasUpfront: false,
     incompleteComposes: new Set(),
+    zeroSubstitutions: [],
   };
 
   const pricingContext: PricingContext = {
@@ -122,6 +128,7 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
       ...maths,
     ]),
     incompleteValues: runtime.incompleteComposes,
+    onZero: (substitution) => runtime.zeroSubstitutions.push(substitution),
   };
 
   for (const { card, inputs, maths } of templateComponents(template).cards) {
@@ -169,6 +176,7 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
     values: runtime.values,
     hasUpfront: runtime.hasUpfront,
     cards: runtime.cards,
+    zeroSubstitutions: runtime.zeroSubstitutions,
   };
 }
 
@@ -602,12 +610,17 @@ function evaluatePricingComponent(
         if (pricingContext.prices.meters(mapping) === undefined) {
           throw missingMeter(label, mapping, component, pricingContext);
         }
-        if (isVariantPriceLine(component, pricingContext)) {
-          runtime.values.set(component.id, 0);
-          return;
-        }
-        if (variableId !== "" && runtime.incompleteComposes.has(variableId)) {
-          runtime.values.set(component.id, 0);
+        const exempt = exemptZeroSubstitution(label, mapping, component, pricingContext);
+        const zero =
+          exempt !== undefined
+            ? exempt
+            : isVariantPriceLine(component, pricingContext)
+              ? zeroSubstitution("variant-mapping", label, mapping, component, pricingContext)
+              : variableId !== "" && runtime.incompleteComposes.has(variableId)
+                ? zeroSubstitution("hidden-operand", label, mapping, component, pricingContext)
+                : undefined;
+        if (zero !== undefined) {
+          runtime.values.set(component.id, zero);
           return;
         }
         throw missingMeter(label, mapping, component, pricingContext);

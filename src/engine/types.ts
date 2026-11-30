@@ -1,5 +1,6 @@
 import type { CalculationComponents, Cost } from "../contract.ts";
 import type { Component } from "../data/definitions.ts";
+import type { ZeroSubstitution } from "./zero-substitutions.ts";
 
 export interface Subtotal {
   componentId: string;
@@ -31,6 +32,8 @@ export interface EvaluatedService {
   subtotals: Subtotal[];
   /** Template card titles in evaluation order, useful for `cost --full`. */
   cards: string[];
+  /** Meters priced at 0 by a live-matching fallback, in evaluation order. */
+  zeroSubstitutions: ZeroSubstitution[];
 }
 
 export interface EvaluatedTemplate {
@@ -42,6 +45,8 @@ export interface EvaluatedTemplate {
   /** True when the template declares an Upfront cost display at all. */
   hasUpfront: boolean;
   cards: string[];
+  /** Meters priced at 0 by a live-matching fallback, in evaluation order. */
+  zeroSubstitutions: ZeroSubstitution[];
 }
 
 export type ComponentValueMap = Map<string, unknown>;

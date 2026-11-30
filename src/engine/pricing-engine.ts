@@ -1,6 +1,8 @@
 import { EngineError } from "./errors.ts";
 import { MissingPriceError, type PriceResolver } from "../data/pricing.ts";
 import type { Component } from "../data/definitions.ts";
+import { liveZeroMeter } from "./live-zero-meters.ts";
+import type { ZeroSubstitution, ZeroSubstitutionReason } from "./zero-substitutions.ts";
 
 export interface TierDefinition {
   startOfTier: number;
@@ -42,6 +44,12 @@ export interface PricingContext {
    * the current tier). Live composes the same malformed name and bills 0.
    */
   incompleteValues?: ReadonlySet<string>;
+  /**
+   * Called for every meter the engine priced at 0 through a live-matching
+   * fallback. The collector puts them in the evaluated service so the tracker
+   * and `cost --full` show `substituted:N`: a known zero, not a silent one.
+   */
+  onZero?: (substitution: ZeroSubstitution) => void;
 }
 
 /**
@@ -51,7 +59,11 @@ export interface PricingContext {
  * `MissingPriceError` to `missing-price`), and adds the component and service
  * that asked for the meter so the blocked row says what to fix. A silent zero
  * here used to become a receipt that looked plausible and a row that looked
- * proved; live either charges a figure or refuses to price.
+ * proved. Live falls back to 0 for an absent meter, so the zeros this engine
+ * keeps are the ones live's own lookup produces and the report labels them:
+ * the receipt-backed entries in `LIVE_ZERO_METERS`, a variant line another map
+ * serves, a name composed from an operand hidden on this tier, and a
+ * `tieredPricing` tier the region's map does not carry.
  */
 export class MissingMeterPriceError extends MissingPriceError {
   readonly componentId: string;
@@ -89,6 +101,45 @@ function missingMeter(
     serviceCode: context.serviceCode,
     ...(context.templateId === undefined ? {} : { templateId: context.templateId }),
   });
+}
+
+/**
+ * Price an absent meter at 0 the way live does, and record the substitution.
+ *
+ * Callers run this only after the regional lookup missed, so a present price
+ * always wins and a receipt-backed exemption goes inert as soon as the meter is
+ * loaded (`analysis/W20_PRICE_DATA_GAPS.md`).
+ */
+export function zeroSubstitution(
+  reason: ZeroSubstitutionReason,
+  meter: string,
+  mapping: string,
+  component: Component,
+  context: PricingContext,
+  receipt?: string
+): number {
+  context.onZero?.({
+    reason,
+    serviceCode: context.serviceCode,
+    componentId: component.id,
+    region: context.regionName,
+    meter,
+    mapping,
+    ...(receipt === undefined ? {} : { receipt }),
+  });
+  return 0;
+}
+
+/** The receipt-backed live zero for an absent meter, or undefined. */
+export function exemptZeroSubstitution(
+  meter: string,
+  mapping: string,
+  component: Component,
+  context: PricingContext
+): number | undefined {
+  const entry = liveZeroMeter(mapping, meter);
+  if (!entry) return undefined;
+  return zeroSubstitution("exempt-live-zero", meter, mapping, component, context, entry.receipt);
 }
 
 function mappingName(component: Component): string {
@@ -189,8 +240,9 @@ export function isVariantPriceLine(component: Component, context: PricingContext
  * 1. the meter is present (including a `0` price) - its price is the answer;
  * 2. the meter is absent from the loaded region - this is a missing price, and
  *    the error names the meter, the component, and the region;
- * 3. the component is one variant of a line another mapping serves - not
- *    applicable here, so 0 without an error.
+ * 3. the component is one variant of a line another mapping serves, or its
+ *    name was composed from an operand hidden on this tier - not applicable
+ *    here, so 0 with a reported substitution rather than an error.
  *
  * A mapping that never loaded its region is a data gap rather than a live zero,
  * so that still fails closed.
@@ -204,8 +256,14 @@ export function singlePricePoint(component: Component, context: PricingContext):
     throw missingMeter(meter, mapping, component, context);
   }
   if (!context.prices.has(mapping, meter)) {
-    if (isVariantPriceLine(component, context)) return 0;
-    if (composedFrom !== undefined && context.incompleteValues?.has(composedFrom)) return 0;
+    const liveZero = exemptZeroSubstitution(meter, mapping, component, context);
+    if (liveZero !== undefined) return liveZero;
+    if (isVariantPriceLine(component, context)) {
+      return zeroSubstitution("variant-mapping", meter, mapping, component, context);
+    }
+    if (composedFrom !== undefined && context.incompleteValues?.has(composedFrom)) {
+      return zeroSubstitution("hidden-operand", meter, mapping, component, context);
+    }
     throw missingMeter(meter, mapping, component, context);
   }
   return context.prices.requirePrice(mapping, meter);
@@ -230,6 +288,10 @@ export function resolveTiers(component: Component, context: PricingContext): Tie
     );
   }
   const mapping = mappingName(component);
+  // A region the map never loaded is a data gap, not live's zero: live has a
+  // price map for the region it is rendering. `singlePricePoint` draws the same
+  // line, and `analysis/W20_PRICE_DATA_GAPS.md` keeps it for tiers too.
+  const regionLoaded = context.prices.meters(mapping) !== undefined;
   return selected.map((entry) => {
     const tier = entry as TierDefinition;
     if (!tier || typeof tier.meteredUnit !== "string") {
@@ -239,13 +301,21 @@ export function resolveTiers(component: Component, context: PricingContext): Tie
         { componentId: component.id }
       );
     }
-    if (!context.prices.has(mapping, tier.meteredUnit)) {
+    if (!regionLoaded) {
       throw missingMeter(tier.meteredUnit, mapping, component, context);
     }
+    // Live never checks whether a tier meter exists: the tier keeps its shape
+    // and is priced at 0 (bundle offset 2823503). The tiered cost walk then
+    // contributes nothing for that band, which is why the five services in
+    // analysis/W20_PRICE_DATA_GAPS.md price at live's figures instead of
+    // failing. The substitution is reported, not hidden.
+    const price = context.prices.has(mapping, tier.meteredUnit)
+      ? context.prices.requirePrice(mapping, tier.meteredUnit)
+      : zeroSubstitution("tier-fallback", tier.meteredUnit, mapping, component, context);
     return {
       startOfTier: Number(tier.startOfTier),
       endOfTier: Number(tier.endOfTier),
-      price: context.prices.requirePrice(mapping, tier.meteredUnit),
+      price,
     };
   });
 }

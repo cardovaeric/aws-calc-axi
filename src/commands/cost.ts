@@ -1,6 +1,7 @@
 import type { ParsedArgs } from "../cli/args.ts";
 import { booleanFlag } from "../cli/args.ts";
 import { buildEstimate, type BuildResult } from "../estimate/builder.ts";
+import { countZeroSubstitutions } from "../engine/zero-substitutions.ts";
 import type { EstimateSpec } from "../estimate/spec.ts";
 import {
   cacheOptions,
@@ -72,6 +73,20 @@ export async function costCommand(args: ParsedArgs): Promise<Record<string, unkn
   const result = await buildFromSpec(spec, args.flags);
   const full = booleanFlag(args.flags, "full");
 
+  // A substituted meter is a known zero, not a silent one: report how many
+  // meters a live-matching fallback priced at 0, and which ones.
+  const substitutions = result.services.flatMap((entry) =>
+    entry.evaluated.zeroSubstitutions.map((fired) => ({
+      service: entry.evaluated.serviceCode,
+      ...fired,
+    }))
+  );
+  const cost = costSummary(result);
+  if (substitutions.length > 0) {
+    cost["zeroSubstitutions"] = substitutions.length;
+    cost["zeroSubstitutionsByReason"] = countZeroSubstitutions(substitutions);
+  }
+
   const output: Record<string, unknown> = {
     estimate: {
       name: spec.name,
@@ -79,7 +94,7 @@ export async function costCommand(args: ParsedArgs): Promise<Record<string, unkn
       groups: countGroups(spec),
       ...(result.support ? { support: result.support.title } : {}),
     },
-    cost: costSummary(result),
+    cost,
   };
 
   if (full) {
@@ -100,6 +115,7 @@ export async function costCommand(args: ParsedArgs): Promise<Record<string, unkn
         value: subtotal.value,
       }))
     );
+    if (substitutions.length > 0) output["zeroSubstitutions"] = substitutions;
   }
 
   output["help"] = [

@@ -20,15 +20,14 @@ no calculator surface.
 | Priority | Services |
 | --- | ---: |
 | P0 | 31 |
-| P2 | 126 |
-| P3 | 284 |
+| P2 | 125 |
+| P3 | 285 |
 
 | Plan phase | Services |
 | --- | ---: |
-| Done - ledger receipt | 122 |
+| Done - ledger receipt | 128 |
 | Phase 1 - certify | 1 |
-| Phase 1 - promote simulation | 1 |
-| Phase 1 - receipts | 314 |
+| Phase 1 - receipts | 309 |
 | Phase 3 - EC2 module | 3 |
 
 | Blocker | Services |
@@ -130,8 +129,8 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 
 | priority | service_code | service_name | visible_use2 | surface_pct | static_class | selector_proved | deep_gaps | runtime_use1 | runtime_use2 | ledger_receipt | conformance_receipt | plan_phase | next_action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P0 | ec2Enhancement | Amazon EC2 | yes | 85.1% | blocked:subtype | - | - | ok | ok | yes | no | Phase 3 - EC2 module | Implement maths:ec2PriceDisplay:5;maths:ec2Variable:2;pricing:ec2PriceFetcher:1;input:radioTiles:1;input:workload:1;input:ec2InstanceSearch:1;input:ec2AdvPricingStrategyV2:1;maths:ec2AdvPricingStrategyMath:1;input:ec2AdvPricingMetrics:1 |
-| P0 | eC2Next | Amazon EC2 | no | 80.2% | blocked:subtype | - | - | ok | ok | no | no | Phase 3 - EC2 module | Implement input:priceSelector:5;maths:ec2PriceDisplay:5;pricing:ec2PriceFetcher:2;input:radioTiles:2;input:instanceFinder:1;input:pricingStrategy:1;input:workload:1;input:ec2InstanceSearch:1;input:ec2AdvPricingStrategy:1;maths:ec2AdvPricingStrategyMath:1;maths:ec2Variable:1 |
+| P0 | ec2Enhancement | Amazon EC2 | yes | 85.1% | blocked:subtype | - | - | unsupported | unsupported | yes | no | Phase 3 - EC2 module | Implement maths:ec2PriceDisplay:5;maths:ec2Variable:2;pricing:ec2PriceFetcher:1;input:radioTiles:1;input:workload:1;input:ec2InstanceSearch:1;input:ec2AdvPricingStrategyV2:1;maths:ec2AdvPricingStrategyMath:1;input:ec2AdvPricingMetrics:1 |
+| P0 | eC2Next | Amazon EC2 | no | 80.2% | blocked:subtype | - | - | unsupported | unsupported | no | no | Phase 3 - EC2 module | Implement input:priceSelector:5;maths:ec2PriceDisplay:5;pricing:ec2PriceFetcher:2;input:radioTiles:2;input:instanceFinder:1;input:pricingStrategy:1;input:workload:1;input:ec2InstanceSearch:1;input:ec2AdvPricingStrategy:1;maths:ec2AdvPricingStrategyMath:1;maths:ec2Variable:1 |
 | P0 | windowsWorkloads | Windows Server and SQL Server on Amazon EC2 | yes | 29.2% | blocked:subtype | - | - | unsupported | unsupported | no | no | Phase 3 - EC2 module | Implement input:workloadsConditionalComponent:5;input:workloadDropdown:3;input:conditionalCheckboxes:2;input:pricingStrategy:2;input:workloadPriceSetFetcher:1;pricing:workloadStoragePricing:1;input:workflowInstruction:1;input:uploadTable:1;input:dedicatedHostsReviewTable:1;input:dedicatedHostsCostTable:1;maths:dedicatedHostsMath:1;input:sqlSummary:1;input:windowsSummary:1;input:inputField:1;input:windowsWorkloadStorage:1;input:radioTiles:1;maths:instanceRecommendation:1;input:workloadsInstanceSearch:1;input:sqlPassiveNode:1;maths:workloadInstanceMath:1;maths:instanceCostSummary:1;maths:workloadStorageMath:1;maths:storageCostSummary:1;maths:instanceCostSummaryTable:1;maths:storageCostSummaryTable:1;maths:sqlLicenseSummary:1 |
 | P0 | amazonAuroraMySQLCompatible | Amazon Aurora MySQL-Compatible | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonEc2DedicatedHosts | Amazon EC2 Dedicated Hosts | no | 100.0% | clean | - | - | not-cached | not-cached | no | no | Phase 1 - certify | Add fixtures and a rendered receipt |
@@ -142,7 +141,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P0 | amazonRdsForDb2 | Amazon RDS for Db2 | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonRdsForOracle | Amazon RDS for Oracle | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonRdsForOutposts | Amazon RDS on AWS Outposts | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P0 | amazonRDSForSQLServer | Amazon RDS for SQL server | yes | 100.0% | clean | - | - | not-cached | needs-input | no | no | Phase 1 - promote simulation | Promote the simulation to a ledger receipt |
+| P0 | amazonRDSForSQLServer | Amazon RDS for SQL server | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonRDSMariaDB | Amazon RDS for MariaDB | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonRDSMySQLDB | Amazon RDS for MySQL | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P0 | amazonRDSPostgreSQLDB | Amazon RDS for PostgreSQL | yes | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
@@ -234,7 +233,6 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | amazonVerifiedPermissions | Amazon Verified Permissions | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonWorkdocs | Amazon WorkDocs | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonWorkmail | Amazon WorkMail | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | amazonWorkSpaces | Amazon WorkSpaces | yes | 100.0% | clean | 3 of 4 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | awsAmplify | AWS Amplify | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsAppFabric | AWS AppFabric | no | 100.0% | clean | - | - | ok | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsApplicationMigrationSvc | AWS Application Migration Service | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -258,7 +256,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | aWSDataTransfer | AWS Data Transfer | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsDeepRacer | AWS DeepRacer | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsElasticDisasterRecovery | AWS Elastic Disaster Recovery | yes | 100.0% | clean | 0 of 2 | - | needs-input | needs-input | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
-| P2 | awsElementalMediaLive | AWS Elemental MediaLive | yes | 100.0% | clean | 0 of 4 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
+| P2 | awsElementalMediaLive | AWS Elemental MediaLive | yes | 100.0% | clean | 2 of 4 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | awsElementalMediaPackage | AWS Elemental MediaPackage | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsElementalMediaTailor | AWS Elemental Media Tailor | yes | 100.0% | clean | - | - | missing-price | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsEntityResolution | AWS Entity Resolution | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -285,7 +283,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | awsSecurityHub | AWS Security Hub | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsServiceCatalog | AWS Service Catalog | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsShield | AWS Shield | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | awsSnowball | AWS Snowball | yes | 100.0% | clean | 0 of 2 | - | needs-input | needs-input | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
+| P2 | awsSnowball | AWS Snowball | yes | 100.0% | clean | 0 of 2 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | awsStepFunctions | AWS Step Functions | yes | 100.0% | clean | 0 of 2 | - | needs-input | needs-input | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | aWSStorageGateway | AWS Storage Gateway | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsSystemsManager | AWS Systems Manager | yes | 100.0% | clean | 0 of 8 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
@@ -294,7 +292,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | awsWebApplicationFirewall | AWS Web Application Firewall (WAF) | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | awsWickr | AWS Wickr | no | 100.0% | clean | - | - | needs-input | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | elasticLoadBalancing | Elastic Load Balancing | yes | 100.0% | clean | 0 of 4 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
-| P2 | elementalMediaConvert | AWS Elemental MediaConvert | yes | 100.0% | clean | 0 of 2 | - | needs-input | needs-input | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
+| P2 | elementalMediaConvert | AWS Elemental MediaConvert | yes | 100.0% | clean | 1 of 2 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | locationService | Amazon Location Service | yes | 100.0% | clean | 0 of 6 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | migrationHubRefactorSpaces | AWS Migration Hub Refactor Spaces | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 
@@ -380,6 +378,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | amazonTranslate | Amazon Translate | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonVMwareBackup | VMware | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonWorkspaces | WorkSpaces Personal | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonWorkSpaces | Amazon WorkSpaces | yes | 100.0% | clean | 4 of 4 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | anthropic | Anthropic | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | applicationLoadBalancer | Application Load Balancer | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | appSyncApiCall | AppSync GraphQL API Requests | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -484,8 +483,8 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | mainframeMicroFocus | Micro Focus replatforming | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | mediaLiveAnywhereChannel | MediaLive Anywhere Channel | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | mediaLiveAudioAddOns | MediaLive Add Ons | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | mediaLiveInput1 | MediaLive Inputs | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | mediaLiveOutput1 | MediaLive Outputs | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | mediaLiveInput1 | MediaLive Inputs | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | mediaLiveOutput1 | MediaLive Outputs | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | medicalIcd10CmOntologyLinkingApi | Medical ICD-10-CM Ontology Linking API | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | medicalNamedEntityAndRelationshipExtractionNeReApi | Medical Named Entity and Relationship Extraction (NERe) API | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | medicalProtectedHealthInformationDataExtractionAndIdentificationPhIdApi | Medical Protected Health Information Data Extraction and Identification (PHId) API | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -508,8 +507,8 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | omicsStorage | HealthOmics Storage | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | omicsWorkflows | HealthOmics Private Workflows | no | 100.0% | clean | - | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | openAi | OpenAI | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | outputConfiguration1 | Output Configuration 1 | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | outputConfiguration2 | Output Configuration 2 | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | outputConfiguration1 | Output Configuration 1 | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | outputConfiguration2 | Output Configuration 2 | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | piiDetection | Detect PII | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | proServeYear1Cost | ProServe Year 1 Price | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | proServeYear2Cost | ProServe Year 2 Price | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -558,7 +557,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | simSpaceWeaver | AWS SimSpace Weaver | yes | 100.0% | clean | - | - | not-cached | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | sipTrunking | SIP Trunking | no | 100.0% | clean | - | - | ok | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | snowballEdgeComputeOptimizedGpuWithEc2ComputeInstances | Snowball Edge Compute Optimized GPU with EC2 Compute Instances | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | snowballEdgeComputeOptimizedWithEc2ComputeInstances | Snowball Edge Compute Optimized with EC2 Compute Instances | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | snowballEdgeComputeOptimizedWithEc2ComputeInstances | Snowball Edge Compute Optimized with EC2 Compute Instances | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | snowballEdgeStorageOptimized210TbDataTransferOnly | Snowball Edge Storage Optimized 210TB Data Transfer Only | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | snowballEdgeStorageOptimizedDataTransferOnly | Snowball Edge Storage Optimized Data Transfer Only | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | snowballEdgeStorageOptimizedWithEc2ComputeInstances | Snowball Edge Storage Optimized with EC2 Compute Instances | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -584,7 +583,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | workload1 | Workload 1 | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | workSpacesCore | WorkSpaces Core Bundles | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | workSpacesInstances | WorkSpaces Core Managed Instances | no | 100.0% | clean | - | - | not-cached | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
-| P3 | workSpacesPools | WorkSpaces Pools | no | 100.0% | clean | - | - | needs-input | unknown-region | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | workSpacesPools | WorkSpaces Pools | no | 100.0% | clean | - | - | needs-input | unknown-region | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | writer | Writer | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 
 ## Selectors
@@ -605,11 +604,10 @@ children are, so read `selector_proved` - `2 of 5` is not "nothing proved".
 | P2 | amazonRekognition | 5 | 0 of 5 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | amazonSimpleNotificationService | 2 | 1 of 2 | yes | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | amazonSimpleStorageServiceGroup | 16 | 2 of 16 | yes | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
-| P2 | amazonWorkSpaces | 6 | 3 of 4 | yes | workSpacesThinClient;workSpacesSecureBrowser | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | awsAppSync | 5 | 0 of 5 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | awsBackup | 15 | 0 of 15 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | awsElasticDisasterRecovery | 2 | 0 of 2 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
-| P2 | awsElementalMediaLive | 4 | 0 of 4 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
+| P2 | awsElementalMediaLive | 4 | 2 of 4 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | awsGlue | 9 | 0 of 9 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | awsIoTCore | 3 | 0 of 3 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | awsSnowball | 2 | 0 of 2 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
@@ -617,7 +615,7 @@ children are, so read `selector_proved` - `2 of 5` is not "nothing proved".
 | P2 | awsSystemsManager | 8 | 0 of 8 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | aWSTransferForSFTP | 5 | 0 of 5 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | elasticLoadBalancing | 4 | 0 of 4 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
-| P2 | elementalMediaConvert | 2 | 0 of 2 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
+| P2 | elementalMediaConvert | 2 | 1 of 2 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | locationService | 6 | 0 of 6 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P3 | amazonChime | 2 | 0 of 2 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P3 | amazonChimeSdk | 5 | 5 of 5 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
@@ -628,6 +626,7 @@ children are, so read `selector_proved` - `2 of 5` is not "nothing proved".
 | P3 | amazonOmics | 4 | 4 of 4 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
 | P3 | amazonSageMaker | 15 | 15 of 15 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
 | P3 | amazonTranslate | 4 | 4 of 4 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonWorkSpaces | 6 | 4 of 4 | yes | workSpacesThinClient;workSpacesSecureBrowser | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
 | P3 | awsProfessionalServices | 5 | 0 of 5 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 
 ## Rebuild

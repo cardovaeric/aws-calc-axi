@@ -55,6 +55,8 @@ import {
   conditionalOptionValue,
   matchConditionalOption,
   resolveCheckboxValues,
+  savedDedicatedHostWorkflow,
+  STORAGE_TYPE,
   type WindowsMachine,
   type WindowsVolume,
 } from "./windows-workloads.ts";
@@ -94,6 +96,25 @@ const SAVED_PAYMENT: Record<string, string> = {
   AllUpfront: "Full",
   FullUpfront: "Full",
 };
+
+/**
+ * Live `convertToSaveFormat` for `pricingStrategy` (bundle 548600), exported so
+ * the template can save the hidden strategy too (`prepareWindows` resolves
+ * both, whichever tenancy is in force).
+ */
+export function savedPricingStrategyValue(strategy: {
+  model: string;
+  term: string;
+  payment: string;
+}): Record<string, unknown> {
+  return {
+    // The rate key is `standard` (`S`, bundle 728560); the payload stores the
+    // radio option's own id, `reserved`.
+    model: strategy.model === "standard" ? "reserved" : strategy.model,
+    term: SAVED_TERM[strategy.term] ?? strategy.term,
+    upfrontPayment: SAVED_PAYMENT[strategy.payment] ?? strategy.payment,
+  };
+}
 
 function optionId(option: Record<string, unknown>): string {
   const id = option["id"] ?? option["value"];
@@ -327,10 +348,21 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
           ? numericValue(component, raw, context)
           : requireNumeric(component, raw, context);
       const present = raw !== undefined && raw !== null && raw !== "";
+      // Live's numeric input holds the text the field shows
+      // (`onChange: value: t`, bundle 648988) and saves it unchanged, so its
+      // windows payload carries `"4"`/`"16"`/`"1"` for the vCPU, memory and
+      // quantity inputs. Every other service keeps the number the engine prices
+      // with until its own save format is proved against live.
+      const savedValue =
+        context.serviceCode === "windowsWorkloads"
+          ? typeof raw === "string"
+            ? raw.trim()
+            : String(numeric)
+          : numeric;
       return {
         value: numeric,
         present,
-        ...(present ? { saved: { value: numeric } } : {}),
+        ...(present ? { saved: { value: savedValue } } : {}),
         ...(displayInSummary && present ? { configSummary: `${label} (${formatNumber(numeric)})` } : {}),
       };
     }
@@ -1056,9 +1088,19 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
       return {
         value,
         present: true,
-        saved: { value },
+        // Live's conditional component saves under `storeVariable`, not under
+        // its own definition id. `tenancyWorkflow` is the engine's id for the
+        // tenancy question; live stores `workflow` only. A purchase-date
+        // question that is not offered stores `null` and live drops it from the
+        // payload entirely (`windowsLicensePurchaseDate`/`sqlLicensePurchaseDate`
+        // are absent from the shared reference payload), so do not save a null.
+        ...(storeVariable === "workflow"
+          ? {}
+          : value === null
+            ? {}
+            : { saved: { value } }),
         extraValues: { [storeVariable]: value },
-        extraSaved: { [storeVariable]: { value } },
+        ...(value === null ? {} : { extraSaved: { [storeVariable]: { value } } }),
       };
     }
 
@@ -1091,10 +1133,15 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
         }));
         value["newInitialState"] = selected.id;
       }
+      // Live's `workloadDropdown` save format stores the selected id as a plain
+      // string, not the dropdown state (`Jo.convertToSaveFormat`, bundle
+      // 725832; live payloads carry `"windows-li"`, `"std-byol"`, `"4"`). Its
+      // rehydration accepts `value.selectedId || value`, which is why the
+      // object shape worked in the editor even though it was not live's.
       return {
         value,
         present: true,
-        saved: { value },
+        saved: { value: selected.id },
         ...(displayInSummary ? { configSummary: `${label} (${selected.label})` } : {}),
       };
     }
@@ -1125,11 +1172,13 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
         : (numericOverride(context.overrides, component.id) ?? 0);
       // Live `Ho` only dispatches on mount when the default value is truthy
       // (`componentDidMount`: `e && this.onInput(...)`), so a zero passive
-      // count writes no config summary.
+      // count writes no config summary. Its onChange stores `value: n || 0`
+      // where `n` is the input's text, so the saved value is the string the
+      // field holds (`"0"` in live's reference payload).
       return {
         value,
         present: true,
-        saved: { value },
+        saved: { value: String(value) },
         ...(displayInSummary && value !== 0 ? { configSummary: `${label} (${value})` } : {}),
       };
     }
@@ -1151,7 +1200,9 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
       return {
         value: machine.instance as unknown as EngineValue,
         present: true,
-        saved: { instanceType: machine.instance.instanceType } as unknown as CalculationComponentValue,
+        // Live does not save the search selection: its state is rebuilt from
+        // `workloadInstanceMath.value[cardId].instanceType` and the shared card
+        // list (probe notSaved list). The advanced-view row is display only.
         // Live only dispatches this component when the advanced-view table is
         // rendered and a row is selected.
         ...(machine.selectionChoice === "advancedView"
@@ -1162,18 +1213,30 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
 
     case "dedicatedHostsReviewTable": {
       const dedicated = requireDedicated(context, component);
+      const saved = savedDedicatedHostWorkflow(dedicated.workflow, {
+        workflow: "dedicated",
+        allText: dedicated.allText,
+      });
       return {
         value: dedicated.workflow.recommendationResult as unknown as EngineValue,
         present: true,
         // Live's review table injects the job result into the virtual
         // `dhRecommendationWorkflow` component (`onChange`, bundle 766113).
         extraValues: { dhRecommendationWorkflow: dedicated.workflow as unknown as EngineValue },
-        extraSaved: { dhRecommendationWorkflow: { value: dedicated.workflow } },
+        extraSaved: {
+          dhRecommendationWorkflow: saved as unknown as CalculationComponentValue,
+        },
       };
     }
 
     case "dedicatedHostsCostTable": {
       const dedicated = requireDedicated(context, component);
+      // Live keeps `dhPricingMap` as a `Map` and its save conversion writes the
+      // entries as an array of `[key, rate]` pairs (bundle 766113 stores the Map
+      // as `value`); the payload in receipts/probes/w42-windows-save-format.json
+      // carries `[["m6a",{hourly,upfront}], ...]`. Both table components carry
+      // `subType: "dedicatedHostsCostTable"`.
+      const pricingMap = Object.entries(dedicated.pricingMap);
       return {
         value: dedicated.costTableItems as unknown as EngineValue,
         present: true,
@@ -1182,8 +1245,14 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
           dhPricingMap: dedicated.pricingMap,
         },
         extraSaved: {
-          dhCostTableAllItems: { value: dedicated.costTableItems },
-          dhPricingMap: { value: dedicated.pricingMap },
+          dhPricingMap: {
+            value: pricingMap,
+            subType: "dedicatedHostsCostTable",
+          } as unknown as CalculationComponentValue,
+          dhCostTableAllItems: {
+            value: dedicated.costTableItems,
+            subType: "dedicatedHostsCostTable",
+          } as unknown as CalculationComponentValue,
         },
       };
     }
@@ -1253,11 +1322,7 @@ export function evaluateInput(component: Component, context: InputContext): Inpu
         // `Required input` row (shared tenancy). Measured 2026-11-30 on
         // receipts/w42-windows-*.json.
         saved: {
-          value: {
-            model,
-            term: SAVED_TERM[term] ?? term,
-            upfrontPayment: SAVED_PAYMENT[payment] ?? payment,
-          },
+          value: savedPricingStrategyValue({ model, term, payment }),
         },
         ...(displayInSummary
           ? { configSummary: `${label} (${String(modelLabel ?? model)})` }
@@ -1866,15 +1931,32 @@ function labelOf(
   return options.find((option) => option.id === id)?.label ?? (id === "" ? fallback : id);
 }
 
-/** The live storage repeater entries (`Fi`, bundle 679300). */
+/**
+ * The live storage repeater entries (`Fi.convertToSaveFormat`, bundle 678754).
+ *
+ * The revision's input fields are text inputs, so the volume size and the
+ * provisioned IOPS/throughput are saved as strings; a field the editor does not
+ * show (gp3 with no provisioned IOPS, or a type with no throughput control) is
+ * `undefined` in state and JSON drops it, which is the empty `{}` live's
+ * reference payload carries for `provisionedIops`/`volumeThroughput`.
+ */
 function storageEntries(volumes: WindowsVolume[]): Record<string, unknown> {
   const entries: Record<string, unknown> = {};
   for (const volume of volumes) {
+    const offersIops =
+      volume.volumeType === STORAGE_TYPE.generalPurposeGp3 ||
+      volume.volumeType === STORAGE_TYPE.provisionedIops ||
+      volume.volumeType === STORAGE_TYPE.provisionedIopsIo2;
+    const offersThroughput = volume.volumeType === STORAGE_TYPE.generalPurposeGp3;
     entries[volume.id] = {
       volumeType: { value: volume.volumeType },
-      provisionedIops: { value: volume.provisionedIops },
-      volumeSize: { value: volume.volumeSize },
-      volumeThroughput: { value: volume.volumeThroughput },
+      provisionedIops:
+        offersIops && volume.provisionedIops > 0 ? { value: String(volume.provisionedIops) } : {},
+      volumeSize: { value: String(volume.volumeSize) },
+      volumeThroughput:
+        offersThroughput && volume.volumeThroughput > 0
+          ? { value: String(volume.volumeThroughput) }
+          : {},
     };
   }
   return entries;

@@ -1,0 +1,248 @@
+{
+  "note": "Live's own saved payload for windowsWorkloads, fetched from the retrieve endpoint for the probe links recorded in receipts/probes/w42-windows-save-format.json. It is the save-format specification: ids are per-instance (the card id and volume id differ on every save), everything else is canonical.",
+  "service": {
+    "calculationComponents": {
+      "sharedTenancy": {
+        "value": []
+      },
+      "windowsLicenseCheckboxes": {
+        "checkedStates": {
+          "bringWindowsLicense": true
+        }
+      },
+      "bringWindowsLicense": {
+        "value": true
+      },
+      "sqlLicenseCheckboxes": {
+        "checkedStates": {
+          "bringSQLLicense": false,
+          "haveSoftwareAssurance": null
+        }
+      },
+      "bringSQLLicense": {
+        "value": false
+      },
+      "haveSoftwareAssurance": {
+        "value": null
+      },
+      "workflow": {
+        "value": "dedicated"
+      },
+      "pricingStrategyDedicatedHosts": {
+        "value": {
+          "model": "reserved",
+          "term": "1 Year",
+          "upfrontPayment": "None"
+        }
+      },
+      "pricingStrategy": {
+        "value": {
+          "model": "reserved",
+          "term": "1 Year",
+          "upfrontPayment": "None"
+        }
+      },
+      "dhRecommendationWorkflow": {
+        "value": {
+          "uploadedFile": {},
+          "recommendationResult": [
+            {
+              "id": 0,
+              "hostFamily": "m6a",
+              "description": "Host 1",
+              "instances": 1,
+              "licenseCount": 288,
+              "unusedVCPUs": 0,
+              "unusedVCPUsPercentage": 0,
+              "usedVCPUs": 192,
+              "usedCapacity": 100
+            },
+            {
+              "id": 1,
+              "hostFamily": "c5d",
+              "description": "Host 2",
+              "instances": 1,
+              "licenseCount": 38,
+              "unusedVCPUs": 70,
+              "unusedVCPUsPercentage": 97.22,
+              "usedVCPUs": 2,
+              "usedCapacity": 2.780000000000001
+            }
+          ],
+          "hostToServersMapping": {
+            "0": [
+              "server-1"
+            ],
+            "1": [
+              "server-0"
+            ]
+          },
+          "hostToLicensesMapping": {
+            "0": [
+              {
+                "licenseType": "SQL SERVER STANDARD",
+                "licenseVersion": "SQL_SERVER_STANDARD_2019",
+                "licenseCount": 192
+              },
+              {
+                "licenseType": "WINDOWS SERVER STANDARD",
+                "licenseVersion": "WINDOWS_SERVER_STANDARD_2019",
+                "licenseCount": 96
+              }
+            ],
+            "1": [
+              {
+                "licenseType": "SQL SERVER STANDARD",
+                "licenseVersion": "SQL_SERVER_STANDARD_2019",
+                "licenseCount": 2
+              },
+              {
+                "licenseType": "WINDOWS SERVER STANDARD",
+                "licenseVersion": "WINDOWS_SERVER_STANDARD_2019",
+                "licenseCount": 36
+              }
+            ]
+          },
+          "machineSpecs": {
+            "server-0": {
+              "id": 0,
+              "machineSpecification": "web tier",
+              "operatingSystem": "Windows Server Standard 2019",
+              "sqlEdition": "SQL Server Standard 2019",
+              "vCPU": "2",
+              "memoryGiB": "4",
+              "quantity": 1,
+              "instanceType": "c5d.large"
+            },
+            "server-1": {
+              "id": 1,
+              "machineSpecification": "db tier",
+              "operatingSystem": "Windows Server Standard 2019",
+              "sqlEdition": "SQL Server Standard 2019",
+              "vCPU": "192",
+              "memoryGiB": "768",
+              "quantity": 1,
+              "instanceType": "m6a.48xlarge"
+            }
+          },
+          "recommendationInProgress": false,
+          "allText": "Machine Specification,OS Edition,SQL Edition,VCPU,Memory (GB),Quantity\nweb tier,Windows Server Standard 2019,SQL Server Standard 2019,2,4,1\ndb tier,Windows Server Standard 2019,SQL Server Standard 2019,192,768,1"
+        },
+        "initialState": null,
+        "calculationString": null,
+        "configSummaryString": null,
+        "subType": "uploadTable",
+        "isInError": false,
+        "userState": null,
+        "conversionStrings": null,
+        "touched": null
+      },
+      "workloadInstanceMath": {
+        "subType": "workloadInstanceMath",
+        "value": {}
+      },
+      "workloadStorageMath": {
+        "subType": "workloadStorageMath",
+        "value": {}
+      },
+      "machineSpecificationDescription_551187cb-f1d0-490d-9618-297549eee2b1": {
+        "value": "Server 1"
+      },
+      "machineSpecificationStorage_551187cb-f1d0-490d-9618-297549eee2b1": {
+        "value": {
+          "2145f8b9-26b5-4342-ba71-d257e20137e7": {
+            "volumeType": {
+              "value": "General Purpose (gp3)"
+            },
+            "provisionedIops": {},
+            "volumeSize": {
+              "value": "1000"
+            },
+            "volumeThroughput": {}
+          }
+        }
+      },
+      "machineSpecificationOperatingSystem_551187cb-f1d0-490d-9618-297549eee2b1": {
+        "value": null
+      },
+      "machineSpecificationSQLServerVersion_551187cb-f1d0-490d-9618-297549eee2b1": {
+        "value": null
+      },
+      "instanceSelectionChoice_551187cb-f1d0-490d-9618-297549eee2b1": {
+        "value": "quickView"
+      },
+      "machineSpecificationQuantity_551187cb-f1d0-490d-9618-297549eee2b1": {
+        "value": "1"
+      },
+      "cpuInput_551187cb-f1d0-490d-9618-297549eee2b1": {
+        "value": "4"
+      },
+      "memoryInput_551187cb-f1d0-490d-9618-297549eee2b1": {
+        "value": "16"
+      },
+      "machineSpecificationSqlPassiveNode_551187cb-f1d0-490d-9618-297549eee2b1": {
+        "value": "0"
+      },
+      "optimizeCpus_551187cb-f1d0-490d-9618-297549eee2b1": {
+        "value": "4"
+      },
+      "windowsLicensePurchaseDate": {
+        "value": "before"
+      },
+      "dhPricingMap": {
+        "value": [
+          [
+            "m6a",
+            {
+              "hourly": 6.035,
+              "upfront": 0
+            }
+          ],
+          [
+            "c5d",
+            {
+              "hourly": 2.395,
+              "upfront": 0
+            }
+          ]
+        ],
+        "subType": "dedicatedHostsCostTable"
+      },
+      "dhCostTableAllItems": {
+        "value": [
+          {
+            "HostFamily": "m6a",
+            "DH": "Host 1",
+            "InstanceHourlyCost": 0,
+            "HostHourlyCost": 6.035,
+            "HourlyCost": 6.035,
+            "UpfrontCost": 0,
+            "MonthlyCost": 4405.55
+          },
+          {
+            "HostFamily": "c5d",
+            "DH": "Host 2",
+            "InstanceHourlyCost": 0,
+            "HostHourlyCost": 2.395,
+            "HourlyCost": 2.395,
+            "UpfrontCost": 0,
+            "MonthlyCost": 1748.35
+          }
+        ],
+        "subType": "dedicatedHostsCostTable"
+      }
+    },
+    "serviceCode": "windowsWorkloads",
+    "region": "us-east-2",
+    "estimateFor": "sharedTenancy",
+    "version": "1.0.35",
+    "description": null,
+    "serviceCost": {
+      "monthly": 6153.9,
+      "upfront": 0
+    },
+    "serviceName": "Windows Server and SQL Server on Amazon EC2",
+    "regionName": "US East (Ohio)",
+    "configSummary": "EC2 Windows BYOL with SQL Server Standard LI, M6A Dedicated Host (1), C5D Dedicated Host (1)"
+  }
+}

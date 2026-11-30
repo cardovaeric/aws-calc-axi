@@ -11,7 +11,7 @@ import type { ColumnFormPricingData } from "../data/column-form.ts";
 import type { CalculationComponents } from "../contract.ts";
 import { toCents } from "../contract.ts";
 import { evaluateDisplayIf, type EngineValue, type ExprContext, type Operand } from "./expression.ts";
-import { evaluateInput } from "./inputs.ts";
+import { evaluateInput, savedPricingStrategyValue } from "./inputs.ts";
 import { evaluateMaths, applyMathsDecimals, resolveOperandValue } from "./maths.ts";
 import {
   magicPrice,
@@ -41,9 +41,13 @@ import {
   groupStorageVolumes,
   instanceRateCosts,
   instanceUpfrontCosts,
+  savedDedicatedHostWorkflow,
+  savedWorkloadInstanceMath,
+  savedWorkloadStorageMath,
   sqlLicenseCores,
   storageMath,
   sumDedicatedHostCosts,
+  windowsConfigSummary,
   type StorageLimits,
   type StoragePriceSet,
   type WindowsMachine,
@@ -180,9 +184,20 @@ export function evaluateTemplate(context: TemplateContext): EvaluatedTemplate {
     } as unknown as CalculationComponents[string];
   }
 
+  // Live saves parts of the windows service that the current tenancy hides:
+  // both pricing strategies, both workload maths entries (empty on the
+  // dedicated path) and the review workflow (empty on shared). See
+  // receipts/probes/w42-windows-save-format.json; the calculator's rehydration
+  // fails the hidden component when it is absent.
+  if (context.windows) {
+    applyWindowsSavedDefaults(runtime, context);
+  }
+
   return {
     calculationComponents: runtime.saved,
-    configSummary: runtime.summary.filter((part) => part !== "").join(", "),
+    configSummary: context.windows
+      ? windowsConfigSummary(runtime.saved)
+      : runtime.summary.filter((part) => part !== "").join(", "),
     serviceCost: runtime.hasUpfront
       ? { monthly: toCents(monthly), upfront: toCents(upfront) }
       : { monthly: toCents(monthly) },
@@ -198,6 +213,46 @@ function sumSubtotals(subtotals: Subtotal[], costType: string): number {
   return subtotals
     .filter((subtotal) => subtotal.costType === costType)
     .reduce((total, subtotal) => new Decimal(total).add(subtotal.value).toNumber(), 0);
+}
+
+/**
+ * The parts of a windowsWorkloads payload live writes whichever tenancy is in
+ * force and this evaluator would otherwise never visit: the hidden card's
+ * pricing strategy, the maths entries whose card the tenancy hides, and the
+ * dedicated-host review workflow that the shared path never renders.
+ */
+function applyWindowsSavedDefaults(runtime: Runtime, context: TemplateContext): void {
+  const windows = context.windows!;
+  const active = windows.strategy;
+  const strategies = windows.strategies ?? {
+    pricingStrategy: active,
+    pricingStrategyDedicatedHosts: active,
+  };
+  const strategyIds = ["pricingStrategy", "pricingStrategyDedicatedHosts"] as const;
+  for (const id of strategyIds) {
+    if (runtime.saved[id]) continue;
+    runtime.saved[id] = {
+      value: savedPricingStrategyValue(strategies[id] ?? active),
+    } as unknown as CalculationComponents[string];
+  }
+  if (!runtime.saved["workloadInstanceMath"]) {
+    runtime.saved["workloadInstanceMath"] = {
+      subType: "workloadInstanceMath",
+      value: savedWorkloadInstanceMath(windows.machines, windows.machineIds),
+    } as unknown as CalculationComponents[string];
+  }
+  if (!runtime.saved["workloadStorageMath"]) {
+    runtime.saved["workloadStorageMath"] = {
+      subType: "workloadStorageMath",
+      value: savedWorkloadStorageMath(windows.machines, windows.machineIds),
+    } as unknown as CalculationComponents[string];
+  }
+  if (!runtime.saved["dhRecommendationWorkflow"]) {
+    runtime.saved["dhRecommendationWorkflow"] = savedDedicatedHostWorkflow(
+      windows.dedicated?.workflow,
+      { workflow: windows.workflow, allText: windows.dedicated?.allText }
+    ) as unknown as CalculationComponents[string];
+  }
 }
 
 const DISPLAY_ONLY_SUBTYPES = new Set([
@@ -976,29 +1031,13 @@ function evaluateWorkloadInstanceMath(
   if (typeof upfrontId === "string") runtime.values.set(upfrontId, upfrontTotal);
   runtime.values.set(component.id, value);
 
-  const saved = Object.fromEntries(
-    Object.entries(value).map(([id, entry]) => {
-      const record = entry as {
-        instanceType: { attributes: Record<string, string> };
-        quantity: number;
-        sqlServer: string;
-        vcpus: number;
-        windowsServer: string;
-      };
-      return [
-        id,
-        {
-          instanceType: record.instanceType.attributes["aws:ec2:instanceType"],
-          quantity: record.quantity,
-          sqlServer: record.sqlServer,
-          vcpus: record.vcpus,
-          windowsServer: record.windowsServer,
-        },
-      ];
-    })
-  );
+  // Live's save builder rewrites the in-memory entries to five fields, with the
+  // quantity and vCPU count as the strings its inputs hold, and keeps the
+  // `subType` (`handleAddService`, bundle 8965450); rehydration reads
+  // `quantity`/`vcpus` back through `parseInt`.
   runtime.saved[component.id] = {
-    value: saved,
+    subType: "workloadInstanceMath",
+    value: savedWorkloadInstanceMath(windows.machines, windows.machineIds),
   } as unknown as CalculationComponents[string];
 }
 
@@ -1030,21 +1069,10 @@ function evaluateWorkloadStorageMath(
   if (typeof subTotalId === "string") runtime.values.set(subTotalId, monthlySubtotal);
   runtime.values.set(component.id, value);
 
-  const saved: Record<string, unknown> = {};
-  for (const [machineId, types] of Object.entries(value)) {
-    const record = types as Record<string, Array<Record<string, unknown>>>;
-    const perType: Record<string, unknown> = {};
-    for (const [type, volumes] of Object.entries(record)) {
-      perType[type] = volumes.map((volume) => ({
-        iops: volume["iops"],
-        throughput: volume["throughput"],
-        volumeCount: volume["volumeCount"],
-        volumeSize: volume["volumeSize"],
-      }));
-    }
-    saved[machineId] = perType;
-  }
-  runtime.saved[component.id] = { value: saved } as unknown as CalculationComponents[string];
+  runtime.saved[component.id] = {
+    subType: "workloadStorageMath",
+    value: savedWorkloadStorageMath(windows.machines, windows.machineIds),
+  } as unknown as CalculationComponents[string];
 }
 
 /**
@@ -1171,7 +1199,8 @@ function evaluateWindowsDisplay(
         sqlServerWeb: cores.web,
       };
       runtime.values.set(component.id, value);
-      runtime.saved[component.id] = { value } as unknown as CalculationComponents[string];
+      // Live's Cost details card renders this summary; it never saves it
+      // (`sqlLicenseSummary` is absent from both reference payloads).
       return true;
     }
     default:

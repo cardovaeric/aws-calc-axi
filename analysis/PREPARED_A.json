@@ -39,7 +39,15 @@
   "bundledRows": 118,
   "bundledServices": 118,
   "unbundledRows": 6,
-  "noLivePageRows": 2
+  "noLivePageRows": 2,
+  "fixtures": 12,
+  "bundlesPriced": 5,
+  "bundlesRefused": 7,
+  "entries": 118,
+  "entriesPriced": 110,
+  "entriesRefused": 8,
+  "unbundledNowPriced": 4,
+  "unbundledStillRefused": 2
  },
  "bundles": [
   {
@@ -64,7 +72,11 @@
     "awsCodeDeploy",
     "amazonIVSChat",
     "amazonLookoutForMetrics"
-   ]
+   ],
+   "status": "priced",
+   "substitutions": 0,
+   "entriesPricedIndividually": 10,
+   "entriesRefusedIndividually": 0
   },
   {
    "fixture": "examples/prep-a-02.yaml",
@@ -88,7 +100,11 @@
     "awsSecretsManager",
     "aWSDataSync",
     "awsIoTFleetWise"
-   ]
+   ],
+   "status": "priced",
+   "substitutions": 0,
+   "entriesPricedIndividually": 10,
+   "entriesRefusedIndividually": 0
   },
   {
    "fixture": "examples/prep-a-03.yaml",
@@ -112,16 +128,17 @@
     "amazonAppFlow",
     "amazonSimpleWorkflowService",
     "awsIoTEvents"
-   ]
+   ],
+   "status": "priced",
+   "substitutions": 0,
+   "entriesPricedIndividually": 10,
+   "entriesRefusedIndividually": 0
   },
   {
    "fixture": "examples/prep-a-04.yaml",
    "estimate": "axi-e2e Prep A 04",
    "entries": 10,
-   "servicesPriced": 10,
-   "monthly": 10419.28,
-   "upfront": 0,
-   "total12m": 125031.36,
+   "servicesPriced": 0,
    "currency": "USD",
    "publishOracle": "--oracle",
    "oracleReason": "No data transfer table in this bundle.",
@@ -136,7 +153,19 @@
     "awsConfig",
     "awsKeyManagementService",
     "amazonElasticTranscoder"
-   ]
+   ],
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"Amazon Q Index-Enterprise Enterprise Index\" in US East (Ohio) (mapping definition \"q\"); component \"price_for_enterprise_index\" in amazonQBusiness/template requires it",
+    "meter": "Amazon Q Index-Enterprise Enterprise Index",
+    "regionName": "US East (Ohio)",
+    "mapping": "q",
+    "component": "price_for_enterprise_index",
+    "service": "amazonQBusiness",
+    "template": "template"
+   },
+   "entriesPricedIndividually": 9,
+   "entriesRefusedIndividually": 1
   },
   {
    "fixture": "examples/prep-a-05.yaml",
@@ -160,16 +189,17 @@
     "awsAmplify",
     "amazonWorkdocs",
     "awsSecurityHub"
-   ]
+   ],
+   "status": "priced",
+   "substitutions": 0,
+   "entriesPricedIndividually": 10,
+   "entriesRefusedIndividually": 0
   },
   {
    "fixture": "examples/prep-a-06.yaml",
    "estimate": "axi-e2e Prep A 06",
    "entries": 10,
-   "servicesPriced": 10,
-   "monthly": 2974.08,
-   "upfront": 0,
-   "total12m": 35688.96,
+   "servicesPriced": 0,
    "currency": "USD",
    "publishOracle": "--oracle",
    "oracleReason": "No data transfer table in this bundle.",
@@ -184,7 +214,19 @@
     "amazonPinpoint",
     "amazonHealthImaging",
     "awsIoTDeviceDefender"
-   ]
+   ],
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"Email Messages\" in US East (Ohio) (mapping definition \"pinpoint\"); component \"emailMessagesPrice\" in amazonPinpoint/pinpoint requires it",
+    "meter": "Email Messages",
+    "regionName": "US East (Ohio)",
+    "mapping": "pinpoint",
+    "component": "emailMessagesPrice",
+    "service": "amazonPinpoint",
+    "template": "pinpoint"
+   },
+   "entriesPricedIndividually": 9,
+   "entriesRefusedIndividually": 1
   },
   {
    "fixture": "examples/prep-a-07.yaml",
@@ -210,16 +252,17 @@
     "awsFinSpace",
     "amazonApiGateway",
     "amazonManagedWorkflowsForApacheAirflow"
-   ]
+   ],
+   "status": "priced",
+   "substitutions": 0,
+   "entriesPricedIndividually": 12,
+   "entriesRefusedIndividually": 0
   },
   {
    "fixture": "examples/prep-a-08.yaml",
    "estimate": "axi-e2e Prep A 08",
    "entries": 10,
-   "servicesPriced": 10,
-   "monthly": 86108.69,
-   "upfront": 0,
-   "total12m": 1033304.28,
+   "servicesPriced": 0,
    "currency": "USD",
    "publishOracle": "--oracle",
    "oracleReason": "No data transfer table in this bundle.",
@@ -234,16 +277,25 @@
     "migrationHubRefactorSpaces",
     "amazonKinesisVideoStreams",
     "amazonBraket"
-   ]
+   ],
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"Batch Content Generation per Batch Recommendations\" in US East (Ohio) (mapping definition \"personalize\"); component \"content_generator_pricing\" in amazonPersonalize/template_0 requires it",
+    "meter": "Batch Content Generation per Batch Recommendations",
+    "regionName": "US East (Ohio)",
+    "mapping": "personalize",
+    "component": "content_generator_pricing",
+    "service": "amazonPersonalize",
+    "template": "template_0"
+   },
+   "entriesPricedIndividually": 8,
+   "entriesRefusedIndividually": 2
   },
   {
    "fixture": "examples/prep-a-09.yaml",
    "estimate": "axi-e2e Prep A 09",
    "entries": 9,
-   "servicesPriced": 9,
-   "monthly": 493638.39,
-   "upfront": 0,
-   "total12m": 5923660.68,
+   "servicesPriced": 0,
    "currency": "USD",
    "publishOracle": "--oracle",
    "oracleReason": "No data transfer table in this bundle.",
@@ -257,16 +309,25 @@
     "amazonCloudFront",
     "amazonFSxForNetAppOntap",
     "amazonSimpleEmailService"
-   ]
+   ],
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"D1R2tngjtI8XTcSW_lOEhyE0vQe8-Mcg1RHAhU_EjKo\" in US East (Ohio) (mapping definition \"iotsitewise\"); component \"price_for_datascanned\" in awsIoTSiteWise/template_0 requires it",
+    "meter": "D1R2tngjtI8XTcSW_lOEhyE0vQe8-Mcg1RHAhU_EjKo",
+    "regionName": "US East (Ohio)",
+    "mapping": "iotsitewise",
+    "component": "price_for_datascanned",
+    "service": "awsIoTSiteWise",
+    "template": "template_0"
+   },
+   "entriesPricedIndividually": 8,
+   "entriesRefusedIndividually": 1
   },
   {
    "fixture": "examples/prep-a-10.yaml",
    "estimate": "axi-e2e Prep A 10",
    "entries": 10,
-   "servicesPriced": 10,
-   "monthly": 222.19,
-   "upfront": 3,
-   "total12m": 2669.28,
+   "servicesPriced": 0,
    "currency": "USD",
    "publishOracle": "--oracle",
    "oracleReason": "No data transfer table in this bundle.",
@@ -281,16 +342,25 @@
     "amazonRekognition",
     "elasticLoadBalancing",
     "awsGlue"
-   ]
+   ],
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"auto\" in US East (Ohio) (mapping definition \"ebs-calculator\"); component \"ebsVolumeTypePricing\" in awsDrsRecoveryReplication/template1 requires it",
+    "meter": "auto",
+    "regionName": "US East (Ohio)",
+    "mapping": "ebs-calculator",
+    "component": "ebsVolumeTypePricing",
+    "service": "awsDrsRecoveryReplication",
+    "template": "template1"
+   },
+   "entriesPricedIndividually": 9,
+   "entriesRefusedIndividually": 1
   },
   {
    "fixture": "examples/prep-a-11.yaml",
    "estimate": "axi-e2e Prep A 11",
    "entries": 7,
-   "servicesPriced": 7,
-   "monthly": 120.75,
-   "upfront": 0,
-   "total12m": 1449,
+   "servicesPriced": 0,
    "currency": "USD",
    "publishOracle": "--oracle",
    "oracleReason": "No data transfer table in this bundle.",
@@ -302,16 +372,25 @@
     "amazonComprehend",
     "awsBackup",
     "amazonBedrock"
-   ]
+   ],
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"gTW3i2vNM59sbhcRULanvk27gYbnU-Y2B56O9WxJb2Y\" in US East (Ohio) (mapping definition \"quicksight\"); component \"proReaderSession\" in amazonQuickSightReadersAuthorsSpice/userPricing requires it",
+    "meter": "gTW3i2vNM59sbhcRULanvk27gYbnU-Y2B56O9WxJb2Y",
+    "regionName": "US East (Ohio)",
+    "mapping": "quicksight",
+    "component": "proReaderSession",
+    "service": "amazonQuickSightReadersAuthorsSpice",
+    "template": "userPricing"
+   },
+   "entriesPricedIndividually": 6,
+   "entriesRefusedIndividually": 1
   },
   {
    "fixture": "examples/prep-a-12.yaml",
    "estimate": "axi-e2e Prep A 12",
    "entries": 10,
-   "servicesPriced": 10,
-   "monthly": 1869.97,
-   "upfront": 0,
-   "total12m": 22439.64,
+   "servicesPriced": 0,
    "currency": "USD",
    "publishOracle": "--oracle-editor",
    "oracleReason": "The bundle carries dataTransferV2 rows, which the read-only share page drops; the editor recompute is the oracle.",
@@ -326,7 +405,19 @@
     "aWSStorageGateway",
     "amazonSimpleNotificationService",
     "amazonSimpleStorageServiceGroup"
-   ]
+   ],
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"EC2 Container Registry ECR-DSSE-Encryption Bytes encrypted using dual-layer server-side encryption\" in US East (Ohio) (mapping definition \"ecr\"); component \"priceecrEncryption\" in amazonElasticContainerRegistry/template_0 requires it",
+    "meter": "EC2 Container Registry ECR-DSSE-Encryption Bytes encrypted using dual-layer server-side encryption",
+    "regionName": "US East (Ohio)",
+    "mapping": "ecr",
+    "component": "priceecrEncryption",
+    "service": "amazonElasticContainerRegistry",
+    "template": "template_0"
+   },
+   "entriesPricedIndividually": 9,
+   "entriesRefusedIndividually": 1
   }
  ],
  "services": [
@@ -343,7 +434,9 @@
    "set": {
     "Number_of_users_per_month": 10
    },
-   "configuration": "Number of users per month (10)"
+   "configuration": "Number of users per month (10)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonTranscribeMedical",
@@ -361,7 +454,9 @@
      "unit": "perMonth"
     }
    },
-   "configuration": "Number of minutes of medical audio transcription per month (20 per month)"
+   "configuration": "Number of minutes of medical audio transcription per month (20 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonDetective",
@@ -379,7 +474,9 @@
      "unit": "mb|month"
     }
    },
-   "configuration": "Data ingested from AWS CloudTrail, Amazon VPC Flow Logs, Amazon GuardDuty (per account, per region) (20 MB per month)"
+   "configuration": "Data ingested from AWS CloudTrail, Amazon VPC Flow Logs, Amazon GuardDuty (per account, per region) (20 MB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonFileCache",
@@ -397,7 +494,9 @@
      "unit": "gb|month"
     }
    },
-   "configuration": "Throughput capacity (1000 MBps/TiB), Storage capacity (3600 GB per month)"
+   "configuration": "Throughput capacity (1000 MBps/TiB), Storage capacity (3600 GB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonWorkmail",
@@ -412,7 +511,9 @@
    "set": {
     "numberOfEnabledUsers": 20
    },
-   "configuration": "Number of enabled users in the calendar month (20)"
+   "configuration": "Number of enabled users in the calendar month (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsResilienceHub",
@@ -427,7 +528,9 @@
    "set": {
     "Number_of_applications_assessed_for_resilience": 10
    },
-   "configuration": "Number of applications assessed for resilience (10)"
+   "configuration": "Number of applications assessed for resilience (10)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsServiceCatalog",
@@ -445,7 +548,9 @@
      "unit": "perMonth"
     }
    },
-   "configuration": "Number of API calls (10 per month)"
+   "configuration": "Number of API calls (10 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsCodeDeploy",
@@ -458,7 +563,9 @@
    "monthly": 0.8,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of on-premise instances (10), Number of deployments (4 per month)"
+   "configuration": "Number of on-premise instances (10), Number of deployments (4 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonIVSChat",
@@ -474,7 +581,9 @@
     "chatRequests": 20,
     "chatDeliveries": 20
    },
-   "configuration": "Messages sent (20), Messages delivered (20)"
+   "configuration": "Messages sent (20), Messages delivered (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonLookoutForMetrics",
@@ -490,7 +599,9 @@
     "numberOfMetrics": 20,
     "numberOfdimensions": 20
    },
-   "configuration": "Total number of measures (20), Total number of dimension values (20)"
+   "configuration": "Total number of measures (20), Total number of dimension values (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsCloudHsm",
@@ -506,7 +617,9 @@
     "totalNumberOfHSMs": 20,
     "totalNumberOfHSMs_2": 20
    },
-   "configuration": "Total number of hsm1.medium HSMs (20), Total number of hsm2m.medium HSMs (20)"
+   "configuration": "Total number of hsm1.medium HSMs (20), Total number of hsm2m.medium HSMs (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsPaymentCryptography",
@@ -519,7 +632,9 @@
    "monthly": 30,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of API requests (100000 per month), Number of active keys (10)"
+   "configuration": "Number of API requests (100000 per month), Number of active keys (10)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsCostExplorer",
@@ -535,7 +650,9 @@
     "Number_of_API_requests": 20,
     "Number_of_UsageRecords_PerMonth": 20
    },
-   "configuration": "Number of API requests per month (20), Number of UsageRecords per month (20)"
+   "configuration": "Number of API requests per month (20), Number of UsageRecords per month (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsApplicationMigrationSvc",
@@ -551,7 +668,9 @@
     "numberOfServers": 20,
     "numberOfHours": 20
    },
-   "configuration": "Number of server/s (20), Number of hour/s per server (20)"
+   "configuration": "Number of server/s (20), Number of hour/s per server (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsTelcoNetworkBuilder",
@@ -564,7 +683,9 @@
    "monthly": 25.55,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of network functions in a month (1), Number of API requests in a month (1)"
+   "configuration": "Number of network functions in a month (1), Number of API requests in a month (1)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsAppFabric",
@@ -577,7 +698,9 @@
    "monthly": 300,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of Users (100), Number of Applications (5)"
+   "configuration": "Number of Users (100), Number of Applications (5)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsCodePipeline",
@@ -593,7 +716,9 @@
     "numberOfPipelines": 20,
     "numberOfPipelines_v2": 20
    },
-   "configuration": "Number of active pipelines of type V1 used per account per month (20), Number of action execution minutes used in pipeline of type V2 per account per month (20)"
+   "configuration": "Number of active pipelines of type V1 used per account per month (20), Number of action execution minutes used in pipeline of type V2 per account per month (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsSecretsManager",
@@ -606,7 +731,9 @@
    "monthly": 0.4,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of secrets (1), Average duration of each secret (30 days), Number of API calls (1 per month)"
+   "configuration": "Number of secrets (1), Average duration of each secret (30 days), Number of API calls (1 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "aWSDataSync",
@@ -628,7 +755,9 @@
      "unit": "gb|NA"
     }
    },
-   "configuration": "Choose a DataSync Task Mode (Basic), Total data copied by AWS DataSync per month (10 GB)"
+   "configuration": "Choose a DataSync Task Mode (Basic), Total data copied by AWS DataSync per month (10 GB)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsIoTFleetWise",
@@ -641,7 +770,9 @@
    "monthly": 1.13,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of vehicles (1), Messages per vehicle (10000 per day)"
+   "configuration": "Number of vehicles (1), Messages per vehicle (10000 per day)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonManagedGrafana",
@@ -654,7 +785,9 @@
    "monthly": 9,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of active editors/administrators (1 per workspace per month)"
+   "configuration": "Number of active editors/administrators (1 per workspace per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsB2BDataInterchange",
@@ -671,7 +804,9 @@
     "Number_of_EDI_translations_per_month": 20,
     "Number_of_EDI_mappings_per_month": 20
    },
-   "configuration": "Number of partnerships (20), Number of transformation steps per month (20)"
+   "configuration": "Number of partnerships (20), Number of transformation steps per month (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonAugmentedAi",
@@ -697,7 +832,9 @@
      "unit": "perMonth"
     }
    },
-   "configuration": "Number of reviewed images per month with Amazon Rekognition and Amazon Augmented AI (20 per month), Number of reviewed pages per month with Amazon Textract and Amazon Augmented AI (20 per month), Number of reviewed objects per month with a Custom Model and Amazon Augmented AI (20 per month)"
+   "configuration": "Number of reviewed images per month with Amazon Rekognition and Amazon Augmented AI (20 per month), Number of reviewed pages per month with Amazon Textract and Amazon Augmented AI (20 per month), Number of reviewed objects per month with a Custom Model and Amazon Augmented AI (20 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonQuantumLedgerDatabaseQldb",
@@ -727,7 +864,9 @@
      "unit": "gb|month"
     }
    },
-   "configuration": "Number of Write I/Os (20 million per month), Number of Read I/Os (20 million per month), Journal Storage (20 GB per month), Indexed Storage (20 GB per month)"
+   "configuration": "Number of Write I/Os (20 million per month), Number of Read I/Os (20 million per month), Journal Storage (20 GB per month), Indexed Storage (20 GB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonSecurityLake",
@@ -749,7 +888,9 @@
      "unit": "gb|NA"
     }
    },
-   "configuration": "CloudTrail events (20 GB), Other AWS Logs (20 GB)"
+   "configuration": "CloudTrail events (20 GB), Other AWS Logs (20 GB)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonVerifiedPermissions",
@@ -775,7 +916,9 @@
      "unit": "thousandPerMonth"
     }
    },
-   "configuration": "Number of Single Authorization Requests (20 million per month), Number of Batch Authorization Requests (20 million per month), Number of Policy Management Requests (20 thousand per month)"
+   "configuration": "Number of Single Authorization Requests (20 million per month), Number of Batch Authorization Requests (20 million per month), Number of Policy Management Requests (20 thousand per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsBillingConductor",
@@ -793,7 +936,9 @@
      "unit": "perMonth"
     }
    },
-   "configuration": "Number of accounts (10 per month), Calculate percentage of total AWS cost? (No)"
+   "configuration": "Number of accounts (10 per month), Calculate percentage of total AWS cost? (No)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonAppFlow",
@@ -815,7 +960,9 @@
      "unit": "perDay"
     }
    },
-   "configuration": "Number of flows (10 per day), Volume of data per flow (10 KB)"
+   "configuration": "Number of flows (10 per day), Volume of data per flow (10 KB)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonSimpleWorkflowService",
@@ -842,7 +989,9 @@
      "unit": "days"
     }
    },
-   "configuration": "Workflow Executions (20 per month), Total Tasks, Markers, Timers and Signals (20), Workflow lifetime (20 Days), Workflow retention (20 Days)"
+   "configuration": "Workflow Executions (20 per month), Total Tasks, Markers, Timers and Signals (20), Workflow lifetime (20 Days), Workflow retention (20 Days)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsIoTEvents",
@@ -864,7 +1013,9 @@
     },
     "Number_of_actions_triggered_per_message": 20
    },
-   "configuration": "Number of devices (20), Number of messages for a device including timer expiry messages (20), Number of event detector models per device (20), Average size of each message (10 Bytes), Number of actions triggered per message (20)"
+   "configuration": "Number of devices (20), Number of messages for a device including timer expiry messages (20), Number of event detector models per device (20), Average size of each message (10 Bytes), Number of actions triggered per message (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonLookoutForEquipment",
@@ -882,7 +1033,9 @@
      "unit": "gb|NA"
     }
    },
-   "configuration": "Number of assets (1), Number of data ingestion per month per asset (1), Average amount of data to be ingested per month per asset (2 GB), Average number of training hours per month per asset (Typical is 8-16 hours) (12), Do you have inference? (Yes)"
+   "configuration": "Number of assets (1), Number of data ingestion per month per asset (1), Average amount of data to be ingested per month per asset (2 GB), Average number of training hours per month per asset (Typical is 8-16 hours) (12), Do you have inference? (Yes)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsWebApplicationFirewall",
@@ -920,7 +1073,9 @@
      "unit": "perMonth"
     }
    },
-   "configuration": "Number of Web Access Control Lists (Web ACLs) utilized (20 per month), Number of Rules added per Web ACL (20 per month), Number of Rule Groups per Web ACL (20 per month), Number of Rules inside each Rule Group (20 per month), Number of Managed Rule Groups per Web ACL (20 per month)"
+   "configuration": "Number of Web Access Control Lists (Web ACLs) utilized (20 per month), Number of Rules added per Web ACL (20 per month), Number of Rule Groups per Web ACL (20 per month), Number of Rules inside each Rule Group (20 per month), Number of Managed Rule Groups per Web ACL (20 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsAuditManager",
@@ -948,7 +1103,9 @@
      "unit": "perMonth"
     }
    },
-   "configuration": "Number of accounts (20), Resource type (EC2 instances), Number of resources per account (20), Number of configuration snapshots (API calls) (20 per month), Number of configuration changes/user activity logs (Cloudtrail) (20 per month), Number of compliance checks (Security Hub, Config) (20 per month)"
+   "configuration": "Number of accounts (20), Resource type (EC2 instances), Number of resources per account (20), Number of configuration snapshots (API calls) (20 per month), Number of configuration changes/user activity logs (Cloudtrail) (20 per month), Number of compliance checks (Security Hub, Config) (20 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsFaultINjectorSimulator",
@@ -961,7 +1118,9 @@
    "monthly": 10,
    "upfront": 0,
    "set": {},
-   "configuration": "Experiments per Month (1 per month), Average action-minutes per experiment (100), Average count of target accounts per experiment (1), % of Experiments per Month with experiment report (0)"
+   "configuration": "Experiments per Month (1 per month), Average action-minutes per experiment (100), Average count of target accounts per experiment (1), % of Experiments per Month with experiment report (0)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsIoTThingsGraph",
@@ -986,7 +1145,9 @@
      "unit": "perMonth"
     }
    },
-   "configuration": "Number of flows (20), Number of executions per flow (20 per month), Number of steps executed per flow (20), Average number of locations (20), Average number of deployments per location (20 per month)"
+   "configuration": "Number of flows (20), Number of executions per flow (20 per month), Number of steps executed per flow (20), Average number of locations (20), Average number of deployments per location (20 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonCodeGuru",
@@ -999,7 +1160,9 @@
    "monthly": 10,
    "upfront": 0,
    "set": {},
-   "configuration": "Total number of repositories (1), Average lines of code (LOC) per repository (1000), Do you plan to run additional full repository scans? (No)"
+   "configuration": "Total number of repositories (1), Average lines of code (LOC) per repository (1000), Do you plan to run additional full repository scans? (No)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonQBusiness",
@@ -1009,15 +1172,24 @@
    "estimate": "axi-e2e Prep A 04",
    "region": "us-east-2",
    "template": "template",
-   "monthly": 460,
-   "upfront": 0,
    "set": {
     "Number_of_Lite_licences": 20,
     "Number_of_Pro_licences": 20,
     "Number_of_documents_(Enterprise)": 20,
     "Number_of_documents_(Starter)": 20
    },
-   "configuration": "Number of Lite subscriptions (20), Number of Pro subscriptions (20)"
+   "configuration": "Number of Lite subscriptions (20), Number of Pro subscriptions (20)",
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"Amazon Q Index-Enterprise Enterprise Index\" in US East (Ohio) (mapping definition \"q\"); component \"price_for_enterprise_index\" in amazonQBusiness/template requires it",
+    "meter": "Amazon Q Index-Enterprise Enterprise Index",
+    "regionName": "US East (Ohio)",
+    "mapping": "q",
+    "component": "price_for_enterprise_index",
+    "service": "amazonQBusiness",
+    "template": "template"
+   },
+   "substitutions": 0
   },
   {
    "code": "awsConfig",
@@ -1035,7 +1207,9 @@
     "numberOfAWSConfigRuleEvaluations": 20,
     "numberOfConformancePackEvaluations": 20
    },
-   "configuration": "Number of Continuous Configuration items recorded (20), Number of Periodic Configuration items recorded (20), Number of Config rule evaluations (20), Number of Conformance pack evaluations (20)"
+   "configuration": "Number of Continuous Configuration items recorded (20), Number of Periodic Configuration items recorded (20), Number of Config rule evaluations (20), Number of Conformance pack evaluations (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsKeyManagementService",
@@ -1048,7 +1222,9 @@
    "monthly": 11,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of customer managed Customer Master Keys (CMK) (5), Number of symmetric requests (2000000)"
+   "configuration": "Number of customer managed Customer Master Keys (CMK) (5), Number of symmetric requests (2000000)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonElasticTranscoder",
@@ -1081,7 +1257,9 @@
     },
     "countOFAudioOutputs": 20
    },
-   "configuration": "Video assets to transcode (20 per month), SD output formats count (20), HD output formats count (20), Audio (only) assets to transcode (20 per month), Audio output formats count (20)"
+   "configuration": "Video assets to transcode (20 per month), SD output formats count (20), HD output formats count (20), Audio (only) assets to transcode (20 per month), Audio output formats count (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonForecast",
@@ -1099,7 +1277,9 @@
      "unit": "perMonth"
     }
    },
-   "configuration": "Data imported (1 GB per month), Training hours (1 per month), Forecasting frequency (10 per month)"
+   "configuration": "Data imported (1 GB per month), Training hours (1 per month), Forecasting frequency (10 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonNetworkFirewall",
@@ -1131,7 +1311,9 @@
      "unit": "gb|NA"
     }
    },
-   "configuration": "Number of AWS Network Firewall endpoints (20), Monthly usage per endpoint (20 hours), Advanced Inspection Monthly usage per endpoint (20 hours), Number of Network Firewall secondary endpoints (20), Usage per secondary endpoint (20 hours), Data processed per month (20 GB)"
+   "configuration": "Number of AWS Network Firewall endpoints (20), Monthly usage per endpoint (20 hours), Advanced Inspection Monthly usage per endpoint (20 hours), Number of Network Firewall secondary endpoints (20), Usage per secondary endpoint (20 hours), Data processed per month (20 GB)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsIamAccessAnalyzer",
@@ -1148,7 +1330,9 @@
     "avgRolesPerAccount": 10,
     "avgUsersPerAccount": 10
    },
-   "configuration": "Number of accounts to monitor (10), Average roles per account (10), Average users per account (10), Number of analyzers per account (1)"
+   "configuration": "Number of accounts to monitor (10), Average roles per account (10), Average users per account (10), Number of analyzers per account (1)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsIoTGreengrass",
@@ -1161,7 +1345,9 @@
    "monthly": 0.16,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of greengrass core devices (1), Activity Period in minutes per month (1)"
+   "configuration": "Number of greengrass core devices (1), Activity Period in minutes per month (1)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsShield",
@@ -1174,7 +1360,9 @@
    "monthly": 3000,
    "upfront": 0,
    "set": {},
-   "configuration": "set: {}"
+   "configuration": "set: {}",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonLookoutForVision",
@@ -1187,7 +1375,9 @@
    "monthly": 7803.2,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of plants (2), Number of production lines per plant (2), Number of inspection points per production line (2), Number of cameras per inspection point (2), Time to train initial model (hours) (2.5), Average number of model retrains per model per month (0), Number of inference units (1), Number of production shifts per day (2), Production hours per shift (3), Production days per month (22)"
+   "configuration": "Number of plants (2), Number of production lines per plant (2), Number of inspection points per production line (2), Number of cameras per inspection point (2), Time to train initial model (hours) (2.5), Average number of model retrains per model per month (0), Number of inference units (1), Number of production shifts per day (2), Production hours per shift (3), Production days per month (22)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonLex",
@@ -1206,7 +1396,9 @@
     "numberOfTextConversations": 20,
     "numberOfTrainingMinutesChatbot": 20
    },
-   "configuration": "Number of speech requests (Request and Response Interaction) (20), Number of text requests (Request and Response Interaction) (20), Number of speech intervals (20), Number of text requests (Streaming Conversation) (20), Number of training minutes (Automated Chatbot) (20)"
+   "configuration": "Number of speech requests (Request and Response Interaction) (20), Number of text requests (Request and Response Interaction) (20), Number of speech intervals (20), Number of text requests (Streaming Conversation) (20), Number of training minutes (Automated Chatbot) (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsAmplify",
@@ -1237,7 +1429,9 @@
     },
     "durationOfEachRequest": 20
    },
-   "configuration": "Select build instance size (Standard (8 GB Memory, 4 vCPUs)), Number of build minutes (20 per month), Data stored per month (20 MB), Data served per month (20 MB), Number of SSR requests (20 per hour), Duration of each request (in ms) (20)"
+   "configuration": "Select build instance size (Standard (8 GB Memory, 4 vCPUs)), Number of build minutes (20 per month), Data stored per month (20 MB), Data served per month (20 MB), Number of SSR requests (20 per hour), Duration of each request (in ms) (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonWorkdocs",
@@ -1250,7 +1444,9 @@
    "monthly": 5,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of users (1), Storage per user (1024 GB per month)"
+   "configuration": "Number of users (1), Storage per user (1024 GB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsSecurityHub",
@@ -1269,7 +1465,9 @@
     "noOfautomationrules": 20,
     "noOfcriteria": 20
    },
-   "configuration": "Number of Accounts (20), Number of Security Checks per Account (20), Number of Finding Ingested per Account (20), Number of Automation Rules (20), Number of criteria in each automation rule (20)"
+   "configuration": "Number of Accounts (20), Number of Security Checks per Account (20), Number of Finding Ingested per Account (20), Number of Automation Rules (20), Number of criteria in each automation rule (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsWickr",
@@ -1285,7 +1483,9 @@
     "Number_of_users": 10,
     "Number_of_guest_users": 10
    },
-   "configuration": "Number of standard users (10), Add on Guest Users? (Yes), Number of guest users (10)"
+   "configuration": "Number of standard users (10), Add on Guest Users? (Yes), Number of guest users (10)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsDataPipeline",
@@ -1305,7 +1505,9 @@
     "Number_of_low_frequency_activities_in_a_month_OP": 20,
     "Number_of_inactive_pipelines_per_month_OP": 20
    },
-   "configuration": "Number of high frequency activities in a month (20), Number of low frequency activities in a month (20), Number of inactive pipelines per month (20), Number of high frequency activities in a month (20), Number of low frequency activities in a month (20), Number of inactive pipelines per month (20)"
+   "configuration": "Number of high frequency activities in a month (20), Number of low frequency activities in a month (20), Number of inactive pipelines per month (20), Number of high frequency activities in a month (20), Number of low frequency activities in a month (20), Number of inactive pipelines per month (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsIoTDeviceManagement",
@@ -1330,7 +1532,9 @@
     "thingsRegistration": 20,
     "commandExecutions": 20
    },
-   "configuration": "Number of Fleet Index updates (20), Number of devices (20), Average size of each index update (20 Bytes), Number of Fleet Index queries (20), Number of remote actions (20), Number of secure tunnels created (20), Number of Things registered (20), Number of Commands Executed (20)"
+   "configuration": "Number of Fleet Index updates (20), Number of devices (20), Average size of each index update (20 Bytes), Number of Fleet Index queries (20), Number of remote actions (20), Number of secure tunnels created (20), Number of Things registered (20), Number of Commands Executed (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonFraudDetector",
@@ -1354,7 +1558,9 @@
     "numberOfPredictionsTFI": 20,
     "numberOfPredictionsRFI": 20
    },
-   "configuration": "Event data processed and stored (20 MB), Number of model versions (20), Training time per model version in hours (20), Number of active model versions (20), Number of monthly predictions with Online Fraud Insights (OFI) model type (20), Number of monthly predictions with Transaction Fraud Insights (TFI) model type (20), Number of monthly predictions with rules only (no ML model) (20)"
+   "configuration": "Event data processed and stored (20 MB), Number of model versions (20), Training time per model version in hours (20), Number of active model versions (20), Number of monthly predictions with Online Fraud Insights (OFI) model type (20), Number of monthly predictions with Transaction Fraud Insights (TFI) model type (20), Number of monthly predictions with rules only (no ML model) (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsCloudMap",
@@ -1380,7 +1586,9 @@
      "unit": "perSecond"
     }
    },
-   "configuration": "Registered via ECS (Yes), Number of services to discover (20), Number of API calls per service (20 per second), Number of services to discover  (20), Number of DNS namespaces (Route53 hosted zones) (20), Number of DNS queries per registered service (20 per second)"
+   "configuration": "Registered via ECS (Yes), Number of services to discover (20), Number of API calls per service (20 per second), Number of services to discover  (20), Number of DNS namespaces (Route53 hosted zones) (20), Number of DNS queries per registered service (20 per second)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsIoTAnalytics",
@@ -1414,7 +1622,9 @@
      "unit": "sec"
     }
    },
-   "configuration": "Number of IoT devices (monthly) (20), Data generation by each device (20 KB per month), Number of data pipelines (monthly) (20), Data queried per month (20 KB per month), Number of queries (monthly) (20), Data scanned per query (20 MB), Analytics Compute Unit (ACU) type (ACU-1), Number of queries (monthly) (20), Average ACU execution time (20 seconds)"
+   "configuration": "Number of IoT devices (monthly) (20), Data generation by each device (20 KB per month), Number of data pipelines (monthly) (20), Data queried per month (20 KB per month), Number of queries (monthly) (20), Data scanned per query (20 MB), Analytics Compute Unit (ACU) type (ACU-1), Number of queries (monthly) (20), Average ACU execution time (20 seconds)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsLakeFormation",
@@ -1440,7 +1650,9 @@
      "unit": "mb|NA"
     }
    },
-   "configuration": "Data scanned (20 GB), Storage usage in a month (in millions) (20), Requests in a month (in millions) (20), Number of tables (20), Number of small files ingested per table per day (20), Size of small files (less than 64MB) (20 MB)"
+   "configuration": "Data scanned (20 GB), Storage usage in a month (in millions) (20), Requests in a month (in millions) (20), Number of tables (20), Number of small files ingested per table per day (20), Size of small files (less than 64MB) (20 MB)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonPinpoint",
@@ -1450,8 +1662,6 @@
    "estimate": "axi-e2e Prep A 06",
    "region": "us-east-2",
    "template": "pinpoint",
-   "monthly": 1.7,
-   "upfront": 0,
    "set": {
     "numberInAppMessageRequests": {
      "value": 1000,
@@ -1474,7 +1684,18 @@
      "unit": "perDay"
     }
    },
-   "configuration": "Number of push notifications (1000 per day), Number of in-app message requests (1000 per day), Monthly Targeted Audiences (MTA) (1000 per month), Number of events (1000 per day)"
+   "configuration": "Number of push notifications (1000 per day), Number of in-app message requests (1000 per day), Monthly Targeted Audiences (MTA) (1000 per month), Number of events (1000 per day)",
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"Email Messages\" in US East (Ohio) (mapping definition \"pinpoint\"); component \"emailMessagesPrice\" in amazonPinpoint/pinpoint requires it",
+    "meter": "Email Messages",
+    "regionName": "US East (Ohio)",
+    "mapping": "pinpoint",
+    "component": "emailMessagesPrice",
+    "service": "amazonPinpoint",
+    "template": "pinpoint"
+   },
+   "substitutions": 0
   },
   {
    "code": "amazonHealthImaging",
@@ -1492,7 +1713,9 @@
      "unit": "mb|month"
     }
    },
-   "configuration": "Storage per Month (10 MB per month), Percentage of Storage in Frequent Access Tier (0.05), Percentage of Storage in Archive Instant Access Tier (0.95), Average Study Size (200 MB), Number of Series per Study (2), Number of SOP Instances per Series (150)"
+   "configuration": "Storage per Month (10 MB per month), Percentage of Storage in Frequent Access Tier (0.05), Percentage of Storage in Archive Instant Access Tier (0.95), Average Study Size (200 MB), Number of Series per Study (2), Number of SOP Instances per Series (150)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsIoTDeviceDefender",
@@ -1513,7 +1736,9 @@
     "detectMLMetrics": 20,
     "frequencyMLMetricsReported": 20
    },
-   "configuration": "Number of devices (20), Number of devices (Rules) (20), Number of metrics (Rules) (20), Disconnect Duration (Not Included), Number of devices (ML) (20), Number of metrics (ML) (20)"
+   "configuration": "Number of devices (20), Number of devices (Rules) (20), Number of metrics (Rules) (20), Disconnect Duration (Not Included), Number of devices (ML) (20), Number of metrics (ML) (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsCertificateManager",
@@ -1534,7 +1759,9 @@
     "OCSPResponseCount": 20,
     "OCSPQueryCount": 20
    },
-   "configuration": "Number of Private CAs (20), Number of general purpose mode private certificates issued (20), Number of certificates used with ACM-integrated services (20), Number of Private CAs (20), Number of short lived certificate mode private certificates issued (20), Number of OCSP responses per Month (20), Number of OCSP Queries per hour (20)"
+   "configuration": "Number of Private CAs (20), Number of general purpose mode private certificates issued (20), Number of certificates used with ACM-integrated services (20), Number of Private CAs (20), Number of short lived certificate mode private certificates issued (20), Number of OCSP responses per Month (20), Number of OCSP Queries per hour (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonKinesisDataAnalytics",
@@ -1563,7 +1790,9 @@
      "unit": "perHour"
     }
    },
-   "configuration": "Apache Flink applications (20), Apache Flink KPUs (20 per hour), Durable application backups maintained (20), Studio applications (20), Studio KPUs (20 per hour)"
+   "configuration": "Apache Flink applications (20), Apache Flink KPUs (20 per hour), Durable application backups maintained (20), Studio applications (20), Studio KPUs (20 per hour)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonMacie",
@@ -1588,7 +1817,9 @@
     "percentCompressed": 20,
     "NumberofObjects": 20
    },
-   "configuration": "Number of S3 buckets (20), Total bytes in S3 storage (20 GB), Total bytes scanned per month (20 GB per month), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0.2), Compression Ratio (3x), Number of objects monitored for automated data discovery (20)"
+   "configuration": "Number of S3 buckets (20), Total bytes in S3 storage (20 GB), Total bytes scanned per month (20 GB per month), The percentage of your objects which are compressed (such as .gz, or .tar)?  (0.2), Compression Ratio (3x), Number of objects monitored for automated data discovery (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsDeepRacer",
@@ -1603,7 +1834,9 @@
    "set": {
     "userType": "user1"
    },
-   "configuration": "User type (Single-user), Training hours per month (10), Evaluation hours per month (0), Number of models stored on account (2), Average size per model (1.5 GB per month)"
+   "configuration": "User type (Single-user), Training hours per month (10), Evaluation hours per month (0), Number of models stored on account (2), Average size per model (1.5 GB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonSageMakerGroundTruth",
@@ -1616,7 +1849,9 @@
    "monthly": 0.08,
    "upfront": 0,
    "set": {},
-   "configuration": "Dataset object type (Image classification), Number of dataset objects (1 per month)"
+   "configuration": "Dataset object type (Image classification), Number of dataset objects (1 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonInspector",
@@ -1631,7 +1866,9 @@
    "set": {
     "NumberOfEC2Instance": 10
    },
-   "configuration": "Average* No. of EC2 instances scanned per month (10), Total number of newly pushed container images per month (0), Average number of Lambda functions scanned in a month (0), Total number of repositories (0), Number of SAST periodic scans per repository per month (0), Number of SCA periodc scans per repository per month (0), Number of IaC periodic scans per repository per month (0), Total Number of on-demand scans (across each scan-type including SAST, SCA and IaC) per repository per month (0), Total number of change-based scans (across each scan-type including SAST, SCA, IaC) per repository per month (including pull request/merge request or push) (0)"
+   "configuration": "Average* No. of EC2 instances scanned per month (10), Total number of newly pushed container images per month (0), Average number of Lambda functions scanned in a month (0), Total number of repositories (0), Number of SAST periodic scans per repository per month (0), Number of SCA periodc scans per repository per month (0), Number of IaC periodic scans per repository per month (0), Total Number of on-demand scans (across each scan-type including SAST, SCA and IaC) per repository per month (0), Total number of change-based scans (across each scan-type including SAST, SCA, IaC) per repository per month (including pull request/merge request or push) (0)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonHealthlake",
@@ -1644,7 +1881,9 @@
    "monthly": 197.1,
    "upfront": 0,
    "set": {},
-   "configuration": "Exported Data per GB (0)"
+   "configuration": "Exported Data per GB (0)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsEntityResolution",
@@ -1657,7 +1896,9 @@
    "monthly": 216.5,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)"
+   "configuration": "Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000), Number of Records (10000)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsFargate",
@@ -1687,7 +1928,9 @@
      "unit": "gb|NA"
     }
    },
-   "configuration": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (100 per day), Average duration (100 seconds), Amount of memory allocated (30 GB), Amount of ephemeral storage allocated for Amazon ECS (200 GB)"
+   "configuration": "Operating system (Linux), CPU Architecture (x86), Number of tasks or pods (100 per day), Average duration (100 seconds), Amount of memory allocated (30 GB), Amount of ephemeral storage allocated for Amazon ECS (200 GB)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsFinSpace",
@@ -1700,7 +1943,9 @@
    "monthly": 150,
    "upfront": 0,
    "set": {},
-   "configuration": "Number of users (1)"
+   "configuration": "Number of users (1)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonApiGateway",
@@ -1742,7 +1987,9 @@
      "unit": "perSecond"
     }
    },
-   "configuration": "HTTP API requests units (millions), Requests (20 per month), Average size of each request (20 Bytes), REST API request units (millions), Requests (20 per month), Cache memory size (GB) (None), WebSocket message units (thousands), Messages (20 per second), Average message size (20 Bytes), Average connection duration (20 seconds), Average connection rate (20 per second)"
+   "configuration": "HTTP API requests units (millions), Requests (20 per month), Average size of each request (20 Bytes), REST API request units (millions), Requests (20 per month), Cache memory size (GB) (None), WebSocket message units (thousands), Messages (20 per second), Average message size (20 Bytes), Average connection duration (20 seconds), Average connection rate (20 per second)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonManagedWorkflowsForApacheAirflow",
@@ -1755,7 +2002,9 @@
    "monthly": 361.14,
    "upfront": 0,
    "set": {},
-   "configuration": "Select an environment (Small), Minimum workers (1), Maximum workers (2), Hours at maximum workers (1 per day), Minimum web servers (2), Maximum web servers (3), Hours at maximum web servers (1 per day), Number of schedulers (2), Data storage size (1 GB)"
+   "configuration": "Select an environment (Small), Minimum workers (1), Maximum workers (2), Hours at maximum workers (1 per day), Minimum web servers (2), Maximum web servers (3), Hours at maximum web servers (1 per day), Number of schedulers (2), Data storage size (1 GB)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonKendra",
@@ -1774,7 +2023,9 @@
     "amazonKendraGenAIEditionTotalUsers": 10,
     "edition": "developerEdition"
    },
-   "configuration": "Amazon Kendra Edition (Amazon Kendra Developer Edition), Amazon Kendra Developer Edition Hours (Per Month) (730)"
+   "configuration": "Amazon Kendra Edition (Amazon Kendra Developer Edition), Amazon Kendra Developer Edition Hours (Per Month) (730)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonPersonalize",
@@ -1784,8 +2035,6 @@
    "estimate": "axi-e2e Prep A 08",
    "region": "us-east-2",
    "template": "template_0",
-   "monthly": 19.55,
-   "upfront": 0,
    "set": {
     "Average_amount_of_data_ingested_ucor": {
      "value": 20,
@@ -1813,7 +2062,18 @@
     "realtime_recommedation_request": 20,
     "theme_output_content_generator": 20
    },
-   "configuration": "Average amount of data ingested per month (20 KB per month), Number of Users in dataset (20), Number of hours recommender is active per month (20), Number of additional recommendations per hour (20), Number of hours with additional recommendations per month (20), Number of recommender hours with metadata enabled per month (20), Number of additional recommendations with metadata enabled per month (20), Average amount of data ingested per month (20 KB per month), Average training hours per month (20), Number of Users in dataset  (20), Average amount of data ingested per month (20 KB per month), Average training hours per month (20), Number of batch recommendations per month (20), Number of real-time recommendation requests per month (7200), Number of real-time recommendation requests with metadata enabled per month (20)"
+   "configuration": "Average amount of data ingested per month (20 KB per month), Number of Users in dataset (20), Number of hours recommender is active per month (20), Number of additional recommendations per hour (20), Number of hours with additional recommendations per month (20), Number of recommender hours with metadata enabled per month (20), Number of additional recommendations with metadata enabled per month (20), Average amount of data ingested per month (20 KB per month), Average training hours per month (20), Number of Users in dataset  (20), Average amount of data ingested per month (20 KB per month), Average training hours per month (20), Number of batch recommendations per month (20), Number of real-time recommendation requests per month (7200), Number of real-time recommendation requests with metadata enabled per month (20)",
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"Batch Content Generation per Batch Recommendations\" in US East (Ohio) (mapping definition \"personalize\"); component \"content_generator_pricing\" in amazonPersonalize/template_0 requires it",
+    "meter": "Batch Content Generation per Batch Recommendations",
+    "regionName": "US East (Ohio)",
+    "mapping": "personalize",
+    "component": "content_generator_pricing",
+    "service": "amazonPersonalize",
+    "template": "template_0"
+   },
+   "substitutions": 0
   },
   {
    "code": "amazonFSx",
@@ -1831,7 +2091,9 @@
      "unit": "gb|NA"
     }
    },
-   "configuration": "Desired storage capacity (32 GB), Provisioned SSD IOPS (Automatic)"
+   "configuration": "Desired storage capacity (32 GB), Provisioned SSD IOPS (Automatic)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsCloudTrail",
@@ -1895,7 +2157,9 @@
      "unit": "gb|NA"
     }
    },
-   "configuration": "Management events units (millions), Number of management events (20 per month), Management event trails (5), Read management events (20 per month), Read management trails (5), Data events units (millions), S3 operations (20 per month), S3 trails (5), Lambda data events (20 per month), Lambda trails (5), Network activity events units (millions), Number of network activity events (20 per month), Network activity event trails (5), Insight events units (millions), Total number of management API calls (both read and write) to be analyzed for unusual activity (20 per month), Number of trails and/or event data stores where Insights events are enabled (20)"
+   "configuration": "Management events units (millions), Number of management events (20 per month), Management event trails (5), Read management events (20 per month), Read management trails (5), Data events units (millions), S3 operations (20 per month), S3 trails (5), Lambda data events (20 per month), Lambda trails (5), Network activity events units (millions), Number of network activity events (20 per month), Network activity event trails (5), Insight events units (millions), Total number of management API calls (both read and write) to be analyzed for unusual activity (20 per month), Number of trails and/or event data stores where Insights events are enabled (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonManagedServiceForPrometheus",
@@ -1910,7 +2174,9 @@
    "set": {
     "numberof_collectors": 10
    },
-   "configuration": "Average active time series (150000), Average Number of Dashboard users per day (10), Number of Prometheus rules (10), Average number of queries per day per dashboard user (2400), Average samples per query for Monitoring queries (100000), Average samples per query for Alerting queries (100000), Number of collectors (10)"
+   "configuration": "Average active time series (150000), Average Number of Dashboard users per day (10), Number of Prometheus rules (10), Average number of queries per day per dashboard user (2400), Average samples per query for Monitoring queries (100000), Average samples per query for Alerting queries (100000), Number of collectors (10)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonKinesisFirehose",
@@ -1951,7 +2217,9 @@
     "numberOfSubnets": 16,
     "ratioDataRetry": 20
    },
-   "configuration": "Source Type (Direct PUT or Kinesis Data Stream), Data records units (thousands), Number of records for data ingestion (20 per second), Record size (20 Bytes), Data format conversion (optional) (Disabled), Dynamic Partitioning (Add On) (Disabled), Number of subnets for VPC delivery (16), Average ratio of data processed to VPC vs data ingested (20)"
+   "configuration": "Source Type (Direct PUT or Kinesis Data Stream), Data records units (thousands), Number of records for data ingestion (20 per second), Record size (20 Bytes), Data format conversion (optional) (Disabled), Dynamic Partitioning (Add On) (Disabled), Number of subnets for VPC delivery (16), Average ratio of data processed to VPC vs data ingested (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonGuardDuty",
@@ -2037,7 +2305,9 @@
      "unit": "mb|month"
     }
    },
-   "configuration": "AWS CloudTrail Management Event Analysis (20 per month), EC2 VPC Flow Log Analysis (20 MB per month), EC2 DNS Query Log Analysis (20 MB per month), EBS Volume Data Scan Analysis (20 MB per month), Total Size of S3 Objects scanned per month (20 MB per month), Enter the amount of data scanned from EBS snapshots per month (20 MB per month), Enter the amount of data scanned from EC2 AMI per month (20 MB per month), Enter the amount of data scanned from S3 Recovery Point per month (20 MB per month), RDS provisioned instance vCPU (20 per month), Aurora Serverless v2 instances ACUs (20 per month), Lambda VPC Flow Log Analysis (20 MB per month), AI Data Events Analyzed (20 MB per month)"
+   "configuration": "AWS CloudTrail Management Event Analysis (20 per month), EC2 VPC Flow Log Analysis (20 MB per month), EC2 DNS Query Log Analysis (20 MB per month), EBS Volume Data Scan Analysis (20 MB per month), Total Size of S3 Objects scanned per month (20 MB per month), Enter the amount of data scanned from EBS snapshots per month (20 MB per month), Enter the amount of data scanned from EC2 AMI per month (20 MB per month), Enter the amount of data scanned from S3 Recovery Point per month (20 MB per month), RDS provisioned instance vCPU (20 per month), Aurora Serverless v2 instances ACUs (20 per month), Lambda VPC Flow Log Analysis (20 MB per month), AI Data Events Analyzed (20 MB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "migrationHubRefactorSpaces",
@@ -2056,7 +2326,9 @@
      "unit": "gb|hour"
     }
    },
-   "configuration": "Number of Environments (10), Number of Hours (730), Cache memory size (GB) (None)"
+   "configuration": "Number of Environments (10), Number of Hours (730), Cache memory size (GB) (None)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonKinesisVideoStreams",
@@ -2091,7 +2363,9 @@
      "unit": "hr"
     }
    },
-   "configuration": "Number of devices (10), Average bitrate (10 Mbps), Duration of video streamed to Amazon Kinesis Video Streams (per device) (10 seconds per day), Duration of video playback over HLS or MPEG-DASH (per camera) (10 seconds per day), Duration of video consumed by other applications (per camera) (10 seconds per day), Average retention for video (10 hours)"
+   "configuration": "Number of devices (10), Average bitrate (10 Mbps), Duration of video streamed to Amazon Kinesis Video Streams (per device) (10 seconds per day), Duration of video playback over HLS or MPEG-DASH (per camera) (10 seconds per day), Duration of video consumed by other applications (per camera) (10 seconds per day), Average retention for video (10 hours)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonBraket",
@@ -2101,15 +2375,24 @@
    "estimate": "axi-e2e Prep A 08",
    "region": "us-east-1",
    "template": "amazonBraket",
-   "monthly": 70000,
-   "upfront": 0,
    "set": {
     "ionqforteReservationHours": 10,
     "iqmGarnetTasksCount": 10,
     "iqmGarnetShotsCount": 10,
     "iqmReservationHours": 10
    },
-   "configuration": "set: {\"ionqforteReservationHours\":10,\"iqmGarnetTasksCount\":10,\"iqmGarnetShotsCount\":10,\"iqmReservationHours\":10}"
+   "configuration": "set: {\"ionqforteReservationHours\":10,\"iqmGarnetTasksCount\":10,\"iqmGarnetShotsCount\":10,\"iqmReservationHours\":10}",
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"jiDmmMeSD_F9pEp_20mv8Ily4KRXwdGPW5F_Fpv8BP8\" in US East (N. Virginia) (mapping definition \"braket\"); component \"iqmGarnetTaskPrice\" in amazonBraket/amazonBraket requires it",
+    "meter": "jiDmmMeSD_F9pEp_20mv8Ily4KRXwdGPW5F_Fpv8BP8",
+    "regionName": "US East (N. Virginia)",
+    "mapping": "braket",
+    "component": "iqmGarnetTaskPrice",
+    "service": "amazonBraket",
+    "template": "amazonBraket"
+   },
+   "substitutions": 0
   },
   {
    "code": "awsIoTSiteWise",
@@ -2119,8 +2402,6 @@
    "estimate": "axi-e2e Prep A 09",
    "region": "us-east-2",
    "template": "template_0",
-   "monthly": 224.96,
-   "upfront": 0,
    "set": {
     "number_of_gateways": 20,
     "number_of_daily_measurements": 20,
@@ -2167,7 +2448,18 @@
      "unit": "hr"
     }
    },
-   "configuration": "Number of daily measurements (20), Number of tags or sensors (20), Cloud data availablity (20 seconds), Percentage of data that can be buffered at the edge (%) (0.2), Buffer period (20 minutes), Number of messages in response to egress API calls (20 per day), Number of messages in response to API calls measured in 20 KB increments (20 per day), Total computations of metrics and transforms (20 per day), Volume of data (GB) (20), Enable 6 hour data export to customer owned S3 bucket (Disabled), Optimize your bandwidth usage (Disabled), Count of monthly active users (20), Cost of Egress from IoT Sitewise Pricing Tool (20), Monthly Training Minutes (20 minutes), Number of Low-Frequency Inferences per Month (20 per month), Total High-Frequency Inference Hours per Month (20 hours)"
+   "configuration": "Number of daily measurements (20), Number of tags or sensors (20), Cloud data availablity (20 seconds), Percentage of data that can be buffered at the edge (%) (0.2), Buffer period (20 minutes), Number of messages in response to egress API calls (20 per day), Number of messages in response to API calls measured in 20 KB increments (20 per day), Total computations of metrics and transforms (20 per day), Volume of data (GB) (20), Enable 6 hour data export to customer owned S3 bucket (Disabled), Optimize your bandwidth usage (Disabled), Count of monthly active users (20), Cost of Egress from IoT Sitewise Pricing Tool (20), Monthly Training Minutes (20 minutes), Number of Low-Frequency Inferences per Month (20 per month), Total High-Frequency Inference Hours per Month (20 hours)",
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"D1R2tngjtI8XTcSW_lOEhyE0vQe8-Mcg1RHAhU_EjKo\" in US East (Ohio) (mapping definition \"iotsitewise\"); component \"price_for_datascanned\" in awsIoTSiteWise/template_0 requires it",
+    "meter": "D1R2tngjtI8XTcSW_lOEhyE0vQe8-Mcg1RHAhU_EjKo",
+    "regionName": "US East (Ohio)",
+    "mapping": "iotsitewise",
+    "component": "price_for_datascanned",
+    "service": "awsIoTSiteWise",
+    "template": "template_0"
+   },
+   "substitutions": 0
   },
   {
    "code": "amazonEFS",
@@ -2185,7 +2477,9 @@
      "unit": "gb|NA"
     }
    },
-   "configuration": "Desired Storage Capacity (10 GB per month)"
+   "configuration": "Desired Storage Capacity (10 GB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonRoute53",
@@ -2259,7 +2553,9 @@
      "unit": "hr"
     }
    },
-   "configuration": "Hosted Zones (20), Additional Records in Hosted Zones (20), IP (CIDR) blocks (20), Basic Checks Within AWS (20), Number of Elastic Network Interfaces (20), Number of domains stored (20), Number of VPCs associated to the rule group (20)"
+   "configuration": "Hosted Zones (20), Additional Records in Hosted Zones (20), IP (CIDR) blocks (20), Basic Checks Within AWS (20), Number of Elastic Network Interfaces (20), Number of domains stored (20), Number of VPCs associated to the rule group (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonTextract",
@@ -2298,7 +2594,9 @@
     "cqpf": 20,
     "cqpfpt": 20
    },
-   "configuration": "Number of pages (20)"
+   "configuration": "Number of pages (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonKinesisDataStreams",
@@ -2320,7 +2618,9 @@
      "unit": "perSecond"
     }
    },
-   "configuration": "Number of records (10 per second), Number of days for data retention (1 days)"
+   "configuration": "Number of records (10 per second), Number of days for data retention (1 days)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonFSxForOpenZfs",
@@ -2338,7 +2638,9 @@
      "unit": "gb|NA"
     }
    },
-   "configuration": "Desired storage capacity (64 GB), Desired aggregate throughput (160 MB/s)"
+   "configuration": "Desired storage capacity (64 GB), Desired aggregate throughput (160 MB/s)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonCloudFront",
@@ -2361,7 +2663,9 @@
     "Enter_Quantity_prem35b350tb": 20,
     "Enter_Quantity_prem6b600tb": 20
    },
-   "configuration": "Free Plan (3), Pro Plan (20), Business Plan (20), Premium Plan (20), Premium (750M / 75TB) Plan (20), Premium (1.25B / 125TB) Plan (20), Premium (2B / 200TB) Plan (20), Premium (3.5B / 350TB) Plan (20), Premium (6B / 600TB) Plan (20)"
+   "configuration": "Free Plan (3), Pro Plan (20), Business Plan (20), Premium Plan (20), Premium (750M / 75TB) Plan (20), Premium (1.25B / 125TB) Plan (20), Premium (2B / 200TB) Plan (20), Premium (3.5B / 350TB) Plan (20), Premium (6B / 600TB) Plan (20)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonFSxForNetAppOntap",
@@ -2374,7 +2678,9 @@
    "monthly": 226.44,
    "upfront": 0,
    "set": {},
-   "configuration": "Choose Deployment Type (Single-AZ 1 Deployment), Desired storage capacity (1024 GB), Desired aggregate throughput (1 MBps)"
+   "configuration": "Choose Deployment Type (Single-AZ 1 Deployment), Desired storage capacity (1024 GB), Desired aggregate throughput (1 MBps)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonSimpleEmailService",
@@ -2436,7 +2742,9 @@
      "unit": "perMonth"
     }
    },
-   "configuration": "Number of Open Ingress Endpoint(s) (20 per month), Number of Emails processed by Mail Manager (20 per day), Email messages sent from EC2 (20 per month), Email messages sent from email client (20 per month), Gigabytes Inserted & Indexed (20 per month), Gigabytes Already Stored (20 per month)"
+   "configuration": "Number of Open Ingress Endpoint(s) (20 per month), Number of Emails processed by Mail Manager (20 per day), Email messages sent from EC2 (20 per month), Email messages sent from email client (20 per month), Gigabytes Inserted & Indexed (20 per month), Gigabytes Already Stored (20 per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonPolly",
@@ -2446,7 +2754,7 @@
    "estimate": "axi-e2e Prep A 10",
    "region": "us-east-1",
    "template": "PollyGroups",
-   "monthly": 0.09999999999999999,
+   "monthly": 0.1,
    "upfront": 0,
    "configuration": "neuralTextToSpeech: Number of requests (Neural Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20) | standardTextToSpeechTts: Number of requests (Standard Text-to-Speech) (100 per month), Number of characters per request including white spaces, but excluding SSML (100) | longFormTextToSpeech: Number of requests (Long-form Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20) | generativeTextToSpeech: Number of requests (Generative Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)",
    "childrenTotal": 4,
@@ -2463,7 +2771,9 @@
       },
       "Number_of_characters_per_request_ntts": 20
      },
-     "configuration": "Number of requests (Neural Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)"
+     "configuration": "Number of requests (Neural Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)",
+     "status": "priced",
+     "substitutions": 0
     },
     {
      "code": "standardTextToSpeechTts",
@@ -2476,7 +2786,9 @@
       },
       "Number_of_characters_per_request": 100
      },
-     "configuration": "Number of requests (Standard Text-to-Speech) (100 per month), Number of characters per request including white spaces, but excluding SSML (100)"
+     "configuration": "Number of requests (Standard Text-to-Speech) (100 per month), Number of characters per request including white spaces, but excluding SSML (100)",
+     "status": "priced",
+     "substitutions": 0
     },
     {
      "code": "longFormTextToSpeech",
@@ -2489,7 +2801,9 @@
       },
       "Number_of_characters_per_request": 20
      },
-     "configuration": "Number of requests (Long-form Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)"
+     "configuration": "Number of requests (Long-form Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)",
+     "status": "priced",
+     "substitutions": 0
     },
     {
      "code": "generativeTextToSpeech",
@@ -2502,10 +2816,14 @@
       },
       "Number_of_characters_per_request": 20
      },
-     "configuration": "Number of requests (Generative Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)"
+     "configuration": "Number of requests (Generative Text-to-Speech) (20 per month), Number of characters per request including white spaces, but excluding SSML (20)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 0
+   "childrenRemaining": 0,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsStepFunctions",
@@ -2532,10 +2850,14 @@
        "unit": "perMonth"
       }
      },
-     "configuration": "Workflow requests (100 per month), State transitions per workflow (100)"
+     "configuration": "Workflow requests (100 per month), State transitions per workflow (100)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 1
+   "childrenRemaining": 1,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "aWSTransferForSFTP",
@@ -2559,10 +2881,14 @@
       "msgSentUnder": 10,
       "msgReceivedUnder": 10
      },
-     "configuration": "Total number of endpoints with AS2 enabled (0), Number of AS2 messages sent per month (10), Number of AS2 messages received per month (10)"
+     "configuration": "Total number of endpoints with AS2 enabled (0), Number of AS2 messages sent per month (10), Number of AS2 messages received per month (10)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 4
+   "childrenRemaining": 4,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsElasticDisasterRecovery",
@@ -2572,16 +2898,12 @@
    "estimate": "axi-e2e Prep A 10",
    "region": "us-east-2",
    "template": "awsDRSGroups",
-   "monthly": 204.4,
-   "upfront": 0,
    "configuration": "awsDrsRecoveryReplication: Number of source servers replicated per month (10), Number of disks (10), Average change rate on disks per day (0.5), Storage on all disks and all servers (10 MB), EBS volume type (Auto volume type selection), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)",
    "childrenTotal": 2,
    "childrenCovered": 1,
    "children": [
     {
      "code": "awsDrsRecoveryReplication",
-     "monthly": 204.4,
-     "upfront": 0,
      "set": {
       "numberOnPremiseServerReplicated": 10,
       "numberOfDisk": 10,
@@ -2592,10 +2914,32 @@
       },
       "percentOfHigherPerformance": 50
      },
-     "configuration": "Number of source servers replicated per month (10), Number of disks (10), Average change rate on disks per day (0.5), Storage on all disks and all servers (10 MB), EBS volume type (Auto volume type selection), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)"
+     "configuration": "Number of source servers replicated per month (10), Number of disks (10), Average change rate on disks per day (0.5), Storage on all disks and all servers (10 MB), EBS volume type (Auto volume type selection), Percentage of source disks equal or larger than 125 GB (0.5), Number of days selected for EBS snapshot retention period  (7)",
+     "status": "refused",
+     "refusal": {
+      "message": "no price for metered unit \"auto\" in US East (Ohio) (mapping definition \"ebs-calculator\"); component \"ebsVolumeTypePricing\" in awsDrsRecoveryReplication/template1 requires it",
+      "meter": "auto",
+      "regionName": "US East (Ohio)",
+      "mapping": "ebs-calculator",
+      "component": "ebsVolumeTypePricing",
+      "service": "awsDrsRecoveryReplication",
+      "template": "template1"
+     },
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 1
+   "childrenRemaining": 1,
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"auto\" in US East (Ohio) (mapping definition \"ebs-calculator\"); component \"ebsVolumeTypePricing\" in awsDrsRecoveryReplication/template1 requires it",
+    "meter": "auto",
+    "regionName": "US East (Ohio)",
+    "mapping": "ebs-calculator",
+    "component": "ebsVolumeTypePricing",
+    "service": "awsDrsRecoveryReplication",
+    "template": "template1"
+   },
+   "substitutions": 0
   },
   {
    "code": "amazonComprehendMedical",
@@ -2621,10 +2965,14 @@
       "Number_of_text_(utf-8)_documents_a": 10,
       "Average_characters_in_a_document_a": 10
      },
-     "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (10), Average characters in a document (NERe) (10)"
+     "configuration": "Type of API call (Synchronous), Number of text (utf-8) documents (NERe) (10), Average characters in a document (NERe) (10)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 4
+   "childrenRemaining": 4,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsSnowball",
@@ -2635,7 +2983,7 @@
    "region": "us-east-2",
    "template": "awsSnowballClassesGroup",
    "monthly": 0,
-   "upfront": 3,
+   "upfront": 37963,
    "configuration": "snowballEdgeComputeOptimizedWithEc2ComputeInstances: Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 GB)",
    "childrenTotal": 2,
    "childrenCovered": 1,
@@ -2643,7 +2991,7 @@
     {
      "code": "snowballEdgeComputeOptimizedWithEc2ComputeInstances",
      "monthly": 0,
-     "upfront": 3,
+     "upfront": 37963,
      "set": {
       "numberOfDevices_upFront": 1,
       "storageAmount": {
@@ -2651,10 +2999,14 @@
        "unit": "gb|NA"
       }
      },
-     "configuration": "Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 GB)"
+     "configuration": "Device type (Snowball Edge Compute Optimized with EC2 Compute Instances), Pricing options (Upfront), Payment duration (1 Year Commit Upfront Pricing), Number of devices (1), Do you want to add Amazon S3 compatible storage on the device(s) (No), Export storage amount (100 GB)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 1
+   "childrenRemaining": 1,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonBedrockAgentCore",
@@ -2681,10 +3033,14 @@
       "Average_vCPU_excluding_IO_wait": 10,
       "Average_session_memory_GB": 10
      },
-     "configuration": "Number of agent sessions per month (10), Average Session Duration (seconds) (10), I/O Wait Time (%) (0.5), Average vCPU excluding I/O wait time (10), Average Session Memory (in GB) (10)"
+     "configuration": "Number of agent sessions per month (10), Average Session Duration (seconds) (10), I/O Wait Time (%) (0.5), Average vCPU excluding I/O wait time (10), Average Session Memory (in GB) (10)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 6
+   "childrenRemaining": 6,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonRekognition",
@@ -2770,10 +3126,14 @@
        "unit": "perMonth"
       }
      },
-     "configuration": "Number of images processed with labels API calls per month (20 per month), Number of images processed with content moderation API calls per month (20 per month), Number of images processed with detect text API calls per month (20 per month), Number of images processed with celebrity API calls per month (20 per month), Number of images processed with PPE detection API calls per month (20 per month), Number of images processed with Image Properties API calls per month (20 per month), Number of DetectFaces API calls per month (20 per month), Number of CompareFaces API calls per month (20 per month), Number of IndexFaces API calls per month (20 per month), Number of AssociateFaces API calls per month (20 per month), Number of SearchUsers API calls per month (20 per month), Number of SearchUsersByImage API calls per month (20 per month), Number of SearchFaces API calls per month (20 per month), Number of SearchFacesByImage API calls per month (20 per month), Number of faces stored in a collection (20 per month), Number of users stored in a collection (20 per month)"
+     "configuration": "Number of images processed with labels API calls per month (20 per month), Number of images processed with content moderation API calls per month (20 per month), Number of images processed with detect text API calls per month (20 per month), Number of images processed with celebrity API calls per month (20 per month), Number of images processed with PPE detection API calls per month (20 per month), Number of images processed with Image Properties API calls per month (20 per month), Number of DetectFaces API calls per month (20 per month), Number of CompareFaces API calls per month (20 per month), Number of IndexFaces API calls per month (20 per month), Number of AssociateFaces API calls per month (20 per month), Number of SearchUsers API calls per month (20 per month), Number of SearchUsersByImage API calls per month (20 per month), Number of SearchFaces API calls per month (20 per month), Number of SearchFacesByImage API calls per month (20 per month), Number of faces stored in a collection (20 per month), Number of users stored in a collection (20 per month)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 4
+   "childrenRemaining": 4,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "elasticLoadBalancing",
@@ -2794,10 +3154,14 @@
      "monthly": 16.43,
      "upfront": 0,
      "set": {},
-     "configuration": "Number of Application Load Balancers (1)"
+     "configuration": "Number of Application Load Balancers (1)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 3
+   "childrenRemaining": 3,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsGlue",
@@ -2823,10 +3187,14 @@
        "unit": "min"
       }
      },
-     "configuration": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job (10), Number of DPUs for Python Shell job (0.0625), Glue version (Glue version 5.1 and below)"
+     "configuration": "Glue version (Glue version 5.1 and below), Number of DPUs for Apache Spark job (10), Number of DPUs for Python Shell job (0.0625), Glue version (Glue version 5.1 and below)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 8
+   "childrenRemaining": 8,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsSystemsManager",
@@ -2847,7 +3215,9 @@
      "monthly": 2,
      "upfront": 0,
      "set": {},
-     "configuration": "set: {}"
+     "configuration": "set: {}",
+     "status": "priced",
+     "substitutions": 0
     },
     {
      "code": "awsSystemsManagerParameterStore",
@@ -2861,10 +3231,14 @@
        "unit": "perMinute"
       }
      },
-     "configuration": "Standard parameters (20), Advanced parameters (20), Frequency of API interactions per parameter (20 per minute)"
+     "configuration": "Standard parameters (20), Advanced parameters (20), Frequency of API interactions per parameter (20 per minute)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 6
+   "childrenRemaining": 6,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "locationService",
@@ -2898,10 +3272,14 @@
        "unit": "thousandPerMonth"
       }
      },
-     "configuration": "Dynamic Maps (20 thousand per month), Static Maps (20 thousand per month), Open Data Dynamic Maps (20 thousand per month)"
+     "configuration": "Dynamic Maps (20 thousand per month), Static Maps (20 thousand per month), Open Data Dynamic Maps (20 thousand per month)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 5
+   "childrenRemaining": 5,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonQuickSight",
@@ -2911,21 +3289,39 @@
    "estimate": "axi-e2e Prep A 11",
    "region": "us-east-2",
    "template": "amazonQuickSight",
-   "monthly": 18,
-   "upfront": 0,
    "configuration": "amazonQuickSightReadersAuthorsSpice: Number of Readers (0), Number of Authors (1), SPICE capacity in gigabytes (GB) (10)",
    "childrenTotal": 2,
    "childrenCovered": 1,
    "children": [
     {
      "code": "amazonQuickSightReadersAuthorsSpice",
-     "monthly": 18,
-     "upfront": 0,
      "set": {},
-     "configuration": "Number of Readers (0), Number of Authors (1), SPICE capacity in gigabytes (GB) (10)"
+     "configuration": "Number of Readers (0), Number of Authors (1), SPICE capacity in gigabytes (GB) (10)",
+     "status": "refused",
+     "refusal": {
+      "message": "no price for metered unit \"gTW3i2vNM59sbhcRULanvk27gYbnU-Y2B56O9WxJb2Y\" in US East (Ohio) (mapping definition \"quicksight\"); component \"proReaderSession\" in amazonQuickSightReadersAuthorsSpice/userPricing requires it",
+      "meter": "gTW3i2vNM59sbhcRULanvk27gYbnU-Y2B56O9WxJb2Y",
+      "regionName": "US East (Ohio)",
+      "mapping": "quicksight",
+      "component": "proReaderSession",
+      "service": "amazonQuickSightReadersAuthorsSpice",
+      "template": "userPricing"
+     },
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 1
+   "childrenRemaining": 1,
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"gTW3i2vNM59sbhcRULanvk27gYbnU-Y2B56O9WxJb2Y\" in US East (Ohio) (mapping definition \"quicksight\"); component \"proReaderSession\" in amazonQuickSightReadersAuthorsSpice/userPricing requires it",
+    "meter": "gTW3i2vNM59sbhcRULanvk27gYbnU-Y2B56O9WxJb2Y",
+    "regionName": "US East (Ohio)",
+    "mapping": "quicksight",
+    "component": "proReaderSession",
+    "service": "amazonQuickSightReadersAuthorsSpice",
+    "template": "userPricing"
+   },
+   "substitutions": 0
   },
   {
    "code": "awsIoTCore",
@@ -2974,10 +3370,14 @@
        "unit": "perMonth"
       }
      },
-     "configuration": "Number of devices (MQTT) (20), Average number of connection minutes for a device (20), Number of messages for a device (20), Average size of each message (20 Bytes), Number of Shadow operations for a device (20), Average size of each record (20 Bytes), Number of Registry requests (20), Average size of each record (20 Bytes), Number of rules triggered (20), Average number of actions executed per rule (10), Average size of each message (20 Bytes), Average number of location updates (20 per month)"
+     "configuration": "Number of devices (MQTT) (20), Average number of connection minutes for a device (20), Number of messages for a device (20), Average size of each message (20 Bytes), Number of Shadow operations for a device (20), Average size of each record (20 Bytes), Number of Registry requests (20), Average size of each record (20 Bytes), Number of rules triggered (20), Average number of actions executed per rule (10), Average size of each message (20 Bytes), Average number of location updates (20 per month)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 2
+   "childrenRemaining": 2,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonComprehend",
@@ -3003,10 +3403,14 @@
       "CustomerComments_async_PII": 20,
       "CustomerChars_async_PII": 20
      },
-     "configuration": "Number of documents synchronous (20), Average characters in a document synchronous (20), Number of documents asynchronous (20), Average characters in a document asynchronous (20)"
+     "configuration": "Number of documents synchronous (20), Average characters in a document synchronous (20), Number of documents asynchronous (20), Average characters in a document asynchronous (20)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 11
+   "childrenRemaining": 11,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsBackup",
@@ -3032,10 +3436,14 @@
        "unit": "mb|NA"
       }
      },
-     "configuration": "Amount of primary data to be backed up (100 MB), Estimated annual increase in primary data (%) (0), Estimated daily change of primary data (%) (0), Hourly backups warm retention period (0 Days), Daily backups warm retention period (0 Days), Weekly backups warm retention period (0 Weeks), Monthly backups warm retention period (0 Months), Hourly backups cold retention period (0 Days), Daily backups cold retention period (0 Days), Weekly backups cold retention period (0 Weeks), Monthly backups cold retention period (0 Months)"
+     "configuration": "Amount of primary data to be backed up (100 MB), Estimated annual increase in primary data (%) (0), Estimated daily change of primary data (%) (0), Hourly backups warm retention period (0 Days), Daily backups warm retention period (0 Days), Weekly backups warm retention period (0 Weeks), Monthly backups warm retention period (0 Months), Hourly backups cold retention period (0 Days), Daily backups cold retention period (0 Days), Weekly backups cold retention period (0 Weeks), Monthly backups cold retention period (0 Months)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 14
+   "childrenRemaining": 14,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonBedrock",
@@ -3056,10 +3464,26 @@
      "monthly": 0.14,
      "upfront": 0,
      "set": {},
-     "configuration": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1)"
+     "configuration": "Select your inference route (In Region), Select your inference type (On Demand - Standard), Average requests per minute (1), Hours per day at this rate (8), Average input tokens per request (1), Average output tokens per request (1)",
+     "status": "priced",
+     "substitutions": 2,
+     "substitutionsByReason": {
+      "exempt-live-zero": 0,
+      "variant-mapping": 2,
+      "hidden-operand": 0,
+      "tier-fallback": 0
+     }
     }
    ],
-   "childrenRemaining": 12
+   "childrenRemaining": 12,
+   "status": "priced",
+   "substitutions": 2,
+   "substitutionsByReason": {
+    "exempt-live-zero": 0,
+    "variant-mapping": 2,
+    "hidden-operand": 0,
+    "tier-fallback": 0
+   }
   },
   {
    "code": "aWSDataTransfer",
@@ -3083,7 +3507,9 @@
      ]
     }
    },
-   "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+   "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonElasticContainerRegistry",
@@ -3093,8 +3519,6 @@
    "estimate": "axi-e2e Prep A 12",
    "region": "us-east-2",
    "template": "template_0",
-   "monthly": 92.16,
-   "upfront": 0,
    "set": {
     "amountofdatastored": {
      "value": 10,
@@ -3111,7 +3535,18 @@
      ]
     }
    },
-   "configuration": "Amount of data stored (10 MB per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)"
+   "configuration": "Amount of data stored (10 MB per month), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)",
+   "status": "refused",
+   "refusal": {
+    "message": "no price for metered unit \"EC2 Container Registry ECR-DSSE-Encryption Bytes encrypted using dual-layer server-side encryption\" in US East (Ohio) (mapping definition \"ecr\"); component \"priceecrEncryption\" in amazonElasticContainerRegistry/template_0 requires it",
+    "meter": "EC2 Container Registry ECR-DSSE-Encryption Bytes encrypted using dual-layer server-side encryption",
+    "regionName": "US East (Ohio)",
+    "mapping": "ecr",
+    "component": "priceecrEncryption",
+    "service": "amazonElasticContainerRegistry",
+    "template": "template_0"
+   },
+   "substitutions": 0
   },
   {
    "code": "awsCodeArtifact",
@@ -3135,7 +3570,9 @@
      ]
     }
    },
-   "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+   "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsElementalMediaPackage",
@@ -3159,7 +3596,9 @@
      ]
     }
    },
-   "configuration": "Number of inputs per channel (1), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)"
+   "configuration": "Number of inputs per channel (1), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsAppSync",
@@ -3185,7 +3624,9 @@
        "unit": "perMonth"
       }
      },
-     "configuration": "Number of API Requests (10000 exact number)"
+     "configuration": "Number of API Requests (10000 exact number)",
+     "status": "priced",
+     "substitutions": 0
     },
     {
      "code": "appsyncDataTransfer",
@@ -3203,10 +3644,14 @@
        ]
       }
      },
-     "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+     "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 3
+   "childrenRemaining": 3,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonMQ",
@@ -3236,7 +3681,9 @@
      ]
     }
    },
-   "configuration": "Broker type (Single-instance Broker), Number of Brokers running (10), Amazon MQ Broker Instance (mq.t2.micro), Storage per Broker (200 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+   "configuration": "Broker type (Single-instance Broker), Number of Brokers running (10), Amazon MQ Broker Instance (mq.t2.micro), Storage per Broker (200 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "awsAppRunner",
@@ -3264,7 +3711,9 @@
     "peakRequests": 10,
     "nonPeakRequests": 10
    },
-   "configuration": "Container compute size (1 vCPU), Container memory size (2 GB), Concurrency (10), Minimum provisioned container instances (1), Peak traffic hours (10), Number of requests during peak traffic (requests/second) (10), Number of requests during off-peak traffic (requests/second) (10), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+   "configuration": "Container compute size (1 vCPU), Container memory size (2 GB), Concurrency (10), Minimum provisioned container instances (1), Peak traffic hours (10), Number of requests during peak traffic (requests/second) (10), Number of requests during off-peak traffic (requests/second) (10), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "aWSStorageGateway",
@@ -3292,7 +3741,9 @@
      ]
     }
    },
-   "configuration": "Data written to Amazon file storage by your gateway (10 GB per hour), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+   "configuration": "Data written to Amazon file storage by your gateway (10 GB per hour), DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonSimpleNotificationService",
@@ -3324,10 +3775,14 @@
        ]
       }
      },
-     "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)"
+     "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 1
+   "childrenRemaining": 1,
+   "status": "priced",
+   "substitutions": 0
   },
   {
    "code": "amazonSimpleStorageServiceGroup",
@@ -3353,7 +3808,9 @@
        "unit": "gb|month"
       }
      },
-     "configuration": "S3 Standard storage (10 GB per month)"
+     "configuration": "S3 Standard storage (10 GB per month)",
+     "status": "priced",
+     "substitutions": 0
     },
     {
      "code": "awsS3DataTransfer",
@@ -3371,36 +3828,56 @@
        ]
       }
      },
-     "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)"
+     "configuration": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month)",
+     "status": "priced",
+     "substitutions": 0
     }
    ],
-   "childrenRemaining": 14
+   "childrenRemaining": 14,
+   "status": "priced",
+   "substitutions": 0
   }
  ],
  "unbundled": [
   {
    "code": "windowsWorkloads",
    "priority": "P0",
-   "reason": "Fails closed: UNSUPPORTED_COMPONENT, input subtype \"conditionalCheckboxes\" has no engine handler (windowsWorkloads/sharedTenancy/windowsLicenseCheckboxes). No configuration can price.",
-   "defect": "engine: conditionalCheckboxes input subtype is unimplemented"
+   "reason": "Priced before the no-silent-zero change on the windowsWorkloads branch, not in slice A: the prepared fixture examples/windows-workloads-shared.yaml now prices 980.32 natively. The old refusal (UNSUPPORTED_COMPONENT at windowsWorkloads/sharedTenancy/windowsLicenseCheckboxes) no longer reproduces.",
+   "defect": "engine: conditionalCheckboxes input subtype is unimplemented",
+   "status": "now-prices",
+   "fixture": "examples/windows-workloads-shared.yaml",
+   "nativeMonthly": 980.32,
+   "resolution": "The conditionalCheckboxes input subtype landed in the windowsWorkloads wave; the shared-tenancy fixture now prices 980.32 natively. Row is still not bundled inside slice A, so it stays in this list for slice accounting only."
   },
   {
    "code": "amazonCertificateManager",
    "priority": "P2",
-   "reason": "Fails closed in every region: tieredPricing APIcall_tierPrice references meter \"-VSpzeYEDVnZJ0IBtNwVbYpzI_hGoxzDKc9lw6-R994\" (the 0 to 10000 free tier) which is absent from the acm price file in all 37 regions. The tier is resolved before any input is read, so even an estimate with no API calls throws.",
-   "defect": "price data/engine: tiered pricing requires a price for every tier, including an absent free tier"
+   "reason": "On a79ca78 the tieredPricing zero fallback prices the absent free-tier meter at 0 (substituted:1), so 20,000 API calls bill 0.50 in us-east-2, matching W20's live measurement. The fixture is examples/fallback-acm-api-calls.yaml; slice A itself does not bundle the row.",
+   "defect": "price data/engine: tiered pricing requires a price for every tier, including an absent free tier",
+   "status": "now-prices",
+   "fixture": "examples/fallback-acm-api-calls.yaml",
+   "nativeMonthly": 0.5,
+   "resolution": "The tieredPricing zero fallback landed on main; the free-tier meter is still absent (case-different key) and now prices 0 as substituted:1, giving live's 0.50. Bundled in analysis/PREPARED_FALLBACK.json, not in slice A."
   },
   {
    "code": "amazonCognito",
    "priority": "P2",
-   "reason": "Fails closed in every region: cognitoUserPool_tierPriceLimitedUse references 4 meters (for example \"JsC_lulOjIOITvw6XxSGWMkCw5S2bd09TFEhFW0C44A\") that exist only in the AWS GovCloud regions of the cognito price file. The commercial regions have no price, so the tier throws before MAUs are read.",
-   "defect": "price data/engine: tiered pricing meters missing in commercial regions"
+   "reason": "On a79ca78 the tieredPricing zero fallback prices the four `cognitoUserPool_tierPriceLimitedUse` meters (present only under GovCloud keys) at 0, so Lite 200,000 MAU with ASF bills 7,205.00 in us-east-2. The fixture is examples/fallback-cognito-lite-mau.yaml.",
+   "defect": "price data/engine: tiered pricing meters missing in commercial regions",
+   "status": "now-prices",
+   "fixture": "examples/fallback-cognito-lite-mau.yaml",
+   "nativeMonthly": 7205,
+   "resolution": "The four GovCloud-only limited-use tier meters price 0 through the tier fallback (substituted:4). Native 7,205.00; W20 live 7,205.01, the one-cent federation divergence. Bundled in analysis/PREPARED_FALLBACK.json, not in slice A."
   },
   {
    "code": "amazonTranscribe",
    "priority": "P2",
-   "reason": "Fails closed in every region: 52 tier meters in tieredTranscriptionRate3/4, tieredTranscriptionRate4_combined and tieredAnalyticsRate4 are absent from the transcribe price file, so tier resolution throws at defaults.",
-   "defect": "price data/engine: tiered pricing meters absent from the transcribe price file"
+   "reason": "Fails closed on main at clmRate_singlePricePoint (meter XC42fGFbdS2iKyuZuxRZ-FtqrCej3FW21HFWnKO5OoA). Three further singlePricePoint zeros follow it. W20 measured live at 0.60; a receipt for examples/fallback-transcribe-batch-minutes.yaml would prove all four zeros at once.",
+   "defect": "singlePricePoint live-zero meters without a receipt (four)",
+   "status": "still-refuses",
+   "fixture": "examples/fallback-transcribe-batch-minutes.yaml",
+   "nativeMonthlyWithPendingExemptions": 0.6,
+   "resolution": "The tiered meters now price 0 through the fallback, but four absent singlePricePoint meters (batch CLM, batch redaction, streaming CLM, streaming redaction) still fail closed because no receipt proves live bills them at 0. The fixture prices 0.60 in a scratch worktree with those four pending exemptions; on main it refuses. See analysis/PREPARED_FALLBACK.json."
   },
   {
    "code": "awsElementalMediaTailor",
@@ -3411,8 +3888,12 @@
   {
    "code": "awsFirewallManager",
    "priority": "P2",
-   "reason": "Fails closed in every region: tierExp, tierExp_3 and globalMonthlyShieldAdvanced reference meters (for example \"FA_6qS1ypkPvBTbuHBXKbI_EEt9oWKlIJG2kT7h3y2E\") that are absent from the shield-calc, config, waf, route53, fms and networkfirewall price files.",
-   "defect": "price data/engine: Firewall Manager tiers point at meters the price files do not carry"
+   "reason": "Fails closed on main at globalMonthlyShieldAdvanced (meter 1US4UFGAZu80jiSAQZ4GlAqvMRPp_PUzac9A01CbjNI), which exists only under a \"<id> V1\" key live itself ignores. W20 measured live at 19,556.85; a receipt for examples/fallback-firewall-manager-full.yaml would prove the zero.",
+   "defect": "singlePricePoint live-zero meter without a receipt (one)",
+   "status": "still-refuses",
+   "fixture": "examples/fallback-firewall-manager-full.yaml",
+   "nativeMonthlyWithPendingExemptions": 19556.85,
+   "resolution": "The tierExp/tierExp_3 bands now price 0 through the fallback, but the Shield Advanced subscription (globalMonthlyShieldAdvanced) is a singlePricePoint meter with no receipt, so main still fails closed. With that one pending exemption the full form prices 19,556.85, live's figure. See analysis/PREPARED_FALLBACK.json."
   }
  ],
  "noLivePage": [
@@ -3429,14 +3910,14 @@
   {
    "id": "D-PREP-A-1",
    "service": "windowsWorkloads",
-   "kind": "engine gap",
-   "detail": "input subtype \"conditionalCheckboxes\" has no handler: Encountered UNSUPPORTED_COMPONENT at windowsWorkloads/sharedTenancy/windowsLicenseCheckboxes. This is the row's tracker class (blocked:subtype), so it needs an engine change, not a fixture."
+   "kind": "engine gap (resolved on a79ca78)",
+   "detail": "input subtype \"conditionalCheckboxes\" has no handler: Encountered UNSUPPORTED_COMPONENT at windowsWorkloads/sharedTenancy/windowsLicenseCheckboxes. This is the row's tracker class (blocked:subtype), so it needs an engine change, not a fixture. Resolved: the conditionalCheckboxes handler landed in the windowsWorkloads wave and examples/windows-workloads-shared.yaml prices 980.32 natively on a79ca78."
   },
   {
    "id": "D-PREP-A-2",
    "service": "amazonCertificateManager, amazonCognito, amazonTranscribe, awsElementalMediaTailor, awsFirewallManager",
-   "kind": "price data / engine",
-   "detail": "Tiered pricing resolves every tier's metered unit before reading any input, and these tiers reference meters the live price files do not carry in any region. The engine fails closed (unmapped meter is not silently priced at zero, which is right), so the whole service is unpriceable. Whether the live page renders a 0.00 for such a tier is a render-time question that needs the editor."
+   "kind": "price data / engine (resolved for 3 of 5 on a79ca78)",
+   "detail": "Tiered pricing resolves every tier's metered unit before reading any input, and these tiers reference meters the live price files do not carry in any region. The engine fails closed (unmapped meter is not silently priced at zero, which is right), so the whole service is unpriceable. Whether the live page renders a 0.00 for such a tier is a render-time question that needs the editor. On a79ca78 the tieredPricing zero fallback makes amazonCertificateManager (0.50), amazonCognito (7,205.00) and awsElementalMediaTailor (328.50) price. amazonTranscribe and awsFirewallManager now clear their tiered meters but still fail closed on singlePricePoint meters the regional map lacks and no receipt proves; they need a published receipt each before the exemption list can carry them. See analysis/PREPARED_FALLBACK.json."
   },
   {
    "id": "D-PREP-A-3",
@@ -3453,14 +3934,35 @@
   {
    "id": "D-PREP-A-5",
    "service": "awsSnowball",
-   "kind": "needs render check",
-   "detail": "snowballEdgeComputeOptimizedWithEc2ComputeInstances prices its device line (DisplayPrice subtotal) at 0.00 for 1 or 100 devices; only the export storage line charges (0.60 upfront for 100 GB). Either the job fee meter legitimately resolves to zero in the live data or pricingComboV2 is dropping it. Confirm against the editor before treating the row as proved."
+   "kind": "needs render check (resolved on a79ca78)",
+   "detail": "snowballEdgeComputeOptimizedWithEc2ComputeInstances prices its device line (DisplayPrice subtotal) at 0.00 for 1 or 100 devices; only the export storage line charges (0.60 upfront for 100 GB). Either the job fee meter legitimately resolves to zero in the live data or pricingComboV2 is dropping it. Confirm against the editor before treating the row as proved. Resolved: on a79ca78 the missing device-line resolution now bills 37,960.00 upfront for one device, so the a-10 child moves from 3.00 to 37,963.00 and the c-10 child from 3,072.00 to 41,032.00. The device line was dropped before, not legitimately zero."
   },
   {
    "id": "D-PREP-A-6",
    "service": "all selectors",
    "kind": "coverage limit",
    "detail": "Each selector bundles its live default selection (defaultTemplates), not its whole template list, and it drops children that cannot price. A selector row is proved only when every child is, so these stay partially covered: awsStepFunctions 1 of 2, aWSTransferForSFTP 1 of 5, awsElasticDisasterRecovery 1 of 2, amazonComprehendMedical 1 of 5, awsSnowball 1 of 2, amazonBedrockAgentCore 1 of 7, amazonRekognition 1 of 5, elasticLoadBalancing 1 of 4, awsGlue 1 of 9, awsSystemsManager 2 of 8, locationService 1 of 6, amazonQuickSight 1 of 2, awsIoTCore 1 of 3, amazonComprehend 1 of 12, awsBackup 1 of 15, amazonBedrock 1 of 13, awsAppSync 2 of 5, amazonSimpleNotificationService 1 of 2, amazonSimpleStorageServiceGroup 2 of 16. The remaining children need further bundles, not new engine work."
+  },
+  {
+   "id": "D-PREP-A-7",
+   "service": "prep-a-04.yaml, prep-a-06.yaml, prep-a-08.yaml, prep-a-09.yaml, prep-a-10.yaml, prep-a-11.yaml, prep-a-12.yaml",
+   "kind": "engine refusal after the no-silent-zero rule",
+   "detail": "7 prepared fixture(s) that priced before the no-silent-zero change now fail closed because a singlePricePoint or pricingComboV2 meter is absent from the regional map and no receipt proves live bills it at 0. Each bundle still reports its individually priceable entries; the refusing entries are marked status \"refused\" with the exact meter. Refused fixtures: prep-a-04.yaml (undefined: undefined); prep-a-06.yaml (undefined: undefined); prep-a-08.yaml (undefined: undefined); prep-a-09.yaml (undefined: undefined); prep-a-10.yaml (undefined: undefined); prep-a-11.yaml (undefined: undefined); prep-a-12.yaml (undefined: undefined)."
   }
- ]
+ ],
+ "rebaselinedAt": "2026-11-30T07:27:28.541Z",
+ "rebaseline": {
+  "baseCommit": "a79ca78",
+  "engine": "no-silent-zero rule (bfe4d79/63fcb2d): absent singlePricePoint/pricingComboV2 meters fail closed unless a receipt-backed live zero, a variant line, or a hidden operand proves live bills 0; absent tieredPricing meters price 0 and are recorded as substituted:N.",
+  "method": "Every bundle ran `node bin/aws-calc-axi.js cost <fixture> --full`; every manifest entry also ran as a one-service estimate so a refused bundle still reports which entry refused and which entries price on their own.",
+  "semantics": {
+   "status": "priced = current engine produced a figure; refused = current engine fails closed on an absent meter no evidence proves.",
+   "substitutions": "count of meters priced at 0 through a recorded fallback (tier-fallback, exempt-live-zero, variant-mapping, hidden-operand).",
+   "figuresFollowEngine": "Numbers here are the engine's output on a79ca78. A refused entry carries no figure; the pre-change figure stays in git history and is not a current value."
+  },
+  "bundlesPriced": 5,
+  "bundlesRefused": 7,
+  "entriesPriced": 110,
+  "entriesRefused": 8
+ }
 }

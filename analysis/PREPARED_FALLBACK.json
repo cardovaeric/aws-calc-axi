@@ -1,0 +1,275 @@
+{
+ "slice": "FALLBACK",
+ "sliceSize": 5,
+ "sliceDefinition": "The five services W20 proved live prices and this repo could not price before live's absent-meter fallback landed: amazonCertificateManager, amazonCognito, amazonTranscribe, awsElementalMediaTailor, awsFirewallManager. One estimate per fixture, one service per estimate, so a receipt proves one row unambiguously.",
+ "preparedAt": "2026-11-30T07:30:33.417Z",
+ "rebaselinedAt": "2026-11-30T07:29:51.264Z",
+ "branch": "cardovaeric/w24-rebaseline",
+ "baseCommit": "a79ca78",
+ "publishNote": "Nothing here is published. The daily publish budget was 25 of 25 until 00:00 UTC, so no receipt exists for any of these five and no exemption entry is added. Every figure below is the repo's own native engine with `aws-calc-axi cost <fixture> --full`.",
+ "engineNote": "On a79ca78 the tieredPricing zero fallback is live and records each zero as substituted:N. three of the five price on main from that fallback alone. amazonTranscribe and awsFirewallManager also clear their tiered meters, but each still hits an absent singlePricePoint meter that no receipt proves live bills 0, so they fail closed on main. Their figures below come from a scratch worktree at a79ca78 with only the pendingExemptions entries added to src/engine/live-zero-meters.ts.",
+ "researchSource": "analysis/W20_PRICE_DATA_GAPS.md live measurements, plus the reproduction table in analysis/W21_NO_SILENT_ZERO_REPORT.md",
+ "researchFigures": {
+  "amazonCertificateManager": {
+   "live": 0.5,
+   "configuration": "20,000 API calls, us-east-2"
+  },
+  "amazonCognito": {
+   "live": 7205.01,
+   "configuration": "Lite tier, 200,000 MAU, advanced security features on, us-east-2"
+  },
+  "amazonTranscribe": {
+   "live": 0.6,
+   "configuration": "100 batch standard minutes, 100 redaction minutes, 100 CLM minutes, us-east-2"
+  },
+  "awsElementalMediaTailor": {
+   "live": 328.5,
+   "configuration": "730 basic + 730 standard channel hours, us-east-2"
+  },
+  "awsFirewallManager": {
+   "live": 19556.85,
+   "configuration": "full W20 form, us-east-2"
+  }
+ },
+ "counts": {
+  "fixtures": 5,
+  "pricedOnMain": 3,
+  "refusedOnMain": 2,
+  "pendingExemptions": 5,
+  "matchesResearchOnMainToTheCent": 2,
+  "matchesResearchWithPendingExemptionsToTheCent": 2,
+  "oneCentBelowResearchOnMain": 1
+ },
+ "bundles": [
+  {
+   "fixture": "examples/fallback-acm-api-calls.yaml",
+   "estimate": "axi-e2e fallback ACM 20000 API calls",
+   "code": "amazonCertificateManager",
+   "service": "AWS Certificate Manager",
+   "region": "us-east-2",
+   "template": "Certificate_Manager",
+   "configuration": "Number of API calls (20000 per month)",
+   "native": {
+    "status": "priced-on-main",
+    "monthly": 0.5,
+    "upfront": 0,
+    "total12m": 6,
+    "currency": "USD",
+    "substitutions": 1,
+    "substitutionsByReason": {
+     "exempt-live-zero": 0,
+     "variant-mapping": 0,
+     "hidden-operand": 0,
+     "tier-fallback": 1
+    }
+   },
+   "researchLive": 0.5,
+   "deltaVsResearch": 0,
+   "note": "The free-tier meter is published as `-VSpze...-r994` while the definition names `-VSpze...-R994`; live misses it and prices the tier at 0. The tier fallback credits a substituted:1 zero and the paid tier bills 0.50. No singlePricePoint meter is involved."
+  },
+  {
+   "fixture": "examples/fallback-cognito-lite-mau.yaml",
+   "estimate": "axi-e2e fallback Cognito Lite 200000 MAU",
+   "code": "amazonCognito",
+   "service": "Amazon Cognito",
+   "region": "us-east-2",
+   "template": "Cognito",
+   "configuration": "Number of monthly active users (MAU) (200000), Advanced security features (Enabled), Number of token requests (0), Number of app clients (0)",
+   "native": {
+    "status": "priced-on-main",
+    "monthly": 7205,
+    "upfront": 0,
+    "total12m": 86460,
+    "currency": "USD",
+    "substitutions": 4,
+    "substitutionsByReason": {
+     "exempt-live-zero": 0,
+     "variant-mapping": 0,
+     "hidden-operand": 0,
+     "tier-fallback": 4
+    }
+   },
+   "researchLive": 7205.01,
+   "deltaVsResearch": -0.01,
+   "note": "Four `cognitoUserPool_tierPriceLimitedUse` meters exist only under the two GovCloud region keys and price 0 through the tier fallback. The total is 7,205.00, one cent below live's 7,205.01. The cent is the pre-existing SAML/OIDC federation subtotal divergence W20 records (live prints 0.01 with zero federation MAUs; this engine computes 0.00). It is unrelated to the fallback and is not absorbed into the fixture."
+  },
+  {
+   "fixture": "examples/fallback-transcribe-batch-minutes.yaml",
+   "estimate": "axi-e2e fallback Transcribe 100 batch minutes",
+   "code": "amazonTranscribe",
+   "service": "Amazon Transcribe",
+   "region": "us-east-2",
+   "template": "template",
+   "configuration": "Total number of minutes processed in batch by standard Amazon Transcribe (100 per month), Content/PII Redaction minutes (100 per month), Custom Language Model minutes (100 per month)",
+   "native": {
+    "status": "refused-on-main",
+    "refusal": {
+     "meter": "XC42fGFbdS2iKyuZuxRZ-FtqrCej3FW21HFWnKO5OoA",
+     "mapping": "transcribe",
+     "component": "clmRate_singlePricePoint",
+     "service": "amazonTranscribe",
+     "template": "template",
+     "regionName": "US East (Ohio)"
+    },
+    "withPendingExemptions": {
+     "engine": "scratch worktree at a79ca78 with only the four transcribe entries in pendingExemptions added to src/engine/live-zero-meters.ts; no other change",
+     "monthly": 0.6,
+     "upfront": 0,
+     "total12m": 7.2,
+     "currency": "USD",
+     "substitutions": 28,
+     "substitutionsByReason": {
+      "exempt-live-zero": 4,
+      "variant-mapping": 0,
+      "hidden-operand": 0,
+      "tier-fallback": 24
+     }
+    }
+   },
+   "researchLive": 0.6,
+   "deltaVsResearch": 0,
+   "note": "The 24 tier fallbacks price every absent transcribe tier at 0 and the standard batch line bills 0.60, live's figure. Resolution does not stop at the CLM line W21 named: four absent singlePricePoint meters stand between this fixture and a price, and each surfaces only after the previous one is exempted. A receipt that exercises this configuration proves all four zeros at once, because all four components are evaluated for this template."
+  },
+  {
+   "fixture": "examples/fallback-mediatailor-channel-hours.yaml",
+   "estimate": "axi-e2e fallback MediaTailor 730 channel hours",
+   "code": "awsElementalMediaTailor",
+   "service": "AWS Elemental Media Tailor",
+   "region": "us-east-2",
+   "template": "mediaTailor",
+   "configuration": "Basic tier channel hours per month (730), Standard tier channel hours per month (730); the definition defaults also render Average number of viewers (100) and Number of ads (28 per hour), which live hides with the ad-insertion card",
+   "native": {
+    "status": "priced-on-main",
+    "monthly": 328.5,
+    "upfront": 0,
+    "total12m": 3942,
+    "currency": "USD",
+    "substitutions": 2,
+    "substitutionsByReason": {
+     "exempt-live-zero": 0,
+     "variant-mapping": 0,
+     "hidden-operand": 0,
+     "tier-fallback": 2
+    }
+   },
+   "researchLive": 328.5,
+   "deltaVsResearch": 0,
+   "note": "Both ad-insertion tiers are human labels no price file carries, so they price 0 through the tier fallback. Live also hides the whole ad-insertion card (hideCardWhenMissing defaults true); this repo still takes the card's defaults and prints them in the config summary, which W20 records as an adjacent divergence. The cost is 328.50 either way."
+  },
+  {
+   "fixture": "examples/fallback-firewall-manager-full.yaml",
+   "estimate": "axi-e2e fallback Firewall Manager full form",
+   "code": "awsFirewallManager",
+   "service": "AWS Firewall Manager",
+   "region": "us-east-2",
+   "template": "template_firewallmanager",
+   "configuration": "2 protection policies, 5 accounts, 1,000 config items, 1,000 config rule evaluations, 1 Network Firewall endpoint at 730 hours and 100 GB, 2 Web ACLs x 5 rules, 2 domains, 10 million DNS queries, 200 TB ELB, 200 TB EIP, 5 security groups",
+   "native": {
+    "status": "refused-on-main",
+    "refusal": {
+     "meter": "1US4UFGAZu80jiSAQZ4GlAqvMRPp_PUzac9A01CbjNI",
+     "mapping": "shield-calc",
+     "component": "globalMonthlyShieldAdvanced",
+     "service": "awsFirewallManager",
+     "template": "template_firewallmanager",
+     "regionName": "US East (Ohio)"
+    },
+    "withPendingExemptions": {
+     "engine": "scratch worktree at a79ca78 with only the firewall-manager entry in pendingExemptions added to src/engine/live-zero-meters.ts; no other change",
+     "monthly": 19556.85,
+     "upfront": 0,
+     "total12m": 234682.2,
+     "currency": "USD",
+     "substitutions": 9,
+     "substitutionsByReason": {
+      "exempt-live-zero": 1,
+      "variant-mapping": 0,
+      "hidden-operand": 0,
+      "tier-fallback": 8
+     }
+    }
+   },
+   "researchLive": 19556.85,
+   "deltaVsResearch": 0,
+   "note": "The Shield Advanced data-transfer bands live uses (tierExp_1/tierExp_2) all resolve; the CloudFront and Global Accelerator bands (tierExp/tierExp_3) and the 3,000 USD subscription exist only under `\"<id> V1\"` keys live itself ignores, so all eight tier meters price 0 and the subscription needs a singlePricePoint exemption. With them the total is exactly live's 19,556.85. The live Shield panel's ELB 9,216.00 and EIP 9,216.00 account for 18,432.00; the remaining 1,124.85 is the Shield data-transfer bands plus the per-policy, Config and fms lines."
+  }
+ ],
+ "pendingExemptions": [
+  {
+   "service": "amazonTranscribe",
+   "fixture": "examples/fallback-transcribe-batch-minutes.yaml",
+   "meter": "XC42fGFbdS2iKyuZuxRZ-FtqrCej3FW21HFWnKO5OoA",
+   "mapping": "transcribe",
+   "component": "clmRate_singlePricePoint",
+   "what": "batch Custom Language Model add-on rate",
+   "evidence": "W20 live panel prints no CLM line and totals 0.60 from the standard line alone; this fixture exercises it with 100 CLM minutes",
+   "receipt": null
+  },
+  {
+   "service": "amazonTranscribe",
+   "fixture": "examples/fallback-transcribe-batch-minutes.yaml",
+   "meter": "sAYSKMx7uOIKDccWryMnfn0YrQwByz2A20yDRHeORAU",
+   "mapping": "transcribe",
+   "component": "redactionRate_singlePricePoint",
+   "what": "batch Content/PII redaction add-on rate",
+   "evidence": "W20 live panel prints no redaction line and totals 0.60 from the standard line alone; this fixture exercises it with 100 redaction minutes",
+   "receipt": null
+  },
+  {
+   "service": "amazonTranscribe",
+   "fixture": "examples/fallback-transcribe-batch-minutes.yaml",
+   "meter": "Streaming TranscribeStreamingClm Transcribe Custom Language Model per seconds from 0 to Inf",
+   "mapping": "transcribe",
+   "component": "clmStreamingRate_singlePricePoint",
+   "what": "streaming Custom Language Model add-on rate, evaluated even with zero streaming minutes",
+   "evidence": "W20: the streaming card is visible with a 0-minute default and live charges nothing for it",
+   "receipt": null
+  },
+  {
+   "service": "amazonTranscribe",
+   "fixture": "examples/fallback-transcribe-batch-minutes.yaml",
+   "meter": "4mv1-szv1td90iduWpMPgmrCn8cXeUj34ojE3g0Ui1Y",
+   "mapping": "transcribe",
+   "component": "redactionStreamingRate_singlePricePoint",
+   "what": "streaming Content/PII redaction add-on rate, evaluated even with zero streaming minutes",
+   "evidence": "W20: the streaming card is visible with a 0-minute default and live charges nothing for it",
+   "receipt": null
+  },
+  {
+   "service": "awsFirewallManager",
+   "fixture": "examples/fallback-firewall-manager-full.yaml",
+   "meter": "1US4UFGAZu80jiSAQZ4GlAqvMRPp_PUzac9A01CbjNI",
+   "mapping": "shield-calc",
+   "component": "globalMonthlyShieldAdvanced",
+   "what": "Shield Advanced 3,000 USD monthly subscription",
+   "evidence": "W20 live Shield Advanced panel shows ELB 9,216 and EIP 9,216 but no Shield subscription line even though ELB/EIP usage makes shieldTotal nonzero, so monthlyAdvanceFee is added as 0",
+   "receipt": null
+  }
+ ],
+ "nonReconciliations": [
+  {
+   "id": "F-1",
+   "service": "amazonCognito",
+   "kind": "one-cent mismatch vs research",
+   "detail": "Native 7,205.00 vs live 7,205.01. The cent is the SAML/OIDC federation subtotal (`cognito_SAMLOIDCCost_*` / `maxMin`) with an empty percentSAMLOIDC, a divergence W20 already recorded and explicitly unrelated to the fallback. Not smoothed, not corrected in the fixture."
+  },
+  {
+   "id": "F-2",
+   "service": "amazonTranscribe, awsFirewallManager",
+   "kind": "still refused on main",
+   "detail": "Both fixtures fail closed on a79ca78 because their remaining absent meters are singlePricePoint, and the exemption list requires a receipt per meter. Their figures (0.60 and 19,556.85) are measured with the five pendingExemptions above in a scratch worktree, not on main. Publishing one receipt for each fixture would let those entries become evidence-backed and make both rows price on main unchanged."
+  },
+  {
+   "id": "F-3",
+   "service": "amazonTranscribe",
+   "kind": "research under-counted the absent meters",
+   "detail": "W20/W21 named one blocking singlePricePoint meter (`clmRate_singlePricePoint`). Exempting it exposes a second (batch redaction) and then two streaming meters, four in total. The fixture's total is unchanged because each bills 0, but the receipt must prove four zeros, not one."
+  },
+  {
+   "id": "F-4",
+   "service": "awsElementalMediaTailor",
+   "kind": "config summary differs from live",
+   "detail": "Live hides the ad-insertion card; this repo renders its defaults (100 viewers, 28 ads per hour) in the config summary. The cost is identical (328.50) because the card bills 0. W20's adjacent divergence, not smoothed."
+  }
+ ]
+}

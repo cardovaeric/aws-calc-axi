@@ -8,6 +8,7 @@ import type { Cost } from "../contract.ts";
 import { costOf, costMonthly, sumCosts, toCents } from "../contract.ts";
 import { evaluateTemplate } from "./template.ts";
 import { prepareColumnForms } from "./column-form-loader.ts";
+import { prepareEc2Price } from "./ec2-loader.ts";
 import { EngineError } from "./errors.ts";
 import type { EvaluatedService } from "./types.ts";
 
@@ -114,6 +115,15 @@ async function evaluateSimpleService(
     ...(options.currency ? { currency: options.currency } : {}),
     ...(options.cache ? { cache: options.cache } : {}),
   });
+  const ec2 = await prepareEc2Price({
+    definition,
+    template,
+    overrides,
+    regionCode: spec.region,
+    regionName,
+    ...(options.currency ? { currency: options.currency } : {}),
+    ...(options.cache ? { cache: options.cache } : {}),
+  });
   const evaluated = evaluateTemplate({
     definition,
     template,
@@ -124,6 +134,7 @@ async function evaluateSimpleService(
     regionNameByCode: regions.nameByCode,
     regionCodeByName: regions.codeByName,
     columnForms,
+    ...(ec2 ? { ec2 } : {}),
   });
 
   return {

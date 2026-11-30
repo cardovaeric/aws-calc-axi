@@ -1,0 +1,30 @@
+name: axi-e2e EC2 quick and advanced estimate
+currency: USD
+locale: en_US
+services:
+  - code: eC2Next
+    region: us-east-2
+    template: quickEstimate
+    set:
+      selectedOS: linux
+      quantity: 1
+      storageType: Storage General Purpose GB Mo
+      storageAmount:
+        value: 30
+        unit: gb|NA
+  - code: eC2Next
+    region: us-east-2
+    template: advanceEstimate
+    set:
+      selectedOS: linux
+      tenancy: shared
+      workloadSelection: consistent
+      workload:
+        value:
+          workloadType: consistent
+          data: "1"
+      instanceType: t4g.nano
+      pricingStrategySelection: instance-savings
+      storageAmount:
+        value: 30
+        unit: gb|NA

@@ -1,0 +1,154 @@
+{
+  "estimate": "axi-e2e W13 MediaLive add-ons and Anywhere channel",
+  "specHash": "16e3c506c071b336",
+  "payloadHash": "af4fe1a4789de4c6",
+  "url": "https://calculator.aws/#/estimate?id=39888108c2b39d4bb1d43341200b8cd2998bcd81",
+  "savedKey": "39888108c2b39d4bb1d43341200b8cd2998bcd81",
+  "publishedAt": "2026-11-30T04:30:09.159Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 316.53,
+    "upfront": 0,
+    "total12m": 3798.36,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "mediaLiveAudioAddOns",
+        "template": "emlAddOnFunctions",
+        "region": "us-east-2",
+        "monthly": 219,
+        "upfront": 0,
+        "summary": "Number of channels (1), Active hours (On Demand) (730), Pipeline (Standard), Add-On functionality (Advanced Audio), Term (On Demand), Number of channels (0), Number of channels (0), Number of channels (0)"
+      },
+      {
+        "code": "mediaLiveAnywhereChannel",
+        "template": "medialiveanywhere",
+        "region": "us-east-2",
+        "monthly": 97.53,
+        "upfront": 0,
+        "summary": "Number of channels (2 per hour), Active hours (730), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "mediaLiveAudioAddOns",
+        "monthly": 219,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "mediaLiveAnywhereChannel",
+        "monthly": 97.53,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 316.53,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=39888108c2b39d4bb1d43341200b8cd2998bcd81",
+    "title": "axi-e2e W13 MediaLive add-ons and Anywhere channel",
+    "monthly": "316.53 USD",
+    "upfront": "0.00 USD",
+    "annual": "3,798.36 USD",
+    "monthlyValue": 316.53,
+    "upfrontValue": 0,
+    "annualValue": 3798.36,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "MediaLive Add Ons",
+        "upfront": "0.00 USD",
+        "monthly": "219.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of channels (1), Active hours (On Demand) (730), Pipeline (Standard), Add-On functionality (Advanced Audio), Term (On Demand), Number of channels (0), Number of channels (0), Number of channels (0)",
+        "status": null
+      },
+      {
+        "name": "MediaLive Anywhere Channel",
+        "upfront": "0.00 USD",
+        "monthly": "97.53 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of channels (2 per hour), Active hours (730), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:30:16.479Z"
+  },
+  "oracle": {
+    "kind": "probe",
+    "url": "https://calculator.aws/#/estimate?id=4bdbc5fee298852792181d886c565700eb7b0245",
+    "savedKey": "4bdbc5fee298852792181d886c565700eb7b0245",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=4bdbc5fee298852792181d886c565700eb7b0245",
+      "title": "axi-e2e W13 MediaLive add-ons and Anywhere channel",
+      "monthly": "316.53 USD",
+      "upfront": "0.00 USD",
+      "annual": "3,798.36 USD",
+      "monthlyValue": 316.53,
+      "upfrontValue": 0,
+      "annualValue": 3798.36,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": "last updated on November 30, 2026",
+      "readOnlyNotice": true,
+      "services": [
+        {
+          "name": "MediaLive Add Ons",
+          "upfront": "0.00 USD",
+          "monthly": "219.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of channels (1), Active hours (On Demand) (730), Pipeline (Standard), Add-On functionality (Advanced Audio), Term (On Demand), Number of channels (0), Number of channels (0), Number of channels (0)",
+          "status": null
+        },
+        {
+          "name": "MediaLive Anywhere Channel",
+          "upfront": "0.00 USD",
+          "monthly": "97.53 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of channels (2 per hour), Active hours (730), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD)",
+          "status": null
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:30:18.394Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W13 MediaLive add-ons and Anywhere channel",
+    "monthly": 316.53,
+    "upfront": 0,
+    "annual": 3798.36,
+    "services": [
+      {
+        "name": "MediaLive Add Ons",
+        "monthly": 219,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of channels (1), Active hours (On Demand) (730), Pipeline (Standard), Add-On functionality (Advanced Audio), Term (On Demand), Number of channels (0), Number of channels (0), Number of channels (0)"
+      },
+      {
+        "name": "MediaLive Anywhere Channel",
+        "monthly": 97.53,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of channels (2 per hour), Active hours (730), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD), Channel Type (Codec + Resolution) (Up to AVC-SD)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

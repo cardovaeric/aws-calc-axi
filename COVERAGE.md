@@ -52,6 +52,8 @@ drops, the editor recomputation behind `Update estimate` (`oracle: editor`).
 | mediaLiveInput1 + mediaLiveOutput1 | emlInputs + emlOutputs1Template | us-east-2 | one AVC SD input; On Demand/AVC/Standard output at the SD 258.42 and HD 643.86 rows | native | 989.88 | 989.88 USD | pass | pass | https://calculator.aws/#/estimate?id=6526867fbab2a5d04b52d807e996ad0804ad18dd |
 | outputConfiguration1 | elementalMediaConvert_Outputs | us-east-2 | 1,000 minutes per month on the Basic tier (30.00) and the Professional tier (48.00) | native | 78.00 | 78.00 USD | pass | pass | https://calculator.aws/#/estimate?id=b20e1c7af1d4946c397a9ab2fb67ffb4bf03717e |
 | workSpacesPools + amazonWorkspaces + workSpacesCore + workSpacesInstances | WorkSpacesPools + workspaces + workspacesInstances | us-east-2 (WorkSpaces Pools in us-east-1) | Personal Monthly 33.00 and Hourly 55.25, Core Bundles 29.00, Core Managed Instances 2,180.33, Pools 100 users over 5 days x 8 hours 1,767.50 | native | 4065.08 | 4,065.08 USD | pass | pass | https://calculator.aws/#/estimate?id=a16e2608a3ca936bb0a062bcd4d98c627c160f65 |
+| mediaLiveAudioAddOns + mediaLiveAnywhereChannel | emlAddOnFunctions + medialiveanywhere | us-east-2 | Advanced Audio add-on, 1 channel x 730 On Demand hours (219.00); MediaLive Anywhere, 2 channels x 730 hours at Up to AVC-SD (97.53) | native | 316.53 | 316.53 USD | pass | pass | https://calculator.aws/#/estimate?id=39888108c2b39d4bb1d43341200b8cd2998bcd81 |
+| outputConfiguration2 | elementalMediaConvert_Outputs | us-east-2 | 1,000 minutes per month on the Basic tier (30.00) | native | 30.00 | 30.00 USD | pass | pass | https://calculator.aws/#/estimate?id=82f3b18e70fa2dadb388906678cdfb8eb1c8d158 |
 
 ## Evidence
 
@@ -105,6 +107,8 @@ drops, the editor recomputation behind `Update estimate` (`oracle: editor`).
 - w11-medialive-output-use2: the form export is evaluated before an input declared earlier, so the On Demand active-hours row stays visible and each output bills price x 730
 - w11-mediaconvert-tiers-use2: the hidden Professional add-on dropdowns are absent from state, so concatenate skips them and pricingComboV2 bills 0 instead of demanding a label
 - w11-workspaces-pools-use2-use1: proves the fourth served WorkSpaces child so the parent rollup is whole; Pools has no us-east-2 price map, so that row uses us-east-1
+- w13-medialive-addons-anywhere-use2: proves the two awsElementalMediaLive children the w11-medialive-output receipt does not cover, so all four served children hold a receipt; each child's own figure is on its native row
+- w13-mediaconvert-output2-use2: proves the second elementalMediaConvert child; the Basic tier export needs its own usage input, without it both hidden usage rows stay empty and the row prices 0.00
 
 Regenerate with `npm run ledger`. Receipts are in `receipts/`; each one stores the native result,
 the stored result, the rendered DOM snapshot, the recompute probe, and the verdict.

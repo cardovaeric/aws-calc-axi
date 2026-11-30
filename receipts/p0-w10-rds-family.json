@@ -1,0 +1,383 @@
+{
+  "estimate": "axi-e2e W10 RDS family without SQL Server",
+  "specHash": "9ba0c6b6f627119b",
+  "payloadHash": "b2e7210ecd54f9c7",
+  "url": "https://calculator.aws/#/estimate?id=62b0254b4aa963eb21febac9664280042eb3fbdb",
+  "savedKey": "62b0254b4aa963eb21febac9664280042eb3fbdb",
+  "publishedAt": "2026-11-30T04:00:41.764Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 756.29,
+    "upfront": 1138.27,
+    "total12m": 10213.75,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "amazonAuroraMySQLCompatible",
+        "template": "auroraMySQLCompatible",
+        "region": "us-east-2",
+        "monthly": 110.54,
+        "upfront": 0,
+        "summary": "Aurora MySQL Cluster Configuration Option (Aurora Standard), Nodes (1), Instance Type (db.t3.medium), Instance Family (General purpose), Pricing Model (OnDemand), Storage amount (100 GB), Change records per statement (0.38)"
+      },
+      {
+        "code": "amazonRDSAuroraPostgreSQLCompatibleDB",
+        "template": "AuroraPostgreSQLCompatibleDB",
+        "region": "us-east-2",
+        "monthly": 110.54,
+        "upfront": 0,
+        "summary": "Aurora PostgreSQL Cluster Configuration Option (Aurora Standard), Quantity (1), Instance type (db.t3.medium), Pricing strategy (OnDemand), Storage amount (100 GB)"
+      },
+      {
+        "code": "amazonRDSMariaDB",
+        "template": "rdsForMariaDB",
+        "region": "us-east-2",
+        "monthly": 64.06,
+        "upfront": 0,
+        "summary": "Nodes (1), Instance type (db.t3.micro), Deployment selection (Single-AZ), Pricing strategy (OnDemand), Storage volume (General Purpose SSD (gp2)), Storage amount (100 GB)"
+      },
+      {
+        "code": "amazonRDSMySQLDB",
+        "template": "mySQLDB",
+        "region": "us-east-2",
+        "monthly": 64.06,
+        "upfront": 0,
+        "summary": "Nodes (1), Instance type (db.t3.micro), Deployment option (Single-AZ), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (100 GB)"
+      },
+      {
+        "code": "amazonRDSPostgreSQLDB",
+        "template": "rdsForPostgreSQL",
+        "region": "us-east-2",
+        "monthly": 64.79,
+        "upfront": 0,
+        "summary": "Nodes (1), Instance Type (db.t3.micro), Deployment Option (Single-AZ), Pricing Model (OnDemand), Storage volume (General Purpose SSD (gp2)), Storage amount (100 GB)"
+      },
+      {
+        "code": "amazonRdsCustomForSqlServer",
+        "template": "rdsForCustom",
+        "region": "us-east-2",
+        "monthly": 230.5,
+        "upfront": 0,
+        "summary": "Number of RDS Custom for SQL Server instances (1), Instance type (db.m5.large), Database edition (Enterprise), Engine Media Type (Customer-provided), Deployment option (Single-AZ), Pricing strategy (OnDemand), Storage for each RDS Custom for SQL Server instance (General Purpose SSD (gp2)), Storage amount (100 GB)"
+      },
+      {
+        "code": "amazonRdsForDb2",
+        "template": "rdsFordb2",
+        "region": "us-east-2",
+        "monthly": 2.3,
+        "upfront": 1138.27,
+        "summary": "Nodes (1), Instance Type (db.m6i.large), Deployment selection (Single-AZ), Pricing Model (Reserved), Term (1yr), Purchase option (All Upfront), License Model (Bring your own license), Database edition (Standard), Storage volume (General Purpose SSD (gp3)), Storage amount (20 GB)"
+      },
+      {
+        "code": "amazonRdsForOutposts",
+        "template": "rdsForOutposts",
+        "region": "us-east-2",
+        "monthly": 109.5,
+        "upfront": 0,
+        "summary": "Number of RDS for Outposts instances (1), Instance type (db.m5.large), Database Engine (MySQL (on-premise for Outpost)), Deployment option (Multi-AZ)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "amazonAuroraMySQLCompatible",
+        "monthly": 110.54,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonRDSAuroraPostgreSQLCompatibleDB",
+        "monthly": 110.54,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonRDSMariaDB",
+        "monthly": 64.06,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonRDSMySQLDB",
+        "monthly": 64.06,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonRDSPostgreSQLDB",
+        "monthly": 64.79,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonRdsCustomForSqlServer",
+        "monthly": 230.5,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "amazonRdsForDb2",
+        "monthly": 2.3,
+        "upfront": 1138.27
+      },
+      {
+        "serviceCode": "amazonRdsForOutposts",
+        "monthly": 109.5,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 756.29,
+      "upfront": 1138.27
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=62b0254b4aa963eb21febac9664280042eb3fbdb",
+    "title": "axi-e2e W10 RDS family without SQL Server",
+    "monthly": "756.29 USD",
+    "upfront": "1,138.27 USD",
+    "annual": "10,213.75 USD",
+    "monthlyValue": 756.29,
+    "upfrontValue": 1138.27,
+    "annualValue": 10213.75,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "Amazon Aurora MySQL-Compatible",
+        "upfront": "0.00 USD",
+        "monthly": "110.54 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Aurora MySQL Cluster Configuration Option (Aurora Standard), Nodes (1), Instance Type (db.t3.medium), Instance Family (General purpose), Pricing Model (OnDemand), Storage amount (100 GB), Change records per statement (0.38)",
+        "status": null
+      },
+      {
+        "name": "Amazon Aurora PostgreSQL-Compatible DB",
+        "upfront": "0.00 USD",
+        "monthly": "110.54 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Aurora PostgreSQL Cluster Configuration Option (Aurora Standard), Quantity (1), Instance type (db.t3.medium), Pricing strategy (OnDemand), Storage amount (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon RDS for MariaDB",
+        "upfront": "0.00 USD",
+        "monthly": "64.06 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance type (db.t3.micro), Deployment selection (Single-AZ), Pricing strategy (OnDemand), Storage volume (General Purpose SSD (gp2)), Storage amount (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon RDS for MySQL",
+        "upfront": "0.00 USD",
+        "monthly": "64.06 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance type (db.t3.micro), Deployment option (Single-AZ), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon RDS for PostgreSQL",
+        "upfront": "0.00 USD",
+        "monthly": "64.79 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance Type (db.t3.micro), Deployment Option (Single-AZ), Pricing Model (OnDemand), Storage volume (General Purpose SSD (gp2)), Storage amount (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon RDS Custom for SQL Server",
+        "upfront": "0.00 USD",
+        "monthly": "230.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of RDS Custom for SQL Server instances (1), Instance type (db.m5.large), Database edition (Enterprise), Engine Media Type (Customer-provided), Deployment option (Single-AZ), Pricing strategy (OnDemand), Storage for each RDS Custom for SQL Server instance (General Purpose SSD (gp2)), Storage amount (100 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon RDS for Db2",
+        "upfront": "1,138.27 USD",
+        "monthly": "2.30 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance Type (db.m6i.large), Deployment selection (Single-AZ), Pricing Model (Reserved), Term (1yr), Purchase option (All Upfront), License Model (Bring your own license), Database edition (Standard), Storage volume (General Purpose SSD (gp3)), Storage amount (20 GB)",
+        "status": null
+      },
+      {
+        "name": "Amazon RDS on AWS Outposts",
+        "upfront": "0.00 USD",
+        "monthly": "109.50 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of RDS for Outposts instances (1), Instance type (db.m5.large), Database Engine (MySQL (on-premise for Outpost)), Deployment option (Multi-AZ)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:00:45.451Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=62b0254b4aa963eb21febac9664280042eb3fbdb",
+    "savedKey": "62b0254b4aa963eb21febac9664280042eb3fbdb",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=62b0254b4aa963eb21febac9664280042eb3fbdb",
+      "title": "axi-e2e W10 RDS family without SQL Server",
+      "monthly": "756.29 USD",
+      "upfront": "1,138.27 USD",
+      "annual": "10,213.75 USD",
+      "monthlyValue": 756.29,
+      "upfrontValue": 1138.27,
+      "annualValue": 10213.75,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "Amazon Aurora MySQL-Compatible",
+          "upfront": "0.00 USD",
+          "monthly": "110.54 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Aurora MySQL Cluster Configuration Option (Aurora Standard), Nodes (1), Instance Type (db.t3.medium), Instance Family (General purpose), Pricing Model (OnDemand), Storage amount (100 GB), Change records per statement (0.38)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon Aurora PostgreSQL-Compatible DB",
+          "upfront": "0.00 USD",
+          "monthly": "110.54 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Aurora PostgreSQL Cluster Configuration Option (Aurora Standard), Quantity (1), Instance type (db.t3.medium), Pricing strategy (OnDemand), Storage amount (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon RDS for MariaDB",
+          "upfront": "0.00 USD",
+          "monthly": "64.06 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Nodes (1), Instance type (db.t3.micro), Deployment selection (Single-AZ), Pricing strategy (OnDemand), Storage volume (General Purpose SSD (gp2)), Storage amount (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon RDS for MySQL",
+          "upfront": "0.00 USD",
+          "monthly": "64.06 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Nodes (1), Instance type (db.t3.micro), Deployment option (Single-AZ), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon RDS for PostgreSQL",
+          "upfront": "0.00 USD",
+          "monthly": "64.79 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Nodes (1), Instance Type (db.t3.micro), Deployment Option (Single-AZ), Pricing Model (OnDemand), Storage volume (General Purpose SSD (gp2)), Storage amount (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon RDS Custom for SQL Server",
+          "upfront": "0.00 USD",
+          "monthly": "230.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of RDS Custom for SQL Server instances (1), Instance type (db.m5.large), Database edition (Enterprise), Engine Media Type (Customer-provided), Deployment option (Single-AZ), Pricing strategy (OnDemand), Storage for each RDS Custom for SQL Server instance (General Purpose SSD (gp2)), Storage amount (100 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon RDS for Db2",
+          "upfront": "1,138.27 USD",
+          "monthly": "2.30 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Nodes (1), Instance Type (db.m6i.large), Deployment selection (Single-AZ), Pricing Model (Reserved), Term (1yr), Purchase option (All Upfront), License Model (Bring your own license), Database edition (Standard), Storage volume (General Purpose SSD (gp3)), Storage amount (20 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Amazon RDS on AWS Outposts",
+          "upfront": "0.00 USD",
+          "monthly": "109.50 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of RDS for Outposts instances (1), Instance type (db.m5.large), Database Engine (MySQL (on-premise for Outpost)), Deployment option (Multi-AZ)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:01:13.185Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W10 RDS family without SQL Server",
+    "monthly": 756.29,
+    "upfront": 1138.27,
+    "annual": 10213.75,
+    "services": [
+      {
+        "name": "Amazon Aurora MySQL-Compatible",
+        "monthly": 110.54,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Aurora MySQL Cluster Configuration Option (Aurora Standard), Nodes (1), Instance Type (db.t3.medium), Instance Family (General purpose), Pricing Model (OnDemand), Storage amount (100 GB), Change records per statement (0.38)"
+      },
+      {
+        "name": "Amazon Aurora PostgreSQL-Compatible DB",
+        "monthly": 110.54,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Aurora PostgreSQL Cluster Configuration Option (Aurora Standard), Quantity (1), Instance type (db.t3.medium), Pricing strategy (OnDemand), Storage amount (100 GB)"
+      },
+      {
+        "name": "Amazon RDS for MariaDB",
+        "monthly": 64.06,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance type (db.t3.micro), Deployment selection (Single-AZ), Pricing strategy (OnDemand), Storage volume (General Purpose SSD (gp2)), Storage amount (100 GB)"
+      },
+      {
+        "name": "Amazon RDS for MySQL",
+        "monthly": 64.06,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance type (db.t3.micro), Deployment option (Single-AZ), Pricing strategy (OnDemand), Storage for each RDS instance (General Purpose SSD (gp2)), Storage amount (100 GB)"
+      },
+      {
+        "name": "Amazon RDS for PostgreSQL",
+        "monthly": 64.79,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance Type (db.t3.micro), Deployment Option (Single-AZ), Pricing Model (OnDemand), Storage volume (General Purpose SSD (gp2)), Storage amount (100 GB)"
+      },
+      {
+        "name": "Amazon RDS Custom for SQL Server",
+        "monthly": 230.5,
+        "upfront": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of RDS Custom for SQL Server instances (1), Instance type (db.m5.large), Database edition (Enterprise), Engine Media Type (Customer-provided), Deployment option (Single-AZ), Pricing strategy (OnDemand), Storage for each RDS Custom for SQL Server instance (General Purpose SSD (gp2)), Storage amount (100 GB)"
+      },
+      {
+        "name": "Amazon RDS for Db2",
+        "monthly": 2.3,
+        "upfront": 1138.27,
+        "region": "US East (Ohio)",
+        "configSummary": "Nodes (1), Instance Type (db.m6i.large), Deployment selection (Single-AZ), Pricing Model (Reserved), Term (1yr), Purchase option (All Upfront), License Model (Bring your own license), Database edition (Standard), Storage volume (General Purpose SSD (gp3)), Storage amount (20 GB)"
+      },
+      {
+        "name": "Amazon RDS on AWS Outposts",
+        "monthly": 109.5,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of RDS for Outposts instances (1), Instance type (db.m5.large), Database Engine (MySQL (on-premise for Outpost)), Deployment option (Multi-AZ)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

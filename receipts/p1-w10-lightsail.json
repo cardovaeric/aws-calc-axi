@@ -1,0 +1,376 @@
+{
+  "estimate": "axi-e2e W10 Lightsail children",
+  "specHash": "e602794d7d7ef530",
+  "payloadHash": "8e9e32acad90f867",
+  "url": "https://calculator.aws/#/estimate?id=09f71b1f3ce2973f9287c29967c343f3abaf066b",
+  "savedKey": "09f71b1f3ce2973f9287c29967c343f3abaf066b",
+  "publishedAt": "2026-11-30T04:02:40.551Z",
+  "expires": "2027-11-30",
+  "native": {
+    "monthly": 143.81,
+    "upfront": 0,
+    "total12m": 1725.72,
+    "currency": "USD",
+    "services": [
+      {
+        "code": "lightsailVirtualServers",
+        "template": "lightsailVirtualServers",
+        "region": "us-east-2",
+        "monthly": 6.86,
+        "upfront": 0,
+        "summary": "Number of servers (1), Operating system (Linux), Instance type (Bundle:1GB)"
+      },
+      {
+        "code": "lightsailManagedDatabases",
+        "template": "lightsailDatabases",
+        "region": "us-east-2",
+        "monthly": 14.72,
+        "upfront": 0,
+        "summary": "Number of databases (1), High Availability (No), Instance type (40GB)"
+      },
+      {
+        "code": "lightsailContainers",
+        "template": "lightsailContainers",
+        "region": "us-east-2",
+        "monthly": 9.81,
+        "upfront": 0,
+        "summary": "Number of containers (1), Operating system (Linux), Instance type (Micro)"
+      },
+      {
+        "code": "lightsailObjectStorage",
+        "template": "lightsailObjectStorage",
+        "region": "us-east-2",
+        "monthly": 1,
+        "upfront": 0,
+        "summary": "Number of Bundles (1), Storage Capacity Quota (Storage-Bundle:5GB), Data Transfer Quota (25GB), Additional storage amount (0 GB)"
+      },
+      {
+        "code": "lightsailCdn",
+        "template": "lightsailCDN",
+        "region": "us-east-2",
+        "monthly": 0,
+        "upfront": 0,
+        "summary": "CDN bundle subscription (50 GB bundle)"
+      },
+      {
+        "code": "lightsailLoadBalancer",
+        "template": "lightsailLoadBalancer",
+        "region": "us-east-2",
+        "monthly": 17.66,
+        "upfront": 0,
+        "summary": "Load Balancer usage (730 hours per month)"
+      },
+      {
+        "code": "lightsailBlockStorage",
+        "template": "lightsailBlockStorage",
+        "region": "us-east-2",
+        "monthly": 1.6,
+        "upfront": 0,
+        "summary": "Block storage amount (8 GB), Number of snapshots (2 per month), Data stored per snapshot (8 GB)"
+      },
+      {
+        "code": "lightsailDataTransfer",
+        "template": "lightsailDataTransfer",
+        "region": "us-east-2",
+        "monthly": 92.16,
+        "upfront": 0,
+        "summary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+      }
+    ]
+  },
+  "stored": {
+    "services": [
+      {
+        "serviceCode": "lightsailVirtualServers",
+        "monthly": 6.86,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "lightsailManagedDatabases",
+        "monthly": 14.72,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "lightsailContainers",
+        "monthly": 9.81,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "lightsailObjectStorage",
+        "monthly": 1,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "lightsailCdn",
+        "monthly": 0,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "lightsailLoadBalancer",
+        "monthly": 17.66,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "lightsailBlockStorage",
+        "monthly": 1.6,
+        "upfront": 0
+      },
+      {
+        "serviceCode": "lightsailDataTransfer",
+        "monthly": 92.16,
+        "upfront": 0
+      }
+    ],
+    "totalCost": {
+      "monthly": 143.81,
+      "upfront": 0
+    }
+  },
+  "rendered": {
+    "url": "https://calculator.aws/#/estimate?id=09f71b1f3ce2973f9287c29967c343f3abaf066b",
+    "title": "axi-e2e W10 Lightsail children",
+    "monthly": "143.81 USD",
+    "upfront": "0.00 USD",
+    "annual": "1,725.72 USD",
+    "monthlyValue": 143.81,
+    "upfrontValue": 0,
+    "annualValue": 1725.72,
+    "estimateDate": "Estimate date: November 30, 2026",
+    "banner": "last updated on November 30, 2026",
+    "readOnlyNotice": true,
+    "services": [
+      {
+        "name": "Lightsail Virtual Servers",
+        "upfront": "0.00 USD",
+        "monthly": "6.86 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of servers (1), Operating system (Linux), Instance type (Bundle:1GB)",
+        "status": null
+      },
+      {
+        "name": "Lightsail Managed Databases",
+        "upfront": "0.00 USD",
+        "monthly": "14.72 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of databases (1), High Availability (No), Instance type (40GB)",
+        "status": null
+      },
+      {
+        "name": "Lightsail Containers",
+        "upfront": "0.00 USD",
+        "monthly": "9.81 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of containers (1), Operating system (Linux), Instance type (Micro)",
+        "status": null
+      },
+      {
+        "name": "Lightsail Object Storage",
+        "upfront": "0.00 USD",
+        "monthly": "1.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Bundles (1), Storage Capacity Quota (Storage-Bundle:5GB), Data Transfer Quota (25GB), Additional storage amount (0 GB)",
+        "status": null
+      },
+      {
+        "name": "Lightsail CDN",
+        "upfront": "0.00 USD",
+        "monthly": "0.00 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "CDN bundle subscription (50 GB bundle)",
+        "status": null
+      },
+      {
+        "name": "Lightsail Load Balancer",
+        "upfront": "0.00 USD",
+        "monthly": "17.66 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Load Balancer usage (730 hours per month)",
+        "status": null
+      },
+      {
+        "name": "Lightsail Block Storage",
+        "upfront": "0.00 USD",
+        "monthly": "1.60 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "Block storage amount (8 GB), Number of snapshots (2 per month), Data stored per snapshot (8 GB)",
+        "status": null
+      },
+      {
+        "name": "Lightsail Data Transfer",
+        "upfront": "0.00 USD",
+        "monthly": "92.16 USD",
+        "description": "-",
+        "region": "US East (Ohio)",
+        "configSummary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)",
+        "status": null
+      }
+    ],
+    "groups": [],
+    "supportRow": null,
+    "capturedAt": "2026-11-30T04:02:46.054Z"
+  },
+  "oracle": {
+    "kind": "editor-recompute",
+    "url": "https://calculator.aws/#/estimate?id=09f71b1f3ce2973f9287c29967c343f3abaf066b",
+    "savedKey": "09f71b1f3ce2973f9287c29967c343f3abaf066b",
+    "recomputed": {
+      "url": "https://calculator.aws/#/estimate?id=09f71b1f3ce2973f9287c29967c343f3abaf066b",
+      "title": "axi-e2e W10 Lightsail children",
+      "monthly": "143.81 USD",
+      "upfront": "0.00 USD",
+      "annual": "1,725.72 USD",
+      "monthlyValue": 143.81,
+      "upfrontValue": 0,
+      "annualValue": 1725.72,
+      "estimateDate": "Estimate date: November 30, 2026",
+      "banner": null,
+      "readOnlyNotice": false,
+      "services": [
+        {
+          "name": "Lightsail Virtual Servers",
+          "upfront": "0.00 USD",
+          "monthly": "6.86 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of servers (1), Operating system (Linux), Instance type (Bundle:1GB)",
+          "status": "-"
+        },
+        {
+          "name": "Lightsail Managed Databases",
+          "upfront": "0.00 USD",
+          "monthly": "14.72 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of databases (1), High Availability (No), Instance type (40GB)",
+          "status": "-"
+        },
+        {
+          "name": "Lightsail Containers",
+          "upfront": "0.00 USD",
+          "monthly": "9.81 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of containers (1), Operating system (Linux), Instance type (Micro)",
+          "status": "-"
+        },
+        {
+          "name": "Lightsail Object Storage",
+          "upfront": "0.00 USD",
+          "monthly": "1.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Number of Bundles (1), Storage Capacity Quota (Storage-Bundle:5GB), Data Transfer Quota (25GB)",
+          "status": "-"
+        },
+        {
+          "name": "Lightsail CDN",
+          "upfront": "0.00 USD",
+          "monthly": "0.00 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "CDN bundle subscription (50 GB bundle)",
+          "status": "-"
+        },
+        {
+          "name": "Lightsail Load Balancer",
+          "upfront": "0.00 USD",
+          "monthly": "17.66 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Load Balancer usage (730 hours per month)",
+          "status": "-"
+        },
+        {
+          "name": "Lightsail Block Storage",
+          "upfront": "0.00 USD",
+          "monthly": "1.60 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "Block storage amount (8 GB), Number of snapshots (2 per month), Data stored per snapshot (8 GB)",
+          "status": "-"
+        },
+        {
+          "name": "Lightsail Data Transfer",
+          "upfront": "0.00 USD",
+          "monthly": "92.16 USD",
+          "description": "-",
+          "region": "US East (Ohio)",
+          "configSummary": "DT Inbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month), DT Outbound: Internet (1 TB per month)",
+          "status": "-"
+        }
+      ],
+      "groups": [],
+      "supportRow": null,
+      "capturedAt": "2026-11-30T04:03:12.970Z"
+    },
+    "mismatches": [],
+    "verdict": "pass"
+  },
+  "expectation": {
+    "title": "axi-e2e W10 Lightsail children",
+    "monthly": 143.81,
+    "upfront": 0,
+    "annual": 1725.72,
+    "services": [
+      {
+        "name": "Lightsail Virtual Servers",
+        "monthly": 6.86,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of servers (1), Operating system (Linux), Instance type (Bundle:1GB)"
+      },
+      {
+        "name": "Lightsail Managed Databases",
+        "monthly": 14.72,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of databases (1), High Availability (No), Instance type (40GB)"
+      },
+      {
+        "name": "Lightsail Containers",
+        "monthly": 9.81,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of containers (1), Operating system (Linux), Instance type (Micro)"
+      },
+      {
+        "name": "Lightsail Object Storage",
+        "monthly": 1,
+        "region": "US East (Ohio)",
+        "configSummary": "Number of Bundles (1), Storage Capacity Quota (Storage-Bundle:5GB), Data Transfer Quota (25GB), Additional storage amount (0 GB)"
+      },
+      {
+        "name": "Lightsail CDN",
+        "monthly": 0,
+        "region": "US East (Ohio)",
+        "configSummary": "CDN bundle subscription (50 GB bundle)"
+      },
+      {
+        "name": "Lightsail Load Balancer",
+        "monthly": 17.66,
+        "region": "US East (Ohio)",
+        "configSummary": "Load Balancer usage (730 hours per month)"
+      },
+      {
+        "name": "Lightsail Block Storage",
+        "monthly": 1.6,
+        "region": "US East (Ohio)",
+        "configSummary": "Block storage amount (8 GB), Number of snapshots (2 per month), Data stored per snapshot (8 GB)"
+      },
+      {
+        "name": "Lightsail Data Transfer",
+        "monthly": 92.16,
+        "region": "US East (Ohio)",
+        "configSummary": "DT Inbound: Not selected (0 TB per month), DT Outbound: Internet (1 TB per month), DT Intra-Region: (0 TB per month)"
+      }
+    ],
+    "groups": [],
+    "groupRows": []
+  },
+  "mismatches": [],
+  "verdict": "pass"
+}

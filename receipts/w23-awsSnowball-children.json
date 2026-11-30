@@ -2,10 +2,10 @@
   "estimate": "axi-e2e W23 awsSnowball children",
   "specHash": "ec14c7d08eec50d5",
   "payloadHash": "e5af50a5d285fd6f",
-  "url": "https://calculator.aws/#/estimate?id=f3ca7ba30f575d1f9d3389a7866b3624d281eb20",
-  "savedKey": "f3ca7ba30f575d1f9d3389a7866b3624d281eb20",
+  "url": "https://calculator.aws/#/estimate?id=a1d667349d6c6204f41aa8201a6662b00d404813",
+  "savedKey": "a1d667349d6c6204f41aa8201a6662b00d404813",
   "origin": "published",
-  "publishedAt": "2026-11-30T08:16:35.138Z",
+  "publishedAt": "2026-11-30T08:25:04.296Z",
   "expires": "2027-11-30",
   "native": {
     "monthly": 0,
@@ -50,7 +50,7 @@
     }
   },
   "rendered": {
-    "url": "https://calculator.aws/#/estimate?id=f3ca7ba30f575d1f9d3389a7866b3624d281eb20",
+    "url": "https://calculator.aws/#/estimate?id=a1d667349d6c6204f41aa8201a6662b00d404813",
     "title": "axi-e2e W23 awsSnowball children",
     "monthly": "0.00 USD",
     "upfront": "47,304.00 USD",
@@ -62,7 +62,7 @@
     "banner": "last updated on November 30, 2026",
     "readOnlyNotice": true,
     "stateTotalMonthly": null,
-    "loadedEstimateId": "f3ca7ba30f575d1f9d3389a7866b3624d281eb20",
+    "loadedEstimateId": "a1d667349d6c6204f41aa8201a6662b00d404813",
     "services": [
       {
         "name": "Snowball Edge Compute Optimized with EC2 Compute Instances",
@@ -85,14 +85,14 @@
     ],
     "groups": [],
     "supportRow": null,
-    "capturedAt": "2026-11-30T08:16:36.842Z"
+    "capturedAt": "2026-11-30T08:25:06.041Z"
   },
   "oracle": {
     "kind": "editor-recompute",
-    "url": "https://calculator.aws/#/estimate?id=f3ca7ba30f575d1f9d3389a7866b3624d281eb20",
-    "savedKey": "f3ca7ba30f575d1f9d3389a7866b3624d281eb20",
+    "url": "https://calculator.aws/#/estimate?id=a1d667349d6c6204f41aa8201a6662b00d404813",
+    "savedKey": "a1d667349d6c6204f41aa8201a6662b00d404813",
     "recomputed": {
-      "url": "https://calculator.aws/#/estimate?id=f3ca7ba30f575d1f9d3389a7866b3624d281eb20",
+      "url": "https://calculator.aws/#/estimate?id=a1d667349d6c6204f41aa8201a6662b00d404813",
       "title": "axi-e2e W23 awsSnowball children",
       "monthly": "0.00 USD",
       "upfront": "47,304.00 USD",
@@ -104,7 +104,7 @@
       "banner": null,
       "readOnlyNotice": false,
       "stateTotalMonthly": 0,
-      "loadedEstimateId": "f3ca7ba30f575d1f9d3389a7866b3624d281eb20",
+      "loadedEstimateId": "a1d667349d6c6204f41aa8201a6662b00d404813",
       "services": [
         {
           "name": "Snowball Edge Compute Optimized with EC2 Compute Instances",
@@ -127,7 +127,7 @@
       ],
       "groups": [],
       "supportRow": null,
-      "capturedAt": "2026-11-30T08:16:37.746Z"
+      "capturedAt": "2026-11-30T08:25:07.116Z"
     },
     "mismatches": [],
     "verdict": "pass",

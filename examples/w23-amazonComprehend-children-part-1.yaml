@@ -1,0 +1,95 @@
+# W23 selector child proof: amazonComprehend, part 1 of 2.
+# The shared estimate page renders at most 10 service rows, so the 12 served
+# children are split across two estimates instead of one. This half carries
+# rows 1-10 (the nine single-row APIs plus the two custom-label children),
+# exactly filling the page. Part 2 carries rows 11-12.
+name: axi-e2e W23 amazonComprehend children part 1 rows 1-10
+currency: USD
+locale: en_US
+services:
+  - code: piiDetection
+    region: us-east-2
+    set:
+      CustomerComments_sync_PII: 100
+      CustomerChars_sync_PII: 100
+      CustomerComments_async_PII: 100
+      CustomerChars_async_PII: 100
+  - code: containsPii
+    region: us-east-2
+    set:
+      CustomerComments_sync_PII_cp: 100000
+      CustomerChars_sync_PII_cp: 500
+  - code: entityRecognition
+    region: us-east-2
+    set:
+      CustomerComments_sync_entity: 100
+      CustomerChars_sync_entity: 100
+      CustomerComments_async_entity: 100
+      CustomerChars_async_entity: 100
+  - code: sentimentAnalysis
+    region: us-east-2
+    set:
+      CustomerComments_sync_senti: 100
+      CustomerChars_sync_senti: 100
+      CustomerComments_async_senti: 100
+      CustomerChars_async_senti: 100
+  - code: targetedSentiment
+    region: us-east-2
+    set:
+      CustomerComments_async_targeted: 100000
+      CustomerChars_async_targeted: 500
+  - code: comprehendCustomClassification
+    region: us-east-2
+    set:
+      modelTrainingRunTime:
+        value: 1
+        unit: hours
+      modelRetentionTime: 1
+      documentsPerMin: 100
+      charsPerDoc: 500
+      modelTrainingRunTime_1:
+        value: 1
+        unit: hours
+      modelRetentionTime_1: 1
+      documentsPerMin_1: 100
+      charsPerDoc_1: 500
+      endpointActiveDuration:
+        value: 12
+        unit: hours
+  - code: comprehendCustomEntities
+    region: us-east-2
+    set:
+      modelTrainingRunTime:
+        value: 1
+        unit: hours
+      modelRetentionTime: 1
+      documentsPerMin: 100
+      charsPerDoc: 500
+      modelTrainingRunTime_1:
+        value: 1
+        unit: hours
+      modelRetentionTime_1: 1
+      documentsPerMin_1: 100
+      charsPerDoc_1: 500
+      endpointActiveDuration:
+        value: 12
+        unit: hours
+  - code: keyPhraseExtraction
+    region: us-east-2
+    set:
+      CustomerComments_async_key: 1000
+      CustomerChars_async_key: 500
+  - code: languageDetection
+    region: us-east-2
+    set:
+      CustomerComments_sync_language: 100
+      CustomerChars_sync_language: 100
+      CustomerComments_async_language: 100
+      CustomerChars_async_language: 100
+  - code: syntaxAnalysis
+    region: us-east-2
+    set:
+      CustomerComments_sync_synt: 100000
+      CustomerChars_sync_synt: 500
+      CustomerComments_async_synt: 100000
+      CustomerChars_async_synt: 500

@@ -19,9 +19,12 @@ function file(path: string, parsed: unknown): ReceiptFile {
   return { path, parsed };
 }
 
-/** A receipt shaped like a rendered one: service codes on the native services. */
+/** A receipt shaped like a rendered one: a pass verdict and the codes it names. */
 function rendered(...codes: string[]): unknown {
-  return { native: { services: codes.map((code) => ({ code, template: "t", monthly: 1 })) } };
+  return {
+    verdict: "pass",
+    native: { services: codes.map((code) => ({ code, template: "t", monthly: 1 })) },
+  };
 }
 
 async function realReceiptFiles(): Promise<ReceiptFile[]> {
@@ -78,6 +81,64 @@ test("a declared file is ledger evidence whatever its name", () => {
     entries
   );
   assert.equal(sets.ledger.has("awsEks"), true);
+});
+
+test("only a passing receipt can mark a service proved", () => {
+  // The defect this closes: receipts/prep-a-02.json carries `verdict: "fail"`
+  // and named nine services, and because nothing read the verdict every one of
+  // them read `ledger_receipt=yes`. A failed receipt is a defect finding; it can
+  // never be coverage.
+  const sets = classifyReceipts([
+    file("receipts/prep-a-02.json", {
+      verdict: "fail",
+      oracle: { verdict: "fail" },
+      native: { services: [{ code: "awsCloudHsm", template: "t", monthly: 1 }] },
+    }),
+    file("receipts/prep-passing.json", rendered("awsSecretsManager")),
+  ]);
+  assert.equal(sets.ledger.has("awsCloudHsm"), false, "a fail verdict is not proof");
+  assert.equal(sets.ledger.has("awsSecretsManager"), true, "a pass still proves its rows");
+});
+
+test("a pass with a failing oracle is not proof either", () => {
+  // src/verify.ts already refuses this pair - pass means render AND oracle - so
+  // the classifier must not accept what the publisher refuses to write.
+  const sets = classifyReceipts([
+    file("receipts/w12-workload-graphs.json", {
+      verdict: "pass",
+      oracle: { verdict: "fail" },
+      native: { services: [{ code: "awsGlue", template: "t", monthly: 1 }] },
+    }),
+  ]);
+  assert.equal(sets.ledger.has("awsGlue"), false);
+});
+
+test("a receipt with no verdict is not proof, because absence asserts nothing", () => {
+  const sets = classifyReceipts([
+    file("receipts/p9-no-verdict.json", {
+      native: { services: [{ code: "awsCodePipeline", template: "t", monthly: 1 }] },
+    }),
+    // An oracle object with no verdict is not agreement either.
+    file("receipts/p9-oracle-no-verdict.json", {
+      verdict: "pass",
+      oracle: { mismatches: [] },
+      native: { services: [{ code: "awsApplicationMigrationSvc", template: "t", monthly: 1 }] },
+    }),
+  ]);
+  assert.equal(sets.ledger.has("awsCodePipeline"), false);
+  assert.equal(sets.ledger.has("awsApplicationMigrationSvc"), false);
+});
+
+test("a stored simulation is still simulation evidence without a verdict", () => {
+  // Simulations assert a number, not a rendered page, so the verdict gate is
+  // about proof and must not erase them from the tracker's simulation column.
+  const sets = classifyReceipts([
+    file("receipts/sim-top-services.json", {
+      services: [{ code: "awsEcs", group: "ECS", monthly: 1 }],
+    }),
+  ]);
+  assert.equal(sets.simulation.has("awsEcs"), true);
+  assert.equal(sets.ledger.has("awsEcs"), false);
 });
 
 test("a research probe is never evidence", () => {

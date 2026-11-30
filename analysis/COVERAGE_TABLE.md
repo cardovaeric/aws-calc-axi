@@ -20,14 +20,14 @@ no calculator surface.
 | Priority | Services |
 | --- | ---: |
 | P0 | 31 |
-| P2 | 112 |
-| P3 | 298 |
+| P2 | 110 |
+| P3 | 300 |
 
 | Plan phase | Services |
 | --- | ---: |
-| Done - ledger receipt | 145 |
+| Done - ledger receipt | 148 |
 | Phase 1 - certify | 2 |
-| Phase 1 - receipts | 293 |
+| Phase 1 - receipts | 290 |
 | Phase 3 - EC2 module | 1 |
 
 | Blocker | Services |
@@ -181,7 +181,6 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | amazonCloudFront | Amazon CloudFront | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonCodeGuru | Amazon CodeGuru Reviewer | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonCodeWhisperer | Amazon Q Developer | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | amazonCognito | Amazon Cognito | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonComprehend | Amazon Comprehend | yes | 100.0% | clean | 0 of 12 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | amazonComprehendMedical | Amazon Comprehend Medical | yes | 100.0% | clean | 0 of 5 | - | needs-input | needs-input | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | amazonDetective | Amazon Detective | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -225,7 +224,6 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P2 | amazonSageMakerGroundTruth | Amazon SageMaker Ground Truth | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonSecurityLake | Amazon Security Lake | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonSimpleEmailService | Amazon Simple Email Service (SES) | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P2 | amazonSimpleNotificationService | Amazon Simple Notification Service (SNS) | yes | 100.0% | clean | 1 of 2 | - | ok | ok | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | amazonSimpleStorageServiceGroup | Amazon Simple Storage Service (S3) | yes | 100.0% | clean | 2 of 16 | - | needs-input | needs-input | no | no | Phase 1 - receipts | Verify all children with fixtures and a receipt |
 | P2 | amazonSimpleWorkflowService | Amazon Simple Workflow Service (SWF) | yes | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P2 | amazonTextract | Amazon Textract | yes | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -306,6 +304,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | amazonChimeSdk | Amazon Chime SDK | no | 100.0% | clean | 5 of 5 | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonChimeTCO | Amazon Chime cost comparison tool | no | 100.0% | clean | - | - | ok | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonCloudWatch | Amazon CloudWatch | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonCognito | Amazon Cognito | yes | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonDevOpsGuru | Amazon DevOps Guru | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonDocumentDB | Amazon DocumentDB (with MongoDB compatibility) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonDocumentDbBackup | DocumentDB | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -359,6 +358,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | amazonS3StorageManagement | S3 Management and Insights | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonSageMaker | Amazon SageMaker | yes | 100.0% | clean | 15 of 15 | - | not-cached | not-cached | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonSageMakerEdgeManager | SageMaker Edge Manager | no | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSimpleNotificationService | Amazon Simple Notification Service (SNS) | yes | 100.0% | clean | 2 of 2 | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonSimpleQueueService | Amazon Simple Queue Service (SQS) | yes | 100.0% | clean | - | - | ok | ok | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | amazonStorageGatewayBackup | Storage Gateway | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | amazonTechnic | AWS MDC Rack | no | 100.0% | clean | - | - | missing-price | missing-price | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -453,7 +453,7 @@ Selector rules (`subServiceSelector` rows, `kind: selector`):
 | P3 | entityRecognition | Entity Recognition | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | eventDetectionPerEventType | Event Detection | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | express | Titan Express | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
-| P3 | fifoTopics | FIFO Topics | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
+| P3 | fifoTopics | FIFO Topics | no | 100.0% | clean | - | - | needs-input | needs-input | yes | no | Done - ledger receipt | Keep the rendered receipt and add regression coverage |
 | P3 | fsxBackup | FSX Backup | no | 100.0% | clean | - | - | ok | ok | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | ftp | FTP | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
 | P3 | ftps | FTPS | no | 100.0% | clean | - | - | needs-input | needs-input | no | no | Phase 1 - receipts | Add fixtures and a rendered receipt |
@@ -603,7 +603,6 @@ children are, so read `selector_proved` - `2 of 5` is not "nothing proved".
 | P2 | amazonPolly | 4 | 0 of 4 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | amazonQuickSight | 2 | 0 of 2 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | amazonRekognition | 5 | 0 of 5 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
-| P2 | amazonSimpleNotificationService | 2 | 1 of 2 | yes | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | amazonSimpleStorageServiceGroup | 16 | 2 of 16 | yes | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | awsAppSync | 5 | 0 of 5 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
 | P2 | awsBackup | 15 | 0 of 15 | no | - | clean | - | no | no | no | Verify all children with fixtures and a receipt |
@@ -624,6 +623,7 @@ children are, so read `selector_proved` - `2 of 5` is not "nothing proved".
 | P3 | amazonMainframeModernization | 2 | 2 of 2 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
 | P3 | amazonOmics | 4 | 4 of 4 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
 | P3 | amazonSageMaker | 15 | 15 of 15 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
+| P3 | amazonSimpleNotificationService | 2 | 2 of 2 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
 | P3 | amazonTranslate | 4 | 4 of 4 | yes | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
 | P3 | amazonWorkSpaces | 6 | 4 of 4 | yes | workSpacesThinClient;workSpacesSecureBrowser | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |
 | P3 | awsElementalMediaLive | 4 | 4 of 4 | no | - | clean | - | yes | no | no | Keep the rendered receipt and add regression coverage |

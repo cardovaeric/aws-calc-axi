@@ -708,6 +708,32 @@ export const LEDGER: LedgerEntry[] = [
     oracle: "editor",
     notes:
       "fallback MediaTailor channel hours fixture: the two ad-insertion tiers are labels no price file carries and price 0 through the tier fallback, so the 1,460 channel hours bill 328.50 and the editor recompute agrees",
+    id: "publish2-fallback-cognito-lite-use2",
+    service: "amazonCognito (Lite tier)",
+    template: "Cognito",
+    region: "us-east-2",
+    fixture: "200,000 MAU on the Lite tier with advanced security features; GovCloud-only meters left at their live zero",
+    specPath: "examples/fallback-cognito-lite-mau.yaml",
+    receiptPath: "receipts/fallback-cognito-lite-mau.json",
+    expectedMonthlyCents: 720500,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "fallback slice: the four GovCloud-only limited-use tier meters resolve through the tier fallback; fixture is examples/fallback-cognito-lite-mau.yaml",
+  },
+  {
+    id: "publish2-w23-sns-children-use2",
+    service: "standardTopics + fifoTopics",
+    template: "sns_t1, sns_t2",
+    region: "us-east-2",
+    fixture: "Standard topics at 10M requests/month with 1M HTTP, email, SQS, and Lambda notifications; FIFO topics at 10M requests/month with 4 KB messages, 10 subscriptions",
+    specPath: "examples/w23-amazonSimpleNotificationService-children.yaml",
+    receiptPath: "receipts/w23-amazonSimpleNotificationService-children.json",
+    expectedMonthlyCents: 3513,
+    path: "native",
+    oracle: "editor",
+    notes:
+      "w23 selector child proof: both served children of amazonSimpleNotificationService are their own rows; fixture is examples/w23-amazonSimpleNotificationService-children.yaml",
   },
 ];
 
